@@ -1,0 +1,156 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 800,
+    "height": 360,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 932,
+    "height": 430,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "width": 900,
+    "height": 1440,
+    "keys": [
+      "渡し場",
+      "灯り",
+      "P-001",
+      "A　6 m",
+      "B　12 m"
+    ],
+    "d": 12.1,
+    "overflow": false,
+    "notice": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Error creating WebGL context.",
+    "focus": "d"
+  },
+  {
+    "abort": "立体を開始できません。SVG を継続。再試行は再読み込み後に。 Failed to fetch dynamically imported module: http://127.0.0.1:45927/module-7D5OGIHX.js",
+    "d": 11
+  }
+]

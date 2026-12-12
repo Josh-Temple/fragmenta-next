@@ -1,0 +1,20 @@
+{
+  "name": "rendering",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npm run build && python3 -m http.server 3174 --directory dist",
+    "test": "npm run build && node verify.js",
+    "devices": "npm run build && node device.js",
+    "bench": "npm run build && node bench.js",
+    "offline": "npm run build && node offline.js",
+    "replay": "npm run offline && node replay.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.56.1",
+    "prettier": "3.6.2",
+    "three": "0.180.0"
+  }
+}

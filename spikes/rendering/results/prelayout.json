@@ -1,0 +1,522 @@
+[
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 899.8000000000466
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 204.30000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 184.20000000006985
+      }
+    ],
+    "lcp": 580,
+    "cls": 0.49477889629584193,
+    "ready": 693.5999999999767,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 899.8000000000466
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 204.30000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 184.20000000006985
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 407.5999999999767
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 1064.7999999999302
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 259.79999999993015
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 196.5
+      }
+    ],
+    "lcp": 796,
+    "cls": 0.49477889629584193,
+    "ready": 707.4000000000233,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 1064.7999999999302
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 259.79999999993015
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 196.5
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 484.79999999993015
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 884
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 231.70000000006985
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 160.69999999995343
+      }
+    ],
+    "lcp": 600,
+    "cls": 0.49477889629584193,
+    "ready": 668.1000000000931,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 884
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 231.70000000006985
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 160.69999999995343
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 421
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 807.5999999999767
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 189.90000000002328
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 183.80000000004657
+      }
+    ],
+    "lcp": 540,
+    "cls": 0.49477889629584193,
+    "ready": 661.0999999999767,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 807.5999999999767
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 189.90000000002328
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 183.80000000004657
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 409.5
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 799.7999999999302
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 184.19999999995343
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 187.40000000002328
+      }
+    ],
+    "lcp": 400,
+    "cls": 0.49477889629584193,
+    "ready": 599.6999999999534,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 799.7999999999302
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 184.19999999995343
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 187.40000000002328
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 412.20000000006985
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 893.6000000000931
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 246.80000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 188.59999999997672
+      }
+    ],
+    "lcp": 584,
+    "cls": 0.49477889629584193,
+    "ready": 608.6999999999534,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 893.6000000000931
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 246.80000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 188.59999999997672
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 408.20000000006985
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 785
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 181
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 189.19999999995343
+      }
+    ],
+    "lcp": 472,
+    "cls": 0.49477889629584193,
+    "ready": 645.2000000000698,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 785
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 181
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 189.19999999995343
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 431.69999999995343
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 821.0999999999767
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 265.30000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 194
+      }
+    ],
+    "lcp": 472,
+    "cls": 0.49477889629584193,
+    "ready": 579.5,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 821.0999999999767
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 265.30000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 194
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 434.80000000004657
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 780.5
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 183.80000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 178.59999999997672
+      }
+    ],
+    "lcp": 508,
+    "cls": 0.49477889629584193,
+    "ready": 655.4000000000233,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 780.5
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 183.80000000004657
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 178.59999999997672
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 412.5
+      }
+    ],
+    "active": true
+  },
+  {
+    "first": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 707.6999999999534
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 185.79999999993015
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 192
+      }
+    ],
+    "lcp": 416,
+    "cls": 0.49477889629584193,
+    "ready": 577.1999999999534,
+    "all": [
+      {
+        "name": "/",
+        "bytes": 8564,
+        "transfer": 8864,
+        "duration": 707.6999999999534
+      },
+      {
+        "name": "/app.js",
+        "bytes": 3851,
+        "transfer": 4151,
+        "duration": 185.79999999993015
+      },
+      {
+        "name": "/module-BWHGGKSN.js",
+        "bytes": 3704,
+        "transfer": 4004,
+        "duration": 192
+      },
+      {
+        "name": "/module-PXCCHZGK.js",
+        "bytes": 125087,
+        "transfer": 125387,
+        "duration": 442.69999999995343
+      }
+    ],
+    "active": true
+  }
+]
