@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>渡し場 ｜ Fragmenta</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <strong
+        ><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+          <path
+            d="M1 5L31 0 23 9 1 13ZM1 16L21 12 13 21 1 23ZM1 26L11 24 1 32Z"
+          /></svg
+        >Fragmenta</strong
+      ><span class="wide">視覚デザイン図鑑</span>
+      <nav>
+        <button id="stash">◇　保存案</button><button id="list">☰　目次</button>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <div>
+          <small>01　 /　 CAMERA STUDIES</small>
+          <h1>渡し場</h1>
+        </div>
+        <p>人物は同じ大きさで、<br />倉庫を大きく撮るには？</p>
+        <button id="gpu" class="primary">◇　立体で試す</button>
+      </section>
+      <div role="status" id="notice"></div>
+      <div id="views">
+        <canvas hidden></canvas>
+        <section id="model">
+          <div class="bar">
+            <b>01　岸壁模型</b><button id="side">側面図</button
+            ><button id="swap" aria-label="主画面を交換">⇄　入替</button>
+          </div>
+          <div class="frame grid" id="floor">
+            <svg
+              viewBox="0 0 600 400"
+              id="overlay"
+              aria-label="模型と視野"
+            ></svg
+            ><button id="cam" aria-label="カメラを移動"></button
+            ><button id="lens" aria-label="画角を変更"></button
+            ><button id="foot" aria-label="足跡と交換">◌</button
+            ><output id="reading"></output>
+          </div>
+        </section>
+        <section id="result">
+          <div class="bar">
+            <b>02　撮影像</b><span id="ratio"></span
+            ><button id="compare">◫　比較</button>
+          </div>
+          <div class="frame" id="shot">
+            <div id="paper"></div>
+            <button aria-label="対岸の幅を1.5倍に" id="bank"></button><i></i>
+          </div>
+        </section>
+      </div>
+      <div class="hint">
+        <span><em>●</em>　カメラを移動　 /　 円弧で画角を調整</span
+        ><button id="initial">↺　初期値</button>
+      </div>
+      <div id="controls"></div>
+      <div class="tools">
+        <button id="near">−　一歩寄る</button
+        ><button id="far">＋　一歩引く</button
+        ><button id="lock">身長を固定</button
+        ><button id="advanced">撮影条件</button
+        ><button id="carry">制作指示を取得　↗</button>
+      </div>
+      <p id="note"></p>
+      <div id="more" hidden></div>
+      <article>
+        <small>EXPERIMENT　 /　遠近と画角</small>
+        <h2>何を変えると、遠近が変わる？</h2>
+        <div class="tools" id="modes"></div>
+        <p id="explain"></p>
+        <button id="inverse">対岸の幅を1.5倍にする　↗</button
+        ><button id="save">◇　B を保存</button>
+        <details>
+          <summary>投影式と限界</summary>
+          水平・中央での身長比は 1.8 ÷ (2d tan(v/2))。距離 d を倍にして画角 v
+          の半角の正接を半分にすると身長比は約41.2%のまま。背景面までの距離は18→24mなので幅は
+          2 × 18/24 =
+          1.5倍。画角だけなら人物と背景は同じ倍率で拡大します。対象は正面の平面。斜面・隠れた部分は対象外です。模型の扇は水平時の水平画角を示します。軽量版の任意位置は輪郭図、立体版は有限の舞台です。
+        </details>
+      </article>
+    </main>
+    <dialog id="dlg">
+      <button id="close">閉じる　×</button>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="say" class="sr"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

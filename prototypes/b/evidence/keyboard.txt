@@ -1,0 +1,19 @@
+Tab stash
+Tab list
+Tab gpu
+Enter 
+Tab side
+Tab swap
+Tab cam
+ArrowLeft cam
+Tab lens
+Tab compare
+Enter close
+Tab both
+Tab one
+Tab two
+Tab split
+Enter split
+Escape compare
+Escape stash
+Escape list
