@@ -246,9 +246,9 @@ async function index(url) {
       }
     }
     if (theme) {
-      const jump=create("a","この組み合わせを制作室で開く →");
-      const [c,a,p,finish]=matches;
-      jump.href="/make/?"+new URLSearchParams({c,a,p,finish});
+      const jump = create("a", "この組み合わせを制作室で開く →");
+      const [c, a, p, finish] = matches;
+      jump.href = "/make/?" + new URLSearchParams({ c, a, p, finish });
       hint.append(jump);
     }
     if (q === "文字の余白") {
@@ -354,16 +354,20 @@ async function make(url) {
   }
   if (!container.isConnected) return;
   const axes = ["c", "a", "p"];
-  for (const k of [...axes,"finish"]) $(k).value = url.searchParams.get(k) || "";
+  for (const k of [...axes, "finish"])
+    $(k).value = url.searchParams.get(k) || "";
   function compose() {
     const choice = Object.fromEntries(
-      [...container.querySelectorAll("input,select")].map(el=>[el.id,el.value])
+      [...container.querySelectorAll("input,select")].map((el) => [
+        el.id,
+        el.value,
+      ]),
     );
-    const {text,advice,avoid}=composeText(recipes,choice);
-    $("prompt").value=text;
-    $("advice").textContent=advice;
-    $("avoid").textContent=avoid;
-    $("selectText").disabled=!text;
+    const { text, advice, avoid } = composeText(recipes, choice);
+    $("prompt").value = text;
+    $("advice").textContent = advice;
+    $("avoid").textContent = avoid;
+    $("selectText").disabled = !text;
   }
   container.oninput = compose;
   $("resetAll").onclick = () => {
@@ -377,13 +381,43 @@ async function make(url) {
   };
   compose();
 }
+function bindPair(root) {
+  const frame = root.querySelector(".pair"),
+    range = root.querySelector("input"),
+    buttons = root.querySelectorAll("button");
+  function render(v) {
+    const side = v === null;
+    frame.classList.toggle("side", side);
+    frame.style.setProperty("--split", (side ? 100 : v) + "%");
+    frame.querySelector(".cut").hidden = side || v === 0 || v === 100;
+    buttons.forEach((btn, i) =>
+      btn.setAttribute("aria-pressed", String(v === [100, 0, null][i])),
+    );
+    if (!side) range.value = v;
+    range.setAttribute(
+      "aria-valuetext",
+      side ? "左右に並べて表示" : "左のA " + v + "%、右のB " + (100 - v) + "%",
+    );
+  }
+  buttons.forEach((btn, i) => (btn.onclick = () => render([100, 0, null][i])));
+  range.oninput = () => render(+range.value);
+  render(100);
+}
 function init(url) {
+  const pair = document.querySelector("[data-plate]");
+  if (pair) bindPair(pair);
   if ($("maker")) make(url);
   if ($("dist")) {
     const range = $("dist");
     const project = () => {
       const distance = +range.value;
       $("metre").textContent = distance.toFixed(1) + " m";
+      $("first").textContent =
+        distance === 12 ? "元の距離に戻す" : "向こう岸を近づける";
+      $("hint").textContent =
+        distance === 6
+          ? "赤い鞄の旅人と、対岸の建物に注目。"
+          : "後ろに下がって画角を狭めると、旅人の背丈は同じでも、対岸の建物は大きく写ります。";
       draw(document.querySelector("#print"), distance);
       document.querySelector(".intro a").href =
         "/study/#harbor/" +
@@ -398,6 +432,10 @@ function init(url) {
             pitchDeg: 0,
           }),
         );
+    };
+    $("first").onclick = () => {
+      range.value = +range.value === 12 ? 6 : 12;
+      project();
     };
     range.oninput = project;
     if (+range.value !== 6) project();

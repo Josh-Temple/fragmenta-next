@@ -50,6 +50,43 @@ with sync_playwright() as pw:
             p.set_viewport_size({'width':390,'height':844})
         visit('')
         width()
+        assert p.locator('#first').bounding_box()['y'] < 700
+        p.locator('#first').tap()
+        assert p.input_value('#dist')=='12'
+        p.locator('#first').tap()
+        assert p.input_value('#dist')=='6'
+        click('.start .studies a')
+        seen=set()
+        for i in range(36):
+            p.locator('[data-plate]').wait_for()
+            current=p.locator('[data-plate]').get_attribute('data-plate')
+            if i<3: assert current==['C-014','C-025','C-001'][i]
+            assert current not in seen
+            seen.add(current)
+            if i<3: width()
+            assert p.evaluate("""() => {
+                const [a,b,both]=document.querySelectorAll('.switch button')
+                const frame=document.querySelector('.pair'),range=document.querySelector('.wipe input')
+                b.click()
+                if(range.value!=='0')return false
+                both.click()
+                const [right,left]=Array.from(frame.querySelectorAll('svg'),e=>e.getBoundingClientRect())
+                if(left.right>right.left)return false
+                range.value=50
+                range.dispatchEvent(new Event('input'))
+                if(frame.querySelector('.cut').hidden || frame.classList.contains('side'))return false
+                a.click()
+                return range.value==='100' && frame.querySelector('.cut').hidden
+            }"""),current
+            if i<35:
+                p.locator('.next a').last.click()
+                p.locator('[data-plate="'+current+'"]').wait_for(state='detached')
+        assert seen=={x['id'] for x in catalog if x['section']=='composition'}
+        click('.next a')
+        p.locator('.gallery').wait_for()
+        assert p.locator('.gallery a').count()==36
+        width()
+        visit('')
         p.locator('#dist').press('End')
         click('.intro a')
         study=p.frame_locator('iframe') if local else p

@@ -592,3 +592,130 @@ textarea {
     gap: 0.8em;
   }
 }
+#first {
+  background: var(--red);
+  display: block;
+  min-width: 13em;
+}
+#hint {
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 3.2em;
+  margin: 10px 0;
+}
+.intro a.cta {
+  color: var(--ink);
+  background: none;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.start {
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding-top: 18px;
+}
+.start > a,
+.next a {
+  display: inline-block;
+  padding: 12px 0;
+  font-size: 15px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 26px 18px;
+}
+.gallery small {
+  margin-top: 8px;
+}
+figure[data-plate] {
+  margin: 10px 0 0;
+}
+.pair svg:last-of-type {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split, 100%)) 0 0);
+}
+.cut {
+  position: absolute;
+  left: var(--split);
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid white;
+  box-shadow: 0 0 3px #0009;
+}
+.pair.side {
+  display: flex;
+  flex-direction: row-reverse;
+  aspect-ratio: 3;
+  gap: 2px;
+}
+.pair.side svg {
+  position: static;
+  width: calc(50% - 1px);
+}
+.switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0 4px;
+}
+.switch button {
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 4px;
+}
+.switch [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.wipe {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.wipe input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--red);
+  height: 44px;
+}
+figcaption div {
+  padding: 4px 0 4px 2em;
+  text-indent: -2em;
+}
+figcaption b {
+  color: var(--red);
+  display: inline-block;
+  width: 1.7em;
+  text-indent: 0;
+}
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  margin-top: 16px;
+}
+@media (max-width: 610px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+  }
+  .start .studies {
+    gap: 12px;
+  }
+  .start .studies a {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 14px;
+    align-items: center;
+    font-size: 17px;
+  }
+  .start .studies small {
+    margin: 0;
+  }
+}
