@@ -222,7 +222,7 @@ async function index(url) {
     x,
     [
       x.id,
-      [x.t, x.en, ...x.aliases].join(" "),
+      [x.t, x.en, ...[].concat(x.aliases)].join(" "),
       [x.label, x.topic, x.hints].join(" "),
       x.desc,
     ].map(normalize),
@@ -430,6 +430,17 @@ function bindPair(root) {
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 function init(url) {
+  const workshop = document.querySelector("[data-ferry]");
+  if (workshop) {
+    if (off) styleDemo.mount(workshop, url);
+    else import("./styles/controls.mjs").then(
+      (m) => m.mount(workshop, url),
+      () => {
+        const alert = workshop.querySelector(".ferry-alert");
+        if (alert) alert.textContent = "操作を読み込めません。再読み込みしてお試しください。";
+      },
+    );
+  }
   const demo = document.querySelector("[data-camera]");
   if (demo) {
     if (off) cameraDemo.mount(demo);
@@ -486,12 +497,15 @@ document.addEventListener(
     if (!e.target.closest("a")) return;
     const pair = document.querySelector(".pair");
     const demo = document.querySelector("[data-camera]");
-    if (!demo && !$("dist") && !pair && !document.querySelector(".gallery"))
+    const book = document.querySelector("[data-ferry]");
+    if (!book && !demo && !$("dist") && !pair && !document.querySelector(".gallery"))
       return;
     history.replaceState(
       {
         ...history.state,
         top: scrollY,
+        book: book?.snapshot?.(),
+        bookLink: book && e.target.closest("a").getAttribute("href"),
         camera: demo?.snapshot?.(),
         guide: document.querySelector(".layers [name=guide]")?.checked,
         silhouette: document.querySelector(".layers [name=silhouette]")
@@ -514,7 +528,8 @@ if (off) {
   });
   let last = "";
   function show() {
-    const path = location.hash.slice(1) || "/";
+    document.documentElement.classList.remove("ferry-open");
+    const path = location.hash.slice(1) || document.body.dataset.landing || "/";
     const u = new URL(
       path.startsWith("/") ? path : "/404/",
       "https://example.org",
@@ -545,7 +560,10 @@ if (off) {
       document.title = "実験 ｜ Fragmenta";
     } else {
       document.body.classList.remove("inside");
-      main.innerHTML = body;
+      main.innerHTML = body.replace(
+        /((?:src|href)=")(\/styles\/images\/[a-z0-9.-]+)"/g,
+        (_, attribute, path) => attribute + off.media[path] + '"',
+      );
       document.title = title + " ｜ Fragmenta";
       init(u);
     }

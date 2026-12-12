@@ -1,0 +1,124 @@
+import {readFileSync} from "node:fs";
+import {poster,order} from "./art.mjs";
+import {notes} from "./notes.mjs";
+import {esc} from "./drawing.mjs";
+import assert from "node:assert/strict";
+
+const refs=JSON.parse(readFileSync(new URL("sources.json",import.meta.url)));
+const num=n=>String(n).padStart(2,"0");
+const path=id=>"/entry/"+id+"/";
+const image=(id,load="lazy")=>`<img src="/styles/images/${id}.webp" loading="${load}" width="1000" height="800" alt="">`;
+const icon=(d)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const grid=icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z");
+const back=icon("M15 5l-7 7 7 7");
+const forward=icon("M9 5l7 7-7 7");
+const expand=icon("M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6");
+const refresh=icon("M5 9a8 8 0 1 1 0 7M5 3v6h6");
+const slide=icon("M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4");
+const tick=icon("M4 13l5 5L20 6");
+const split=icon("M2 4h8v16H2zM14 4h8v16h-8z");
+
+export function stylePages(ids,finishes) {
+  const items=order.map(id=>ids.get(id));
+  for (const x of items){
+    assert(x.section==="styles" && notes[x.id] && refs[x.id]);
+    assert.equal(x.parameters.length,0);
+  }
+  const categories=new Map(items.map(x=>[x.category,x.categoryLabel]));
+  const name=id=>esc(ids.get(id).titleJa);
+  const thumb=({id,category,titleEn},i)=>`
+   <a class="edition" data-family="${esc(category)}" data-key="${id}" href="${path(id)}" aria-label="${name(id)}　${esc(notes[id].q)}">
+     <div class="edition-art">${image(id,i<4?"eager":"lazy")}</div>
+     <div class="edition-caption"><span>${num(i+1)}</span><div><b>${name(id)}</b><small lang="en">${esc(titleEn)}</small></div></div>
+   </a>`;
+  const home=`<section class="start ferry-home">
+   <div class="kicker">デザインスタイル図鑑　／　${items.length} 作</div>
+   <h2>最終便を、どう伝える？</h2>
+   <div class="exhibition">${items.slice(0,4).map((x,i)=>thumb(x,i).replace('loading="eager"','loading="lazy"')).join("")}</div>
+   <a href="/styles/">${items.length}のスタイルを絵で選ぶ →</a></section>`;
+  const index=`<article class="ferry-index" data-ferry="index">
+   <div class="title-board">
+    <div>
+     <div class="ferry-no" lang="en"><span></span> DESIGN STYLES　/　${items.length} WORKS</div>
+     <h1>デザインスタイル図鑑</h1>
+    </div>
+    <div class="liner"><strong lang="en">Last Ferry</strong><p>19時40分、B乗り場発。<br>ひとつの最終便を、${items.length}通りのデザインで。<br>絵を選んで、指で動かしてみてください。</p></div>
+   </div>
+   <div class="index-tools" hidden>
+     <select aria-label="スタイルの分類" id="families"><option value="">すべての作品</option>${[...categories].map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}</select>
+     <span role="status" id="edition-total"></span>
+     <button aria-pressed="false" id="unlabel">${grid}絵だけで見る</button>
+     <a href="/styles/compare/">${split}2作を比べる</a>
+   </div>
+   <div class="exhibition">${items.map(thumb).join("")}</div>
+   <p class="book-end">各作品は Fragmenta による様式の解釈です。<a href="/find/?section=styles">用語から探す ↗</a></p>
+  </article>`;
+
+  function detail(x,rel){
+    const {id,description,use,why,avoid,checks,rights}=x;
+    const n=notes[id], i=order.indexOf(id);
+    const next=order[(i+1)%order.length], prev=order.at(i-1);
+    const pair=x.related.find(e=>order.includes(e.to))?.to || next;
+    const max=n.steps?n.steps.length-1:100;
+    const value=n.steps?n.steps[n.start]:n.start+(n.unit||"%");
+    return `<article class="ferry-entry" data-ferry="${id}">
+     <div class="ferry-bar">
+      <a href="/styles/">${grid}スタイル一覧</a>
+      <div class="folio"><a href="${path(prev)}" aria-label="前の作品　${name(prev)}">${back}</a><span>${num(i+1)} / ${order.length}</span><a href="${path(next)}" aria-label="次の作品　${name(next)}">${forward}</a></div>
+      <button id="pin" data-id="${id}">保存する ＋</button>
+     </div>
+     <p role="status" id="notice"></p>
+     <div class="workshop">
+      <div class="work-title">
+        <div class="ferry-no" lang="en"><span></span>${esc(x.titleEn)}</div>
+        <h1>${name(id)}</h1>
+      </div>
+      <div class="press">
+        <div class="artboard">${poster(id)}</div>
+        <div class="press-tools" hidden><span>${slide} 作品を左右にドラッグ</span><button class="magnify">${expand}拡大する</button></div>
+      </div>
+      <div class="work-controls">
+       <h2>${esc(n.q)}</h2>
+       <div class="work-live" hidden>
+        <div class="range-head"><label for="proof-value">${esc(n.control)}</label><output for="proof-value" aria-live="off">${value}</output></div>
+        <input type="range" id="proof-value" value="${n.start}" min="0" max="${max}" data-unit="${esc(n.unit||"%")}" data-steps="${esc((n.steps||[]).join("|"))}">
+        <div class="extremes"><button data-edge="0">${esc(n.ends[0])}</button><button data-edge="${max}">${esc(n.ends[1])}</button></div>
+        <div class="work-switches"><button class="layer" aria-pressed="false"><span>${tick}</span>${esc(n.toggle)}</button>
+        <button class="rewind">${refresh}戻す</button></div>
+       </div>
+       <p class="ferry-alert" role="status"></p>
+       <p class="look-for">${esc(n.focus)}</p>
+       <a class="another" href="${path(next)}">${image(next)}<span><small>次の作品　${num((i+1)%order.length+1)}</small>${name(next)}</span>${forward}</a>
+      </div>
+     </div>
+     <section class="annotations">
+      <div class="print-data">
+        <div class="ferry-no">19:40　/　GATE B</div>
+        <h2>${esc(description)}</h2>
+        <div class="inks" aria-label="この作例の主な色">${n.palette.map(c=>`<span><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join("")}</div>
+        <a href="/styles/compare/?a=${id}&amp;b=${pair}">${split}ほかの作品と比べる</a>
+        ${finishes[id]?`<a href="/make/?finish=${id}">制作室で仕上げに使う ↗</a>`:""}
+        <details class="output"><summary>制作メモを取り出す</summary>
+         <p>作例から読み取った色と、今の操作条件を記録します。正本の設定値は未登録です。図版や書体の再配布許諾は含みません。</p>
+         <label>形式<select id="note-format"><option value="memo">日本語のメモ</option><option value="css">CSS（配色）</option><option value="json">JSON（作例の記録）</option></select></label>
+         <textarea id="edition-note" readonly rows="8" aria-label="単独作品の制作メモ"></textarea>
+         <button id="select-note">全文を選択</button>
+        </details>
+      </div>
+      <div class="work-notes">
+       <h3>この一枚の仕組み</h3><p>${esc(n.try)}</p>
+       <h3>見分ける手がかり</h3><p>${esc(n.difference)}</p>
+       <h3>背景を知る</h3><p>${esc(n.history)}</p>
+       <div class="refs"><a href="${esc(refs[id])}" target="_blank" rel="noreferrer">${esc(n.source)} ↗</a></div>
+       <h3>使いどころ</h3><p>${esc(use)}。${esc(why)}</p>
+       <h3>注意点</h3><p>${avoid.map(esc).join("、")}。${esc(checks)}</p>
+      </div>
+     </section>
+     <section class="footnotes">
+      <div><h2>関連する項目</h2><ul class="related">${rel}</ul></div>
+      <div class="refs"><h2>出典と利用条件</h2><p>${esc(rights)} 背景資料は上の解説の範囲で参照し、図版は独自に制作しています。作例と操作は独自の解釈です。選定理由は未検証の草稿です。</p><a href="/find/?section=styles">スタイルの索引へ ↗</a></div>
+     </section>
+    </article>`;
+  }
+  return {home,index,detail};
+}
