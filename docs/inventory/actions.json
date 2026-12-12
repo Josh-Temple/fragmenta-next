@@ -1,0 +1,352 @@
+[
+  {
+    "width": 360,
+    "name": "/composition/C-001",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "/angles/A-001",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "/poses/P-001",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "invalidColor",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "fit",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "guide",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "preview",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "tokens",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "restore",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "carousel",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "pagination",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "parameter",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "images",
+    "pass": true
+  },
+  {
+    "width": 360,
+    "name": "shelf",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "/composition/C-001",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "/angles/A-001",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "/poses/P-001",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "invalidColor",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "fit",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "guide",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "preview",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "tokens",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "restore",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "carousel",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "pagination",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "parameter",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "images",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "name": "shelf",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "/composition/C-001",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "/angles/A-001",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "/poses/P-001",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "invalidColor",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "fit",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "guide",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "preview",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "tokens",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "restore",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "carousel",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "pagination",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "parameter",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "images",
+    "pass": true
+  },
+  {
+    "width": 430,
+    "name": "shelf",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "/composition/C-001",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "/angles/A-001",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "/poses/P-001",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "invalidColor",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "fit",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "guide",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "preview",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "tokens",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "restore",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "carousel",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "pagination",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "parameter",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "images",
+    "pass": true
+  },
+  {
+    "width": 768,
+    "name": "shelf",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "/composition/C-001",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "/angles/A-001",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "/poses/P-001",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "invalidColor",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "fit",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "guide",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "preview",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "tokens",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "restore",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "carousel",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "pagination",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "parameter",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "images",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "name": "shelf",
+    "pass": true
+  }
+]

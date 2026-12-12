@@ -1,0 +1,7635 @@
+{
+  "edges": [
+    {
+      "from": "C-001",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-001",
+      "kind": "pairing.angleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "C-001",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-001",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "C-001",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-001",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-001",
+      "kind": "review",
+      "to": "C-002",
+      "reason": "正面の一人に集中させるなら中央配置を試す。"
+    },
+    {
+      "from": "C-001",
+      "kind": "complement",
+      "to": "C-014",
+      "reason": "ヒーロー画像の文字余白をAI指示に変換する。"
+    },
+    {
+      "from": "C-001",
+      "kind": "complement",
+      "to": "C-025",
+      "reason": "縦長の画面を縮小しても読めるか確認する。"
+    },
+    {
+      "from": "C-002",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-002",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "C-002",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-002",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-002",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-002",
+      "kind": "review",
+      "to": "C-004",
+      "reason": "大きさの異なる二要素を共存させたいときは左右を非対称に配する。"
+    },
+    {
+      "from": "C-003",
+      "kind": "pairing.angleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "C-003",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "C-003",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-003",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-003",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "C-003",
+      "kind": "review",
+      "to": "C-001",
+      "reason": "一箇所の違和感を見せるなら対称空間に異物を一つ置く。"
+    },
+    {
+      "from": "C-004",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-004",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "C-004",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-004",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "C-004",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-004",
+      "kind": "review",
+      "to": "C-001",
+      "reason": "左右の釣り合い自体を確認したいなら、面積と位置を分けて比べる。"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.poseIds",
+      "to": "P-005"
+    },
+    {
+      "from": "C-006",
+      "kind": "pairing.poseIds",
+      "to": "P-006"
+    },
+    {
+      "from": "C-006",
+      "kind": "review",
+      "to": "C-025",
+      "reason": "外形だけで姿勢を伝えたいならシルエットを優先する。"
+    },
+    {
+      "from": "C-011",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-011",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "C-011",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-011",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-011",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-011",
+      "kind": "review",
+      "to": "C-001",
+      "reason": "囲いを弱めて奥行きを残したいなら前景の一部だけ入れる。"
+    },
+    {
+      "from": "C-010",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-010",
+      "kind": "pairing.angleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "C-010",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-010",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-010",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "C-010",
+      "kind": "review",
+      "to": "C-005",
+      "reason": "奥の一点を物語の手掛かりにするなら到達点も設計する。"
+    },
+    {
+      "from": "C-010",
+      "kind": "complement",
+      "to": "C-020",
+      "reason": "コマの読み順とコマ割りを連動させる。"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.angleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.poseIds",
+      "to": "P-002"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "C-005",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "C-005",
+      "kind": "review",
+      "to": "C-056",
+      "reason": "場面全体に傾きを持たせるならカメラの水平を変えて比べる。"
+    },
+    {
+      "from": "C-008",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-008",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "C-008",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-008",
+      "kind": "pairing.poseIds",
+      "to": "P-002"
+    },
+    {
+      "from": "C-008",
+      "kind": "pairing.poseIds",
+      "to": "P-018"
+    },
+    {
+      "from": "C-008",
+      "kind": "review",
+      "to": "C-010",
+      "reason": "直線が奥で集まる空間なら収束線を使う。"
+    },
+    {
+      "from": "C-007",
+      "kind": "pairing.angleIds",
+      "to": "A-009"
+    },
+    {
+      "from": "C-007",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "C-007",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-007",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "C-007",
+      "kind": "pairing.poseIds",
+      "to": "P-017"
+    },
+    {
+      "from": "C-007",
+      "kind": "review",
+      "to": "C-010",
+      "reason": "中心以外まで案内するなら一本の誘導線を通す。"
+    },
+    {
+      "from": "C-009",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-009",
+      "kind": "pairing.angleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "C-009",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-009",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-009",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-009",
+      "kind": "review",
+      "to": "C-014",
+      "reason": "題字の面積を先に決めたいなら余白から設計する。"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.poseIds",
+      "to": "P-002"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.poseIds",
+      "to": "P-007"
+    },
+    {
+      "from": "C-012",
+      "kind": "pairing.poseIds",
+      "to": "P-018"
+    },
+    {
+      "from": "C-012",
+      "kind": "review",
+      "to": "C-001",
+      "reason": "位置の候補を少なくしたいなら三分割の交点から試す。"
+    },
+    {
+      "from": "C-014",
+      "kind": "relatedLegacyIds",
+      "to": "idea-review-06"
+    },
+    {
+      "from": "C-014",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-014",
+      "kind": "pairing.angleIds",
+      "to": "A-016"
+    },
+    {
+      "from": "C-014",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-014",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-014",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-014",
+      "kind": "review",
+      "to": "C-022",
+      "reason": "社会的な隔たりを見せたいなら群衆と一人の距離を使う。"
+    },
+    {
+      "from": "C-014",
+      "kind": "complement",
+      "to": "C-017",
+      "reason": "余白と小さな人物を組み合わせられる。"
+    },
+    {
+      "from": "C-017",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-017",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "C-017",
+      "kind": "pairing.angleIds",
+      "to": "A-009"
+    },
+    {
+      "from": "C-017",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-017",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-017",
+      "kind": "review",
+      "to": "C-054",
+      "reason": "人物の大きさを保って迫力を変えるなら低い視点から比較する。"
+    },
+    {
+      "from": "C-021",
+      "kind": "pairing.angleIds",
+      "to": "A-011"
+    },
+    {
+      "from": "C-021",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-021",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-021",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-021",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-021",
+      "kind": "review",
+      "to": "C-022",
+      "reason": "一つの変化を際立たせたいなら規則を一箇所で崩す。"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.angleIds",
+      "to": "A-011"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.poseIds",
+      "to": "P-007"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-022",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-022",
+      "kind": "review",
+      "to": "C-014",
+      "reason": "並び自体に規則がないなら間隔を空けて区別する。"
+    },
+    {
+      "from": "C-020",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-020",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "C-020",
+      "kind": "pairing.angleIds",
+      "to": "A-023"
+    },
+    {
+      "from": "C-020",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-020",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-020",
+      "kind": "review",
+      "to": "C-013",
+      "reason": "全体に細部が多すぎる場合は大きな塊からまとめ直す。"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "C-023",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-023",
+      "kind": "review",
+      "to": "C-014",
+      "reason": "被写体を切らずに外を意識させたいなら視線や影を残す。"
+    },
+    {
+      "from": "C-023",
+      "kind": "similar",
+      "to": "C-004",
+      "reason": "中心から外す配置の狙いを比べる。"
+    },
+    {
+      "from": "C-023",
+      "kind": "similar",
+      "to": "C-014",
+      "reason": "視線方向の余白と一般的な余白を比べる。"
+    },
+    {
+      "from": "C-023",
+      "kind": "complement",
+      "to": "C-008",
+      "reason": "動く方向の余白と身体の軸を整合させる。"
+    },
+    {
+      "from": "C-025",
+      "kind": "relatedLegacyIds",
+      "to": "idea-review-06"
+    },
+    {
+      "from": "C-025",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-025",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-025",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-025",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-025",
+      "kind": "pairing.poseIds",
+      "to": "P-024"
+    },
+    {
+      "from": "C-025",
+      "kind": "review",
+      "to": "C-068",
+      "reason": "逆光の人物を残したいなら背景との境だけに光を置く。"
+    },
+    {
+      "from": "C-025",
+      "kind": "complement",
+      "to": "C-061",
+      "reason": "シルエットの識別しやすさを縮小・白黒・輪郭検査で確かめる。必須の前提技法ではない。"
+    },
+    {
+      "from": "C-027",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-027",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "C-027",
+      "kind": "pairing.angleIds",
+      "to": "A-023"
+    },
+    {
+      "from": "C-027",
+      "kind": "pairing.poseIds",
+      "to": "P-005"
+    },
+    {
+      "from": "C-027",
+      "kind": "pairing.poseIds",
+      "to": "P-006"
+    },
+    {
+      "from": "C-027",
+      "kind": "review",
+      "to": "C-025",
+      "reason": "距離を広げられないときは共通の枠でまとまりを示す。"
+    },
+    {
+      "from": "C-028",
+      "kind": "pairing.angleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "C-028",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-028",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-028",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "C-028",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "C-028",
+      "kind": "review",
+      "to": "C-027",
+      "reason": "項目を隣り合わせにできるなら距離で対応を示す。"
+    },
+    {
+      "from": "C-029",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-029",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "C-029",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-029",
+      "kind": "pairing.poseIds",
+      "to": "P-007"
+    },
+    {
+      "from": "C-029",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "C-029",
+      "kind": "review",
+      "to": "C-025",
+      "reason": "ポーズの即読を優先するなら閉じたシルエットを示す。"
+    },
+    {
+      "from": "C-013",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-013",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "C-013",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-013",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "C-013",
+      "kind": "pairing.poseIds",
+      "to": "P-012"
+    },
+    {
+      "from": "C-013",
+      "kind": "review",
+      "to": "C-004",
+      "reason": "重要度を揃えたい二要素なら左右の重さを比べる。"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.poseIds",
+      "to": "P-007"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-088",
+      "kind": "pairing.poseIds",
+      "to": "P-022"
+    },
+    {
+      "from": "C-088",
+      "kind": "review",
+      "to": "C-013",
+      "reason": "先に見る人物だけを明確にしたいなら主題と副題を整理する。"
+    },
+    {
+      "from": "C-037",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-037",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "C-037",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-037",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-037",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-037",
+      "kind": "review",
+      "to": "C-041",
+      "reason": "交差点の角を見せるなら二方向の消失点を使う。"
+    },
+    {
+      "from": "C-041",
+      "kind": "relatedLegacyIds",
+      "to": "idea-layout-05"
+    },
+    {
+      "from": "C-041",
+      "kind": "relatedLegacyIds",
+      "to": "idea-visual-history-02"
+    },
+    {
+      "from": "C-041",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "C-041",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "C-041",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-041",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-041",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-041",
+      "kind": "review",
+      "to": "C-072",
+      "reason": "遠景同士を区別したいなら空気による見え方を比べる。"
+    },
+    {
+      "from": "C-040",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-040",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "C-040",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-040",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-040",
+      "kind": "pairing.poseIds",
+      "to": "P-024"
+    },
+    {
+      "from": "C-040",
+      "kind": "review",
+      "to": "C-054",
+      "reason": "会話中の人物との距離感が主なら人物の目線から決める。"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.angleIds",
+      "to": "A-006"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "C-049",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-049",
+      "kind": "review",
+      "to": "C-037",
+      "reason": "人物の手や会話も読ませるなら距離を詰める。"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.angleIds",
+      "to": "A-009"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.angleIds",
+      "to": "A-011"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-054",
+      "kind": "pairing.poseIds",
+      "to": "P-012"
+    },
+    {
+      "from": "C-054",
+      "kind": "review",
+      "to": "C-017",
+      "reason": "視点を動かせない場合は画面内で主役を占める面積を変える。"
+    },
+    {
+      "from": "C-054",
+      "kind": "complement",
+      "to": "C-017",
+      "reason": "低い視点と建築の尺度差を組み合わせる。"
+    },
+    {
+      "from": "C-056",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "C-056",
+      "kind": "pairing.angleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "C-056",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "C-056",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "C-056",
+      "kind": "pairing.poseIds",
+      "to": "P-017"
+    },
+    {
+      "from": "C-056",
+      "kind": "review",
+      "to": "C-005",
+      "reason": "画面を水平に保ちたいなら物の配置で斜線を作る。"
+    },
+    {
+      "from": "C-061",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "C-061",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-061",
+      "kind": "pairing.angleIds",
+      "to": "A-023"
+    },
+    {
+      "from": "C-061",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "C-061",
+      "kind": "pairing.poseIds",
+      "to": "P-010"
+    },
+    {
+      "from": "C-061",
+      "kind": "review",
+      "to": "C-067",
+      "reason": "必要な部分だけ読ませたいなら局所の明暗差を残す。"
+    },
+    {
+      "from": "C-061",
+      "kind": "complement",
+      "to": "C-025",
+      "reason": "暗部の連結とシルエットの読ませ方を考える。"
+    },
+    {
+      "from": "C-067",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-067",
+      "kind": "pairing.angleIds",
+      "to": "A-006"
+    },
+    {
+      "from": "C-067",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-067",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-067",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "C-067",
+      "kind": "review",
+      "to": "C-070",
+      "reason": "明暗差を大きくできない場合は限られたアクセント色を試す。"
+    },
+    {
+      "from": "C-067",
+      "kind": "complement",
+      "to": "C-010",
+      "reason": "奥の目標に局所的な明暗差を与える。"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.poseIds",
+      "to": "P-010"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-065",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "C-065",
+      "kind": "review",
+      "to": "C-067",
+      "reason": "場面を明るく保ちたいなら強調箇所だけに明暗差を置く。"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.poseIds",
+      "to": "P-007"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.poseIds",
+      "to": "P-015"
+    },
+    {
+      "from": "C-068",
+      "kind": "pairing.poseIds",
+      "to": "P-018"
+    },
+    {
+      "from": "C-068",
+      "kind": "review",
+      "to": "C-067",
+      "reason": "光源が決まったら明暗の境目で立体の形を伝える。"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.poseIds",
+      "to": "P-018"
+    },
+    {
+      "from": "C-070",
+      "kind": "pairing.poseIds",
+      "to": "P-023"
+    },
+    {
+      "from": "C-070",
+      "kind": "review",
+      "to": "C-061",
+      "reason": "強調したい箇所が一つなら差し色の位置を先に絞る。"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.angleIds",
+      "to": "A-001"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.angleIds",
+      "to": "A-016"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "C-072",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "C-072",
+      "kind": "review",
+      "to": "C-013",
+      "reason": "細部全体が競合するならまず大きな面を整理する。"
+    },
+    {
+      "from": "A-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "A-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "A-001",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-001",
+      "kind": "pairing.compositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "A-001",
+      "kind": "pairing.compositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "A-001",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-001",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "A-002",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-002",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-002",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "A-002",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "A-002",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "A-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-003",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-003",
+      "kind": "pairing.compositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "A-003",
+      "kind": "pairing.poseIds",
+      "to": "P-017"
+    },
+    {
+      "from": "A-003",
+      "kind": "pairing.poseIds",
+      "to": "P-022"
+    },
+    {
+      "from": "A-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "A-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "A-004",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-004",
+      "kind": "pairing.compositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "A-004",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "A-004",
+      "kind": "pairing.poseIds",
+      "to": "P-023"
+    },
+    {
+      "from": "A-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-005",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-005",
+      "kind": "pairing.compositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-005",
+      "kind": "pairing.compositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-005",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-005",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "A-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-029"
+    },
+    {
+      "from": "A-006",
+      "kind": "pairing.compositionIds",
+      "to": "C-049"
+    },
+    {
+      "from": "A-006",
+      "kind": "pairing.compositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-006",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-006",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "A-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "A-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "A-007",
+      "kind": "pairing.compositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-007",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "A-007",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "A-007",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "A-007",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "A-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.compositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.compositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.compositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "A-008",
+      "kind": "pairing.poseIds",
+      "to": "P-012"
+    },
+    {
+      "from": "A-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "A-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-009",
+      "kind": "pairing.compositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-009",
+      "kind": "pairing.compositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "A-009",
+      "kind": "pairing.compositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-009",
+      "kind": "pairing.poseIds",
+      "to": "P-015"
+    },
+    {
+      "from": "A-009",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "A-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "A-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-010",
+      "kind": "pairing.compositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-010",
+      "kind": "pairing.compositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-010",
+      "kind": "pairing.poseIds",
+      "to": "P-005"
+    },
+    {
+      "from": "A-010",
+      "kind": "pairing.poseIds",
+      "to": "P-011"
+    },
+    {
+      "from": "A-010",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "A-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-021"
+    },
+    {
+      "from": "A-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-011",
+      "kind": "pairing.compositionIds",
+      "to": "C-021"
+    },
+    {
+      "from": "A-011",
+      "kind": "pairing.compositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-011",
+      "kind": "pairing.compositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "A-011",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-011",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "A-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "A-012",
+      "kind": "pairing.compositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "A-012",
+      "kind": "pairing.compositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-012",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-012",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "A-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-003"
+    },
+    {
+      "from": "A-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-013",
+      "kind": "pairing.compositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-013",
+      "kind": "pairing.compositionIds",
+      "to": "C-003"
+    },
+    {
+      "from": "A-013",
+      "kind": "pairing.poseIds",
+      "to": "P-003"
+    },
+    {
+      "from": "A-013",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "A-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-012"
+    },
+    {
+      "from": "A-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "A-014",
+      "kind": "pairing.compositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "A-014",
+      "kind": "pairing.compositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "A-014",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "A-014",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "A-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "A-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.compositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.compositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-015",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "A-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "A-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-072"
+    },
+    {
+      "from": "A-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-016",
+      "kind": "pairing.compositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "A-016",
+      "kind": "pairing.compositionIds",
+      "to": "C-072"
+    },
+    {
+      "from": "A-016",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-016",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-011"
+    },
+    {
+      "from": "A-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "A-017",
+      "kind": "pairing.compositionIds",
+      "to": "C-011"
+    },
+    {
+      "from": "A-017",
+      "kind": "pairing.compositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-017",
+      "kind": "pairing.compositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "A-017",
+      "kind": "pairing.poseIds",
+      "to": "P-012"
+    },
+    {
+      "from": "A-017",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-011"
+    },
+    {
+      "from": "A-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "A-018",
+      "kind": "pairing.compositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-018",
+      "kind": "pairing.compositionIds",
+      "to": "C-011"
+    },
+    {
+      "from": "A-018",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "A-018",
+      "kind": "pairing.poseIds",
+      "to": "P-023"
+    },
+    {
+      "from": "A-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "A-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "A-019",
+      "kind": "pairing.compositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "A-019",
+      "kind": "pairing.compositionIds",
+      "to": "C-037"
+    },
+    {
+      "from": "A-019",
+      "kind": "pairing.compositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "A-019",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "A-019",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "A-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "A-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.compositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.compositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.poseIds",
+      "to": "P-001"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.poseIds",
+      "to": "P-008"
+    },
+    {
+      "from": "A-020",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-021"
+    },
+    {
+      "from": "A-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-072"
+    },
+    {
+      "from": "A-021",
+      "kind": "pairing.compositionIds",
+      "to": "C-021"
+    },
+    {
+      "from": "A-021",
+      "kind": "pairing.compositionIds",
+      "to": "C-022"
+    },
+    {
+      "from": "A-021",
+      "kind": "pairing.compositionIds",
+      "to": "C-072"
+    },
+    {
+      "from": "A-021",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-021",
+      "kind": "pairing.poseIds",
+      "to": "P-013"
+    },
+    {
+      "from": "A-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "A-022",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "A-022",
+      "kind": "pairing.compositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "A-022",
+      "kind": "pairing.compositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "A-022",
+      "kind": "pairing.poseIds",
+      "to": "P-019"
+    },
+    {
+      "from": "A-022",
+      "kind": "pairing.poseIds",
+      "to": "P-020"
+    },
+    {
+      "from": "A-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-020"
+    },
+    {
+      "from": "A-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "A-023",
+      "kind": "pairing.compositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "A-023",
+      "kind": "pairing.compositionIds",
+      "to": "C-020"
+    },
+    {
+      "from": "A-023",
+      "kind": "pairing.compositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "A-023",
+      "kind": "pairing.poseIds",
+      "to": "P-004"
+    },
+    {
+      "from": "A-023",
+      "kind": "pairing.poseIds",
+      "to": "P-009"
+    },
+    {
+      "from": "A-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "A-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "A-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "A-024",
+      "kind": "pairing.compositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "A-024",
+      "kind": "pairing.compositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "A-024",
+      "kind": "pairing.poseIds",
+      "to": "P-014"
+    },
+    {
+      "from": "A-024",
+      "kind": "pairing.poseIds",
+      "to": "P-016"
+    },
+    {
+      "from": "A-024",
+      "kind": "pairing.poseIds",
+      "to": "P-017"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedCompositionIds",
+      "to": "C-028"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedAngleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "P-001",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-001",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-001",
+      "kind": "pairing.compositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-001",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-001",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-008"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedCompositionIds",
+      "to": "C-012"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-002",
+      "kind": "relatedAngleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "P-002",
+      "kind": "pairing.compositionIds",
+      "to": "C-008"
+    },
+    {
+      "from": "P-002",
+      "kind": "pairing.compositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-002",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-002",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedCompositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedAngleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedAngleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "P-003",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-003",
+      "kind": "pairing.compositionIds",
+      "to": "C-002"
+    },
+    {
+      "from": "P-003",
+      "kind": "pairing.compositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-003",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-003",
+      "kind": "pairing.angleIds",
+      "to": "A-013"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-009"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedCompositionIds",
+      "to": "C-020"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-004",
+      "kind": "relatedAngleIds",
+      "to": "A-023"
+    },
+    {
+      "from": "P-004",
+      "kind": "pairing.compositionIds",
+      "to": "C-009"
+    },
+    {
+      "from": "P-004",
+      "kind": "pairing.compositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-004",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-004",
+      "kind": "pairing.angleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-027"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedCompositionIds",
+      "to": "C-041"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedAngleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "P-005",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-005",
+      "kind": "pairing.compositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-005",
+      "kind": "pairing.compositionIds",
+      "to": "C-027"
+    },
+    {
+      "from": "P-005",
+      "kind": "pairing.angleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "P-005",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedCompositionIds",
+      "to": "C-027"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedAngleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-006",
+      "kind": "relatedAngleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "P-006",
+      "kind": "pairing.compositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-006",
+      "kind": "pairing.compositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-006",
+      "kind": "pairing.angleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-006",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-012"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedCompositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedAngleIds",
+      "to": "A-016"
+    },
+    {
+      "from": "P-007",
+      "kind": "relatedAngleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "P-007",
+      "kind": "pairing.compositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "P-007",
+      "kind": "pairing.compositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-007",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-007",
+      "kind": "pairing.angleIds",
+      "to": "A-016"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-028"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-008",
+      "kind": "relatedAngleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "P-008",
+      "kind": "pairing.compositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "P-008",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-008",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-008",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedAngleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-009",
+      "kind": "relatedAngleIds",
+      "to": "A-023"
+    },
+    {
+      "from": "P-009",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-009",
+      "kind": "pairing.compositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "P-009",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-009",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedAngleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-010",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-010",
+      "kind": "pairing.compositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "P-010",
+      "kind": "pairing.compositionIds",
+      "to": "C-061"
+    },
+    {
+      "from": "P-010",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-010",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedCompositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedAngleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedAngleIds",
+      "to": "A-010"
+    },
+    {
+      "from": "P-011",
+      "kind": "relatedAngleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-011",
+      "kind": "pairing.compositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "P-011",
+      "kind": "pairing.compositionIds",
+      "to": "C-017"
+    },
+    {
+      "from": "P-011",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-011",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedAngleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-012",
+      "kind": "relatedAngleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "P-012",
+      "kind": "pairing.compositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "P-012",
+      "kind": "pairing.compositionIds",
+      "to": "C-054"
+    },
+    {
+      "from": "P-012",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-012",
+      "kind": "pairing.angleIds",
+      "to": "A-017"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedCompositionIds",
+      "to": "C-021"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedAngleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "P-013",
+      "kind": "relatedAngleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-013",
+      "kind": "pairing.compositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "P-013",
+      "kind": "pairing.compositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "P-013",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-013",
+      "kind": "pairing.angleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "P-013",
+      "kind": "pairing.angleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedAngleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedAngleIds",
+      "to": "A-015"
+    },
+    {
+      "from": "P-014",
+      "kind": "relatedAngleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "P-014",
+      "kind": "pairing.compositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-014",
+      "kind": "pairing.compositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-014",
+      "kind": "pairing.angleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "P-014",
+      "kind": "pairing.angleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedAngleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedAngleIds",
+      "to": "A-009"
+    },
+    {
+      "from": "P-015",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-015",
+      "kind": "pairing.compositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-015",
+      "kind": "pairing.compositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-015",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-015",
+      "kind": "pairing.angleIds",
+      "to": "A-009"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedCompositionIds",
+      "to": "C-010"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedAngleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedAngleIds",
+      "to": "A-018"
+    },
+    {
+      "from": "P-016",
+      "kind": "relatedAngleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "P-016",
+      "kind": "pairing.compositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-016",
+      "kind": "pairing.compositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "P-016",
+      "kind": "pairing.angleIds",
+      "to": "A-019"
+    },
+    {
+      "from": "P-016",
+      "kind": "pairing.angleIds",
+      "to": "A-018"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedCompositionIds",
+      "to": "C-005"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedAngleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedAngleIds",
+      "to": "A-012"
+    },
+    {
+      "from": "P-017",
+      "kind": "relatedAngleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "P-017",
+      "kind": "pairing.compositionIds",
+      "to": "C-007"
+    },
+    {
+      "from": "P-017",
+      "kind": "pairing.compositionIds",
+      "to": "C-056"
+    },
+    {
+      "from": "P-017",
+      "kind": "pairing.angleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-017",
+      "kind": "pairing.angleIds",
+      "to": "A-024"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-008"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-012"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedCompositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-018",
+      "kind": "relatedAngleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "P-018",
+      "kind": "pairing.compositionIds",
+      "to": "C-008"
+    },
+    {
+      "from": "P-018",
+      "kind": "pairing.compositionIds",
+      "to": "C-068"
+    },
+    {
+      "from": "P-018",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-018",
+      "kind": "pairing.angleIds",
+      "to": "A-021"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedAngleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedAngleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "P-019",
+      "kind": "relatedAngleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "P-019",
+      "kind": "pairing.compositionIds",
+      "to": "C-023"
+    },
+    {
+      "from": "P-019",
+      "kind": "pairing.compositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "P-019",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-019",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedCompositionIds",
+      "to": "C-029"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedAngleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedAngleIds",
+      "to": "A-006"
+    },
+    {
+      "from": "P-020",
+      "kind": "relatedAngleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "P-020",
+      "kind": "pairing.compositionIds",
+      "to": "C-067"
+    },
+    {
+      "from": "P-020",
+      "kind": "pairing.compositionIds",
+      "to": "C-065"
+    },
+    {
+      "from": "P-020",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-020",
+      "kind": "pairing.angleIds",
+      "to": "A-022"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedCompositionIds",
+      "to": "C-004"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedAngleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-021",
+      "kind": "relatedAngleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-021",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-021",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-021",
+      "kind": "pairing.angleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-021",
+      "kind": "pairing.angleIds",
+      "to": "A-014"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-088"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedCompositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedAngleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-022",
+      "kind": "relatedAngleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "P-022",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-022",
+      "kind": "pairing.compositionIds",
+      "to": "C-006"
+    },
+    {
+      "from": "P-022",
+      "kind": "pairing.angleIds",
+      "to": "A-003"
+    },
+    {
+      "from": "P-022",
+      "kind": "pairing.angleIds",
+      "to": "A-007"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-070"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedCompositionIds",
+      "to": "C-013"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedAngleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedAngleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-023",
+      "kind": "relatedAngleIds",
+      "to": "A-018"
+    },
+    {
+      "from": "P-023",
+      "kind": "pairing.compositionIds",
+      "to": "C-070"
+    },
+    {
+      "from": "P-023",
+      "kind": "pairing.compositionIds",
+      "to": "C-001"
+    },
+    {
+      "from": "P-023",
+      "kind": "pairing.angleIds",
+      "to": "A-004"
+    },
+    {
+      "from": "P-023",
+      "kind": "pairing.angleIds",
+      "to": "A-005"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedCompositionIds",
+      "to": "C-014"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedAngleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedAngleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "P-024",
+      "kind": "relatedAngleIds",
+      "to": "A-020"
+    },
+    {
+      "from": "P-024",
+      "kind": "pairing.compositionIds",
+      "to": "C-025"
+    },
+    {
+      "from": "P-024",
+      "kind": "pairing.compositionIds",
+      "to": "C-040"
+    },
+    {
+      "from": "P-024",
+      "kind": "pairing.angleIds",
+      "to": "A-002"
+    },
+    {
+      "from": "P-024",
+      "kind": "pairing.angleIds",
+      "to": "A-008"
+    },
+    {
+      "from": "minimalism",
+      "kind": "alternative",
+      "to": "swiss",
+      "reason": "時刻表や展示案内のように、複数の情報を同じ軸で見比べるときに使いやすい。"
+    },
+    {
+      "from": "minimalism",
+      "kind": "alternative",
+      "to": "flat",
+      "reason": "操作の多いサービスで、単純な形と一貫した色を使って状態を比較しやすい。"
+    },
+    {
+      "from": "swiss",
+      "kind": "alternative",
+      "to": "minimalism",
+      "reason": "書類の申請画面や長い記事で、余白と見出しの差によって次に読む場所を絞れる。"
+    },
+    {
+      "from": "swiss",
+      "kind": "alternative",
+      "to": "editorial",
+      "reason": "特集記事やインタビューで、見出し・引用・写真に読み進めるための強弱をつけられる。"
+    },
+    {
+      "from": "bauhaus",
+      "kind": "alternative",
+      "to": "constructivism",
+      "reason": "講演会のポスターなどで、一つの短い言葉と図形を斜めに配して主題を強められる。"
+    },
+    {
+      "from": "bauhaus",
+      "kind": "alternative",
+      "to": "memphis",
+      "reason": "ワークショップの募集などで、形や色を少数の短い情報に添えて遊びを出せる。"
+    },
+    {
+      "from": "editorial",
+      "kind": "alternative",
+      "to": "swiss",
+      "reason": "時刻表や展示案内のように、複数の情報を同じ軸で見比べるときに使いやすい。"
+    },
+    {
+      "from": "editorial",
+      "kind": "alternative",
+      "to": "art-deco",
+      "reason": "公演や展覧会の招待状で、対称軸や幾何学模様を使って式次第に格を持たせられる。"
+    },
+    {
+      "from": "scandinavian",
+      "kind": "alternative",
+      "to": "organic",
+      "reason": "自然素材や生態を扱う展示で、曲線を境に写真と説明を緩やかに分けられる。"
+    },
+    {
+      "from": "scandinavian",
+      "kind": "alternative",
+      "to": "minimalism",
+      "reason": "書類の申請画面や長い記事で、余白と見出しの差によって次に読む場所を絞れる。"
+    },
+    {
+      "from": "constructivism",
+      "kind": "alternative",
+      "to": "bauhaus",
+      "reason": "子ども向け展覧会の案内などで、円や四角を使って企画や章の違いを見せられる。"
+    },
+    {
+      "from": "constructivism",
+      "kind": "alternative",
+      "to": "brutalism",
+      "reason": "資料目録や作品集で、構造・リンク・素材そのものを前面に出して見せられる。"
+    },
+    {
+      "from": "brutalism",
+      "kind": "alternative",
+      "to": "neo-brutalism",
+      "reason": "イベントの申込案内などで、太い枠と影で主要操作を目立たせやすい。"
+    },
+    {
+      "from": "brutalism",
+      "kind": "alternative",
+      "to": "swiss",
+      "reason": "時刻表や展示案内のように、複数の情報を同じ軸で見比べるときに使いやすい。"
+    },
+    {
+      "from": "neo-brutalism",
+      "kind": "alternative",
+      "to": "brutalism",
+      "reason": "資料目録や作品集で、構造・リンク・素材そのものを前面に出して見せられる。"
+    },
+    {
+      "from": "neo-brutalism",
+      "kind": "alternative",
+      "to": "memphis",
+      "reason": "ワークショップの募集などで、形や色を少数の短い情報に添えて遊びを出せる。"
+    },
+    {
+      "from": "memphis",
+      "kind": "alternative",
+      "to": "bauhaus",
+      "reason": "子ども向け展覧会の案内などで、円や四角を使って企画や章の違いを見せられる。"
+    },
+    {
+      "from": "memphis",
+      "kind": "alternative",
+      "to": "postmodern",
+      "reason": "文化誌の特集扉などで、文字の傾きや異なる形を使い、意図的な違和感を表現できる。"
+    },
+    {
+      "from": "maximalism",
+      "kind": "alternative",
+      "to": "postmodern",
+      "reason": "文化誌の特集扉などで、文字の傾きや異なる形を使い、意図的な違和感を表現できる。"
+    },
+    {
+      "from": "maximalism",
+      "kind": "alternative",
+      "to": "memphis",
+      "reason": "ワークショップの募集などで、形や色を少数の短い情報に添えて遊びを出せる。"
+    },
+    {
+      "from": "postmodern",
+      "kind": "alternative",
+      "to": "memphis",
+      "reason": "ワークショップの募集などで、形や色を少数の短い情報に添えて遊びを出せる。"
+    },
+    {
+      "from": "postmodern",
+      "kind": "alternative",
+      "to": "editorial",
+      "reason": "特集記事やインタビューで、見出し・引用・写真に読み進めるための強弱をつけられる。"
+    },
+    {
+      "from": "flat",
+      "kind": "alternative",
+      "to": "minimalism",
+      "reason": "書類の申請画面や長い記事で、余白と見出しの差によって次に読む場所を絞れる。"
+    },
+    {
+      "from": "flat",
+      "kind": "alternative",
+      "to": "neumorphism",
+      "reason": "小さな操作パネルで、面のくぼみと盛り上がりで押した状態を表現できる。"
+    },
+    {
+      "from": "glass",
+      "kind": "alternative",
+      "to": "y2k",
+      "reason": "音楽イベントやゲームの告知で、短いタイトルに光沢や鮮やかな色を集められる。"
+    },
+    {
+      "from": "glass",
+      "kind": "alternative",
+      "to": "neumorphism",
+      "reason": "小さな操作パネルで、面のくぼみと盛り上がりで押した状態を表現できる。"
+    },
+    {
+      "from": "neumorphism",
+      "kind": "alternative",
+      "to": "claymorphism",
+      "reason": "学習アプリの導入や小さなカードで、丸い立体の違いから対象を見分けられる。"
+    },
+    {
+      "from": "neumorphism",
+      "kind": "alternative",
+      "to": "flat",
+      "reason": "操作の多いサービスで、単純な形と一貫した色を使って状態を比較しやすい。"
+    },
+    {
+      "from": "skeuomorphism",
+      "kind": "alternative",
+      "to": "neumorphism",
+      "reason": "小さな操作パネルで、面のくぼみと盛り上がりで押した状態を表現できる。"
+    },
+    {
+      "from": "skeuomorphism",
+      "kind": "alternative",
+      "to": "retro-futurism",
+      "reason": "架空の交通案内や展示で、未来を想像した計器や印刷物の語彙を使える。"
+    },
+    {
+      "from": "claymorphism",
+      "kind": "alternative",
+      "to": "neumorphism",
+      "reason": "小さな操作パネルで、面のくぼみと盛り上がりで押した状態を表現できる。"
+    },
+    {
+      "from": "claymorphism",
+      "kind": "alternative",
+      "to": "scandinavian",
+      "reason": "暮らしの道具や地域の案内を、落ち着いた配色と広い間隔でゆっくり比較できる。"
+    },
+    {
+      "from": "art-deco",
+      "kind": "alternative",
+      "to": "editorial",
+      "reason": "特集記事やインタビューで、見出し・引用・写真に読み進めるための強弱をつけられる。"
+    },
+    {
+      "from": "art-deco",
+      "kind": "alternative",
+      "to": "y2k",
+      "reason": "音楽イベントやゲームの告知で、短いタイトルに光沢や鮮やかな色を集められる。"
+    },
+    {
+      "from": "y2k",
+      "kind": "alternative",
+      "to": "vaporwave",
+      "reason": "音楽や架空都市の作品集で、グラデーションと色のずれを時代の手掛かりにできる。"
+    },
+    {
+      "from": "y2k",
+      "kind": "alternative",
+      "to": "glass",
+      "reason": "写真や地図を背後に残しながら、短い情報パネルを手前に重ねられる。"
+    },
+    {
+      "from": "vaporwave",
+      "kind": "alternative",
+      "to": "y2k",
+      "reason": "音楽イベントやゲームの告知で、短いタイトルに光沢や鮮やかな色を集められる。"
+    },
+    {
+      "from": "vaporwave",
+      "kind": "alternative",
+      "to": "retro-futurism",
+      "reason": "架空の交通案内や展示で、未来を想像した計器や印刷物の語彙を使える。"
+    },
+    {
+      "from": "retro-futurism",
+      "kind": "alternative",
+      "to": "skeuomorphism",
+      "reason": "つまみや計器に慣れた利用者へ、形と動作の対応を示したい画面に使える。"
+    },
+    {
+      "from": "retro-futurism",
+      "kind": "alternative",
+      "to": "cyberpunk",
+      "reason": "夜のSF都市や作品紹介で、暗い面と少数の発光色を使って注目箇所を絞れる。"
+    },
+    {
+      "from": "pixel-art",
+      "kind": "alternative",
+      "to": "retro-futurism",
+      "reason": "架空の交通案内や展示で、未来を想像した計器や印刷物の語彙を使える。"
+    },
+    {
+      "from": "pixel-art",
+      "kind": "alternative",
+      "to": "brutalism",
+      "reason": "資料目録や作品集で、構造・リンク・素材そのものを前面に出して見せられる。"
+    },
+    {
+      "from": "cyberpunk",
+      "kind": "alternative",
+      "to": "retro-futurism",
+      "reason": "架空の交通案内や展示で、未来を想像した計器や印刷物の語彙を使える。"
+    },
+    {
+      "from": "cyberpunk",
+      "kind": "alternative",
+      "to": "vaporwave",
+      "reason": "音楽や架空都市の作品集で、グラデーションと色のずれを時代の手掛かりにできる。"
+    },
+    {
+      "from": "organic",
+      "kind": "alternative",
+      "to": "scandinavian",
+      "reason": "暮らしの道具や地域の案内を、落ち着いた配色と広い間隔でゆっくり比較できる。"
+    },
+    {
+      "from": "organic",
+      "kind": "alternative",
+      "to": "wabi-sabi",
+      "reason": "工芸品の作品集で、不均一な表面や空きを使って一点ずつ質感を見せられる。"
+    },
+    {
+      "from": "wabi-sabi",
+      "kind": "alternative",
+      "to": "organic",
+      "reason": "自然素材や生態を扱う展示で、曲線を境に写真と説明を緩やかに分けられる。"
+    },
+    {
+      "from": "wabi-sabi",
+      "kind": "alternative",
+      "to": "minimalism",
+      "reason": "書類の申請画面や長い記事で、余白と見出しの差によって次に読む場所を絞れる。"
+    },
+    {
+      "from": "inline-validation",
+      "kind": "alternative",
+      "to": "fluid-toggle",
+      "reason": "独立した二状態の設定にはスイッチを使う。"
+    },
+    {
+      "from": "inline-validation",
+      "kind": "alternative",
+      "to": "empty-state",
+      "reason": "入力が正しく検索結果が空なら0件を説明する。"
+    },
+    {
+      "from": "article-table-of-contents",
+      "kind": "alternative",
+      "to": "editorial-split-layout",
+      "reason": "章間移動を伴わない補足は脇の列に置く。"
+    },
+    {
+      "from": "article-table-of-contents",
+      "kind": "alternative",
+      "to": "breadcrumb-trail",
+      "reason": "サイト全体の位置を示すなら階層のリンクを使う。"
+    },
+    {
+      "from": "readable-article",
+      "kind": "alternative",
+      "to": "article-table-of-contents",
+      "reason": "長くて節が多ければ目次を添える。"
+    },
+    {
+      "from": "readable-article",
+      "kind": "alternative",
+      "to": "warm-neo-brutalist-editorial",
+      "reason": "記事の扉には強調した組版を比較する。"
+    },
+    {
+      "from": "native-faq",
+      "kind": "alternative",
+      "to": "article-table-of-contents",
+      "reason": "全員が読む本文は見出しと目次で示す。"
+    },
+    {
+      "from": "native-faq",
+      "kind": "alternative",
+      "to": "inline-validation",
+      "reason": "入力欄固有の注意はその場に置く。"
+    },
+    {
+      "from": "pricing-comparison",
+      "kind": "alternative",
+      "to": "responsive-data-table",
+      "reason": "比較軸が多ければ行と列で見比べる表にする。"
+    },
+    {
+      "from": "pricing-comparison",
+      "kind": "alternative",
+      "to": "native-faq",
+      "reason": "個別の契約条件は質問と回答に補足する。"
+    },
+    {
+      "from": "release-timeline",
+      "kind": "alternative",
+      "to": "metric-summary",
+      "reason": "件数など期間の集計を示すなら指標をまとめる。"
+    },
+    {
+      "from": "release-timeline",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "単独の更新を詳しく紹介するなら記事にする。"
+    },
+    {
+      "from": "metric-summary",
+      "kind": "alternative",
+      "to": "responsive-data-table",
+      "reason": "元の明細を比べるなら表を使う。"
+    },
+    {
+      "from": "metric-summary",
+      "kind": "alternative",
+      "to": "smart-skeleton",
+      "reason": "集計値が未到着の間は読み込み中と示す。"
+    },
+    {
+      "from": "breadcrumb-trail",
+      "kind": "alternative",
+      "to": "article-table-of-contents",
+      "reason": "同じ記事内の移動には目次を使う。"
+    },
+    {
+      "from": "breadcrumb-trail",
+      "kind": "alternative",
+      "to": "editorial-split-layout",
+      "reason": "出典などページの補足は本文横に置く。"
+    },
+    {
+      "from": "empty-state",
+      "kind": "alternative",
+      "to": "smart-skeleton",
+      "reason": "結果を待っている間は読み込み中の表示にする。"
+    },
+    {
+      "from": "empty-state",
+      "kind": "alternative",
+      "to": "inline-validation",
+      "reason": "検索前に直せる値には入力欄で理由を伝える。"
+    },
+    {
+      "from": "responsive-data-table",
+      "kind": "alternative",
+      "to": "metric-summary",
+      "reason": "代表値だけなら指標の要約にする。"
+    },
+    {
+      "from": "responsive-data-table",
+      "kind": "alternative",
+      "to": "pricing-comparison",
+      "reason": "料金と契約条件の選択が目的ならプランごとにまとめる。"
+    },
+    {
+      "from": "command-palette",
+      "kind": "alternative",
+      "to": "modal-dialog-drawer",
+      "reason": "フォーム入力や設定変更ならダイアログやドロワーを使う。"
+    },
+    {
+      "from": "command-palette",
+      "kind": "alternative",
+      "to": "filter-chips",
+      "reason": "画面上の一覧を直接絞るなら絞り込みチップを使う。"
+    },
+    {
+      "from": "modal-dialog-drawer",
+      "kind": "alternative",
+      "to": "command-palette",
+      "reason": "キーボードで操作を検索実行するならコマンドパレットを使う。"
+    },
+    {
+      "from": "modal-dialog-drawer",
+      "kind": "alternative",
+      "to": "toast-notifications",
+      "reason": "作業を止めずに結果を伝えるならトースト通知を使う。"
+    },
+    {
+      "from": "toast-notifications",
+      "kind": "alternative",
+      "to": "inline-validation",
+      "reason": "入力欄の誤りは欄のそばにエラー表示を出す。"
+    },
+    {
+      "from": "toast-notifications",
+      "kind": "alternative",
+      "to": "modal-dialog-drawer",
+      "reason": "操作を止めて確認を求めるならダイアログを使う。"
+    },
+    {
+      "from": "ai-chat-interface",
+      "kind": "alternative",
+      "to": "smart-skeleton",
+      "reason": "定型レイアウトの読み込み待ちならスケルトンを使う。"
+    },
+    {
+      "from": "ai-chat-interface",
+      "kind": "alternative",
+      "to": "toast-notifications",
+      "reason": "補助的な一時通知にはトースト通知を併用する。"
+    },
+    {
+      "from": "tabs-segmented-control",
+      "kind": "alternative",
+      "to": "filter-chips",
+      "reason": "複数条件を同時に選ぶなら絞り込みチップを使う。"
+    },
+    {
+      "from": "tabs-segmented-control",
+      "kind": "alternative",
+      "to": "native-faq",
+      "reason": "複数項目を同時に開いて読みたいなら開閉FAQを使う。"
+    },
+    {
+      "from": "filter-chips",
+      "kind": "alternative",
+      "to": "empty-state",
+      "reason": "絞り込み結果が0件のときの案内と組み合わせる。"
+    },
+    {
+      "from": "filter-chips",
+      "kind": "alternative",
+      "to": "tabs-segmented-control",
+      "reason": "一つだけ選ぶ切替にはタブや区分選択を使う。"
+    },
+    {
+      "from": "before-after-slider",
+      "kind": "alternative",
+      "to": "editorial-split-layout",
+      "reason": "文章の補足と一緒に2つを並べて見比べる。"
+    },
+    {
+      "from": "before-after-slider",
+      "kind": "alternative",
+      "to": "glass-tilt",
+      "reason": "1枚のビジュアルを単体で見せるカードと比べる。"
+    },
+    {
+      "from": "scroll-progress-reveal",
+      "kind": "alternative",
+      "to": "article-table-of-contents",
+      "reason": "読者が目当ての節へ直接移動するなら目次を使う。"
+    },
+    {
+      "from": "scroll-progress-reveal",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "動きを省いて読みやすい本文組版に集中する。"
+    },
+    {
+      "from": "aurora-gradient",
+      "kind": "alternative",
+      "to": "warm-neo-brutalist-editorial",
+      "reason": "動きのない高コントラストな紙面表現と比べる。"
+    },
+    {
+      "from": "aurora-gradient",
+      "kind": "alternative",
+      "to": "glass-tilt",
+      "reason": "別の視覚的な奥行き表現と比較する。"
+    },
+    {
+      "from": "kinetic-typography",
+      "kind": "alternative",
+      "to": "glitch-text",
+      "reason": "より強い装飾向けのずれ表現と比べる。"
+    },
+    {
+      "from": "kinetic-typography",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "本文は静かで読みやすい組版に任せる。"
+    },
+    {
+      "from": "responsive-bento-grid",
+      "kind": "alternative",
+      "to": "metric-summary",
+      "reason": "同形のKPI数値を並べるなら指標カードを使う。"
+    },
+    {
+      "from": "responsive-bento-grid",
+      "kind": "alternative",
+      "to": "responsive-data-table",
+      "reason": "行と列で厳密に見比べるならデータ表を使う。"
+    },
+    {
+      "from": "file-upload-dropzone",
+      "kind": "alternative",
+      "to": "inline-validation",
+      "reason": "入力条件とエラー回復の伝え方を揃える。"
+    },
+    {
+      "from": "file-upload-dropzone",
+      "kind": "alternative",
+      "to": "empty-state",
+      "reason": "未選択時の案内設計を参考にする。"
+    },
+    {
+      "from": "elastic-button",
+      "kind": "alternative",
+      "to": "fluid-toggle",
+      "reason": "設定を保持するならスイッチを使う。"
+    },
+    {
+      "from": "elastic-button",
+      "kind": "alternative",
+      "to": "smart-skeleton",
+      "reason": "実行待ちを示すなら読み込み中の表示を使う。"
+    },
+    {
+      "from": "smart-skeleton",
+      "kind": "alternative",
+      "to": "empty-state",
+      "reason": "検索が成功して0件なら次の操作を案内する。"
+    },
+    {
+      "from": "smart-skeleton",
+      "kind": "alternative",
+      "to": "metric-summary",
+      "reason": "数値が届いたら実値と集計期間を示す。"
+    },
+    {
+      "from": "glass-tilt",
+      "kind": "alternative",
+      "to": "warm-neo-brutalist-editorial",
+      "reason": "静止した強い枠で注目を集める。"
+    },
+    {
+      "from": "glass-tilt",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "長文なら読むための一段組みにする。"
+    },
+    {
+      "from": "fluid-toggle",
+      "kind": "alternative",
+      "to": "elastic-button",
+      "reason": "一度きりの操作ならボタンにする。"
+    },
+    {
+      "from": "fluid-toggle",
+      "kind": "alternative",
+      "to": "inline-validation",
+      "reason": "設定の入力条件は欄に沿って説明する。"
+    },
+    {
+      "from": "glitch-text",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "詳しい説明は読みやすい本文にする。"
+    },
+    {
+      "from": "glitch-text",
+      "kind": "alternative",
+      "to": "warm-neo-brutalist-editorial",
+      "reason": "文字を揺らさず強調するなら太い枠と見出しを使う。"
+    },
+    {
+      "from": "morph-fab",
+      "kind": "alternative",
+      "to": "elastic-button",
+      "reason": "操作が一つなら展開せずボタンにする。"
+    },
+    {
+      "from": "morph-fab",
+      "kind": "alternative",
+      "to": "native-faq",
+      "reason": "質問と回答を開く場面なら標準の開閉を使う。"
+    },
+    {
+      "from": "warm-neo-brutalist-editorial",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "長文は静かな読み物の組版にする。"
+    },
+    {
+      "from": "warm-neo-brutalist-editorial",
+      "kind": "alternative",
+      "to": "editorial-split-layout",
+      "reason": "出典を目立たせるなら別の列を用意する。"
+    },
+    {
+      "from": "editorial-split-layout",
+      "kind": "alternative",
+      "to": "article-table-of-contents",
+      "reason": "章間移動が目的なら見出しへ移動する目次を使う。"
+    },
+    {
+      "from": "editorial-split-layout",
+      "kind": "alternative",
+      "to": "readable-article",
+      "reason": "注が短いなら一段の本文に組み込む。"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "inline-validation"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "article-table-of-contents"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "readable-article"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "native-faq"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "pricing-comparison"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "release-timeline"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "metric-summary"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "breadcrumb-trail"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "empty-state"
+    },
+    {
+      "from": "practical-page-patterns",
+      "kind": "patternIds",
+      "to": "responsive-data-table"
+    },
+    {
+      "from": "motion-essentials",
+      "kind": "patternIds",
+      "to": "elastic-button"
+    },
+    {
+      "from": "motion-essentials",
+      "kind": "patternIds",
+      "to": "smart-skeleton"
+    },
+    {
+      "from": "motion-essentials",
+      "kind": "patternIds",
+      "to": "glitch-text"
+    },
+    {
+      "from": "interactive-controls",
+      "kind": "patternIds",
+      "to": "elastic-button"
+    },
+    {
+      "from": "interactive-controls",
+      "kind": "patternIds",
+      "to": "fluid-toggle"
+    },
+    {
+      "from": "interactive-controls",
+      "kind": "patternIds",
+      "to": "morph-fab"
+    },
+    {
+      "from": "interactive-controls",
+      "kind": "patternIds",
+      "to": "glass-tilt"
+    },
+    {
+      "from": "editorial-design",
+      "kind": "patternIds",
+      "to": "warm-neo-brutalist-editorial"
+    },
+    {
+      "from": "editorial-design",
+      "kind": "patternIds",
+      "to": "editorial-split-layout"
+    },
+    {
+      "from": "idea-visual-history-01",
+      "kind": "complement",
+      "to": "idea-use-cases-04",
+      "reason": "アール・ヌーヴォーを扱う展示案内では、展示対象の史実と装飾的な表現を区別する。"
+    },
+    {
+      "from": "idea-visual-history-02",
+      "kind": "style",
+      "to": "bauhaus",
+      "reason": "バウハウス（同時代の造形思想の対照）"
+    },
+    {
+      "from": "idea-visual-history-02",
+      "kind": "complement",
+      "to": "idea-ai-reference-01",
+      "reason": "デ・ステイルの特徴を機械可読のスタイル定義に落とす場合、資料に基づく特徴と実装上の選択を分ける。"
+    },
+    {
+      "from": "idea-visual-history-02",
+      "kind": "complement",
+      "to": "idea-layout-05",
+      "reason": "デ・ステイルを参照したタイル配置では、史実上の構成原理と現代UIの可読性を分けて評価する。"
+    },
+    {
+      "from": "idea-visual-history-02",
+      "kind": "contrast",
+      "to": "idea-motion-05",
+      "reason": "デ・ステイルの静的な色面構成とモーフィングの連続変形は別の特徴であり、表現を混同しないため比較する。"
+    },
+    {
+      "from": "idea-visual-history-03",
+      "kind": "style",
+      "to": "scandinavian",
+      "reason": "北欧モダン（現代的な方向性との比較）"
+    },
+    {
+      "from": "idea-visual-history-03",
+      "kind": "complement",
+      "to": "idea-color-02",
+      "reason": "ミッドセンチュリー・モダンの具体例を参考に配色案を作る場合、類似色の適用が歴史的典型と同じかは別途調査する。"
+    },
+    {
+      "from": "idea-visual-history-04",
+      "kind": "complement",
+      "to": "idea-color-10",
+      "reason": "工芸的な意匠の紹介では、紙の質感を加える効果と読みやすさを合わせて検討できる。"
+    },
+    {
+      "from": "idea-visual-history-05",
+      "kind": "style",
+      "to": "memphis",
+      "reason": "メンフィス（表現豊かな様式の比較）"
+    },
+    {
+      "from": "idea-visual-history-05",
+      "kind": "complement",
+      "to": "idea-color-03",
+      "reason": "鮮やかな色を使う展示案では、補色の組合せと文字の視認性を合わせて比較できる。"
+    },
+    {
+      "from": "idea-visual-history-06",
+      "kind": "contrast",
+      "to": "idea-accessibility-03",
+      "reason": "視覚的な明暗差を強調するオプ・アートと、操作の判別を保証する高コントラスト設計では目的が異なる。"
+    },
+    {
+      "from": "idea-visual-history-06",
+      "kind": "contrast",
+      "to": "idea-color-09",
+      "reason": "ハーフトーンの網点とオプ・アートの視覚効果は異なる仕組みであり、混同しないため比較する。"
+    },
+    {
+      "from": "idea-visual-history-07",
+      "kind": "complement",
+      "to": "idea-color-11",
+      "reason": "サイケデリック風の配色でグラデーションを使う際は、時代的特徴との関係を断定せず具体例で検討する。"
+    },
+    {
+      "from": "idea-visual-history-08",
+      "kind": "complement",
+      "to": "idea-color-10",
+      "reason": "グランジ風の表現に紙やノイズの質感を使うとき、文字を覆わず情報を読めるか検証する。"
+    },
+    {
+      "from": "idea-visual-history-09",
+      "kind": "complement",
+      "to": "idea-layout-02",
+      "reason": "コラージュ風の不規則な配置とメーソンリーの規則的な列管理は、狙いと閲覧順の違いを比較できる。"
+    },
+    {
+      "from": "idea-visual-history-10",
+      "kind": "style",
+      "to": "cyberpunk",
+      "reason": "サイバーパンク（世界観の対照）"
+    },
+    {
+      "from": "idea-visual-history-10",
+      "kind": "complement",
+      "to": "idea-use-cases-04",
+      "reason": "ソーラーパンクを扱う展示案内では、展示作品の紹介とサイト自体の世界観表現を区別する。"
+    },
+    {
+      "from": "idea-visual-history-11",
+      "kind": "complement",
+      "to": "idea-typography-09",
+      "reason": "ダークアカデミアの雰囲気を文字で表す際、明朝・ゴシックの印象と長文の読みやすさを分けて考える。"
+    },
+    {
+      "from": "idea-visual-history-12",
+      "kind": "complement",
+      "to": "idea-color-02",
+      "reason": "コテージコア風の配色を考える場合、近い色相を使う案と文字の判別性を一緒に検証する。"
+    },
+    {
+      "from": "idea-layout-01",
+      "kind": "application",
+      "to": "idea-components-04",
+      "reason": "マスター・ディテール型画面で階層項目を選ぶとき、ツリービューの操作モデルが候補になる。"
+    },
+    {
+      "from": "idea-layout-01",
+      "kind": "complement",
+      "to": "idea-information-11",
+      "reason": "分類された検索結果を一覧と詳細に分けるとき、選択状態を保つ導線と小画面での遷移を検討する。"
+    },
+    {
+      "from": "idea-layout-01",
+      "kind": "similar",
+      "to": "idea-layout-08",
+      "reason": "一覧から選択した内容を別領域に表示する点が共通する。"
+    },
+    {
+      "from": "idea-layout-02",
+      "kind": "complement",
+      "to": "idea-use-cases-04",
+      "reason": "美術館サイトで作品サムネイルを不揃いに並べる場合、メーソンリー配置と作品の閲覧順を検証する。"
+    },
+    {
+      "from": "idea-layout-02",
+      "kind": "complement",
+      "to": "idea-visual-history-09",
+      "reason": "コラージュ風の不規則な配置とメーソンリーの規則的な列管理は、狙いと閲覧順の違いを比較できる。"
+    },
+    {
+      "from": "idea-layout-03",
+      "kind": "complement",
+      "to": "idea-accessibility-02",
+      "reason": "固定サイドバーがある画面で、本文へ直接移れるスキップリンクを設ける。"
+    },
+    {
+      "from": "idea-layout-03",
+      "kind": "application",
+      "to": "idea-components-10",
+      "reason": "固定サイドバーの内容を階層型ナビゲーションとして整理する。"
+    },
+    {
+      "from": "idea-layout-04",
+      "kind": "complement",
+      "to": "idea-information-02",
+      "reason": "出典を多く扱う文書では、3カラムの補助欄と狭い画面での出典導線を比較する。"
+    },
+    {
+      "from": "idea-layout-04",
+      "kind": "application",
+      "to": "idea-review-05",
+      "reason": "3カラムの文書画面がスマホ幅で崩れる場合の改善に直接つながる。"
+    },
+    {
+      "from": "idea-layout-05",
+      "kind": "complement",
+      "to": "idea-data-viz-09",
+      "reason": "タイル状のポータルで情報量を表す図を配置するとき、区画の大きさの意味を整理する。"
+    },
+    {
+      "from": "idea-layout-05",
+      "kind": "complement",
+      "to": "idea-visual-history-02",
+      "reason": "デ・ステイルを参照したタイル配置では、史実上の構成原理と現代UIの可読性を分けて評価する。"
+    },
+    {
+      "from": "idea-layout-06",
+      "kind": "complement",
+      "to": "idea-motion-01",
+      "reason": "全画面セクション間の移動に動きを加える場合、利用者が進行位置を見失わないか検証する。"
+    },
+    {
+      "from": "idea-layout-07",
+      "kind": "application",
+      "to": "idea-use-cases-06",
+      "reason": "商品販売ページの入口で価値提案と特徴紹介をどう並べるか検討する。"
+    },
+    {
+      "from": "idea-layout-08",
+      "kind": "similar",
+      "to": "idea-layout-01",
+      "reason": "一覧から選択した内容を別領域に表示する点が共通する。"
+    },
+    {
+      "from": "idea-layout-09",
+      "kind": "contrast",
+      "to": "idea-components-09",
+      "reason": "カルーセルは前後操作によるスライドの切替、横スクロールギャラリーは連続した一覧の移動が中心。操作モデルを比較して選ぶ。"
+    },
+    {
+      "from": "idea-layout-10",
+      "kind": "application",
+      "to": "idea-ai-ui-08",
+      "reason": "複数パネルの編集画面で変更前後の差分を比較できる。"
+    },
+    {
+      "from": "idea-layout-10",
+      "kind": "complement",
+      "to": "idea-design-systems-10",
+      "reason": "複数パネルの作業画面では、Atlassianの公開設計資料を参照しながら狭い幅への対応を評価する。"
+    },
+    {
+      "from": "idea-layout-11",
+      "kind": "complement",
+      "to": "idea-ai-ui-04",
+      "reason": "構造化データと自然文を横に並べて検証するとき、画面分割の狭い表示での代替を検討する。"
+    },
+    {
+      "from": "idea-layout-12",
+      "kind": "style",
+      "to": "minimalism",
+      "reason": "ミニマリズム（情報密度との比較）"
+    },
+    {
+      "from": "idea-layout-12",
+      "kind": "complement",
+      "to": "idea-review-01",
+      "reason": "高密度・低密度の比較では、余白の多さが情報不足や操作の隠蔽になっていないか検証する。"
+    },
+    {
+      "from": "idea-layout-12",
+      "kind": "complement",
+      "to": "idea-review-07",
+      "reason": "ダッシュボードの密度を決める際に、情報密度の調整を併せて検討できる。"
+    },
+    {
+      "from": "idea-typography-01",
+      "kind": "complement",
+      "to": "idea-typography-11",
+      "reason": "和文と欧文を一段落で混ぜる設計と、見出しなどを言語別に併記する設計を区別して検討する。"
+    },
+    {
+      "from": "idea-typography-01",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-02",
+      "kind": "complement",
+      "to": "idea-use-cases-04",
+      "reason": "美術館の作品紹介に縦書きを使う場合、文字方向と作品写真の配置・読み順を検証する。"
+    },
+    {
+      "from": "idea-typography-02",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-03",
+      "kind": "complement",
+      "to": "idea-information-10",
+      "reason": "情報を段階的に見せる際は、見出しの大きさと表示順が内容の重要度を正しく表すか確認する。"
+    },
+    {
+      "from": "idea-typography-03",
+      "kind": "application",
+      "to": "idea-review-06",
+      "reason": "見出しの大きさと構造を調整して情報階層を伝える。"
+    },
+    {
+      "from": "idea-typography-03",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-04",
+      "kind": "complement",
+      "to": "idea-typography-10",
+      "reason": "可変フォントのウェイト軸を利用するとき、太さによる階層を実際の表示で識別できるか確認する。"
+    },
+    {
+      "from": "idea-typography-04",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-05",
+      "kind": "complement",
+      "to": "idea-information-02",
+      "reason": "長い資料で出典表示が本文の読みやすさを妨げないよう、行幅と出典の配置を合わせて検討する。"
+    },
+    {
+      "from": "idea-typography-05",
+      "kind": "application",
+      "to": "idea-use-cases-10",
+      "reason": "長いメディア記事で本文幅と行間を調整し、見出しから本文まで読みやすさを維持する。"
+    },
+    {
+      "from": "idea-typography-05",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-06",
+      "kind": "complement",
+      "to": "idea-accessibility-06",
+      "reason": "ルビは語の読みを補助し、見出し要素は文書の構造と移動先を示す。用途が異なるため、双方を別々に検証する。"
+    },
+    {
+      "from": "idea-typography-06",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-07",
+      "kind": "complement",
+      "to": "idea-accessibility-04",
+      "reason": "禁則処理と文字拡大への対応を合わせ、日本語の読みやすさを保つ。"
+    },
+    {
+      "from": "idea-typography-07",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-08",
+      "kind": "complement",
+      "to": "idea-data-viz-04",
+      "reason": "小型の時系列グラフと数値表示を並べるとき、数字の幅の変化で配置が揺れないようにする。"
+    },
+    {
+      "from": "idea-typography-08",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-09",
+      "kind": "style",
+      "to": "editorial",
+      "reason": "エディトリアル（文字表現の比較）"
+    },
+    {
+      "from": "idea-typography-09",
+      "kind": "complement",
+      "to": "idea-review-08",
+      "reason": "明朝とゴシックの見分け方は、利用場面ごとの書体選択を具体的に比較する材料になる。"
+    },
+    {
+      "from": "idea-typography-09",
+      "kind": "complement",
+      "to": "idea-visual-history-11",
+      "reason": "ダークアカデミアの雰囲気を文字で表す際、明朝・ゴシックの印象と長文の読みやすさを分けて考える。"
+    },
+    {
+      "from": "idea-typography-09",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-10",
+      "kind": "complement",
+      "to": "idea-review-06",
+      "reason": "書体のウェイトと余白を組み合わせて重要度を示す。"
+    },
+    {
+      "from": "idea-typography-10",
+      "kind": "complement",
+      "to": "idea-typography-04",
+      "reason": "可変フォントのウェイト軸を利用するとき、太さによる階層を実際の表示で識別できるか確認する。"
+    },
+    {
+      "from": "idea-typography-10",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "contrast",
+      "to": "idea-accessibility-12",
+      "reason": "日本語・英語併記と右から左に読む言語の対応は別課題であり、文字方向やUI順序を混同しないため比較する。"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "complement",
+      "to": "idea-ai-reference-03",
+      "reason": "多言語の別名辞書と画面上の併記では、同じ名称・訳語を指すかを確認できるようにする。"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "complement",
+      "to": "idea-design-systems-03",
+      "reason": "Fluentの文字設計を多言語UIに参照する場合、日本語と英語の表示で読みやすさを別々に確認する。"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "complement",
+      "to": "idea-typography-01",
+      "reason": "和文と欧文を一段落で混ぜる設計と、見出しなどを言語別に併記する設計を区別して検討する。"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "complement",
+      "to": "idea-use-cases-03",
+      "reason": "学習サイトの日本語・英語併記では、訳語の対応と見出し階層を混同しないよう表示する。"
+    },
+    {
+      "from": "idea-typography-11",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-typography-12",
+      "kind": "application",
+      "to": "idea-accessibility-04",
+      "reason": "長い見出しの折り返し設計を、拡大表示の場面でも確認する。"
+    },
+    {
+      "from": "idea-typography-12",
+      "kind": "lesson",
+      "to": "tool-japanese-typography"
+    },
+    {
+      "from": "idea-color-01",
+      "kind": "complement",
+      "to": "idea-review-03",
+      "reason": "単色系の配色でも、文字と背景のコントラスト不足が起こるため具体的な改善例と照合する。"
+    },
+    {
+      "from": "idea-color-01",
+      "kind": "complement",
+      "to": "idea-review-11",
+      "reason": "モノクローム配色でも明度や状態の区別が弱くなる失敗があり、配色の修正例で検討する。"
+    },
+    {
+      "from": "idea-color-01",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-02",
+      "kind": "complement",
+      "to": "idea-use-cases-11",
+      "reason": "近い色を使う健康情報サイトでは、内容の重要度を色相差だけで表さないよう確認する。"
+    },
+    {
+      "from": "idea-color-02",
+      "kind": "complement",
+      "to": "idea-visual-history-03",
+      "reason": "ミッドセンチュリー・モダンの具体例を参考に配色案を作る場合、類似色の適用が歴史的典型と同じかは別途調査する。"
+    },
+    {
+      "from": "idea-color-02",
+      "kind": "complement",
+      "to": "idea-visual-history-12",
+      "reason": "コテージコア風の配色を考える場合、近い色相を使う案と文字の判別性を一緒に検証する。"
+    },
+    {
+      "from": "idea-color-02",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-03",
+      "kind": "application",
+      "to": "idea-review-11",
+      "reason": "補色配色を採用した案で読みにくさが出たとき、彩度や面積配分を変えて比較する。"
+    },
+    {
+      "from": "idea-color-03",
+      "kind": "complement",
+      "to": "idea-visual-history-05",
+      "reason": "鮮やかな色を使う展示案では、補色の組合せと文字の視認性を合わせて比較できる。"
+    },
+    {
+      "from": "idea-color-03",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-04",
+      "kind": "complement",
+      "to": "idea-accessibility-07",
+      "reason": "複数色を用いて意味を区別する場合、色だけに頼らずアイコンと文字でも状態を示す必要がある。"
+    },
+    {
+      "from": "idea-color-04",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-05",
+      "kind": "complement",
+      "to": "idea-use-cases-10",
+      "reason": "記事のサムネイルにデュオトーンを採用するなら、画像の情報と見出しの可読性を維持できるか確認する。"
+    },
+    {
+      "from": "idea-color-05",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-06",
+      "kind": "contrast",
+      "to": "idea-accessibility-10",
+      "reason": "サイト独自の明暗切替と、OSの強制配色モードは動作前提が異なる。"
+    },
+    {
+      "from": "idea-color-06",
+      "kind": "application",
+      "to": "idea-ai-reference-04",
+      "reason": "明暗それぞれの文字色や背景色をトークンで管理できる。"
+    },
+    {
+      "from": "idea-color-06",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-07",
+      "kind": "complement",
+      "to": "idea-accessibility-07",
+      "reason": "状態を色で示す場合、文字やアイコンも併用すると意味を伝えやすい。"
+    },
+    {
+      "from": "idea-color-07",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-08",
+      "kind": "complement",
+      "to": "idea-accessibility-07",
+      "reason": "色だけに頼らないために、状態の名前とアイコンを組み合わせる。"
+    },
+    {
+      "from": "idea-color-08",
+      "kind": "application",
+      "to": "idea-review-11",
+      "reason": "配色の不具合を見つけたとき、色以外の手掛かりも含む修正案を比較する。"
+    },
+    {
+      "from": "idea-color-08",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-09",
+      "kind": "contrast",
+      "to": "idea-visual-history-06",
+      "reason": "ハーフトーンの網点とオプ・アートの視覚効果は異なる仕組みであり、混同しないため比較する。"
+    },
+    {
+      "from": "idea-color-09",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-10",
+      "kind": "complement",
+      "to": "idea-visual-history-04",
+      "reason": "工芸的な意匠の紹介では、紙の質感を加える効果と読みやすさを合わせて検討できる。"
+    },
+    {
+      "from": "idea-color-10",
+      "kind": "complement",
+      "to": "idea-visual-history-08",
+      "reason": "グランジ風の表現に紙やノイズの質感を使うとき、文字を覆わず情報を読めるか検証する。"
+    },
+    {
+      "from": "idea-color-10",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-11",
+      "kind": "complement",
+      "to": "idea-motion-04",
+      "reason": "スクロールに合わせたグラデーションの変化は、動きを減らす設定でも必要な情報が残るよう設計する。"
+    },
+    {
+      "from": "idea-color-11",
+      "kind": "complement",
+      "to": "idea-visual-history-07",
+      "reason": "サイケデリック風の配色でグラデーションを使う際は、時代的特徴との関係を断定せず具体例で検討する。"
+    },
+    {
+      "from": "idea-color-11",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-color-12",
+      "kind": "style",
+      "to": "glass",
+      "reason": "グラスモーフィズム（質感の例）"
+    },
+    {
+      "from": "idea-color-12",
+      "kind": "complement",
+      "to": "idea-review-12",
+      "reason": "影・線・透過の強さを混ぜると要素の優先順位が不統一になり得るため、失敗例で比較する。"
+    },
+    {
+      "from": "idea-color-12",
+      "kind": "lesson",
+      "to": "tool-color-contrast"
+    },
+    {
+      "from": "idea-components-01",
+      "kind": "complement",
+      "to": "idea-design-systems-01",
+      "reason": "メガメニューを実装する際はデザインシステムのナビゲーション原則を参照候補にできるが、当該部品の公式提供を意味しない。"
+    },
+    {
+      "from": "idea-components-01",
+      "kind": "complement",
+      "to": "idea-information-09",
+      "reason": "メガメニューの項目を作業別に整理すると、目的の操作へ到達しやすいか検証できる。"
+    },
+    {
+      "from": "idea-components-01",
+      "kind": "complement",
+      "to": "idea-motion-02",
+      "reason": "メガメニューの開閉・選択時の動きは、操作状態の認識とキーボード利用を妨げないよう確認する。"
+    },
+    {
+      "from": "idea-components-02",
+      "kind": "complement",
+      "to": "idea-forms-07",
+      "reason": "コンボボックスを必須入力欄に用いるなら、未選択・選択中・エラーを区別し、必須表示の一貫性を確認する。"
+    },
+    {
+      "from": "idea-components-04",
+      "kind": "application",
+      "to": "idea-layout-01",
+      "reason": "マスター・ディテール型画面で階層項目を選ぶとき、ツリービューの操作モデルが候補になる。"
+    },
+    {
+      "from": "idea-components-05",
+      "kind": "application",
+      "to": "idea-forms-01",
+      "reason": "複数ステップの入力フォームに、進行状況の表示を適用する。"
+    },
+    {
+      "from": "idea-components-06",
+      "kind": "complement",
+      "to": "idea-information-11",
+      "reason": "グループ分けした検索結果に、結果数に応じたページ移動を組み合わせる。"
+    },
+    {
+      "from": "idea-components-07",
+      "kind": "contrast",
+      "to": "idea-ai-ui-08",
+      "reason": "部分的な直接編集と、適用前に全体の差分を承認する操作は異なる。"
+    },
+    {
+      "from": "idea-components-07",
+      "kind": "contrast",
+      "to": "idea-motion-10",
+      "reason": "インライン編集とドラッグ並べ替えは異なる操作であり、同じ領域に配置するときの誤操作リスクを比較する。"
+    },
+    {
+      "from": "idea-components-08",
+      "kind": "complement",
+      "to": "idea-accessibility-05",
+      "reason": "分岐する複数の操作を一つの部品にまとめる場合、主操作と副操作それぞれのタッチ領域を検討する。"
+    },
+    {
+      "from": "idea-components-08",
+      "kind": "complement",
+      "to": "idea-forms-10",
+      "reason": "複数の操作をまとめたボタンで、破壊的な操作を誤って選ばないように確認方法を設ける。"
+    },
+    {
+      "from": "idea-components-08",
+      "kind": "complement",
+      "to": "idea-motion-12",
+      "reason": "スプリットボタンの主操作と副操作は、控えめなフィードバックでも状態を見分けられるようにする。"
+    },
+    {
+      "from": "idea-components-09",
+      "kind": "contrast",
+      "to": "idea-layout-09",
+      "reason": "カルーセルは前後操作によるスライドの切替、横スクロールギャラリーは連続した一覧の移動が中心。操作モデルを比較して選ぶ。"
+    },
+    {
+      "from": "idea-components-10",
+      "kind": "complement",
+      "to": "idea-accessibility-01",
+      "reason": "階層ナビゲーションの開閉・選択をキーボードでも行えるようにする。"
+    },
+    {
+      "from": "idea-components-10",
+      "kind": "application",
+      "to": "idea-information-09",
+      "reason": "作業別の情報分類を、設定画面の階層型ナビゲーションへ具体化できる。"
+    },
+    {
+      "from": "idea-components-10",
+      "kind": "application",
+      "to": "idea-layout-03",
+      "reason": "固定サイドバーの内容を階層型ナビゲーションとして整理する。"
+    },
+    {
+      "from": "idea-components-11",
+      "kind": "complement",
+      "to": "idea-design-systems-09",
+      "reason": "ステータスの表示を検討する際、Salesforceのデザイン資料を参考にできるがSLDSの版と部品仕様を確認する。"
+    },
+    {
+      "from": "idea-components-11",
+      "kind": "application",
+      "to": "idea-forms-11",
+      "reason": "セッション期限切れの案内に状態を伝えるバナーを利用する。"
+    },
+    {
+      "from": "idea-components-12",
+      "kind": "complement",
+      "to": "idea-ai-ui-01",
+      "reason": "AIが提案する操作の承認UIでは、実行できる権限を持つ操作と表示だけの操作を区別する。"
+    },
+    {
+      "from": "idea-components-12",
+      "kind": "complement",
+      "to": "idea-ai-ui-06",
+      "reason": "AIモデル選択では、利用権限やモデルごとの制約を表示して選択可能な操作を示す必要がある。"
+    },
+    {
+      "from": "idea-forms-01",
+      "kind": "application",
+      "to": "idea-components-05",
+      "reason": "複数ステップの入力フォームに、進行状況の表示を適用する。"
+    },
+    {
+      "from": "idea-forms-01",
+      "kind": "complement",
+      "to": "idea-forms-03",
+      "reason": "複数工程の申請では、送信前の回答確認を組み合わせられる。"
+    },
+    {
+      "from": "idea-forms-01",
+      "kind": "example",
+      "to": "idea-use-cases-01",
+      "reason": "自治体の電子申請は複数工程のフォームを検討する具体例。"
+    },
+    {
+      "from": "idea-forms-02",
+      "kind": "complement",
+      "to": "idea-use-cases-01",
+      "reason": "自治体の申請画面に住所欄を設ける場合、日本独自の表記と入力後の修正方法を確認する。"
+    },
+    {
+      "from": "idea-forms-02",
+      "kind": "complement",
+      "to": "idea-use-cases-12",
+      "reason": "旅行計画で宿泊先などの住所を入力するとき、郵便番号による補完の可否と編集可能性を検討する。"
+    },
+    {
+      "from": "idea-forms-03",
+      "kind": "complement",
+      "to": "idea-design-systems-07",
+      "reason": "購入フローの確認画面を設計する際、Polarisの公式資料を参考にしつつ個別の入力修正導線を検証する。"
+    },
+    {
+      "from": "idea-forms-03",
+      "kind": "complement",
+      "to": "idea-forms-01",
+      "reason": "複数工程の申請では、送信前の回答確認を組み合わせられる。"
+    },
+    {
+      "from": "idea-forms-04",
+      "kind": "complement",
+      "to": "idea-forms-11",
+      "reason": "保存・再開の設計ではセッション切れ時の入力保持も検討する。"
+    },
+    {
+      "from": "idea-forms-05",
+      "kind": "complement",
+      "to": "idea-information-05",
+      "reason": "質問フォームの条件分岐を、判断フローの形で説明できる。"
+    },
+    {
+      "from": "idea-forms-06",
+      "kind": "pattern",
+      "to": "inline-validation",
+      "reason": "入力エラーの実装例"
+    },
+    {
+      "from": "idea-forms-06",
+      "kind": "complement",
+      "to": "idea-accessibility-08",
+      "reason": "エラーからの復帰には、通知と入力欄の関連付けが役立つ。"
+    },
+    {
+      "from": "idea-forms-06",
+      "kind": "example",
+      "to": "idea-review-10",
+      "reason": "入力エラーからの復帰を、悪い例と良い例の比較で具体化する。"
+    },
+    {
+      "from": "idea-forms-07",
+      "kind": "complement",
+      "to": "idea-accessibility-11",
+      "reason": "必須・任意の表示が一貫していると、フォームを読む際の判断負担を抑えられる可能性がある。"
+    },
+    {
+      "from": "idea-forms-07",
+      "kind": "complement",
+      "to": "idea-components-02",
+      "reason": "コンボボックスを必須入力欄に用いるなら、未選択・選択中・エラーを区別し、必須表示の一貫性を確認する。"
+    },
+    {
+      "from": "idea-forms-08",
+      "kind": "complement",
+      "to": "idea-ai-ui-01",
+      "reason": "AIの操作承認では、同意対象を明確にするフォーム設計も関係する。"
+    },
+    {
+      "from": "idea-forms-08",
+      "kind": "contrast",
+      "to": "idea-review-09",
+      "reason": "透明な同意取得と、不利な選択へ誘導する画面を対比できる。"
+    },
+    {
+      "from": "idea-forms-09",
+      "kind": "similar",
+      "to": "idea-forms-10",
+      "reason": "削除前の確認は重要操作の再確認の一例だが、復元性や影響範囲も含めて検討する。"
+    },
+    {
+      "from": "idea-forms-10",
+      "kind": "similar",
+      "to": "idea-ai-ui-01",
+      "reason": "AIによる操作の承認と重要操作の再確認は、誤操作防止のため意思を確認する点が共通する。"
+    },
+    {
+      "from": "idea-forms-10",
+      "kind": "complement",
+      "to": "idea-components-08",
+      "reason": "複数の操作をまとめたボタンで、破壊的な操作を誤って選ばないように確認方法を設ける。"
+    },
+    {
+      "from": "idea-forms-10",
+      "kind": "similar",
+      "to": "idea-forms-09",
+      "reason": "削除前の確認は重要操作の再確認の一例だが、復元性や影響範囲も含めて検討する。"
+    },
+    {
+      "from": "idea-forms-11",
+      "kind": "application",
+      "to": "idea-ai-ui-10",
+      "reason": "期限切れや通信失敗後の再開手順を誤操作なく案内する。"
+    },
+    {
+      "from": "idea-forms-11",
+      "kind": "application",
+      "to": "idea-components-11",
+      "reason": "セッション期限切れの案内に状態を伝えるバナーを利用する。"
+    },
+    {
+      "from": "idea-forms-11",
+      "kind": "complement",
+      "to": "idea-forms-04",
+      "reason": "保存・再開の設計ではセッション切れ時の入力保持も検討する。"
+    },
+    {
+      "from": "idea-forms-12",
+      "kind": "complement",
+      "to": "idea-information-06",
+      "reason": "複数手順の最後に、完了したことと次にできる行動を明確に伝える。"
+    },
+    {
+      "from": "idea-motion-01",
+      "kind": "complement",
+      "to": "idea-layout-06",
+      "reason": "全画面セクション間の移動に動きを加える場合、利用者が進行位置を見失わないか検証する。"
+    },
+    {
+      "from": "idea-motion-01",
+      "kind": "similar",
+      "to": "idea-motion-03",
+      "reason": "画面全体の遷移と個別コンテンツの出入りを、利用者が感じる待ち時間の観点で比較する。"
+    },
+    {
+      "from": "idea-motion-02",
+      "kind": "complement",
+      "to": "idea-components-01",
+      "reason": "メガメニューの開閉・選択時の動きは、操作状態の認識とキーボード利用を妨げないよう確認する。"
+    },
+    {
+      "from": "idea-motion-03",
+      "kind": "similar",
+      "to": "idea-motion-01",
+      "reason": "画面全体の遷移と個別コンテンツの出入りを、利用者が感じる待ち時間の観点で比較する。"
+    },
+    {
+      "from": "idea-motion-03",
+      "kind": "complement",
+      "to": "idea-motion-11",
+      "reason": "出現・退出の動きには、動きを減らした代替表現を用意する。"
+    },
+    {
+      "from": "idea-motion-04",
+      "kind": "contrast",
+      "to": "idea-accessibility-09",
+      "reason": "スクロール連動効果は、動きを減らす設定では静的な代替を検討する。"
+    },
+    {
+      "from": "idea-motion-04",
+      "kind": "complement",
+      "to": "idea-color-11",
+      "reason": "スクロールに合わせたグラデーションの変化は、動きを減らす設定でも必要な情報が残るよう設計する。"
+    },
+    {
+      "from": "idea-motion-04",
+      "kind": "application",
+      "to": "idea-review-04",
+      "reason": "過剰なスクロール演出を減らす改善例として検討できる。"
+    },
+    {
+      "from": "idea-motion-05",
+      "kind": "pattern",
+      "to": "morph-fab",
+      "reason": "形状変化の実装例"
+    },
+    {
+      "from": "idea-motion-05",
+      "kind": "contrast",
+      "to": "idea-visual-history-02",
+      "reason": "デ・ステイルの静的な色面構成とモーフィングの連続変形は別の特徴であり、表現を混同しないため比較する。"
+    },
+    {
+      "from": "idea-motion-06",
+      "kind": "application",
+      "to": "idea-review-04",
+      "reason": "動きの使いすぎを見直すとき、遷移時間と加減速を比較して改善する。"
+    },
+    {
+      "from": "idea-motion-08",
+      "kind": "complement",
+      "to": "idea-data-viz-03",
+      "reason": "折れ線グラフの表示にアニメーションを加える場合、時間軸やデータ値を誤認させないよう確認する。"
+    },
+    {
+      "from": "idea-motion-09",
+      "kind": "pattern",
+      "to": "smart-skeleton",
+      "reason": "読み込み状態の実装例"
+    },
+    {
+      "from": "idea-motion-09",
+      "kind": "application",
+      "to": "idea-ai-ui-02",
+      "reason": "AIのツール処理状況を待つ間の進捗表示に応用できる。"
+    },
+    {
+      "from": "idea-motion-10",
+      "kind": "contrast",
+      "to": "idea-components-07",
+      "reason": "インライン編集とドラッグ並べ替えは異なる操作であり、同じ領域に配置するときの誤操作リスクを比較する。"
+    },
+    {
+      "from": "idea-motion-11",
+      "kind": "similar",
+      "to": "idea-accessibility-09",
+      "reason": "どちらも動きを減らす設定と代替表示を扱う。"
+    },
+    {
+      "from": "idea-motion-11",
+      "kind": "complement",
+      "to": "idea-motion-03",
+      "reason": "出現・退出の動きには、動きを減らした代替表現を用意する。"
+    },
+    {
+      "from": "idea-motion-12",
+      "kind": "complement",
+      "to": "idea-components-08",
+      "reason": "スプリットボタンの主操作と副操作は、控えめなフィードバックでも状態を見分けられるようにする。"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "pattern",
+      "to": "metric-summary",
+      "reason": "数値の表示パターン"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "application",
+      "to": "idea-ai-ui-05",
+      "reason": "使用量と上限を数量として比較するとき、棒グラフを利用できる。"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "similar",
+      "to": "idea-data-viz-02",
+      "reason": "積み上げ棒は棒グラフの一種で、総数に加えて内訳を示す。"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "complement",
+      "to": "idea-design-systems-02",
+      "reason": "棒グラフの表示を検討する際、Carbonのチャート原則を比較対象にできるが、実装仕様は別途照合する。"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "application",
+      "to": "idea-use-cases-07",
+      "reason": "SaaS管理画面で部署別の処理件数などの数量を比較する場合に棒グラフが候補になる。推移や構成比には別形式も検討する。"
+    },
+    {
+      "from": "idea-data-viz-01",
+      "kind": "complement",
+      "to": "idea-use-cases-08",
+      "reason": "金融ダッシュボードで項目別の量を比較するなら棒グラフが候補になるが、尺度と更新時点を明示する。"
+    },
+    {
+      "from": "idea-data-viz-02",
+      "kind": "similar",
+      "to": "idea-data-viz-01",
+      "reason": "積み上げ棒は棒グラフの一種で、総数に加えて内訳を示す。"
+    },
+    {
+      "from": "idea-data-viz-02",
+      "kind": "contrast",
+      "to": "idea-data-viz-10",
+      "reason": "積み上げ棒は内訳の比較、ウォーターフォールは増減過程の表現に使うため、伝えたい問いの違いで比較する。"
+    },
+    {
+      "from": "idea-data-viz-03",
+      "kind": "similar",
+      "to": "idea-data-viz-04",
+      "reason": "どちらも線で変化を示すが、スパークラインは小さな補助表示として使う。"
+    },
+    {
+      "from": "idea-data-viz-03",
+      "kind": "complement",
+      "to": "idea-data-viz-12",
+      "reason": "推定値の推移では、解釈に必要な不確実性を併せて示せる。"
+    },
+    {
+      "from": "idea-data-viz-03",
+      "kind": "complement",
+      "to": "idea-motion-08",
+      "reason": "折れ線グラフの表示にアニメーションを加える場合、時間軸やデータ値を誤認させないよう確認する。"
+    },
+    {
+      "from": "idea-data-viz-04",
+      "kind": "pattern",
+      "to": "metric-summary",
+      "reason": "小さな指標表示の参考"
+    },
+    {
+      "from": "idea-data-viz-04",
+      "kind": "similar",
+      "to": "idea-data-viz-03",
+      "reason": "どちらも線で変化を示すが、スパークラインは小さな補助表示として使う。"
+    },
+    {
+      "from": "idea-data-viz-04",
+      "kind": "application",
+      "to": "idea-review-07",
+      "reason": "小さな時系列グラフを使う際には、一覧全体の情報密度も考慮する。"
+    },
+    {
+      "from": "idea-data-viz-04",
+      "kind": "complement",
+      "to": "idea-typography-08",
+      "reason": "小型の時系列グラフと数値表示を並べるとき、数字の幅の変化で配置が揺れないようにする。"
+    },
+    {
+      "from": "idea-data-viz-04",
+      "kind": "complement",
+      "to": "idea-use-cases-08",
+      "reason": "金融ダッシュボードの小さな傾向表示にスパークラインを用いる場合、具体的な数値も参照できるようにする。"
+    },
+    {
+      "from": "idea-data-viz-05",
+      "kind": "contrast",
+      "to": "idea-data-viz-06",
+      "reason": "散布図は変数間の関係を、ヒストグラムは単一変数の分布を示す。"
+    },
+    {
+      "from": "idea-data-viz-05",
+      "kind": "contrast",
+      "to": "idea-data-viz-08",
+      "reason": "散布図は変数同士の関係、ヒートマップは値の強さや密度を面で示す場合があり、問いに応じて使い分ける。"
+    },
+    {
+      "from": "idea-data-viz-06",
+      "kind": "contrast",
+      "to": "idea-data-viz-05",
+      "reason": "散布図は変数間の関係を、ヒストグラムは単一変数の分布を示す。"
+    },
+    {
+      "from": "idea-data-viz-06",
+      "kind": "similar",
+      "to": "idea-data-viz-07",
+      "reason": "どちらも分布を要約するが、箱ひげ図は中央値や四分位点を示す。"
+    },
+    {
+      "from": "idea-data-viz-07",
+      "kind": "similar",
+      "to": "idea-data-viz-06",
+      "reason": "どちらも分布を要約するが、箱ひげ図は中央値や四分位点を示す。"
+    },
+    {
+      "from": "idea-data-viz-07",
+      "kind": "complement",
+      "to": "idea-data-viz-12",
+      "reason": "分布の要約と推定の不確実性は、異なる情報として併用できる。"
+    },
+    {
+      "from": "idea-data-viz-08",
+      "kind": "contrast",
+      "to": "idea-data-viz-05",
+      "reason": "散布図は変数同士の関係、ヒートマップは値の強さや密度を面で示す場合があり、問いに応じて使い分ける。"
+    },
+    {
+      "from": "idea-data-viz-09",
+      "kind": "complement",
+      "to": "idea-layout-05",
+      "reason": "タイル状のポータルで情報量を表す図を配置するとき、区画の大きさの意味を整理する。"
+    },
+    {
+      "from": "idea-data-viz-10",
+      "kind": "contrast",
+      "to": "idea-data-viz-02",
+      "reason": "積み上げ棒は内訳の比較、ウォーターフォールは増減過程の表現に使うため、伝えたい問いの違いで比較する。"
+    },
+    {
+      "from": "idea-data-viz-11",
+      "kind": "complement",
+      "to": "idea-use-cases-06",
+      "reason": "ECの購入過程を段階別に把握する場合、ファネル図が適するかと離脱率の母数を確認する。"
+    },
+    {
+      "from": "idea-data-viz-12",
+      "kind": "application",
+      "to": "idea-ai-ui-07",
+      "reason": "不確実性をグラフで示す際にも、根拠と解釈上の限界を伝える。"
+    },
+    {
+      "from": "idea-data-viz-12",
+      "kind": "complement",
+      "to": "idea-data-viz-03",
+      "reason": "推定値の推移では、解釈に必要な不確実性を併せて示せる。"
+    },
+    {
+      "from": "idea-data-viz-12",
+      "kind": "complement",
+      "to": "idea-data-viz-07",
+      "reason": "分布の要約と推定の不確実性は、異なる情報として併用できる。"
+    },
+    {
+      "from": "idea-information-01",
+      "kind": "complement",
+      "to": "idea-ai-reference-02",
+      "reason": "AI向けMarkdownに定義や専門用語の説明を含めるとき、見出しと語彙の意味を一貫させる必要がある。"
+    },
+    {
+      "from": "idea-information-01",
+      "kind": "complement",
+      "to": "idea-information-07",
+      "reason": "用語集の定義を、操作位置に応じた短い補足説明で参照できる。"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "pattern",
+      "to": "readable-article",
+      "reason": "出典のある読み物の例"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "complement",
+      "to": "idea-ai-reference-11",
+      "reason": "出典の表示方法と出典・利用条件の記録を組み合わせる。"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "application",
+      "to": "idea-ai-ui-03",
+      "reason": "AI回答の出典表示は、一般的な出典と引用の表示を応用する場面。"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "complement",
+      "to": "idea-layout-04",
+      "reason": "出典を多く扱う文書では、3カラムの補助欄と狭い画面での出典導線を比較する。"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "complement",
+      "to": "idea-typography-05",
+      "reason": "長い資料で出典表示が本文の読みやすさを妨げないよう、行幅と出典の配置を合わせて検討する。"
+    },
+    {
+      "from": "idea-information-02",
+      "kind": "application",
+      "to": "idea-use-cases-05",
+      "reason": "論文検索の結果から、本文や引用元の情報へ辿れるようにする。"
+    },
+    {
+      "from": "idea-information-03",
+      "kind": "similar",
+      "to": "idea-ai-ui-09",
+      "reason": "操作履歴と文書改訂履歴は、いつ何が変わったかを追跡する点で共通する。"
+    },
+    {
+      "from": "idea-information-03",
+      "kind": "complement",
+      "to": "idea-design-systems-11",
+      "reason": "業務画面で文書の版履歴を示す場合、Fioriの業務UI原則と個別の履歴要件を別々に検討する。"
+    },
+    {
+      "from": "idea-information-04",
+      "kind": "application",
+      "to": "idea-ai-reference-07",
+      "reason": "関連・対照のデータを、理由付きの関連情報表示に利用する。"
+    },
+    {
+      "from": "idea-information-04",
+      "kind": "complement",
+      "to": "idea-use-cases-09",
+      "reason": "コミュニティに関連記事を示す場合、推薦基準を説明し誤誘導を避ける方法を検討する。"
+    },
+    {
+      "from": "idea-information-05",
+      "kind": "complement",
+      "to": "idea-forms-05",
+      "reason": "質問フォームの条件分岐を、判断フローの形で説明できる。"
+    },
+    {
+      "from": "idea-information-05",
+      "kind": "application",
+      "to": "idea-use-cases-02",
+      "reason": "制度の適用条件を説明する際に、判断分岐と根拠条文への導線を併置する。"
+    },
+    {
+      "from": "idea-information-06",
+      "kind": "complement",
+      "to": "idea-forms-12",
+      "reason": "複数手順の最後に、完了したことと次にできる行動を明確に伝える。"
+    },
+    {
+      "from": "idea-information-07",
+      "kind": "complement",
+      "to": "idea-accessibility-11",
+      "reason": "補足は必要な場面で提示し、初期画面の情報負荷を抑える。"
+    },
+    {
+      "from": "idea-information-07",
+      "kind": "complement",
+      "to": "idea-information-01",
+      "reason": "用語集の定義を、操作位置に応じた短い補足説明で参照できる。"
+    },
+    {
+      "from": "idea-information-08",
+      "kind": "complement",
+      "to": "idea-ai-ui-07",
+      "reason": "根拠の比較と、結論の不確かさの説明を合わせて行う。"
+    },
+    {
+      "from": "idea-information-08",
+      "kind": "complement",
+      "to": "idea-ai-ui-12",
+      "reason": "AIに渡す資料の権限と、回答を支える証拠は別の属性として表示して検証できるようにする。"
+    },
+    {
+      "from": "idea-information-09",
+      "kind": "pattern",
+      "to": "breadcrumb-trail",
+      "reason": "ナビゲーションの実装例"
+    },
+    {
+      "from": "idea-information-09",
+      "kind": "complement",
+      "to": "idea-components-01",
+      "reason": "メガメニューの項目を作業別に整理すると、目的の操作へ到達しやすいか検証できる。"
+    },
+    {
+      "from": "idea-information-09",
+      "kind": "application",
+      "to": "idea-components-10",
+      "reason": "作業別の情報分類を、設定画面の階層型ナビゲーションへ具体化できる。"
+    },
+    {
+      "from": "idea-information-10",
+      "kind": "application",
+      "to": "idea-accessibility-11",
+      "reason": "段階的な情報表示は、初めに提示する情報量の調整に役立つ。"
+    },
+    {
+      "from": "idea-information-10",
+      "kind": "complement",
+      "to": "idea-typography-03",
+      "reason": "情報を段階的に見せる際は、見出しの大きさと表示順が内容の重要度を正しく表すか確認する。"
+    },
+    {
+      "from": "idea-information-11",
+      "kind": "complement",
+      "to": "idea-components-06",
+      "reason": "グループ分けした検索結果に、結果数に応じたページ移動を組み合わせる。"
+    },
+    {
+      "from": "idea-information-11",
+      "kind": "complement",
+      "to": "idea-layout-01",
+      "reason": "分類された検索結果を一覧と詳細に分けるとき、選択状態を保つ導線と小画面での遷移を検討する。"
+    },
+    {
+      "from": "idea-information-12",
+      "kind": "application",
+      "to": "idea-use-cases-02",
+      "reason": "条件・例外の整理は法令や制度の情報サイトで役立つ。"
+    },
+    {
+      "from": "idea-accessibility-01",
+      "kind": "complement",
+      "to": "idea-components-10",
+      "reason": "階層ナビゲーションの開閉・選択をキーボードでも行えるようにする。"
+    },
+    {
+      "from": "idea-accessibility-01",
+      "kind": "complement",
+      "to": "idea-design-systems-12",
+      "reason": "操作可能性の評価では、デザインシステムの部品例と独立したキーボード・フォーカス検査を照合する必要がある。"
+    },
+    {
+      "from": "idea-accessibility-02",
+      "kind": "complement",
+      "to": "idea-layout-03",
+      "reason": "固定サイドバーがある画面で、本文へ直接移れるスキップリンクを設ける。"
+    },
+    {
+      "from": "idea-accessibility-03",
+      "kind": "complement",
+      "to": "idea-design-systems-06",
+      "reason": "高コントラストの設計では、USWDSのアクセシビリティ資料を参照しつつ、対象画面で独立して検証する。"
+    },
+    {
+      "from": "idea-accessibility-03",
+      "kind": "complement",
+      "to": "idea-review-03",
+      "reason": "配色の改善前後を比較する際は、通常表示と高コントラスト設定で文字・境界・操作状態を検査する。"
+    },
+    {
+      "from": "idea-accessibility-03",
+      "kind": "contrast",
+      "to": "idea-visual-history-06",
+      "reason": "視覚的な明暗差を強調するオプ・アートと、操作の判別を保証する高コントラスト設計では目的が異なる。"
+    },
+    {
+      "from": "idea-accessibility-04",
+      "kind": "complement",
+      "to": "idea-typography-07",
+      "reason": "禁則処理と文字拡大への対応を合わせ、日本語の読みやすさを保つ。"
+    },
+    {
+      "from": "idea-accessibility-04",
+      "kind": "application",
+      "to": "idea-typography-12",
+      "reason": "長い見出しの折り返し設計を、拡大表示の場面でも確認する。"
+    },
+    {
+      "from": "idea-accessibility-05",
+      "kind": "complement",
+      "to": "idea-components-08",
+      "reason": "分岐する複数の操作を一つの部品にまとめる場合、主操作と副操作それぞれのタッチ領域を検討する。"
+    },
+    {
+      "from": "idea-accessibility-05",
+      "kind": "complement",
+      "to": "idea-design-systems-04",
+      "reason": "プラットフォーム固有の入力操作の考え方と、一般的な操作可能性を分けて点検する。"
+    },
+    {
+      "from": "idea-accessibility-06",
+      "kind": "complement",
+      "to": "idea-typography-06",
+      "reason": "ルビは語の読みを補助し、見出し要素は文書の構造と移動先を示す。用途が異なるため、双方を別々に検証する。"
+    },
+    {
+      "from": "idea-accessibility-07",
+      "kind": "complement",
+      "to": "idea-color-04",
+      "reason": "複数色を用いて意味を区別する場合、色だけに頼らずアイコンと文字でも状態を示す必要がある。"
+    },
+    {
+      "from": "idea-accessibility-07",
+      "kind": "complement",
+      "to": "idea-color-07",
+      "reason": "状態を色で示す場合、文字やアイコンも併用すると意味を伝えやすい。"
+    },
+    {
+      "from": "idea-accessibility-07",
+      "kind": "complement",
+      "to": "idea-color-08",
+      "reason": "色だけに頼らないために、状態の名前とアイコンを組み合わせる。"
+    },
+    {
+      "from": "idea-accessibility-07",
+      "kind": "complement",
+      "to": "idea-use-cases-11",
+      "reason": "健康情報の警告や案内では、アイコンの形と文字を組み合わせて内容を識別しやすくする。"
+    },
+    {
+      "from": "idea-accessibility-08",
+      "kind": "complement",
+      "to": "idea-forms-06",
+      "reason": "エラーからの復帰には、通知と入力欄の関連付けが役立つ。"
+    },
+    {
+      "from": "idea-accessibility-09",
+      "kind": "pattern",
+      "to": "glitch-text",
+      "reason": "継続アニメーションの注意点"
+    },
+    {
+      "from": "idea-accessibility-09",
+      "kind": "contrast",
+      "to": "idea-motion-04",
+      "reason": "スクロール連動効果は、動きを減らす設定では静的な代替を検討する。"
+    },
+    {
+      "from": "idea-accessibility-09",
+      "kind": "similar",
+      "to": "idea-motion-11",
+      "reason": "どちらも動きを減らす設定と代替表示を扱う。"
+    },
+    {
+      "from": "idea-accessibility-10",
+      "kind": "contrast",
+      "to": "idea-color-06",
+      "reason": "サイト独自の明暗切替と、OSの強制配色モードは動作前提が異なる。"
+    },
+    {
+      "from": "idea-accessibility-11",
+      "kind": "complement",
+      "to": "idea-forms-07",
+      "reason": "必須・任意の表示が一貫していると、フォームを読む際の判断負担を抑えられる可能性がある。"
+    },
+    {
+      "from": "idea-accessibility-11",
+      "kind": "complement",
+      "to": "idea-information-07",
+      "reason": "補足は必要な場面で提示し、初期画面の情報負荷を抑える。"
+    },
+    {
+      "from": "idea-accessibility-11",
+      "kind": "application",
+      "to": "idea-information-10",
+      "reason": "段階的な情報表示は、初めに提示する情報量の調整に役立つ。"
+    },
+    {
+      "from": "idea-accessibility-11",
+      "kind": "complement",
+      "to": "idea-review-02",
+      "reason": "見た目の洗練と理解しやすさを比較するとき、選択肢の数や説明の量も点検する。"
+    },
+    {
+      "from": "idea-accessibility-12",
+      "kind": "contrast",
+      "to": "idea-typography-11",
+      "reason": "日本語・英語併記と右から左に読む言語の対応は別課題であり、文字方向やUI順序を混同しないため比較する。"
+    },
+    {
+      "from": "idea-ai-ui-01",
+      "kind": "foundation",
+      "to": "idea-ai-ui-12",
+      "reason": "資料と操作の権限範囲を明確にしてからAIの実行承認を判断する。"
+    },
+    {
+      "from": "idea-ai-ui-01",
+      "kind": "complement",
+      "to": "idea-components-12",
+      "reason": "AIが提案する操作の承認UIでは、実行できる権限を持つ操作と表示だけの操作を区別する。"
+    },
+    {
+      "from": "idea-ai-ui-01",
+      "kind": "complement",
+      "to": "idea-forms-08",
+      "reason": "AIの操作承認では、同意対象を明確にするフォーム設計も関係する。"
+    },
+    {
+      "from": "idea-ai-ui-01",
+      "kind": "similar",
+      "to": "idea-forms-10",
+      "reason": "AIによる操作の承認と重要操作の再確認は、誤操作防止のため意思を確認する点が共通する。"
+    },
+    {
+      "from": "idea-ai-ui-02",
+      "kind": "application",
+      "to": "idea-motion-09",
+      "reason": "AIのツール処理状況を待つ間の進捗表示に応用できる。"
+    },
+    {
+      "from": "idea-ai-ui-03",
+      "kind": "application",
+      "to": "idea-information-02",
+      "reason": "AI回答の出典表示は、一般的な出典と引用の表示を応用する場面。"
+    },
+    {
+      "from": "idea-ai-ui-04",
+      "kind": "complement",
+      "to": "idea-ai-reference-01",
+      "reason": "AIへのスタイル指定で用いるJSONの定義と、生成されたJSONを閲覧・検証する画面には共通のデータ構造が必要となる。"
+    },
+    {
+      "from": "idea-ai-ui-04",
+      "kind": "complement",
+      "to": "idea-ai-reference-10",
+      "reason": "構造化出力の表示と実装サンプルの再現試験を組み合わせる。"
+    },
+    {
+      "from": "idea-ai-ui-04",
+      "kind": "complement",
+      "to": "idea-layout-11",
+      "reason": "構造化データと自然文を横に並べて検証するとき、画面分割の狭い表示での代替を検討する。"
+    },
+    {
+      "from": "idea-ai-ui-05",
+      "kind": "application",
+      "to": "idea-data-viz-01",
+      "reason": "使用量と上限を数量として比較するとき、棒グラフを利用できる。"
+    },
+    {
+      "from": "idea-ai-ui-06",
+      "kind": "complement",
+      "to": "idea-components-12",
+      "reason": "AIモデル選択では、利用権限やモデルごとの制約を表示して選択可能な操作を示す必要がある。"
+    },
+    {
+      "from": "idea-ai-ui-07",
+      "kind": "application",
+      "to": "idea-data-viz-12",
+      "reason": "不確実性をグラフで示す際にも、根拠と解釈上の限界を伝える。"
+    },
+    {
+      "from": "idea-ai-ui-07",
+      "kind": "complement",
+      "to": "idea-information-08",
+      "reason": "根拠の比較と、結論の不確かさの説明を合わせて行う。"
+    },
+    {
+      "from": "idea-ai-ui-08",
+      "kind": "contrast",
+      "to": "idea-components-07",
+      "reason": "部分的な直接編集と、適用前に全体の差分を承認する操作は異なる。"
+    },
+    {
+      "from": "idea-ai-ui-08",
+      "kind": "complement",
+      "to": "idea-design-systems-08",
+      "reason": "コード差分を示す画面では、Primerの公開デザイン資料を参照候補にできるが、差分UIの実装内容や適合性は別途確認する。"
+    },
+    {
+      "from": "idea-ai-ui-08",
+      "kind": "application",
+      "to": "idea-layout-10",
+      "reason": "複数パネルの編集画面で変更前後の差分を比較できる。"
+    },
+    {
+      "from": "idea-ai-ui-08",
+      "kind": "complement",
+      "to": "idea-review-06",
+      "reason": "コード差分を見せる際は、追加・削除・変更の視覚的な優先順位を改善前後で比較する。"
+    },
+    {
+      "from": "idea-ai-ui-09",
+      "kind": "similar",
+      "to": "idea-information-03",
+      "reason": "操作履歴と文書改訂履歴は、いつ何が変わったかを追跡する点で共通する。"
+    },
+    {
+      "from": "idea-ai-ui-10",
+      "kind": "application",
+      "to": "idea-forms-11",
+      "reason": "期限切れや通信失敗後の再開手順を誤操作なく案内する。"
+    },
+    {
+      "from": "idea-ai-ui-11",
+      "kind": "complement",
+      "to": "idea-ai-ui-12",
+      "reason": "AIが保持する設定の管理と、外部資料へのアクセス権限の確認を組み合わせる。"
+    },
+    {
+      "from": "idea-ai-ui-12",
+      "kind": "foundation",
+      "to": "idea-ai-ui-01",
+      "reason": "資料と操作の権限範囲を明確にしてからAIの実行承認を判断する。"
+    },
+    {
+      "from": "idea-ai-ui-12",
+      "kind": "complement",
+      "to": "idea-ai-ui-11",
+      "reason": "AIが保持する設定の管理と、外部資料へのアクセス権限の確認を組み合わせる。"
+    },
+    {
+      "from": "idea-ai-ui-12",
+      "kind": "complement",
+      "to": "idea-information-08",
+      "reason": "AIに渡す資料の権限と、回答を支える証拠は別の属性として表示して検証できるようにする。"
+    },
+    {
+      "from": "idea-use-cases-01",
+      "kind": "complement",
+      "to": "idea-design-systems-05",
+      "reason": "GOV.UK Design Systemは日本の自治体への適用基準ではない。電子申請のUI設計を比較検討する参考資料として関連づける。"
+    },
+    {
+      "from": "idea-use-cases-01",
+      "kind": "example",
+      "to": "idea-forms-01",
+      "reason": "自治体の電子申請は複数工程のフォームを検討する具体例。"
+    },
+    {
+      "from": "idea-use-cases-01",
+      "kind": "complement",
+      "to": "idea-forms-02",
+      "reason": "自治体の申請画面に住所欄を設ける場合、日本独自の表記と入力後の修正方法を確認する。"
+    },
+    {
+      "from": "idea-use-cases-02",
+      "kind": "pattern",
+      "to": "article-table-of-contents",
+      "reason": "長い制度解説の目次例"
+    },
+    {
+      "from": "idea-use-cases-02",
+      "kind": "application",
+      "to": "idea-ai-reference-05",
+      "reason": "法令サイトの条件や利用者の目的に合わせ、適した画面構成を選ぶために使う。"
+    },
+    {
+      "from": "idea-use-cases-02",
+      "kind": "application",
+      "to": "idea-information-05",
+      "reason": "制度の適用条件を説明する際に、判断分岐と根拠条文への導線を併置する。"
+    },
+    {
+      "from": "idea-use-cases-02",
+      "kind": "application",
+      "to": "idea-information-12",
+      "reason": "条件・例外の整理は法令や制度の情報サイトで役立つ。"
+    },
+    {
+      "from": "idea-use-cases-03",
+      "kind": "complement",
+      "to": "idea-typography-11",
+      "reason": "学習サイトの日本語・英語併記では、訳語の対応と見出し階層を混同しないよう表示する。"
+    },
+    {
+      "from": "idea-use-cases-04",
+      "kind": "complement",
+      "to": "idea-layout-02",
+      "reason": "美術館サイトで作品サムネイルを不揃いに並べる場合、メーソンリー配置と作品の閲覧順を検証する。"
+    },
+    {
+      "from": "idea-use-cases-04",
+      "kind": "complement",
+      "to": "idea-typography-02",
+      "reason": "美術館の作品紹介に縦書きを使う場合、文字方向と作品写真の配置・読み順を検証する。"
+    },
+    {
+      "from": "idea-use-cases-04",
+      "kind": "complement",
+      "to": "idea-visual-history-01",
+      "reason": "アール・ヌーヴォーを扱う展示案内では、展示対象の史実と装飾的な表現を区別する。"
+    },
+    {
+      "from": "idea-use-cases-04",
+      "kind": "complement",
+      "to": "idea-visual-history-10",
+      "reason": "ソーラーパンクを扱う展示案内では、展示作品の紹介とサイト自体の世界観表現を区別する。"
+    },
+    {
+      "from": "idea-use-cases-05",
+      "kind": "application",
+      "to": "idea-information-02",
+      "reason": "論文検索の結果から、本文や引用元の情報へ辿れるようにする。"
+    },
+    {
+      "from": "idea-use-cases-06",
+      "kind": "complement",
+      "to": "idea-data-viz-11",
+      "reason": "ECの購入過程を段階別に把握する場合、ファネル図が適するかと離脱率の母数を確認する。"
+    },
+    {
+      "from": "idea-use-cases-06",
+      "kind": "application",
+      "to": "idea-layout-07",
+      "reason": "商品販売ページの入口で価値提案と特徴紹介をどう並べるか検討する。"
+    },
+    {
+      "from": "idea-use-cases-07",
+      "kind": "application",
+      "to": "idea-data-viz-01",
+      "reason": "SaaS管理画面で部署別の処理件数などの数量を比較する場合に棒グラフが候補になる。推移や構成比には別形式も検討する。"
+    },
+    {
+      "from": "idea-use-cases-08",
+      "kind": "complement",
+      "to": "idea-data-viz-01",
+      "reason": "金融ダッシュボードで項目別の量を比較するなら棒グラフが候補になるが、尺度と更新時点を明示する。"
+    },
+    {
+      "from": "idea-use-cases-08",
+      "kind": "complement",
+      "to": "idea-data-viz-04",
+      "reason": "金融ダッシュボードの小さな傾向表示にスパークラインを用いる場合、具体的な数値も参照できるようにする。"
+    },
+    {
+      "from": "idea-use-cases-09",
+      "kind": "complement",
+      "to": "idea-information-04",
+      "reason": "コミュニティに関連記事を示す場合、推薦基準を説明し誤誘導を避ける方法を検討する。"
+    },
+    {
+      "from": "idea-use-cases-10",
+      "kind": "pattern",
+      "to": "readable-article",
+      "reason": "読み物レイアウトの例"
+    },
+    {
+      "from": "idea-use-cases-10",
+      "kind": "application",
+      "to": "idea-ai-reference-09",
+      "reason": "メディア向け画面の目的や制約をAI指示に落とし込める。"
+    },
+    {
+      "from": "idea-use-cases-10",
+      "kind": "complement",
+      "to": "idea-color-05",
+      "reason": "記事のサムネイルにデュオトーンを採用するなら、画像の情報と見出しの可読性を維持できるか確認する。"
+    },
+    {
+      "from": "idea-use-cases-10",
+      "kind": "application",
+      "to": "idea-typography-05",
+      "reason": "長いメディア記事で本文幅と行間を調整し、見出しから本文まで読みやすさを維持する。"
+    },
+    {
+      "from": "idea-use-cases-11",
+      "kind": "complement",
+      "to": "idea-accessibility-07",
+      "reason": "健康情報の警告や案内では、アイコンの形と文字を組み合わせて内容を識別しやすくする。"
+    },
+    {
+      "from": "idea-use-cases-11",
+      "kind": "complement",
+      "to": "idea-color-02",
+      "reason": "近い色を使う健康情報サイトでは、内容の重要度を色相差だけで表さないよう確認する。"
+    },
+    {
+      "from": "idea-use-cases-12",
+      "kind": "complement",
+      "to": "idea-forms-02",
+      "reason": "旅行計画で宿泊先などの住所を入力するとき、郵便番号による補完の可否と編集可能性を検討する。"
+    },
+    {
+      "from": "idea-design-systems-01",
+      "kind": "complement",
+      "to": "idea-components-01",
+      "reason": "メガメニューを実装する際はデザインシステムのナビゲーション原則を参照候補にできるが、当該部品の公式提供を意味しない。"
+    },
+    {
+      "from": "idea-design-systems-02",
+      "kind": "complement",
+      "to": "idea-data-viz-01",
+      "reason": "棒グラフの表示を検討する際、Carbonのチャート原則を比較対象にできるが、実装仕様は別途照合する。"
+    },
+    {
+      "from": "idea-design-systems-03",
+      "kind": "complement",
+      "to": "idea-typography-11",
+      "reason": "Fluentの文字設計を多言語UIに参照する場合、日本語と英語の表示で読みやすさを別々に確認する。"
+    },
+    {
+      "from": "idea-design-systems-04",
+      "kind": "complement",
+      "to": "idea-accessibility-05",
+      "reason": "プラットフォーム固有の入力操作の考え方と、一般的な操作可能性を分けて点検する。"
+    },
+    {
+      "from": "idea-design-systems-05",
+      "kind": "complement",
+      "to": "idea-use-cases-01",
+      "reason": "GOV.UK Design Systemは日本の自治体への適用基準ではない。電子申請のUI設計を比較検討する参考資料として関連づける。"
+    },
+    {
+      "from": "idea-design-systems-06",
+      "kind": "complement",
+      "to": "idea-accessibility-03",
+      "reason": "高コントラストの設計では、USWDSのアクセシビリティ資料を参照しつつ、対象画面で独立して検証する。"
+    },
+    {
+      "from": "idea-design-systems-07",
+      "kind": "complement",
+      "to": "idea-forms-03",
+      "reason": "購入フローの確認画面を設計する際、Polarisの公式資料を参考にしつつ個別の入力修正導線を検証する。"
+    },
+    {
+      "from": "idea-design-systems-08",
+      "kind": "complement",
+      "to": "idea-ai-ui-08",
+      "reason": "コード差分を示す画面では、Primerの公開デザイン資料を参照候補にできるが、差分UIの実装内容や適合性は別途確認する。"
+    },
+    {
+      "from": "idea-design-systems-09",
+      "kind": "complement",
+      "to": "idea-components-11",
+      "reason": "ステータスの表示を検討する際、Salesforceのデザイン資料を参考にできるがSLDSの版と部品仕様を確認する。"
+    },
+    {
+      "from": "idea-design-systems-10",
+      "kind": "complement",
+      "to": "idea-layout-10",
+      "reason": "複数パネルの作業画面では、Atlassianの公開設計資料を参照しながら狭い幅への対応を評価する。"
+    },
+    {
+      "from": "idea-design-systems-11",
+      "kind": "complement",
+      "to": "idea-information-03",
+      "reason": "業務画面で文書の版履歴を示す場合、Fioriの業務UI原則と個別の履歴要件を別々に検討する。"
+    },
+    {
+      "from": "idea-design-systems-12",
+      "kind": "complement",
+      "to": "idea-accessibility-01",
+      "reason": "操作可能性の評価では、デザインシステムの部品例と独立したキーボード・フォーカス検査を照合する必要がある。"
+    },
+    {
+      "from": "idea-review-01",
+      "kind": "complement",
+      "to": "idea-layout-12",
+      "reason": "高密度・低密度の比較では、余白の多さが情報不足や操作の隠蔽になっていないか検証する。"
+    },
+    {
+      "from": "idea-review-02",
+      "kind": "complement",
+      "to": "idea-accessibility-11",
+      "reason": "見た目の洗練と理解しやすさを比較するとき、選択肢の数や説明の量も点検する。"
+    },
+    {
+      "from": "idea-review-03",
+      "kind": "pattern",
+      "to": "readable-article",
+      "reason": "文字の読みやすさの比較"
+    },
+    {
+      "from": "idea-review-03",
+      "kind": "complement",
+      "to": "idea-accessibility-03",
+      "reason": "配色の改善前後を比較する際は、通常表示と高コントラスト設定で文字・境界・操作状態を検査する。"
+    },
+    {
+      "from": "idea-review-03",
+      "kind": "complement",
+      "to": "idea-color-01",
+      "reason": "単色系の配色でも、文字と背景のコントラスト不足が起こるため具体的な改善例と照合する。"
+    },
+    {
+      "from": "idea-review-04",
+      "kind": "application",
+      "to": "idea-motion-04",
+      "reason": "過剰なスクロール演出を減らす改善例として検討できる。"
+    },
+    {
+      "from": "idea-review-04",
+      "kind": "application",
+      "to": "idea-motion-06",
+      "reason": "動きの使いすぎを見直すとき、遷移時間と加減速を比較して改善する。"
+    },
+    {
+      "from": "idea-review-05",
+      "kind": "application",
+      "to": "idea-layout-04",
+      "reason": "3カラムの文書画面がスマホ幅で崩れる場合の改善に直接つながる。"
+    },
+    {
+      "from": "idea-review-06",
+      "kind": "complement",
+      "to": "idea-ai-ui-08",
+      "reason": "コード差分を見せる際は、追加・削除・変更の視覚的な優先順位を改善前後で比較する。"
+    },
+    {
+      "from": "idea-review-06",
+      "kind": "application",
+      "to": "idea-typography-03",
+      "reason": "見出しの大きさと構造を調整して情報階層を伝える。"
+    },
+    {
+      "from": "idea-review-06",
+      "kind": "complement",
+      "to": "idea-typography-10",
+      "reason": "書体のウェイトと余白を組み合わせて重要度を示す。"
+    },
+    {
+      "from": "idea-review-07",
+      "kind": "application",
+      "to": "idea-data-viz-04",
+      "reason": "小さな時系列グラフを使う際には、一覧全体の情報密度も考慮する。"
+    },
+    {
+      "from": "idea-review-07",
+      "kind": "complement",
+      "to": "idea-layout-12",
+      "reason": "ダッシュボードの密度を決める際に、情報密度の調整を併せて検討できる。"
+    },
+    {
+      "from": "idea-review-08",
+      "kind": "complement",
+      "to": "idea-typography-09",
+      "reason": "明朝とゴシックの見分け方は、利用場面ごとの書体選択を具体的に比較する材料になる。"
+    },
+    {
+      "from": "idea-review-09",
+      "kind": "contrast",
+      "to": "idea-forms-08",
+      "reason": "透明な同意取得と、不利な選択へ誘導する画面を対比できる。"
+    },
+    {
+      "from": "idea-review-10",
+      "kind": "example",
+      "to": "idea-forms-06",
+      "reason": "入力エラーからの復帰を、悪い例と良い例の比較で具体化する。"
+    },
+    {
+      "from": "idea-review-11",
+      "kind": "complement",
+      "to": "idea-color-01",
+      "reason": "モノクローム配色でも明度や状態の区別が弱くなる失敗があり、配色の修正例で検討する。"
+    },
+    {
+      "from": "idea-review-11",
+      "kind": "application",
+      "to": "idea-color-03",
+      "reason": "補色配色を採用した案で読みにくさが出たとき、彩度や面積配分を変えて比較する。"
+    },
+    {
+      "from": "idea-review-11",
+      "kind": "application",
+      "to": "idea-color-08",
+      "reason": "配色の不具合を見つけたとき、色以外の手掛かりも含む修正案を比較する。"
+    },
+    {
+      "from": "idea-review-12",
+      "kind": "application",
+      "to": "idea-ai-reference-06",
+      "reason": "異なるスタイルの混合で避けるべき組み合わせを具体的に記録する。"
+    },
+    {
+      "from": "idea-review-12",
+      "kind": "contrast",
+      "to": "idea-ai-reference-08",
+      "reason": "組み合わせの手順と、組み合わせが失敗する条件を対比できる。"
+    },
+    {
+      "from": "idea-review-12",
+      "kind": "complement",
+      "to": "idea-color-12",
+      "reason": "影・線・透過の強さを混ぜると要素の優先順位が不統一になり得るため、失敗例で比較する。"
+    },
+    {
+      "from": "idea-ai-reference-01",
+      "kind": "style",
+      "to": "minimalism",
+      "reason": "既存のスタイル定義例"
+    },
+    {
+      "from": "idea-ai-reference-01",
+      "kind": "complement",
+      "to": "idea-ai-reference-12",
+      "reason": "個別の構造化データと検索・取得用の索引を組み合わせられる。"
+    },
+    {
+      "from": "idea-ai-reference-01",
+      "kind": "complement",
+      "to": "idea-ai-ui-04",
+      "reason": "AIへのスタイル指定で用いるJSONの定義と、生成されたJSONを閲覧・検証する画面には共通のデータ構造が必要となる。"
+    },
+    {
+      "from": "idea-ai-reference-01",
+      "kind": "complement",
+      "to": "idea-visual-history-02",
+      "reason": "デ・ステイルの特徴を機械可読のスタイル定義に落とす場合、資料に基づく特徴と実装上の選択を分ける。"
+    },
+    {
+      "from": "idea-ai-reference-02",
+      "kind": "complement",
+      "to": "idea-information-01",
+      "reason": "AI向けMarkdownに定義や専門用語の説明を含めるとき、見出しと語彙の意味を一貫させる必要がある。"
+    },
+    {
+      "from": "idea-ai-reference-03",
+      "kind": "complement",
+      "to": "idea-typography-11",
+      "reason": "多言語の別名辞書と画面上の併記では、同じ名称・訳語を指すかを確認できるようにする。"
+    },
+    {
+      "from": "idea-ai-reference-04",
+      "kind": "application",
+      "to": "idea-color-06",
+      "reason": "明暗それぞれの文字色や背景色をトークンで管理できる。"
+    },
+    {
+      "from": "idea-ai-reference-05",
+      "kind": "application",
+      "to": "idea-use-cases-02",
+      "reason": "法令サイトの条件や利用者の目的に合わせ、適した画面構成を選ぶために使う。"
+    },
+    {
+      "from": "idea-ai-reference-06",
+      "kind": "application",
+      "to": "idea-review-12",
+      "reason": "異なるスタイルの混合で避けるべき組み合わせを具体的に記録する。"
+    },
+    {
+      "from": "idea-ai-reference-07",
+      "kind": "application",
+      "to": "idea-information-04",
+      "reason": "関連・対照のデータを、理由付きの関連情報表示に利用する。"
+    },
+    {
+      "from": "idea-ai-reference-08",
+      "kind": "contrast",
+      "to": "idea-review-12",
+      "reason": "組み合わせの手順と、組み合わせが失敗する条件を対比できる。"
+    },
+    {
+      "from": "idea-ai-reference-09",
+      "kind": "application",
+      "to": "idea-use-cases-10",
+      "reason": "メディア向け画面の目的や制約をAI指示に落とし込める。"
+    },
+    {
+      "from": "idea-ai-reference-10",
+      "kind": "pattern",
+      "to": "responsive-data-table",
+      "reason": "コード・実例の構造"
+    },
+    {
+      "from": "idea-ai-reference-10",
+      "kind": "complement",
+      "to": "idea-ai-ui-04",
+      "reason": "構造化出力の表示と実装サンプルの再現試験を組み合わせる。"
+    },
+    {
+      "from": "idea-ai-reference-11",
+      "kind": "complement",
+      "to": "idea-information-02",
+      "reason": "出典の表示方法と出典・利用条件の記録を組み合わせる。"
+    },
+    {
+      "from": "idea-ai-reference-12",
+      "kind": "complement",
+      "to": "idea-ai-reference-01",
+      "reason": "個別の構造化データと検索・取得用の索引を組み合わせられる。"
+    }
+  ],
+  "retiredCatalog": [
+    {
+      "id": "C-015",
+      "titleJa": "視覚的な重心",
+      "categoryId": "balance",
+      "to": "C-004"
+    },
+    {
+      "id": "C-016",
+      "titleJa": "左右のバランス",
+      "categoryId": "balance",
+      "to": "C-004"
+    },
+    {
+      "id": "C-018",
+      "titleJa": "余白の方向性",
+      "categoryId": "balance",
+      "to": "C-014"
+    },
+    {
+      "id": "C-019",
+      "titleJa": "孤立による強調",
+      "categoryId": "balance",
+      "to": "C-022"
+    },
+    {
+      "id": "C-024",
+      "titleJa": "サムネイル可読性",
+      "categoryId": "balance",
+      "to": "C-025"
+    },
+    {
+      "id": "C-026",
+      "titleJa": "図と地の反転",
+      "categoryId": "perception",
+      "to": "C-025"
+    },
+    {
+      "id": "C-030",
+      "titleJa": "良い連続",
+      "categoryId": "perception",
+      "to": "C-008"
+    },
+    {
+      "id": "C-031",
+      "titleJa": "共通領域",
+      "categoryId": "perception",
+      "to": "C-027"
+    },
+    {
+      "id": "C-032",
+      "titleJa": "共通運命",
+      "categoryId": "perception",
+      "to": "C-028"
+    },
+    {
+      "id": "C-033",
+      "titleJa": "重なりと遮蔽",
+      "categoryId": "perception",
+      "to": "C-041"
+    },
+    {
+      "id": "C-034",
+      "titleJa": "アラインメント",
+      "categoryId": "perception",
+      "to": "C-028"
+    },
+    {
+      "id": "C-035",
+      "titleJa": "大きな形の整理",
+      "categoryId": "perception",
+      "to": "C-013"
+    },
+    {
+      "id": "C-036",
+      "titleJa": "意味のあるグループ分け",
+      "categoryId": "perception",
+      "to": "C-027"
+    },
+    {
+      "id": "C-038",
+      "titleJa": "二点透視図法",
+      "categoryId": "depth",
+      "to": "C-037"
+    },
+    {
+      "id": "C-039",
+      "titleJa": "三点透視図法",
+      "categoryId": "depth",
+      "to": "C-037"
+    },
+    {
+      "id": "C-042",
+      "titleJa": "大きさの遠近手掛かり",
+      "categoryId": "depth",
+      "to": "C-037"
+    },
+    {
+      "id": "C-043",
+      "titleJa": "遮蔽による奥行き",
+      "categoryId": "depth",
+      "to": "C-041"
+    },
+    {
+      "id": "C-044",
+      "titleJa": "大気遠近法",
+      "categoryId": "depth",
+      "to": "C-072"
+    },
+    {
+      "id": "C-045",
+      "titleJa": "収束線の使い方",
+      "categoryId": "depth",
+      "to": "C-010"
+    },
+    {
+      "id": "C-046",
+      "titleJa": "前景での切り取り",
+      "categoryId": "depth",
+      "to": "C-011"
+    },
+    {
+      "id": "C-047",
+      "titleJa": "遠近の誇張",
+      "categoryId": "depth",
+      "to": "C-056"
+    },
+    {
+      "id": "C-048",
+      "titleJa": "平面的な奥行き",
+      "categoryId": "depth",
+      "to": "C-041"
+    },
+    {
+      "id": "C-050",
+      "titleJa": "ミディアムショット",
+      "categoryId": "camera",
+      "to": "C-049"
+    },
+    {
+      "id": "C-051",
+      "titleJa": "クローズアップ",
+      "categoryId": "camera",
+      "to": "C-049"
+    },
+    {
+      "id": "C-052",
+      "titleJa": "アイレベル",
+      "categoryId": "camera",
+      "to": "C-054"
+    },
+    {
+      "id": "C-053",
+      "titleJa": "ハイアングル",
+      "categoryId": "camera",
+      "to": "C-054"
+    },
+    {
+      "id": "C-055",
+      "titleJa": "俯瞰・真上の視点",
+      "categoryId": "camera",
+      "to": "C-054"
+    },
+    {
+      "id": "C-057",
+      "titleJa": "視線の先の余白",
+      "categoryId": "camera",
+      "to": "C-023"
+    },
+    {
+      "id": "C-058",
+      "titleJa": "頭上の余白",
+      "categoryId": "camera",
+      "to": "C-023"
+    },
+    {
+      "id": "C-059",
+      "titleJa": "主観ショットと肩越し",
+      "categoryId": "camera",
+      "to": "C-088"
+    },
+    {
+      "id": "C-060",
+      "titleJa": "焦点距離と撮影距離",
+      "categoryId": "camera",
+      "to": "C-056"
+    },
+    {
+      "id": "C-062",
+      "titleJa": "黒い面の連結",
+      "categoryId": "value",
+      "to": "C-061"
+    },
+    {
+      "id": "C-063",
+      "titleJa": "シルエット構図",
+      "categoryId": "value",
+      "to": "C-025"
+    },
+    {
+      "id": "C-064",
+      "titleJa": "キアロスクーロ",
+      "categoryId": "value",
+      "to": "C-067"
+    },
+    {
+      "id": "C-066",
+      "titleJa": "ハイキーの画面設計",
+      "categoryId": "value",
+      "to": "C-065"
+    },
+    {
+      "id": "C-069",
+      "titleJa": "逆光による輪郭",
+      "categoryId": "value",
+      "to": "C-068"
+    },
+    {
+      "id": "C-071",
+      "titleJa": "一点のアクセントカラー",
+      "categoryId": "value",
+      "to": "C-070"
+    },
+    {
+      "id": "C-073",
+      "titleJa": "孤独を示す小さな人物",
+      "categoryId": "narrative",
+      "to": "C-017"
+    },
+    {
+      "id": "C-074",
+      "titleJa": "圧迫感のある囲い",
+      "categoryId": "narrative",
+      "to": "C-011"
+    },
+    {
+      "id": "C-075",
+      "titleJa": "巨大建築との尺度差",
+      "categoryId": "narrative",
+      "to": "C-017"
+    },
+    {
+      "id": "C-076",
+      "titleJa": "閉塞と開放の対比",
+      "categoryId": "narrative",
+      "to": "C-011"
+    },
+    {
+      "id": "C-077",
+      "titleJa": "画面外の気配",
+      "categoryId": "narrative",
+      "to": "C-023"
+    },
+    {
+      "id": "C-078",
+      "titleJa": "中心から外した不安",
+      "categoryId": "narrative",
+      "to": "C-004"
+    },
+    {
+      "id": "C-079",
+      "titleJa": "奥の一点への誘導",
+      "categoryId": "narrative",
+      "to": "C-010"
+    },
+    {
+      "id": "C-080",
+      "titleJa": "遮られた主役",
+      "categoryId": "narrative",
+      "to": "C-029"
+    },
+    {
+      "id": "C-081",
+      "titleJa": "背中を見せる人物",
+      "categoryId": "narrative",
+      "to": "C-088"
+    },
+    {
+      "id": "C-082",
+      "titleJa": "静止した広い空間",
+      "categoryId": "narrative",
+      "to": "C-014"
+    },
+    {
+      "id": "C-083",
+      "titleJa": "群衆と単独人物",
+      "categoryId": "narrative",
+      "to": "C-022"
+    },
+    {
+      "id": "C-084",
+      "titleJa": "対称空間の異物",
+      "categoryId": "narrative",
+      "to": "C-003"
+    },
+    {
+      "id": "C-085",
+      "titleJa": "動きの方向と空間",
+      "categoryId": "sequence",
+      "to": "C-023"
+    },
+    {
+      "id": "C-086",
+      "titleJa": "アクションライン",
+      "categoryId": "sequence",
+      "to": "C-008"
+    },
+    {
+      "id": "C-087",
+      "titleJa": "動きに対する斜線",
+      "categoryId": "sequence",
+      "to": "C-005"
+    },
+    {
+      "id": "C-089",
+      "titleJa": "漫画のコマ割り",
+      "categoryId": "sequence",
+      "to": "C-020"
+    },
+    {
+      "id": "C-090",
+      "titleJa": "コマをまたぐ視線誘導",
+      "categoryId": "sequence",
+      "to": "C-010"
+    },
+    {
+      "id": "C-091",
+      "titleJa": "見開きの構図",
+      "categoryId": "sequence",
+      "to": "C-004"
+    },
+    {
+      "id": "C-092",
+      "titleJa": "映画の180度ルール",
+      "categoryId": "sequence",
+      "to": "C-088"
+    },
+    {
+      "id": "C-093",
+      "titleJa": "視線の一致",
+      "categoryId": "sequence",
+      "to": "C-088"
+    },
+    {
+      "id": "C-094",
+      "titleJa": "ショットサイズの切替",
+      "categoryId": "sequence",
+      "to": "C-049"
+    },
+    {
+      "id": "C-095",
+      "titleJa": "静止と動作の対比",
+      "categoryId": "sequence",
+      "to": "C-022"
+    },
+    {
+      "id": "C-096",
+      "titleJa": "場面転換での構図の反復",
+      "categoryId": "sequence",
+      "to": "C-021"
+    },
+    {
+      "id": "C-097",
+      "titleJa": "人物の立ち絵",
+      "categoryId": "application",
+      "to": "C-002"
+    },
+    {
+      "id": "C-098",
+      "titleJa": "二人の対話場面",
+      "categoryId": "application",
+      "to": "C-088"
+    },
+    {
+      "id": "C-099",
+      "titleJa": "動物・妖怪の構図",
+      "categoryId": "application",
+      "to": "C-025"
+    },
+    {
+      "id": "C-100",
+      "titleJa": "都市風景",
+      "categoryId": "application",
+      "to": "C-037"
+    },
+    {
+      "id": "C-101",
+      "titleJa": "自然風景",
+      "categoryId": "application",
+      "to": "C-041"
+    },
+    {
+      "id": "C-102",
+      "titleJa": "室内と建築",
+      "categoryId": "application",
+      "to": "C-037"
+    },
+    {
+      "id": "C-103",
+      "titleJa": "静物画とプロダクト",
+      "categoryId": "application",
+      "to": "C-006"
+    },
+    {
+      "id": "C-104",
+      "titleJa": "映画ポスター",
+      "categoryId": "application",
+      "to": "C-013"
+    },
+    {
+      "id": "C-105",
+      "titleJa": "書籍表紙・アルバムアート",
+      "categoryId": "application",
+      "to": "C-002"
+    },
+    {
+      "id": "C-106",
+      "titleJa": "Webのヒーロー画像",
+      "categoryId": "application",
+      "to": "C-001"
+    },
+    {
+      "id": "C-107",
+      "titleJa": "モバイル縦長画像",
+      "categoryId": "application",
+      "to": "C-001"
+    },
+    {
+      "id": "C-108",
+      "titleJa": "横長・パノラマ構図",
+      "categoryId": "application",
+      "to": "C-040"
+    },
+    {
+      "id": "C-109",
+      "titleJa": "主題と目的の明示",
+      "categoryId": "ai",
+      "to": "C-013"
+    },
+    {
+      "id": "C-110",
+      "titleJa": "構図と画風の分離",
+      "categoryId": "ai",
+      "to": "C-001"
+    },
+    {
+      "id": "C-111",
+      "titleJa": "主役の位置指定",
+      "categoryId": "ai",
+      "to": "C-001"
+    },
+    {
+      "id": "C-112",
+      "titleJa": "被写体の大きさ指定",
+      "categoryId": "ai",
+      "to": "C-017"
+    },
+    {
+      "id": "C-113",
+      "titleJa": "カメラと視点の指定",
+      "categoryId": "ai",
+      "to": "C-054"
+    },
+    {
+      "id": "C-114",
+      "titleJa": "明暗の配分指定",
+      "categoryId": "ai",
+      "to": "C-061"
+    },
+    {
+      "id": "C-115",
+      "titleJa": "余白の用途指定",
+      "categoryId": "ai",
+      "to": "C-014"
+    },
+    {
+      "id": "C-116",
+      "titleJa": "描き込み量の制御",
+      "categoryId": "ai",
+      "to": "C-020"
+    },
+    {
+      "id": "C-117",
+      "titleJa": "構図の固定比較",
+      "categoryId": "ai",
+      "to": "C-001"
+    },
+    {
+      "id": "C-118",
+      "titleJa": "失敗例と修正指示",
+      "categoryId": "ai",
+      "to": "C-020"
+    },
+    {
+      "id": "C-119",
+      "titleJa": "縮小・白黒・輪郭検査",
+      "categoryId": "ai",
+      "to": "C-061"
+    },
+    {
+      "id": "C-120",
+      "titleJa": "参照画像と権利の管理",
+      "categoryId": "ai",
+      "to": "C-001"
+    }
+  ],
+  "retired": {
+    "C-015": "C-004",
+    "C-016": "C-004",
+    "C-018": "C-014",
+    "C-019": "C-022",
+    "C-024": "C-025",
+    "C-026": "C-025",
+    "C-030": "C-008",
+    "C-031": "C-027",
+    "C-032": "C-028",
+    "C-033": "C-041",
+    "C-034": "C-028",
+    "C-035": "C-013",
+    "C-036": "C-027",
+    "C-038": "C-037",
+    "C-039": "C-037",
+    "C-042": "C-037",
+    "C-043": "C-041",
+    "C-044": "C-072",
+    "C-045": "C-010",
+    "C-046": "C-011",
+    "C-047": "C-056",
+    "C-048": "C-041",
+    "C-050": "C-049",
+    "C-051": "C-049",
+    "C-052": "C-054",
+    "C-053": "C-054",
+    "C-055": "C-054",
+    "C-057": "C-023",
+    "C-058": "C-023",
+    "C-059": "C-088",
+    "C-060": "C-056",
+    "C-062": "C-061",
+    "C-063": "C-025",
+    "C-064": "C-067",
+    "C-066": "C-065",
+    "C-069": "C-068",
+    "C-071": "C-070",
+    "C-073": "C-017",
+    "C-074": "C-011",
+    "C-075": "C-017",
+    "C-076": "C-011",
+    "C-077": "C-023",
+    "C-078": "C-004",
+    "C-079": "C-010",
+    "C-080": "C-029",
+    "C-081": "C-088",
+    "C-082": "C-014",
+    "C-083": "C-022",
+    "C-084": "C-003",
+    "C-085": "C-023",
+    "C-086": "C-008",
+    "C-087": "C-005",
+    "C-089": "C-020",
+    "C-090": "C-010",
+    "C-091": "C-004",
+    "C-092": "C-088",
+    "C-093": "C-088",
+    "C-094": "C-049",
+    "C-095": "C-022",
+    "C-096": "C-021",
+    "C-097": "C-002",
+    "C-098": "C-088",
+    "C-099": "C-025",
+    "C-100": "C-037",
+    "C-101": "C-041",
+    "C-102": "C-037",
+    "C-103": "C-006",
+    "C-104": "C-013",
+    "C-105": "C-002",
+    "C-106": "C-001",
+    "C-107": "C-001",
+    "C-108": "C-040",
+    "C-109": "C-013",
+    "C-110": "C-001",
+    "C-111": "C-001",
+    "C-112": "C-017",
+    "C-113": "C-054",
+    "C-114": "C-061",
+    "C-115": "C-014",
+    "C-116": "C-020",
+    "C-117": "C-001",
+    "C-118": "C-020",
+    "C-119": "C-061",
+    "C-120": "C-001"
+  },
+  "retiredRelations": [
+    {
+      "ids": [
+        "idea-components-03",
+        "idea-forms-02"
+      ],
+      "reasonJa": "日付・時刻の選択と日本の住所入力の間に、直接の設計上の関係を説明する根拠がないため、推薦リンクから除外する。",
+      "retiredOn": "2026-11-01",
+      "status": "removed_unreviewed"
+    },
+    {
+      "ids": [
+        "idea-data-viz-07",
+        "idea-motion-07"
+      ],
+      "reasonJa": "箱ひげ図による分布の要約と数値カウントアップ演出は目的が異なり、具体的な相互利用関係が示されていないため除外する。",
+      "retiredOn": "2026-11-01",
+      "status": "removed_unreviewed"
+    }
+  ],
+  "semantics": {
+    "version": 1,
+    "reviewStatus": "draft_unreviewed",
+    "symmetricTypes": [
+      "similar",
+      "contrast",
+      "complement"
+    ],
+    "directionalTypes": {
+      "application": "fromIdの手法・要素をtoIdの用途・場面に応用する（採用を保証しない）",
+      "example": "fromIdの考え方をtoIdの具体例で示す（公式な採用事例とは限らない）",
+      "foundation": "fromIdがtoIdを検討する前提・基礎になる（必須条件とは限らない）"
+    },
+    "interpretation": "fromIdとtoIdは方向を示す。relatedIdeaIdsは従来の往復ナビゲーション用。関連理由は編集案であり未レビュー。"
+  },
+  "directions": [
+    [
+      "静けさ",
+      "静寂 静かな 穏やか 静謐 quiet calm",
+      "C-014 A-016 P-001 wabi-sabi",
+      "人物を端に寄せ、背中の先に広い空を残す。"
+    ],
+    [
+      "孤独",
+      "孤独感 寂しさ ひとり 一人 solitude lonely",
+      "C-017 A-001 P-010 minimalism",
+      "建物に比べて人物を小さくし、周囲に人を置かない。"
+    ],
+    [
+      "迫力",
+      "威圧感 力強さ 力強い dramatic power",
+      "C-002 A-008 P-003 brutalism",
+      "足元から見上げ、両脚と肩で大きな台形をつくる。"
+    ],
+    [
+      "不安",
+      "不安感 不穏 違和感 緊張感 tension uneasy",
+      "C-023 A-024 P-007 constructivism",
+      "振り返る視線の先を画面端で切り、水平線を傾ける。"
+    ],
+    [
+      "疾走感",
+      "スピード感 速さ 躍動感 加速 speed motion",
+      "C-005 A-015 P-014 retro-futurism",
+      "走る姿を横から捉え、体の傾きに背景の斜線を合わせる。"
+    ],
+    [
+      "逆光",
+      "シルエット 影 silhouette backlight",
+      "C-025 A-002 P-009 minimalism",
+      "明るい背景の前に全身を置き、腕と胴の間に隙間を残す。"
+    ]
+  ],
+  "finishes": {
+    "minimalism": [
+      "ミニマリズム",
+      "few large shapes, restrained palette",
+      "大きな形と少数の色"
+    ],
+    "wabi-sabi": [
+      "侘び寂び",
+      "weathered surfaces, muted earth tones",
+      "風化した質感と淡い土色"
+    ],
+    "brutalism": [
+      "ブルータリズム",
+      "raw concrete textures, bold geometric masses",
+      "粗いコンクリートの質感と重い幾何形態"
+    ],
+    "constructivism": [
+      "構成主義",
+      "diagonal planes, black and red blocks",
+      "斜めの面と黒・赤の色面"
+    ],
+    "retro-futurism": [
+      "レトロフューチャー",
+      "streamlined forms, vintage chrome and saturated accents",
+      "流線形、クローム、鮮やかな差し色"
+    ],
+    "cyberpunk": [
+      "サイバーパンク",
+      "dark urban silhouettes, sparse neon reflections",
+      "暗い都市の輪郭と点在するネオンの反射"
+    ],
+    "pixel-art": [
+      "ピクセルアート",
+      "crisp pixel clusters, limited indexed colors",
+      "輪郭の明確なドットと限定色"
+    ],
+    "bauhaus": [
+      "バウハウス",
+      "primary colors, circles and rectangular planes",
+      "原色、円と矩形の面"
+    ]
+  },
+  "presets": [
+    {
+      "title": "ドラマチック見上げポートレート",
+      "pbPreset": "dramatic-low",
+      "c": "C-006",
+      "a": "A-008",
+      "p": "P-003",
+      "s": "a lone hero standing on a windswept rooftop at dusk"
+    },
+    {
+      "title": "静謐な余白と後ろ姿",
+      "pbPreset": "quiet-back",
+      "c": "C-014",
+      "a": "A-016",
+      "p": "P-007",
+      "s": "a lone traveler in a rain-soaked neon alley"
+    },
+    {
+      "title": "躍動アクション俯瞰",
+      "pbPreset": "dynamic-aerial",
+      "c": "C-005",
+      "a": "A-010",
+      "p": "P-015",
+      "s": "a rooftop runner vaulting across city skylights"
+    },
+    {
+      "title": "三分割シネマティックポートレート",
+      "pbPreset": "cinematic-thirds",
+      "c": "C-001",
+      "a": "A-022",
+      "p": "P-001",
+      "s": "a designer pausing beside a sunlit studio window"
+    },
+    {
+      "title": "迫力の広角リーチ",
+      "pbPreset": "wide-reach",
+      "c": "C-056",
+      "a": "A-019",
+      "p": "P-016",
+      "s": "a street dancer reaching toward the camera under subway lights"
+    }
+  ],
+  "purposes": [
+    {
+      "id": "solitude",
+      "titleJa": "孤独感",
+      "description": "人物の小ささ・周囲の余白・建築の尺度差を比べる。印象は文脈に依存します。",
+      "choices": [
+        {
+          "guideId": "C-014",
+          "reasonJa": "広い壁や空を残し、ひとりの人物と周囲の距離を見せたいときに使う。",
+          "cautionJa": "余白を空けても人物の状況が伝わらなければ孤独とは限らない。"
+        },
+        {
+          "guideId": "C-017",
+          "reasonJa": "主役の画面占有率を下げ、環境を大きく見せられる。",
+          "cautionJa": "主役が小さすぎると識別しづらい。",
+          "review": {
+            "checkJa": "同じ背景の大小二案で、人と認識できるか、周囲の広さを読めるかを見る。",
+            "alternativeId": "C-014",
+            "alternativeReasonJa": "環境の中に一人だけ残して距離を示すなら、広い画角で人物を配置する。"
+          }
+        },
+        {
+          "guideId": "C-088",
+          "reasonJa": "立ち去る人を後ろから見せ、表情を描かずに見る人との距離を残したいときに使う。",
+          "cautionJa": "表情の変化が決め手となる場面では理由が読み取りにくい。"
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "titleJa": "静けさ",
+      "description": "余白・均衡・静止を比較する候補。静かに見えるかは状況によります。",
+      "choices": [
+        {
+          "guideId": "C-002",
+          "reasonJa": "正面向きの肖像や製品を一つ紹介するとき、中心軸に揃えて輪郭を見せる。",
+          "cautionJa": "左右に比較対象や長い説明が必要な場合は中央を占有しすぎる。"
+        },
+        {
+          "guideId": "C-014",
+          "reasonJa": "大きな余白を残して要素数を整理できる。",
+          "cautionJa": "必要な情報まで減らさない。",
+          "review": {
+            "checkJa": "必要な情報量は揃え、余白の違う二案で要素を落ち着いて追えるかを見る。",
+            "alternativeId": "C-021",
+            "alternativeReasonJa": "空白を増やせないなら、反復の間隔を揃えてリズムを整える。"
+          },
+          "aiInstruction": "同じ情報と同じ大きさの主役を使い、周囲の余白を広げた案と詰めた案を並べる。静けさを感じるかを文脈とともに比べる。"
+        },
+        {
+          "guideId": "C-021",
+          "reasonJa": "等間隔の柱や余白の反復を使って、ゆっくり眺める画面を作りたいときに使う。",
+          "cautionJa": "縞の間隔が狭すぎると縮小時に線が潰れる。"
+        },
+        {
+          "guideId": "C-061",
+          "reasonJa": "細部を減らした挿絵で、背景と主役を明暗二群に集約したいときに使う。",
+          "cautionJa": "中間調だけが示す細部は二値化で消える。"
+        },
+        {
+          "guideId": "C-041",
+          "reasonJa": "地図風の背景や切り絵で、面の重なりだけで浅い奥行きを示したいときに使う。",
+          "cautionJa": "実寸の距離や傾きを伝える説明には補助手掛かりが要る。"
+        }
+      ]
+    },
+    {
+      "id": "unease",
+      "titleJa": "不穏さ",
+      "description": "傾き・囲い・画面端の緊張を比較する。特定の心理効果は保証しません。",
+      "choices": [
+        {
+          "guideId": "C-005",
+          "reasonJa": "階段や路地の斜線を横切らせ、安定した場面からの変化を示したいときに使う。",
+          "cautionJa": "水平や垂直を読み取る案内図では、傾きが判断を妨げる。"
+        },
+        {
+          "guideId": "C-023",
+          "reasonJa": "退場間際の人物を端に寄せ、画面外との関係を残したいときに使う。",
+          "cautionJa": "顔や手の肝心な部分を切ると単なるトリミングミスにも見える。"
+        },
+        {
+          "guideId": "C-056",
+          "reasonJa": "同じ場所の平常時と異変時を、水平線の傾きで区別したいときに使う。",
+          "cautionJa": "傾きが続くと、何が通常の向きなのか比較しづらい。"
+        },
+        {
+          "guideId": "C-011",
+          "reasonJa": "壁や手前の物で人物の逃げ道が狭く見える場面を作りたいときに使う。",
+          "cautionJa": "囲いが主役を完全に隠すと、誰に迫っているのか伝わらない。"
+        },
+        {
+          "guideId": "C-004",
+          "reasonJa": "広い対称空間で人物を少し外し、いつもと違う配置を作りたいときに使う。",
+          "cautionJa": "基準になる中心や通常の位置が読み取れないとずれが伝わらない。"
+        },
+        {
+          "guideId": "C-003",
+          "reasonJa": "整然とした廊下に椅子が一脚だけあるなど、通常との違いに気づいてほしいときに使う。",
+          "cautionJa": "左右の装飾がばらばらだと異物が通常のばらつきに見える。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "titleJa": "力強さ",
+      "description": "占有率・低い視点・輪郭・動作を検討する候補です。",
+      "choices": [
+        {
+          "guideId": "C-006",
+          "reasonJa": "組んだ腕と両肩など三点をまとめ、人物の姿勢をひと目で読ませたいときに使う。",
+          "cautionJa": "三角形を優先して顔や手を重ねると動作が読みづらい。"
+        },
+        {
+          "guideId": "C-017",
+          "reasonJa": "人物を大きく見せる表紙で、姿勢が伝わる範囲まで画面占有率を上げて試す。",
+          "cautionJa": "輪郭が端で切れたり、力の根拠となる道具が画面から消えたりすることがある。",
+          "aiInstruction": "同じ視点・ポーズ・背景で人物が大きく写る案と小さく写る案を作る。顔・手・道具が判別できるかを比べ、力強さを伝えたい理由に合う案を選ぶ。",
+          "sourceSupport": {
+            "sourceId": "yale-camera",
+            "section": "Section 3 – Scale",
+            "scopeJa": "人物が画面内で占める大きさによるショットの分類を解説している。力強さの印象はこの資料では確かめられない。",
+            "checkedOn": "2026-11-25"
+          }
+        },
+        {
+          "guideId": "C-054",
+          "reasonJa": "地面に立つ人物や建物を低い位置から見上げ、高さを強調したいときに使う。",
+          "cautionJa": "顔の下部や手前の物が強まり、表情や寸法が伝わりにくい場合がある。"
+        },
+        {
+          "guideId": "C-067",
+          "reasonJa": "主役付近へ明暗差を集中できる。",
+          "cautionJa": "コントラストだけでは動きは伝わらない。",
+          "review": {
+            "checkJa": "背景の明暗を揃え、顔や手の明暗差で力の向きが見えるかを比べる。",
+            "alternativeId": "C-025",
+            "alternativeReasonJa": "小さな強調箇所が効きにくければ、人物の全身の形で力を示す。"
+          },
+          "aiInstruction": "眼や握った手の周囲だけ明暗差を強めた案と、背景に同じ強さの差を置いた案を比較する。姿勢と力の向きが読めるかを確かめる。"
+        },
+        {
+          "guideId": "C-025",
+          "reasonJa": "人や動物の姿勢を、ポスターの遠目や小さいアイコンで伝えたいときに使う。",
+          "cautionJa": "顔の表情や衣装の細部で区別する人物同士は外形だけでは判別しづらい。"
+        },
+        {
+          "guideId": "C-008",
+          "reasonJa": "踏み込む人物や跳ぶ動物の力の向きを、一つの流れで伝えたいときに使う。",
+          "cautionJa": "軸線を優先して関節や荷重の向きが崩れるとポーズを読み違える。"
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "titleJa": "奥行き",
+      "description": "収束線・遮蔽・空間の層を比較します。厳密な投影図とは区別してください。",
+      "choices": [
+        {
+          "guideId": "C-010",
+          "reasonJa": "道路などの線で奥へ注意を導ける。",
+          "cautionJa": "線の終点と主役が一致するか確認する。",
+          "review": {
+            "checkJa": "線が奥へ向かうことと、線の先に目的の主役があることを別々に確認する。",
+            "alternativeId": "C-005",
+            "alternativeReasonJa": "奥行きの方向を明確にしたいなら収束点と主役を照合する。"
+          },
+          "aiInstruction": "同じ街路と人物を使って、手前の線が奥へ収束する配置と、平行に見える配置を比較する。奥の人物を識別できる大きさに保つ。"
+        },
+        {
+          "guideId": "C-011",
+          "reasonJa": "窓や戸口の手前から奥の場面をのぞく位置関係を見せたいときに使う。",
+          "cautionJa": "枠が太く主役を覆う場合は、空間より枠が目立つ。"
+        },
+        {
+          "guideId": "C-037",
+          "reasonJa": "廊下や正面の街路で、奥の出口までの方向を明快に示したいときに使う。",
+          "cautionJa": "斜めから見る建物まで全て同じ点に集めると面の向きが崩れる。"
+        },
+        {
+          "guideId": "C-041",
+          "reasonJa": "山並みと手前の木のように、風景に近距離・中距離・遠距離を持たせたいときに使う。",
+          "cautionJa": "全層を同じ濃さ・細かさで描くと主役の位置が曖昧になる。"
+        },
+        {
+          "guideId": "C-040",
+          "reasonJa": "草原の広さと空の広さのどちらを主にするか、目線の高さから考えるときに使う。",
+          "cautionJa": "地平線が顔や看板の縁を横切ると重要な形が分断される。"
+        },
+        {
+          "guideId": "C-072",
+          "reasonJa": "山や街並みの遠い層を、遠近の変化として見せたいときに使う。",
+          "cautionJa": "霧や逆光の条件によっては奥を青くするだけでは場面に合わない。"
+        },
+        {
+          "guideId": "C-056",
+          "reasonJa": "手前へ差し出した道具を大きく見せ、画面の内外に距離を出したいときに使う。",
+          "cautionJa": "製品の正確な形や人体の比率を説明する用途では誇張が邪魔になる。"
+        }
+      ]
+    },
+    {
+      "id": "gaze",
+      "titleJa": "視線誘導",
+      "description": "線・視線・コントラストから注意の経路を考えます。閲覧者の視線を保証するものではありません。",
+      "choices": [
+        {
+          "guideId": "C-010",
+          "reasonJa": "通路の縁や手すりを道標として、遠くの主題に気づいてほしいときに使う。",
+          "cautionJa": "強い線の先に無関係な物があると視線が逸れる。",
+          "aiInstruction": "手すりの先に主役を置いた案と少し外した案を作る。手すりの延長がどこに着くかを比べる。"
+        },
+        {
+          "guideId": "C-013",
+          "reasonJa": "商品と付属品、人物と持ち物など、先に見せる対象を決めたいときに使う。",
+          "cautionJa": "二人を対等に紹介する写真では片方が脇役に見えることがある。"
+        },
+        {
+          "guideId": "C-067",
+          "reasonJa": "周囲に情報が多い画面で、眼やボタンなど一点だけを先に読ませたいときに使う。",
+          "cautionJa": "背景の別の場所にもっと強い明暗差があると狙いが分散する。"
+        },
+        {
+          "guideId": "C-088",
+          "reasonJa": "集合写真や群像で、人の視線を介して次に見る人へ移りたいときに使う。",
+          "cautionJa": "全員が別方向を見ると読み順が分かれ、一人を見落とすことがある。"
+        },
+        {
+          "guideId": "C-007",
+          "reasonJa": "スポークや天井の梁が集まる先に一つの目標を置く場面に使う。",
+          "cautionJa": "同等に読ませたい情報が複数ある場合は中心への集中が強すぎる。"
+        },
+        {
+          "guideId": "C-008",
+          "reasonJa": "蛇行する川や道を、手前から奥へ順に追ってほしい風景に使う。",
+          "cautionJa": "道順の正確さが優先なら曲線を作るために実際の経路を変えない。"
+        }
+      ]
+    },
+    {
+      "id": "text-space",
+      "titleJa": "文字の余白",
+      "description": "文字を重ねる場所を確保する候補。文字の読みやすさを別途確認してください。",
+      "choices": [
+        {
+          "guideId": "C-014",
+          "reasonJa": "主題から離れた空白を確保できる。",
+          "cautionJa": "背景とのコントラストは別に必要。",
+          "review": {
+            "checkJa": "実際の題字を入れ、縦横どちらの版でも文字と主役が重ならないか見る。",
+            "alternativeId": "C-017",
+            "alternativeReasonJa": "題字の長さが決まっているなら、文字領域を先に指定する。"
+          },
+          "aiInstruction": "実際に使う見出しが入る領域を一方に空け、主役と模様を反対側に置く。最長の見出しを重ねて確認する。"
+        },
+        {
+          "guideId": "C-023",
+          "reasonJa": "人物が見ている先を空け、対象や短い言葉をあとから収めたいときに使う。",
+          "cautionJa": "視線の先に文字を詰めると、誰が何を見ているか曖昧になる。"
+        },
+        {
+          "guideId": "C-002",
+          "reasonJa": "書籍の表紙や配信ジャケットで、象徴となる図とタイトルを同時に見せたいときに使う。",
+          "cautionJa": "正方形と縦判で同じ切り抜きにすると題名や図の端が消える。"
+        },
+        {
+          "guideId": "C-001",
+          "reasonJa": "Webのファーストビューで、写真に見出しと操作ボタンを載せたいときに使う。",
+          "cautionJa": "端末ごとの切り抜きや長い見出しで顔やボタンが重なることがある。"
+        },
+        {
+          "guideId": "C-013",
+          "reasonJa": "映画ポスターで題名と人物の関係を、遠くから一目で伝えたいときに使う。",
+          "cautionJa": "長い題名やクレジットを後から重ねると顔を覆う。"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "titleJa": "モバイル縦長",
+      "description": "小さな画面での主役の大きさ・余白・クロップを考える候補です。",
+      "choices": [
+        {
+          "guideId": "C-017",
+          "reasonJa": "縦長画面の主役占有率を調整できる。",
+          "cautionJa": "主役が小さいと識別しづらい。",
+          "review": {
+            "checkJa": "最小の掲載幅で、頭や道具の輪郭が識別できるか、端で欠けないかを見る。",
+            "alternativeId": "C-025",
+            "alternativeReasonJa": "小さい画面で識別することが目的なら、実寸のサムネイルで確かめる。"
+          },
+          "aiInstruction": "掲載する縦長の枠と実際の表示幅を先に決める。主役の高さの異なる二案を作り、頭・手・道具が切れず一目で識別できる範囲を比較する。"
+        },
+        {
+          "guideId": "C-025",
+          "reasonJa": "一覧や動画のサムネイルで、開く前に主題を判別してほしいときに使う。",
+          "cautionJa": "大きい画面で見える細線や小さな文字は実寸では消える。"
+        },
+        {
+          "guideId": "C-023",
+          "reasonJa": "視線方向の余白を縦長に合わせて考えられる。",
+          "cautionJa": "左右余白が足りない場合がある。",
+          "aiInstruction": "縦長の枠に人物の目と視線の先の対象を収める。顔を端に寄せた案と中央寄りの案を実寸で比較する。",
+          "review": {
+            "checkJa": "画面幅を狭めても人物の目とその先の空きが残るかを見る。",
+            "alternativeId": "C-001",
+            "alternativeReasonJa": "顔と視線の先を共に残せないときは、縦長用の切り抜きを別に用意する。"
+          }
+        },
+        {
+          "guideId": "C-002",
+          "reasonJa": "縦画面でキャラクターの装備と全身の姿勢を紹介したいときに使う。",
+          "cautionJa": "上下に長い武器や頭飾りを枠外に切ると設定を読み取れない。"
+        },
+        {
+          "guideId": "C-001",
+          "reasonJa": "横長の写真を縦長のスマートフォン画面でも使い、人物や製品を見分けられるようにしたいときに使う。",
+          "cautionJa": "一律に中央を切ると、端にある顔や説明に必要な物が欠ける。"
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "titleJa": "主役の配置",
+      "description": "主役と他の要素を、位置・面積・余白から配置する。",
+      "choices": [
+        {
+          "guideId": "C-001",
+          "reasonJa": "街路と一人の人物を同時に見せたいとき、交点に人物を置くと周囲の道を残せる。",
+          "cautionJa": "顔の表情が要点なら、交点に合わせた結果、顔が小さくなりすぎないか確かめる。"
+        },
+        {
+          "guideId": "C-003",
+          "reasonJa": "正面から見た建築の左右が対応する様子を見せたいときに使う。",
+          "cautionJa": "両側の違いが主題なら、対称に整えると違いを見落としやすい。"
+        },
+        {
+          "guideId": "C-004",
+          "reasonJa": "主役を片側に置き、反対側の小物や余白と釣り合わせたいときに使う。",
+          "cautionJa": "左右の正確な寸法差を見せる図では装飾が比較を妨げる。"
+        },
+        {
+          "guideId": "C-009",
+          "reasonJa": "人物と机を画面の二辺に沿わせ、空いた側に題字を置きたいときに使う。",
+          "cautionJa": "空いた隅に写真や文字を詰めると二辺のまとまりが失われる。"
+        },
+        {
+          "guideId": "C-012",
+          "reasonJa": "表紙の要素を仮配置し、曲線に沿う案を別案と比較するときの目安に使う。",
+          "cautionJa": "比率を守るだけでは読み順や見やすさは決まらない。"
+        },
+        {
+          "guideId": "C-028",
+          "reasonJa": "価格表や図版のキャプションで、項目の対応を共通の端で示したいときに使う。",
+          "cautionJa": "無関係な要素まで揃えると同じ組に見えてしまう。"
+        },
+        {
+          "guideId": "C-013",
+          "reasonJa": "遠目で見るポスターや背景画で、大きな輪郭と面を先に決めたいときに使う。",
+          "cautionJa": "細部にある識別点まで消すと対象を取り違える。"
+        }
+      ]
+    },
+    {
+      "id": "grouping",
+      "titleJa": "情報のまとまり",
+      "description": "所属・区切り・例外を読み分ける。",
+      "choices": [
+        {
+          "guideId": "C-020",
+          "reasonJa": "混んだ市街と開けた広場など、同じ画面内の疎密を見せたい場面に使う。",
+          "cautionJa": "情報量の多い側に小さな重要表示を重ねると読みにくい。"
+        },
+        {
+          "guideId": "C-022",
+          "reasonJa": "並んだ品の一つだけ形や向きを変え、異常や選択位置を知らせたいときに使う。",
+          "cautionJa": "複数箇所で同時に規則を崩すと一つの例外を選びにくい。"
+        },
+        {
+          "guideId": "C-025",
+          "reasonJa": "背景に溶け込みやすいアイコンや人物の外形を読ませたいときに使う。",
+          "cautionJa": "輪郭の途中で背景と同じ明度が続くと形を取り違えやすい。"
+        },
+        {
+          "guideId": "C-027",
+          "reasonJa": "フォームのラベルと値など、どの要素が対かを間隔で示したいときに使う。",
+          "cautionJa": "狭い画面で組内と組間の余白が等しくなると区切りが消える。"
+        },
+        {
+          "guideId": "C-028",
+          "reasonJa": "離れた凡例とグラフで、同じ系列を形や色で対応させたいときに使う。",
+          "cautionJa": "色だけで区別すると白黒表示で対応を失う。"
+        },
+        {
+          "guideId": "C-029",
+          "reasonJa": "少ない線でロゴや輪郭を読み取ってほしいときに使う。",
+          "cautionJa": "欠けが広すぎると、初見では別の形を補ってしまう。"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "titleJa": "被写体の見せ方",
+      "description": "どの距離と角度なら必要な部分が見えるかを比べる。",
+      "choices": [
+        {
+          "guideId": "C-049",
+          "reasonJa": "登場人物より先に、どこで何が起きるかを紹介する場面に使う。",
+          "cautionJa": "表情や指先の操作が情報の中心なら引き過ぎると読めない。"
+        },
+        {
+          "guideId": "C-011",
+          "reasonJa": "手前の枝や壁を画面端で切り、見ている場所の存在を感じさせたいときに使う。",
+          "cautionJa": "前景が顔や案内文字を覆うと必要な情報が消える。"
+        },
+        {
+          "guideId": "C-054",
+          "reasonJa": "対話を交わす二人を、目線の高さを基準に落ち着いて見せたいときに使う。",
+          "cautionJa": "二人の身長や段差が違うと同じカメラ高でも一方を見下ろす。"
+        },
+        {
+          "guideId": "C-023",
+          "reasonJa": "インタビューの複数カットで頭上の空きと顔の高さを揃えたいときに使う。",
+          "cautionJa": "髪や帽子、姿勢の変化を無視した固定余白では頭が切れる。"
+        },
+        {
+          "guideId": "C-088",
+          "reasonJa": "会話で誰がどの人物を見ているか、肩や視点の位置で示したいときに使う。",
+          "cautionJa": "手前の肩を大きく入れすぎると話者の口や視線を遮る。"
+        },
+        {
+          "guideId": "C-056",
+          "reasonJa": "同じ大きさの人物を保ちながら、背景との距離の見え方を比較したいときに使う。",
+          "cautionJa": "位置と焦点距離を同時に変えた結果を、レンズだけの効果と決めない。"
+        },
+        {
+          "guideId": "C-025",
+          "reasonJa": "動物や妖怪の姿を紹介するとき、角・耳・尾など固有の形が読める向きを選ぶ。",
+          "cautionJa": "正面から重なる特徴は縮小すると一つの形に潰れる。"
+        },
+        {
+          "guideId": "C-037",
+          "reasonJa": "室内の使われ方を、出入口と家具の位置関係ごと紹介したいときに使う。",
+          "cautionJa": "広角の誇張で部屋の寸法を伝えようとすると実物と誤認されやすい。"
+        },
+        {
+          "guideId": "C-006",
+          "reasonJa": "商品や道具を紹介するとき、使用面・形・大きさを一緒に見せる向きを選ぶ。",
+          "cautionJa": "雰囲気を優先して表示や操作部分を隠すと使い方が伝わらない。"
+        },
+        {
+          "guideId": "C-040",
+          "reasonJa": "大きく離れた二地点や長い稜線の関係を、横方向に見せたいときに使う。",
+          "cautionJa": "縦画面でそのまま縮めると物が小さく端の情報も届きにくい。"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "titleJa": "光と色の強調",
+      "description": "照明・色・輪郭を変え、どこに注意が向くかを見る。",
+      "choices": [
+        {
+          "guideId": "C-065",
+          "reasonJa": "暗い室内や夜景で、暗部を広く保ったまま限られた対象に光を当てたいときに使う。",
+          "cautionJa": "暗い画面で黒つぶれすると人物や物の位置が分からない。"
+        },
+        {
+          "guideId": "C-068",
+          "reasonJa": "複数の小物がある場面で、光の来る方向を一貫させたいときに使う。",
+          "cautionJa": "光源が複数ある場面を一方向の影に揃え過ぎると状況を取り違える。"
+        },
+        {
+          "guideId": "C-070",
+          "reasonJa": "大きな背景色と小さな差し色があるポスターで、色の面積を先に決めたいときに使う。",
+          "cautionJa": "同じ配色でも切り抜きで比率が変わると主役の色が埋もれる。"
+        },
+        {
+          "guideId": "C-072",
+          "reasonJa": "肖像や背景画で、注目させる境界だけ鋭く残したいときに使う。",
+          "cautionJa": "道具などの識別に必要な縁を消すと形が途切れて見える。"
+        },
+        {
+          "guideId": "C-061",
+          "reasonJa": "夜の街や森林で、離れた影を黒い塊にまとめ、形の数を絞りたいときに使う。",
+          "cautionJa": "主役の足元まで影に連結すると立ち姿が背景に埋もれる。"
+        },
+        {
+          "guideId": "C-067",
+          "reasonJa": "顔や物体の立体感を、一方向の光と影の境目で見せたいときに使う。",
+          "cautionJa": "暗部にある重要な手掛かりまで黒くすると形の説明が途切れる。"
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "titleJa": "人物と場面の関係",
+      "description": "人物同士や空間との関係を物語の手掛かりにする。",
+      "choices": [
+        {
+          "guideId": "C-011",
+          "reasonJa": "狭い通路を抜けて広場に出るなど、空間の変化を物語の節目にしたいときに使う。",
+          "cautionJa": "場面のつながりがなければ、単に別々の場所にも見える。"
+        },
+        {
+          "guideId": "C-029",
+          "reasonJa": "柱の陰から見える手や服で、登場人物の存在を段階的に伝えたいときに使う。",
+          "cautionJa": "識別点を全て隠すと不在と区別できない。"
+        },
+        {
+          "guideId": "C-022",
+          "reasonJa": "駅の群衆の中で一人だけ離れている、といった人間関係を同時に示すときに使う。",
+          "cautionJa": "向きも位置も揃えてしまうと、誰を対比したいか分からない。"
+        },
+        {
+          "guideId": "C-088",
+          "reasonJa": "二人の距離や気まずさを身振りと立ち位置で示したいときに使う。",
+          "cautionJa": "顔を重ねると誰が発話しているのか分かりにくい。"
+        },
+        {
+          "guideId": "C-021",
+          "reasonJa": "異なる時代や場所のつながりを、二つの場面に共通する形で示す。",
+          "cautionJa": "同じ場所が続くように見えるときは、時刻や背景に変化の手掛かりを残す。",
+          "aiInstruction": "異なる二場面に同じ形を配置し、時刻や場所の手掛かりを一箇所変える。何がつながり、何が変わったかを比べる。"
+        },
+        {
+          "guideId": "C-013",
+          "reasonJa": "登場人物と物語の転機を先に言葉にして、必要な構図の条件を決める。",
+          "cautionJa": "複数の転機を一枚に詰め込むと、誰の何が変わったのか捉えにくい。",
+          "aiInstruction": "一人の登場人物と一つの転機を指定し、その直前と直後に何が見えるかを書き出す。状況の変化を示す手掛かりを各案で確認する。"
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "titleJa": "動きと場面のつながり",
+      "description": "時間の順、視線、動作の向きを複数の画でつなぐ。",
+      "choices": [
+        {
+          "guideId": "C-028",
+          "reasonJa": "群れや移動する点の中で、同じ方向に動く集団を見分けてほしいときに使う。",
+          "cautionJa": "停止画像や動きを抑えた表示では方向の違いを読み取れない。"
+        },
+        {
+          "guideId": "C-023",
+          "reasonJa": "走る人や自転車の進行方向に、次の動きを想像できる空間を残したいときに使う。",
+          "cautionJa": "急停止の瞬間などでは前を広く開けると動きの意味が変わる。"
+        },
+        {
+          "guideId": "C-005",
+          "reasonJa": "走行場面で傾いた背景線と進行方向の関係を試したいときに使う。",
+          "cautionJa": "背景の斜線が動く人より強いと意図と反対へ目が流れる。"
+        },
+        {
+          "guideId": "C-020",
+          "reasonJa": "会話や短い動作を漫画の複数コマへ配分するときに使う。",
+          "cautionJa": "読み方向や余白が曖昧な段組みは時間の順序を取り違えやすい。"
+        },
+        {
+          "guideId": "C-010",
+          "reasonJa": "前のコマの顔や動く物から、次のコマの入り口へ視線を渡したいときに使う。",
+          "cautionJa": "見開きがスマホで縦並びになると左右の導線が失われる。"
+        },
+        {
+          "guideId": "C-004",
+          "reasonJa": "紙の見開き全体で一つの風景や場面転換を見せたいときに使う。",
+          "cautionJa": "綴じ目や単ページ表示で顔や文字が分断される場合がある。"
+        },
+        {
+          "guideId": "C-088",
+          "reasonJa": "対話やスポーツの編集で、人物の左右と移動方向を保ちたいときに使う。",
+          "cautionJa": "軸を越えた理由を示さずに切ると人物の位置が入れ替わって見える。"
+        },
+        {
+          "guideId": "C-049",
+          "reasonJa": "全景で場所を示したあと、手元の鍵など意味のある細部へ移りたいときに使う。",
+          "cautionJa": "同じ動作の途中で何が起きたかを飛ばしすぎると対象を見失う。"
+        },
+        {
+          "guideId": "C-022",
+          "reasonJa": "静かな待ち時間と急な動作を並べ、変化の瞬間を強調したいときに使う。",
+          "cautionJa": "前後で背景や距離も変わると動作以外の変化が競合する。"
+        },
+        {
+          "guideId": "C-021",
+          "reasonJa": "別の時や場所へ移るときに似た配置や形を反復し、二場面の関係を示したいときに使う。",
+          "cautionJa": "似すぎると同じ場所・時間が続いているように見える。"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "titleJa": "生成案の比較・点検",
+      "description": "固定条件と変更点を明示して案を見比べる。",
+      "choices": [
+        {
+          "guideId": "C-013",
+          "reasonJa": "生成前に「誰に何を見てほしいか」を一文で決め、複数の案を同じ目的で比較するときに使う。",
+          "cautionJa": "主役や目的を一度に並べすぎると、何を採用基準にするか決まらない。"
+        },
+        {
+          "guideId": "C-001",
+          "reasonJa": "同じ構図のまま画風だけを変え、好みの表現を比較したいときに使う。",
+          "cautionJa": "画風を変えた際に主役の位置や大きさまで変わると差を切り分けられない。"
+        },
+        {
+          "guideId": "C-020",
+          "reasonJa": "主役の顔や模様が過密な生成案で、残す特徴を選んで指示し直したいときに使う。",
+          "cautionJa": "単に細部を減らすと題材を識別する特徴まで消える。"
+        },
+        {
+          "guideId": "C-061",
+          "reasonJa": "表紙やアイコンの採用前に、縮小・白黒・輪郭の各表示で失われる情報を探す。",
+          "cautionJa": "白黒で分かっても色が担う意味や実際の読み順までは判断できない。"
+        }
+      ]
+    }
+  ],
+  "synonyms": [
+    [
+      "余白",
+      "ホワイトスペース",
+      "ネガティブスペース",
+      "negative space"
+    ],
+    [
+      "フォント",
+      "書体",
+      "タイポグラフィ",
+      "typography"
+    ],
+    [
+      "色合い",
+      "配色",
+      "カラー",
+      "色彩",
+      "color",
+      "colour"
+    ],
+    [
+      "見上げ",
+      "あおり",
+      "煽り",
+      "ローアングル"
+    ],
+    [
+      "俯瞰",
+      "見下ろし",
+      "ハイアングル"
+    ],
+    [
+      "読み込み",
+      "ローディング",
+      "loading",
+      "skeleton"
+    ],
+    [
+      "動き",
+      "アニメーション",
+      "モーション",
+      "animation"
+    ]
+  ]
+}

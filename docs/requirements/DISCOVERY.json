@@ -1,0 +1,352 @@
+{
+  "directions": [
+    [
+      "静けさ",
+      "静寂 静かな 穏やか 静謐 quiet calm",
+      "C-014 A-016 P-001 wabi-sabi",
+      "人物を端に寄せ、背中の先に広い空を残す。"
+    ],
+    [
+      "孤独",
+      "孤独感 寂しさ ひとり 一人 solitude lonely",
+      "C-017 A-001 P-010 minimalism",
+      "建物に比べて人物を小さくし、周囲に人を置かない。"
+    ],
+    [
+      "迫力",
+      "威圧感 力強さ 力強い dramatic power",
+      "C-002 A-008 P-003 brutalism",
+      "足元から見上げ、両脚と肩で大きな台形をつくる。"
+    ],
+    [
+      "不安",
+      "不安感 不穏 違和感 緊張感 tension uneasy",
+      "C-023 A-024 P-007 constructivism",
+      "振り返る視線の先を画面端で切り、水平線を傾ける。"
+    ],
+    [
+      "疾走感",
+      "スピード感 速さ 躍動感 加速 speed motion",
+      "C-005 A-015 P-014 retro-futurism",
+      "走る姿を横から捉え、体の傾きに背景の斜線を合わせる。"
+    ],
+    [
+      "逆光",
+      "シルエット 影 silhouette backlight",
+      "C-025 A-002 P-009 minimalism",
+      "明るい背景の前に全身を置き、腕と胴の間に隙間を残す。"
+    ]
+  ],
+  "finishes": {
+    "minimalism": [
+      "ミニマリズム",
+      "few large shapes, restrained palette",
+      "大きな形と少数の色"
+    ],
+    "wabi-sabi": [
+      "侘び寂び",
+      "weathered surfaces, muted earth tones",
+      "風化した質感と淡い土色"
+    ],
+    "brutalism": [
+      "ブルータリズム",
+      "raw concrete textures, bold geometric masses",
+      "粗いコンクリートの質感と重い幾何形態"
+    ],
+    "constructivism": [
+      "構成主義",
+      "diagonal planes, black and red blocks",
+      "斜めの面と黒・赤の色面"
+    ],
+    "retro-futurism": [
+      "レトロフューチャー",
+      "streamlined forms, vintage chrome and saturated accents",
+      "流線形、クローム、鮮やかな差し色"
+    ],
+    "cyberpunk": [
+      "サイバーパンク",
+      "dark urban silhouettes, sparse neon reflections",
+      "暗い都市の輪郭と点在するネオンの反射"
+    ],
+    "pixel-art": [
+      "ピクセルアート",
+      "crisp pixel clusters, limited indexed colors",
+      "輪郭の明確なドットと限定色"
+    ],
+    "bauhaus": [
+      "バウハウス",
+      "primary colors, circles and rectangular planes",
+      "原色、円と矩形の面"
+    ]
+  },
+  "presets": [
+    {
+      "title": "ドラマチック見上げポートレート",
+      "pbPreset": "dramatic-low",
+      "c": "C-006",
+      "a": "A-008",
+      "p": "P-003",
+      "s": "a lone hero standing on a windswept rooftop at dusk"
+    },
+    {
+      "title": "静謐な余白と後ろ姿",
+      "pbPreset": "quiet-back",
+      "c": "C-014",
+      "a": "A-016",
+      "p": "P-007",
+      "s": "a lone traveler in a rain-soaked neon alley"
+    },
+    {
+      "title": "躍動アクション俯瞰",
+      "pbPreset": "dynamic-aerial",
+      "c": "C-005",
+      "a": "A-010",
+      "p": "P-015",
+      "s": "a rooftop runner vaulting across city skylights"
+    },
+    {
+      "title": "三分割シネマティックポートレート",
+      "pbPreset": "cinematic-thirds",
+      "c": "C-001",
+      "a": "A-022",
+      "p": "P-001",
+      "s": "a designer pausing beside a sunlit studio window"
+    },
+    {
+      "title": "迫力の広角リーチ",
+      "pbPreset": "wide-reach",
+      "c": "C-056",
+      "a": "A-019",
+      "p": "P-016",
+      "s": "a street dancer reaching toward the camera under subway lights"
+    }
+  ],
+  "synonyms": [
+    [
+      "余白",
+      "ホワイトスペース",
+      "ネガティブスペース",
+      "negative space"
+    ],
+    [
+      "フォント",
+      "書体",
+      "タイポグラフィ",
+      "typography"
+    ],
+    [
+      "色合い",
+      "配色",
+      "カラー",
+      "色彩",
+      "color",
+      "colour"
+    ],
+    [
+      "見上げ",
+      "あおり",
+      "煽り",
+      "ローアングル"
+    ],
+    [
+      "俯瞰",
+      "見下ろし",
+      "ハイアングル"
+    ],
+    [
+      "読み込み",
+      "ローディング",
+      "loading",
+      "skeleton"
+    ],
+    [
+      "動き",
+      "アニメーション",
+      "モーション",
+      "animation"
+    ]
+  ],
+  "retired": {
+    "C-015": "C-004",
+    "C-016": "C-004",
+    "C-018": "C-014",
+    "C-019": "C-022",
+    "C-024": "C-025",
+    "C-026": "C-025",
+    "C-030": "C-008",
+    "C-031": "C-027",
+    "C-032": "C-028",
+    "C-033": "C-041",
+    "C-034": "C-028",
+    "C-035": "C-013",
+    "C-036": "C-027",
+    "C-038": "C-037",
+    "C-039": "C-037",
+    "C-042": "C-037",
+    "C-043": "C-041",
+    "C-044": "C-072",
+    "C-045": "C-010",
+    "C-046": "C-011",
+    "C-047": "C-056",
+    "C-048": "C-041",
+    "C-050": "C-049",
+    "C-051": "C-049",
+    "C-052": "C-054",
+    "C-053": "C-054",
+    "C-055": "C-054",
+    "C-057": "C-023",
+    "C-058": "C-023",
+    "C-059": "C-088",
+    "C-060": "C-056",
+    "C-062": "C-061",
+    "C-063": "C-025",
+    "C-064": "C-067",
+    "C-066": "C-065",
+    "C-069": "C-068",
+    "C-071": "C-070",
+    "C-073": "C-017",
+    "C-074": "C-011",
+    "C-075": "C-017",
+    "C-076": "C-011",
+    "C-077": "C-023",
+    "C-078": "C-004",
+    "C-079": "C-010",
+    "C-080": "C-029",
+    "C-081": "C-088",
+    "C-082": "C-014",
+    "C-083": "C-022",
+    "C-084": "C-003",
+    "C-085": "C-023",
+    "C-086": "C-008",
+    "C-087": "C-005",
+    "C-089": "C-020",
+    "C-090": "C-010",
+    "C-091": "C-004",
+    "C-092": "C-088",
+    "C-093": "C-088",
+    "C-094": "C-049",
+    "C-095": "C-022",
+    "C-096": "C-021",
+    "C-097": "C-002",
+    "C-098": "C-088",
+    "C-099": "C-025",
+    "C-100": "C-037",
+    "C-101": "C-041",
+    "C-102": "C-037",
+    "C-103": "C-006",
+    "C-104": "C-013",
+    "C-105": "C-002",
+    "C-106": "C-001",
+    "C-107": "C-001",
+    "C-108": "C-040",
+    "C-109": "C-013",
+    "C-110": "C-001",
+    "C-111": "C-001",
+    "C-112": "C-017",
+    "C-113": "C-054",
+    "C-114": "C-061",
+    "C-115": "C-014",
+    "C-116": "C-020",
+    "C-117": "C-001",
+    "C-118": "C-020",
+    "C-119": "C-061",
+    "C-120": "C-001"
+  },
+  "excludedPairs": [
+    {
+      "ids": [
+        "idea-components-03",
+        "idea-forms-02"
+      ],
+      "reasonJa": "日付・時刻の選択と日本の住所入力の間に、直接の設計上の関係を説明する根拠がないため、推薦リンクから除外する。",
+      "retiredOn": "2026-11-01",
+      "status": "removed_unreviewed"
+    },
+    {
+      "ids": [
+        "idea-data-viz-07",
+        "idea-motion-07"
+      ],
+      "reasonJa": "箱ひげ図による分布の要約と数値カウントアップ演出は目的が異なり、具体的な相互利用関係が示されていないため除外する。",
+      "retiredOn": "2026-11-01",
+      "status": "removed_unreviewed"
+    }
+  ],
+  "purposes": [
+    {
+      "id": "solitude",
+      "titleJa": "孤独感",
+      "description": "人物の小ささ・周囲の余白・建築の尺度差を比べる。印象は文脈に依存します。"
+    },
+    {
+      "id": "calm",
+      "titleJa": "静けさ",
+      "description": "余白・均衡・静止を比較する候補。静かに見えるかは状況によります。"
+    },
+    {
+      "id": "unease",
+      "titleJa": "不穏さ",
+      "description": "傾き・囲い・画面端の緊張を比較する。特定の心理効果は保証しません。"
+    },
+    {
+      "id": "power",
+      "titleJa": "力強さ",
+      "description": "占有率・低い視点・輪郭・動作を検討する候補です。"
+    },
+    {
+      "id": "depth",
+      "titleJa": "奥行き",
+      "description": "収束線・遮蔽・空間の層を比較します。厳密な投影図とは区別してください。"
+    },
+    {
+      "id": "gaze",
+      "titleJa": "視線誘導",
+      "description": "線・視線・コントラストから注意の経路を考えます。閲覧者の視線を保証するものではありません。"
+    },
+    {
+      "id": "text-space",
+      "titleJa": "文字の余白",
+      "description": "文字を重ねる場所を確保する候補。文字の読みやすさを別途確認してください。"
+    },
+    {
+      "id": "mobile",
+      "titleJa": "モバイル縦長",
+      "description": "小さな画面での主役の大きさ・余白・クロップを考える候補です。"
+    },
+    {
+      "id": "placement",
+      "titleJa": "主役の配置",
+      "description": "主役と他の要素を、位置・面積・余白から配置する。"
+    },
+    {
+      "id": "grouping",
+      "titleJa": "情報のまとまり",
+      "description": "所属・区切り・例外を読み分ける。"
+    },
+    {
+      "id": "framing",
+      "titleJa": "被写体の見せ方",
+      "description": "どの距離と角度なら必要な部分が見えるかを比べる。"
+    },
+    {
+      "id": "light",
+      "titleJa": "光と色の強調",
+      "description": "照明・色・輪郭を変え、どこに注意が向くかを見る。"
+    },
+    {
+      "id": "story",
+      "titleJa": "人物と場面の関係",
+      "description": "人物同士や空間との関係を物語の手掛かりにする。"
+    },
+    {
+      "id": "sequence",
+      "titleJa": "動きと場面のつながり",
+      "description": "時間の順、視線、動作の向きを複数の画でつなぐ。"
+    },
+    {
+      "id": "compare",
+      "titleJa": "生成案の比較・点検",
+      "description": "固定条件と変更点を明示して案を見比べる。"
+    }
+  ]
+}

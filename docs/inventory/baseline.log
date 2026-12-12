@@ -1,0 +1,17 @@
+PASS lint: inspected 69 application source files
+PASS Design Styles: 24 styles, 8 compositions, 48 single-style prompts, 24 structured AI prompt specs, 72 MIT 3-format token outputs, weighted mixes
+PASS tools/discovery: WCAG fixtures and exact thresholds, 256 gray pairs, input rejection, scoped typography CSS, Japanese/Unicode search, 30 pattern guides and related links, 24 styles + 2 live / 10 planned tools
+PASS {"ideas":180,"activePairs":152,"directedPairs":34,"symmetricPairs":118,"retiredPairs":2}
+PASS knowledge detail focus static contract and 3 negative fixtures
+PASS atlas: 334 HTML/JSON pairs, 72 comparison figures, 84 retired 301 redirects, 14338 local links, 354 sitemap URLs, 15 purposes.
+PASS 83280 prompt text cases and curated discovery links
+PASS 264 draft records with scoped references (metadata only)
+PASS all 30 pattern IDs, 60 generated outputs, rights-key parity and machine-readable manifest
+PASS Stage 1: five viewport widths, 36 visual cards, X-Ray, two teaching figures, no horizontal overflow.
+PASS Stage 2: 36 curated catalogue links, 15 purposes, C-001 clipboard, C-061 woodblock/compare/inspect modes, theme-click isolation, retired ID redirect, keyboard search and focus.
+PASS Stage 3: style comparison and CSS, all 30 pattern prompts, generated code, contrast, typography, and 3-axis prompt combo builder.
+PASS empty state, clipboard denial, discovery, save/compare/remove, retry and lessons
+PASS Stage 4/5: proposals, categories, no results, invalid IDs return HTTP 404, forced colors, reduced motion, no runtime errors.
+PASS Glass Tilt standalone hydrated React default: mount, CSS, idle, pointer/glare, leave, keyboard pause/reset/resume, reduced-motion, touch, keyboard, no browser errors
+PASS Glass Tilt standalone hydrated React changed: mount, CSS, idle, pointer/glare, leave, keyboard pause/reset/resume, reduced-motion, touch, keyboard, no browser errors
+PASS both Glass Tilt variants: no Fragmenta runtime dependencies; other 16 fixtures remain in existing CI

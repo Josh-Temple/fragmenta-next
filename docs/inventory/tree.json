@@ -1,0 +1,1477 @@
+[
+  {
+    "file": ".github/dependabot.yml",
+    "blob": "0317988f8d3e62e74ca02504c04ef26a159ff3c0",
+    "size": 504
+  },
+  {
+    "file": ".github/workflows/ci.yml",
+    "blob": "087d5be5927589392a70153bec311533ef90caf9",
+    "size": 1771
+  },
+  {
+    "file": ".github/workflows/dependency-security-audit.yml",
+    "blob": "a7a4ce45a009f35e577e6800552ac61112a80a28",
+    "size": 2585
+  },
+  {
+    "file": ".github/workflows/deploy-pages.yml",
+    "blob": "f3b3b6c086d4156117146775c3bf5320511ae9ea",
+    "size": 2683
+  },
+  {
+    "file": ".github/workflows/glass-tilt-standalone.yml",
+    "blob": "7f7d93f622b4a002de02fa534744ee8488cc6dc5",
+    "size": 1063
+  },
+  {
+    "file": ".gitignore",
+    "blob": "6bff055366b0356055a3eb992a81ab70deff2cfd",
+    "size": 356
+  },
+  {
+    "file": ".nvmrc",
+    "blob": "2bd5a0a98a36cc08ada88b804d3be047e6aa5b8a",
+    "size": 3
+  },
+  {
+    "file": "App.tsx",
+    "blob": "79e585e0076c61d37d8183dbcf27e949eeaf12fa",
+    "size": 3413
+  },
+  {
+    "file": "README.md",
+    "blob": "34478bdc766297bbd992f2c70e0b71fe974d2676",
+    "size": 6529
+  },
+  {
+    "file": "atlas/angle-art.cjs",
+    "blob": "bee5cc98f5f5b52dac22e76547925892c1c2a0fc",
+    "size": 17743
+  },
+  {
+    "file": "atlas/art.cjs",
+    "blob": "7cc655eafc085111e92f2c5a89e6f7d9a33de290",
+    "size": 36136
+  },
+  {
+    "file": "atlas/build.cjs",
+    "blob": "98e18d6e69a2580cd61517135bd474c38a4e21cf",
+    "size": 11054
+  },
+  {
+    "file": "atlas/catalog.cjs",
+    "blob": "f04d799393f6ca44a74680ee6f62d722bfb0c98f",
+    "size": 11471
+  },
+  {
+    "file": "atlas/client.mjs",
+    "blob": "ef8e0781b4045eea4186bef27266c2af83f00bda",
+    "size": 33570
+  },
+  {
+    "file": "atlas/composition-redirects.mjs",
+    "blob": "6dfc3a77d4e7c14118e43f47a838840dcc583f2d",
+    "size": 1825
+  },
+  {
+    "file": "atlas/details.cjs",
+    "blob": "58b816886cd80337d7326af3eec9e0c71ed5d67d",
+    "size": 38236
+  },
+  {
+    "file": "atlas/directions.mjs",
+    "blob": "7e23208123ff223fb9138a88d7272af7c612104d",
+    "size": 2684
+  },
+  {
+    "file": "atlas/heron.json",
+    "blob": "88a2566297c927a8512a139123efe3c0fd3bb1ce",
+    "size": 17515
+  },
+  {
+    "file": "atlas/html.mjs",
+    "blob": "e580d61e9e2239d80be1fb3144489c29a68e6efd",
+    "size": 1512
+  },
+  {
+    "file": "atlas/lessons.cjs",
+    "blob": "fafd64e0f7b445f5092fc8f7034ad67b57485726",
+    "size": 6265
+  },
+  {
+    "file": "atlas/list.mjs",
+    "blob": "4808242ec2ae0eac984a8d60e9d16e5b979bf981",
+    "size": 5629
+  },
+  {
+    "file": "atlas/paths.mjs",
+    "blob": "6c0eab92205aabcab259824a7ad4e9b0dadeebe3",
+    "size": 2055
+  },
+  {
+    "file": "atlas/pattern-art-batch-b.cjs",
+    "blob": "1c84969a7309cb51afefef07040113d0d584c03d",
+    "size": 5066
+  },
+  {
+    "file": "atlas/pattern-art.cjs",
+    "blob": "34b5af932c2b85722e4d1af49a8705126872336d",
+    "size": 15142
+  },
+  {
+    "file": "atlas/pose-art.cjs",
+    "blob": "7bfc0c601b96cfcb7c975eb2fab849b0198cac10",
+    "size": 1209
+  },
+  {
+    "file": "atlas/pose-plates/P-001.json",
+    "blob": "cae6808948e66d88e0293a4ea69eadf4b8819988",
+    "size": 28408
+  },
+  {
+    "file": "atlas/pose-plates/P-002.json",
+    "blob": "08c365bc07093eb03dd31d20f42e9140d7ee650f",
+    "size": 30115
+  },
+  {
+    "file": "atlas/pose-plates/P-003.json",
+    "blob": "55c4f6d239965e3d0bb38fa862a65a0333961dc5",
+    "size": 30284
+  },
+  {
+    "file": "atlas/pose-plates/P-004.json",
+    "blob": "faa28d97cb85b10ed55b35ded88bf0ad3c768d8d",
+    "size": 30433
+  },
+  {
+    "file": "atlas/pose-plates/P-005.json",
+    "blob": "2def7e0c8274411aa984797e728c08403cbd64c8",
+    "size": 26760
+  },
+  {
+    "file": "atlas/pose-plates/P-006.json",
+    "blob": "9245d300d25e40e294fcb91de752ff7565828ecb",
+    "size": 25968
+  },
+  {
+    "file": "atlas/pose-plates/P-007.json",
+    "blob": "dd376093e5061cbe428a517365eed9fd5e67f6ac",
+    "size": 28892
+  },
+  {
+    "file": "atlas/pose-plates/P-008.json",
+    "blob": "c2c9afc4acccab20d768e3ebeb4fbe68a228b8b8",
+    "size": 33608
+  },
+  {
+    "file": "atlas/pose-plates/P-009.json",
+    "blob": "306dfb4a23bc177368e2ddf99392a1a0692912cb",
+    "size": 30805
+  },
+  {
+    "file": "atlas/pose-plates/P-010.json",
+    "blob": "eae491c2f76675f3f71e320cd9559559ec4ceaf0",
+    "size": 30439
+  },
+  {
+    "file": "atlas/pose-plates/P-011.json",
+    "blob": "74bae72a46361de7aecb54dbd6bb2c36fcfd679c",
+    "size": 26160
+  },
+  {
+    "file": "atlas/pose-plates/P-012.json",
+    "blob": "88f5eb60cb182d7d288e5063ab77640865b3e95f",
+    "size": 29800
+  },
+  {
+    "file": "atlas/pose-plates/P-013.json",
+    "blob": "70c31d10a0b5d9057eb7cc4190e0c400ac9b7060",
+    "size": 27340
+  },
+  {
+    "file": "atlas/pose-plates/P-014.json",
+    "blob": "062d33c8bbdc79ea738e1162459201a36b758253",
+    "size": 29114
+  },
+  {
+    "file": "atlas/pose-plates/P-015.json",
+    "blob": "ceba595914534d7f5609023ef9f9ccc143d7474a",
+    "size": 26370
+  },
+  {
+    "file": "atlas/pose-plates/P-016.json",
+    "blob": "a711cbf5eef338fc3026ef526ea41cdc891b080a",
+    "size": 32163
+  },
+  {
+    "file": "atlas/pose-plates/P-017.json",
+    "blob": "97b2259307073972dd8c0c58adbf172f50774b1c",
+    "size": 27530
+  },
+  {
+    "file": "atlas/pose-plates/P-018.json",
+    "blob": "e4307beb98f5d53f77fa65c6b1ec5768b8a8a3b2",
+    "size": 31396
+  },
+  {
+    "file": "atlas/pose-plates/P-019.json",
+    "blob": "baa7b22d5f72dee668ebb27f71f7a6121b033ac2",
+    "size": 32708
+  },
+  {
+    "file": "atlas/pose-plates/P-020.json",
+    "blob": "4cf4d0375899f725b10d18a6bdc809c6390da899",
+    "size": 34577
+  },
+  {
+    "file": "atlas/pose-plates/P-021.json",
+    "blob": "7948de8715a862bf4308aa17b85353d949f39538",
+    "size": 32360
+  },
+  {
+    "file": "atlas/pose-plates/P-022.json",
+    "blob": "f16b9402becb4aa74aad75b0f61a3aa4a4f044fe",
+    "size": 34695
+  },
+  {
+    "file": "atlas/pose-plates/P-023.json",
+    "blob": "566c2bfd77bba5e81c438cb8865eef797439ad71",
+    "size": 34430
+  },
+  {
+    "file": "atlas/pose-plates/P-024.json",
+    "blob": "07ed0519fa3faa465db25ff670c420026d55ee84",
+    "size": 27131
+  },
+  {
+    "file": "atlas/prompt.mjs",
+    "blob": "fd42fec6cb5f108bc04ca56c1d9fa07ddeadd2ad",
+    "size": 5515
+  },
+  {
+    "file": "atlas/references.cjs",
+    "blob": "c6c3707bef9f8ba8345b086a6cf6f52a328a153b",
+    "size": 3405
+  },
+  {
+    "file": "atlas/shelf.mjs",
+    "blob": "30c18fd801676fa6631cc0fee52033b0997961d8",
+    "size": 9003
+  },
+  {
+    "file": "atlas/site.css",
+    "blob": "d5e2d4d215c5aeaac13edfa538317fcc51e05a1e",
+    "size": 50150
+  },
+  {
+    "file": "atlas/studio.css",
+    "blob": "577bf93e23c45708ef07d70dd75296c896e63c89",
+    "size": 7210
+  },
+  {
+    "file": "atlas/style-art.cjs",
+    "blob": "63bca31ebeff9c60d9bec69c142ec7fdbaee2e86",
+    "size": 2926
+  },
+  {
+    "file": "atlas/views.cjs",
+    "blob": "9ffa00ed1489c8935e1f711eafb542f0ea27ca0d",
+    "size": 26061
+  },
+  {
+    "file": "atlas/widgets.tsx",
+    "blob": "66909abce5e6dfbc9da7f48dec909cbb069e2f56",
+    "size": 1907
+  },
+  {
+    "file": "components/AnimationCard.tsx",
+    "blob": "e2195c4fcd810c6b4d76cc6355a7feef48f635ca",
+    "size": 41
+  },
+  {
+    "file": "components/CompositionDiagram.tsx",
+    "blob": "966abe95b97d121d49156d0bc89e479d637011dd",
+    "size": 7936
+  },
+  {
+    "file": "components/CopyReviewBrief.tsx",
+    "blob": "7c650c8555c4a42111de03549ce6dd9a75856872",
+    "size": 1111
+  },
+  {
+    "file": "components/DesignStyleSpecimen.tsx",
+    "blob": "55160bd6f91b5266b043c066e143552035aa0542",
+    "size": 10082
+  },
+  {
+    "file": "components/DetailNavigation.tsx",
+    "blob": "aeae2cfd8566775d3dc9659645b2a3fc67d17393",
+    "size": 328
+  },
+  {
+    "file": "components/Layout.tsx",
+    "blob": "b6deec3d5b6b696b2cdab6850ad7cfaec7b0f018",
+    "size": 3019
+  },
+  {
+    "file": "components/PatternCard.tsx",
+    "blob": "c80d8d69fa6a5e0d5c2d614f0798d745cfa40fc7",
+    "size": 2675
+  },
+  {
+    "file": "components/PatternUsage.tsx",
+    "blob": "6445b61d0774e0fdb488eb7efbfdefb84d76fed5",
+    "size": 3138
+  },
+  {
+    "file": "components/ToolPage.tsx",
+    "blob": "870c345d50950b9f804ca182a83f24519dee7478",
+    "size": 4215
+  },
+  {
+    "file": "data/animations/elastic-button.tsx",
+    "blob": "ba158eb2c97c7ebc4b06d46de219b9bf8d4654da",
+    "size": 17341
+  },
+  {
+    "file": "data/animations/fluid-toggle.tsx",
+    "blob": "09176e84a273c0ee1889399403a8318747c27921",
+    "size": 19167
+  },
+  {
+    "file": "data/animations/glass-tilt.tsx",
+    "blob": "670535dbf71ab1d3246881572b95093fca9d9823",
+    "size": 21862
+  },
+  {
+    "file": "data/animations/glitch-text.tsx",
+    "blob": "dd9676f3634c65f714beb1d127543b97693b3701",
+    "size": 16697
+  },
+  {
+    "file": "data/animations/morph-fab.tsx",
+    "blob": "3d46e36791545f17d6ace1bdb276510711e80098",
+    "size": 15102
+  },
+  {
+    "file": "data/animations/smart-skeleton.tsx",
+    "blob": "04a75e71d799ab0325bb585533d5456ebe8d8bff",
+    "size": 19528
+  },
+  {
+    "file": "data/camera-angles.json",
+    "blob": "e18686db80b32245af90b99856a534eebf4d5f48",
+    "size": 62546
+  },
+  {
+    "file": "data/camera-angles.ts",
+    "blob": "8bb61240b0e8e821604aca5922a9240dea6c7866",
+    "size": 2034
+  },
+  {
+    "file": "data/collections.ts",
+    "blob": "6e313adc3d213aada148899943b7a0c72d56e2d5",
+    "size": 1792
+  },
+  {
+    "file": "data/composition-discovery.json",
+    "blob": "a13abbacdc5f3277e57561485f07c44819938281",
+    "size": 46962
+  },
+  {
+    "file": "data/composition-discovery.ts",
+    "blob": "2af336f6eeb88bf5d98497e48cf3cbb89649b264",
+    "size": 3110
+  },
+  {
+    "file": "data/composition-guides.json",
+    "blob": "dae4b73cd45f587b0e16ca75b2446301a090bf2d",
+    "size": 227964
+  },
+  {
+    "file": "data/composition.ts",
+    "blob": "b8680d4fc594bd42d2fa7365cc0e68c1e691ea19",
+    "size": 5107
+  },
+  {
+    "file": "data/content-ideas.json",
+    "blob": "d1d50c1556f2df5921935741fe885ec6aa973c03",
+    "size": 478569
+  },
+  {
+    "file": "data/definitions.tsx",
+    "blob": "05abb610bc9137f0945627987659b8df5d30f39d",
+    "size": 2779
+  },
+  {
+    "file": "data/design-style-ai-prompts.ts",
+    "blob": "f39d3dde72009c824b85322efa74941681d01685",
+    "size": 39629
+  },
+  {
+    "file": "data/design-style-composition.ts",
+    "blob": "5ef66c92135434bb30b934d218934750d4e5a741",
+    "size": 2284
+  },
+  {
+    "file": "data/design-style-export.ts",
+    "blob": "5eaa87912ecfe2297b0d1876c47a8ef3223dd441",
+    "size": 6344
+  },
+  {
+    "file": "data/design-style-guidance.ts",
+    "blob": "244d8c03b619c820fa201e7a7d91f834d58c293d",
+    "size": 15551
+  },
+  {
+    "file": "data/design-style-motion.ts",
+    "blob": "68c3517231e943dc0c5a5ea5fb13aa3afd912a4c",
+    "size": 4416
+  },
+  {
+    "file": "data/design-styles.ts",
+    "blob": "2875b56bd3e6401df5e14d970180216b349f92b9",
+    "size": 19640
+  },
+  {
+    "file": "data/discovery.ts",
+    "blob": "c2745c47f5cab6a66e7b5e6d68f9c096eaefc808",
+    "size": 4100
+  },
+  {
+    "file": "data/knowledge.ts",
+    "blob": "93f9b59a38c30b1a3ced6c88d4bf0dbd7ae94cfd",
+    "size": 5092
+  },
+  {
+    "file": "data/live-tools.ts",
+    "blob": "e997e768c2272a5984eb28656557c661bdbb4fba",
+    "size": 1083
+  },
+  {
+    "file": "data/pattern-choices.ts",
+    "blob": "57224001681381778bd679df285fe5b4a1b9962c",
+    "size": 24562
+  },
+  {
+    "file": "data/pattern-guides.ts",
+    "blob": "e891de66f9182775eca6aec4c06c947df7a2fde0",
+    "size": 14743
+  },
+  {
+    "file": "data/pattern-license.ts",
+    "blob": "0e674a4fbd3f5bd37c5ed24e26e80b35dce95083",
+    "size": 1101
+  },
+  {
+    "file": "data/pattern-rights.ts",
+    "blob": "afc3dd72a4da112844c041526a2c2e9872869675",
+    "size": 4500
+  },
+  {
+    "file": "data/pattern-selection.ts",
+    "blob": "6b5e9661f9f10e57057a4429767fc69a1913ceed",
+    "size": 1582
+  },
+  {
+    "file": "data/patterns/editorial-split-layout.tsx",
+    "blob": "370431c89f11f0ed6599ab0047e8cbb7911adefa",
+    "size": 18415
+  },
+  {
+    "file": "data/patterns/inline-validation-prototype.tsx",
+    "blob": "34d99cc3ab5d0aa802d60bfdc8324e78ea16c219",
+    "size": 21404
+  },
+  {
+    "file": "data/patterns/planned-batch-a.tsx",
+    "blob": "25daec11b1c7bcbc0b196458c0a640362493a93e",
+    "size": 122065
+  },
+  {
+    "file": "data/patterns/planned-batch-b-meta.ts",
+    "blob": "92be772f19b05192776bcba8adb4cf849f99173c",
+    "size": 19193
+  },
+  {
+    "file": "data/patterns/planned-batch-b.tsx",
+    "blob": "759aafc70e6da0129886234f9edf2d5c52ec0fd1",
+    "size": 111387
+  },
+  {
+    "file": "data/patterns/practical-patterns.tsx",
+    "blob": "830f080967d4a21ad6198aaad95a3de108b53b7e",
+    "size": 10337
+  },
+  {
+    "file": "data/patterns/practical-v2-commerce-timeline.tsx",
+    "blob": "5e5dc9fec630ea0e058f48c4046fff0c40118d65",
+    "size": 58732
+  },
+  {
+    "file": "data/patterns/practical-v2-navigation-data.tsx",
+    "blob": "1707a5330734308b1c1f1d8185b3725252b9c345",
+    "size": 53256
+  },
+  {
+    "file": "data/patterns/practical-v2-reading.tsx",
+    "blob": "88cb6b642a6830d59d2fd58597d1b5e546d82670",
+    "size": 54861
+  },
+  {
+    "file": "data/patterns/practical-v2-shared.ts",
+    "blob": "01e55c10de4def6eee358bce9e93a257d2c30342",
+    "size": 2870
+  },
+  {
+    "file": "data/patterns/warm-neo-brutalist-editorial.tsx",
+    "blob": "3862bb1bb3b7e7052f391f3315c2a6e0c59dc19f",
+    "size": 19076
+  },
+  {
+    "file": "data/planned-patterns.ts",
+    "blob": "29216f23fc9f0f5ae6a0123b48b4f2e0f5437c2a",
+    "size": 448
+  },
+  {
+    "file": "data/planned-tools.ts",
+    "blob": "7948c47292879e4307f497d2aa46e7c5f4d75dfc",
+    "size": 8522
+  },
+  {
+    "file": "data/pose-guides.json",
+    "blob": "644a0e1b61692f03f07879b4b28d9c7ae8b85f9a",
+    "size": 61974
+  },
+  {
+    "file": "data/pose-guides.ts",
+    "blob": "397f01227af245620e93afda440676768a148850",
+    "size": 1953
+  },
+  {
+    "file": "data/tool-calculations.ts",
+    "blob": "ebb6030f820f45223d26a7ed5d74b04c951cae03",
+    "size": 2738
+  },
+  {
+    "file": "docs/CLOUDFLARE_DEPLOY.md",
+    "blob": "bd95a33ec8cf9e1d690888101c1c44d3a3bbef62",
+    "size": 6721
+  },
+  {
+    "file": "docs/COMPOSITION_B_SVG_AUDIT_MANIFEST.json",
+    "blob": "0633d13aee0561faeda62a2068f18916328b80a6",
+    "size": 42317
+  },
+  {
+    "file": "docs/COMPOSITION_B_VISUAL_AUDIT.csv",
+    "blob": "8f0ac7b3d261d6f3782704edcff32447595efbe4",
+    "size": 256897
+  },
+  {
+    "file": "docs/COMPOSITION_B_VISUAL_AUDIT.md",
+    "blob": "a5989d2bde0992fc312fb2eaa544c7668d00e19d",
+    "size": 21727
+  },
+  {
+    "file": "docs/COMPOSITION_DISCOVERY_C.md",
+    "blob": "cad79a7610634f2ea9d5c7d76e4f4ac7aa83db28",
+    "size": 25923
+  },
+  {
+    "file": "docs/COMPOSITION_GUIDES.md",
+    "blob": "150c8f755284698eaf90df5fba164073c74d35e1",
+    "size": 21444
+  },
+  {
+    "file": "docs/COMPOSITION_GUIDES_A_EDITORIAL_AUDIT.md",
+    "blob": "7c924b41d77eff87ddfa9ecb83f75f770abed372",
+    "size": 43965
+  },
+  {
+    "file": "docs/COMPOSITION_MOTION_INTEGRATION_20261114.md",
+    "blob": "3274579d1ce9b7bf97419cc88471a6abd8dfabe7",
+    "size": 2034
+  },
+  {
+    "file": "docs/COMPOSITION_SOURCE_SCOPE_20261114.md",
+    "blob": "34ed49f81c6801eec928f95aa93125295cc84f46",
+    "size": 8357
+  },
+  {
+    "file": "docs/COMPOSITION_WAVE7_OFFLINE.md",
+    "blob": "994eacd492918711df36ccd54ac641648f27a47e",
+    "size": 1927
+  },
+  {
+    "file": "docs/COMPOSITION_WAVE8_OFFLINE.md",
+    "blob": "93763d34111f6848ada35fa926a6c87a53216522",
+    "size": 4607
+  },
+  {
+    "file": "docs/COMPOSITION_WAVE9_20261113.md",
+    "blob": "749b5600650527ba44cecf78c558ab5815d45950",
+    "size": 14252
+  },
+  {
+    "file": "docs/CONTENT_IDEAS.md",
+    "blob": "6121af386a76121c9704755310342178695fe2d3",
+    "size": 67586
+  },
+  {
+    "file": "docs/CONTENT_PLAN.md",
+    "blob": "90fea2fdd8e6a126269e4bdee9359525813bf276",
+    "size": 12112
+  },
+  {
+    "file": "docs/DEPLOYMENT.md",
+    "blob": "bd333dd36530fa09803dc3e706ebf1b74413c7df",
+    "size": 2128
+  },
+  {
+    "file": "docs/DEPLOYMENT_POLICY.md",
+    "blob": "86fc348140b559a3984be50d8dfad34e84a1d264",
+    "size": 1170
+  },
+  {
+    "file": "docs/DESIGN_STYLES_ATLAS.md",
+    "blob": "0ab0519f339c6fbba5c24229e227f859913ac3d5",
+    "size": 4854
+  },
+  {
+    "file": "docs/KNOWLEDGE_ACCESSIBILITY_SOURCES_20261114.md",
+    "blob": "a7a9398d67525afdc3a264ca71ee1ba87f4100ce",
+    "size": 2955
+  },
+  {
+    "file": "docs/KNOWLEDGE_BASE_REVIEW.md",
+    "blob": "70ee9d11071a275c07ced982498321be275fa49f",
+    "size": 5978
+  },
+  {
+    "file": "docs/KNOWLEDGE_DESIGN_HISTORY_SOURCES_20261114.md",
+    "blob": "26f90a6ded89c4fc160762035913d16151b88c9d",
+    "size": 3106
+  },
+  {
+    "file": "docs/KNOWLEDGE_DESIGN_SYSTEMS_SOURCES_20261114.md",
+    "blob": "91a20c0af5f8717c2a072dd5d7c1bdc76ee60d62",
+    "size": 3058
+  },
+  {
+    "file": "docs/KNOWLEDGE_INFORMATION_SOURCES_20261114.md",
+    "blob": "8158b730e7ca182069147be2e7671d2b57ef1bf3",
+    "size": 3022
+  },
+  {
+    "file": "docs/MAIN_LANDMARK_REPAIR_20261114.md",
+    "blob": "f19f18cc226b4179d310a5f0525387ca95bc9851",
+    "size": 1400
+  },
+  {
+    "file": "docs/PATTERN_CHOICES_INTEGRATION_20261114.md",
+    "blob": "dc299a09b22429a1464910c001b9e7a21b02dcd4",
+    "size": 2367
+  },
+  {
+    "file": "docs/PATTERN_RIGHTS_POSTRELEASE_18_2026-10-19.md",
+    "blob": "49fe92cf1f03042c433a7b4696b600a1dae02b82",
+    "size": 10587
+  },
+  {
+    "file": "docs/PATTERN_RIGHTS_REVIEW_2026-10-18.md",
+    "blob": "c31ed8d8f185e602c74bab0af246c40f90557c06",
+    "size": 7953
+  },
+  {
+    "file": "docs/PRODUCT_DIRECTION.md",
+    "blob": "c54b861e8ab2557435709c40e59a122498f48c38",
+    "size": 6780
+  },
+  {
+    "file": "docs/REPO_HYGIENE_AUDIT_20261210.md",
+    "blob": "a664b242a1b2e4f4c3c9f466f776c82a4d44ca30",
+    "size": 13207
+  },
+  {
+    "file": "docs/REUSE_LICENSING_DECISION.md",
+    "blob": "06b4cbbd46e157b2f46be0440d61d785a24bd101",
+    "size": 13181
+  },
+  {
+    "file": "docs/STYLE_SELECTION_NAVIGATION_20261114.md",
+    "blob": "60e45034bd85d2a5648c16869ae18f275d2cb4fd",
+    "size": 1344
+  },
+  {
+    "file": "docs/TEN_PRACTICAL_PATTERNS_2026-10-19.md",
+    "blob": "5adef34ae5a594250204dd1b9db693ed7c0ca9d4",
+    "size": 3126
+  },
+  {
+    "file": "docs/TOOLS.md",
+    "blob": "e1023bd96b22cfaed2220cfcbecb29760c868b50",
+    "size": 3605
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/README.md",
+    "blob": "fce6798c770052fd93a4b03ccc2648691fe011f4",
+    "size": 2920
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-01-01.png",
+    "blob": "a3070d8ed1cb32fb592dcbcbe3303911b24bc4d5",
+    "size": 64755
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-01-02.png",
+    "blob": "4b6a15f7f4800e554db8b160abc84e5c30686c1f",
+    "size": 86056
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-01-03.png",
+    "blob": "bcb2ce30017743a148b1ec06d450bdc6a6ec3dd4",
+    "size": 93253
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-02-01.png",
+    "blob": "fa6de4ce81f1b093391cb38a316d21b63d6322cc",
+    "size": 69884
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-02-02.png",
+    "blob": "3c9c7188fc07bf357fd08a47fb50218fb08b6559",
+    "size": 66635
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-02-03.png",
+    "blob": "85bf1d824f76227fe89dc0e5a86d5beb5c061de1",
+    "size": 81041
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-03-01.png",
+    "blob": "0c3c241429ed9e1cd4d7efcd40e6381e1b7310ee",
+    "size": 68794
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-03-02.png",
+    "blob": "8e0c66dc73f742b734d77767097f9f0257106150",
+    "size": 82346
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-03-03.png",
+    "blob": "0441db9b117973fd60abcb4fb1ea62d20e0860fa",
+    "size": 77021
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-04-01.png",
+    "blob": "816af09be22fba6bdc88182014d8ba92d0f6903e",
+    "size": 99022
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-04-02.png",
+    "blob": "b322685dad0982370a82b04d2830716cdfe71938",
+    "size": 109145
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-04-03.png",
+    "blob": "7345874bceb2a7d7b833f99d6405a2273ccc12f0",
+    "size": 82565
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-05-01.png",
+    "blob": "56f6f8f5ce5654111cf5c79ccb744b57b36ecf28",
+    "size": 71313
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-05-02.png",
+    "blob": "b12a0d808ef382c0b9159b59235643477cd47a15",
+    "size": 140525
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-05-03.png",
+    "blob": "3d06bec5ce4fdbb3f3e7b44d6831c53aaae4367c",
+    "size": 102400
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-06-01.png",
+    "blob": "559cbc6f21452716639fb4a16c8368873300c619",
+    "size": 71008
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-06-02.png",
+    "blob": "4426a601d7a961830b695f66f577bc119d9191ab",
+    "size": 72253
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-06-03.png",
+    "blob": "f1fed46041a01694be7f0ef578a393fe10c23cdc",
+    "size": 63080
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-07-01.png",
+    "blob": "0bba1943abfae44a59bdc24aeac62bc9a5b89b4e",
+    "size": 66441
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-07-02.png",
+    "blob": "413fdae622f5cb8831cfc985d178cec21535e5c1",
+    "size": 69308
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-07-03.png",
+    "blob": "a8e62f40444ba38ccca5570b61afcdfe13cd8fab",
+    "size": 62680
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-08-01.png",
+    "blob": "429d76d7e78b6a99ce11ae237e72c9325cb08e92",
+    "size": 88269
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-08-02.png",
+    "blob": "f54bfff090ed6ba8f3038d3f7b3b67a123de044c",
+    "size": 102459
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-08-03.png",
+    "blob": "0600c38a850bfd183972780fbcbc92ff321369d8",
+    "size": 100778
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-09-01.png",
+    "blob": "0bb049c95dcf29a98570671c97f9814add82174e",
+    "size": 77848
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-09-02.png",
+    "blob": "a3797b7e8ef1afdaa9da79c1c302c95a1b75d4aa",
+    "size": 71268
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-09-03.png",
+    "blob": "78c8b66cf642f58ac9ef4aeb5d8b976093eb11ea",
+    "size": 77528
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-10-01.png",
+    "blob": "36c9db671cdeda1c9a9a9655464bd5969cabf4d4",
+    "size": 66332
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-10-02.png",
+    "blob": "bafd10897064a4c12c7be363684a6a7732702944",
+    "size": 66919
+  },
+  {
+    "file": "docs/evidence/composition/20261105_ci_42018740345/tile-10-03.png",
+    "blob": "2034e51bb6c96652f86cae5ba42d59895f9bed79",
+    "size": 120797
+  },
+  {
+    "file": "index.css",
+    "blob": "e306fddccc327dc8a071edd2bf6934db1045d258",
+    "size": 4585
+  },
+  {
+    "file": "index.html",
+    "blob": "ae53b85f65affc6ad23c91e92f612b952eae0b69",
+    "size": 518
+  },
+  {
+    "file": "index.tsx",
+    "blob": "f282eadda65bad96e5cd4d216288ad629587a2b1",
+    "size": 78
+  },
+  {
+    "file": "metadata.json",
+    "blob": "4c9a559451cd0b05575eb6b539e9a340432affaf",
+    "size": 179
+  },
+  {
+    "file": "package-lock.json",
+    "blob": "b45a8b5136aa325b12bf359bb3810b2340b65510",
+    "size": 61992
+  },
+  {
+    "file": "package.json",
+    "blob": "7508d00140da6a6f932c7a96494189aa2692f00d",
+    "size": 2255
+  },
+  {
+    "file": "pages/AnimationDetail.tsx",
+    "blob": "78c1136cfaadce74121eb231a844b4657f36f6f7",
+    "size": 26935
+  },
+  {
+    "file": "pages/BestPractices.tsx",
+    "blob": "721783b06a7a4d0c0588b7c327f161a8c5198ca5",
+    "size": 15058
+  },
+  {
+    "file": "pages/Browse.tsx",
+    "blob": "d3eee93747700711fb40fbb5582b149af072a229",
+    "size": 7939
+  },
+  {
+    "file": "pages/CollectionDetail.tsx",
+    "blob": "4018ae27ad802df3a5aa2963aa115f914048d8c0",
+    "size": 2445
+  },
+  {
+    "file": "pages/Collections.tsx",
+    "blob": "d5ac1334e29f915e2d1abd2a20c712bc63d6ede2",
+    "size": 2795
+  },
+  {
+    "file": "pages/Composition.tsx",
+    "blob": "1f346210e89bfbe8acb24107cc8e42c0be0803eb",
+    "size": 25670
+  },
+  {
+    "file": "pages/ContrastTool.tsx",
+    "blob": "728eb968dab3ca6c6868661869a5f6efaf8f320d",
+    "size": 8396
+  },
+  {
+    "file": "pages/DesignStyles.tsx",
+    "blob": "f217a56b77cbd866bcf7e43b6ae8f18c481e3752",
+    "size": 24942
+  },
+  {
+    "file": "pages/Home.tsx",
+    "blob": "69a00dbb377e31795a90ba0418a976c479b76f0b",
+    "size": 7695
+  },
+  {
+    "file": "pages/KnowledgeBase.tsx",
+    "blob": "9ba0c6dd113a20344389826dc8c959fc63334b2e",
+    "size": 7961
+  },
+  {
+    "file": "pages/KnowledgeDetail.tsx",
+    "blob": "1d9dc6dcad275241778bd22328b1ed4a0669e8b1",
+    "size": 10082
+  },
+  {
+    "file": "pages/Licenses.tsx",
+    "blob": "05650d66cd1a427bc4cb69dc5af60956c0654990",
+    "size": 868
+  },
+  {
+    "file": "pages/SearchResults.tsx",
+    "blob": "7484bf4b8be1af1a957e44c325e172707921acd7",
+    "size": 9895
+  },
+  {
+    "file": "pages/Tools.tsx",
+    "blob": "eb0522569405a36c46fa407069d4063f048d0b83",
+    "size": 2651
+  },
+  {
+    "file": "pages/TypographyTool.tsx",
+    "blob": "aa116fa257637de0f5c70ce276b390f53d27b6ea",
+    "size": 9542
+  },
+  {
+    "file": "pages/Upcoming.tsx",
+    "blob": "20716e69c54730014593052c95660c80eb9b8e9f",
+    "size": 3695
+  },
+  {
+    "file": "pages/UpcomingTools.tsx",
+    "blob": "8797275ce712937070cdd29e1f6a939520b99e78",
+    "size": 5105
+  },
+  {
+    "file": "postcss.config.cjs",
+    "blob": "2769da7a1ebf42ffc15a89d03e8c07e848f8dfe1",
+    "size": 62
+  },
+  {
+    "file": "public/art/composition/woodblock/C-001.jpg",
+    "blob": "7daf51b5c698376fa237e0e6a42ea9aa02710e1c",
+    "size": 89754
+  },
+  {
+    "file": "public/art/composition/woodblock/C-002.jpg",
+    "blob": "e04cc654f4f743a9c7a9653f6e3be300187865cd",
+    "size": 46089
+  },
+  {
+    "file": "public/art/composition/woodblock/C-003.jpg",
+    "blob": "52ae3a86d6b3ab095be1270f0bb26d18010dfc64",
+    "size": 151552
+  },
+  {
+    "file": "public/art/composition/woodblock/C-004.jpg",
+    "blob": "4a85e5d6e898114deaca8e4fc759093ae7a926cd",
+    "size": 72502
+  },
+  {
+    "file": "public/art/composition/woodblock/C-005.jpg",
+    "blob": "6889858f428bd8e9ca20aea7535bb22bfef2d202",
+    "size": 91649
+  },
+  {
+    "file": "public/art/composition/woodblock/C-006.jpg",
+    "blob": "a1afe23896a13db5126e9dd5436178cf070e7ba5",
+    "size": 56629
+  },
+  {
+    "file": "public/art/composition/woodblock/C-007.jpg",
+    "blob": "ab49268241677c68ea3629ce9a8f8cfaca65f3d5",
+    "size": 208166
+  },
+  {
+    "file": "public/art/composition/woodblock/C-008.jpg",
+    "blob": "c362f46c3003cd188f77b325cbdfbc43173e5739",
+    "size": 100593
+  },
+  {
+    "file": "public/art/composition/woodblock/C-009.jpg",
+    "blob": "2d3da11a8da900e7622a2efa7d313b9e1ecd1edb",
+    "size": 60391
+  },
+  {
+    "file": "public/art/composition/woodblock/C-010.jpg",
+    "blob": "4897f6cb9f89baa9f5cac4dd7299d42e7ebf9bf2",
+    "size": 140354
+  },
+  {
+    "file": "public/art/composition/woodblock/C-011.jpg",
+    "blob": "b32a71ae05617bf359d3adf32161bc4c8194c1e6",
+    "size": 82750
+  },
+  {
+    "file": "public/art/composition/woodblock/C-012.jpg",
+    "blob": "9db869ef188196627823c12ae197bf5c45cd44df",
+    "size": 103564
+  },
+  {
+    "file": "public/art/composition/woodblock/C-013.jpg",
+    "blob": "d301e1f9fa5cba96d0128ab22f576e6c35ade0b4",
+    "size": 140930
+  },
+  {
+    "file": "public/art/composition/woodblock/C-014.jpg",
+    "blob": "289f8ff419aa7824abda3a2aef35c6eb32d93c6b",
+    "size": 34393
+  },
+  {
+    "file": "public/art/composition/woodblock/C-017.jpg",
+    "blob": "91d83d87be0cd571540c3566cef5d8106c1277f2",
+    "size": 84754
+  },
+  {
+    "file": "public/art/composition/woodblock/C-020.jpg",
+    "blob": "7dbb0ac6fe1b21852d989614915a562b5a39463c",
+    "size": 172625
+  },
+  {
+    "file": "public/art/composition/woodblock/C-021.jpg",
+    "blob": "6d0c9e3a0a54f1aba921d0508199127256c863bc",
+    "size": 104204
+  },
+  {
+    "file": "public/art/composition/woodblock/C-022.jpg",
+    "blob": "3f1df76ee9770435fff7c14bec33723b3d26b71c",
+    "size": 66908
+  },
+  {
+    "file": "public/art/composition/woodblock/C-023.jpg",
+    "blob": "2565bc9ae42d2203e178810c0f6b32d62606ab05",
+    "size": 63570
+  },
+  {
+    "file": "public/art/composition/woodblock/C-025.jpg",
+    "blob": "b00279f1b17ec3ed5af0df9ab865c232e9ec8365",
+    "size": 61218
+  },
+  {
+    "file": "public/art/composition/woodblock/C-027.jpg",
+    "blob": "910bcb257ca9633de7b433413334958f5376c721",
+    "size": 107056
+  },
+  {
+    "file": "public/art/composition/woodblock/C-028.jpg",
+    "blob": "9f2e804894336715a6599a4ae17c902f4a2861f9",
+    "size": 112098
+  },
+  {
+    "file": "public/art/composition/woodblock/C-029.jpg",
+    "blob": "18a9b122488e846b97c233f7ffe9ca459893c9dd",
+    "size": 113237
+  },
+  {
+    "file": "public/art/composition/woodblock/C-037.jpg",
+    "blob": "a18b0b534683cf40108b3487f2a1adff9c9af6ca",
+    "size": 172304
+  },
+  {
+    "file": "public/art/composition/woodblock/C-040.jpg",
+    "blob": "5003bfccb073fde00ca1942bf759b7e57c39d3c9",
+    "size": 56142
+  },
+  {
+    "file": "public/art/composition/woodblock/C-041.jpg",
+    "blob": "b382a2727a5009e6ba55fdc13abb18b589c8c58a",
+    "size": 140985
+  },
+  {
+    "file": "public/art/composition/woodblock/C-049.jpg",
+    "blob": "eea2558c3258b0f8540bed3ae0805b0ebe3a61c6",
+    "size": 132550
+  },
+  {
+    "file": "public/art/composition/woodblock/C-054.jpg",
+    "blob": "5f3a32dd7522b67e2854a5a141c5d24457a021ba",
+    "size": 103253
+  },
+  {
+    "file": "public/art/composition/woodblock/C-056.jpg",
+    "blob": "72b3c75c891f3022f6631962ea019f12d2cdfd38",
+    "size": 127562
+  },
+  {
+    "file": "public/art/composition/woodblock/C-061.jpg",
+    "blob": "27c9c5c69d63d7c2db6194ca42048f78a29eb87c",
+    "size": 89490
+  },
+  {
+    "file": "public/art/composition/woodblock/C-065.jpg",
+    "blob": "4acd86a89001cef48fe8a33d541374b8d6501c2b",
+    "size": 95044
+  },
+  {
+    "file": "public/art/composition/woodblock/C-067.jpg",
+    "blob": "ae622823718bd9da2808ce2bf70b3e6463e47711",
+    "size": 87840
+  },
+  {
+    "file": "public/art/composition/woodblock/C-068.jpg",
+    "blob": "544b65fc3dbb7c4e95855f6d129a4dfe6e4f6398",
+    "size": 136947
+  },
+  {
+    "file": "public/art/composition/woodblock/C-070.jpg",
+    "blob": "235e1fcfd73e42cb2265cb5841b224253fb7935d",
+    "size": 90714
+  },
+  {
+    "file": "public/art/composition/woodblock/C-072.jpg",
+    "blob": "fd9e3aaf0696a48c916960ac0727a271492b19af",
+    "size": 113033
+  },
+  {
+    "file": "public/art/composition/woodblock/C-088.jpg",
+    "blob": "1276cd5eed406edb9e4b39e8376dd614d2dbd65a",
+    "size": 56906
+  },
+  {
+    "file": "public/favicon.svg",
+    "blob": "30071bd643a77abeb2139e90b2994e7b0fc7aa81",
+    "size": 223
+  },
+  {
+    "file": "public/robots.txt",
+    "blob": "31263055da2dac264493f783aea9b163dbf0c2e8",
+    "size": 77
+  },
+  {
+    "file": "public/sitemap.xml",
+    "blob": "147967141a7dbdc19363ce911a77fdaee170cd90",
+    "size": 694
+  },
+  {
+    "file": "scripts/browser-atlas.mjs",
+    "blob": "927cb2c33f7efec25263c5c3ec28f78b6453b083",
+    "size": 13272
+  },
+  {
+    "file": "scripts/browser-smoke.mjs",
+    "blob": "0c23a32204ddba90f5022c3df02f12639494628c",
+    "size": 107801
+  },
+  {
+    "file": "scripts/browser-studio.mjs",
+    "blob": "bcd061e8122a72a2773c12eb36538d0bf8feedd2",
+    "size": 3204
+  },
+  {
+    "file": "scripts/check-atlas.mjs",
+    "blob": "f46bc922f26bce965798aeda1715e40d170a636c",
+    "size": 8237
+  },
+  {
+    "file": "scripts/check-camera-angles.cjs",
+    "blob": "22ce14dfc338396339f8bc756def54a75114e650",
+    "size": 2998
+  },
+  {
+    "file": "scripts/check-composition-discovery.cjs",
+    "blob": "ddf995b8a9ecea622335af420f022da7737121fa",
+    "size": 7053
+  },
+  {
+    "file": "scripts/check-composition-guides.cjs",
+    "blob": "ff2c1287c4968d82bae5757ebcb201962969091f",
+    "size": 8382
+  },
+  {
+    "file": "scripts/check-content-ideas.cjs",
+    "blob": "d82bd1bf17b889893cdc06cb69d6b37bb01e3358",
+    "size": 7903
+  },
+  {
+    "file": "scripts/check-design-styles.cjs",
+    "blob": "6afffa3b4372eda051a0ef5b421d7047e7269b87",
+    "size": 9496
+  },
+  {
+    "file": "scripts/check-knowledge-exports.cjs",
+    "blob": "cfc63f3eb7cba8f0c6dcc3c6474fefe4c7682fd4",
+    "size": 4166
+  },
+  {
+    "file": "scripts/check-knowledge-graph.cjs",
+    "blob": "711549df4e39f6478d6d711a3a58da548dae2a8f",
+    "size": 9761
+  },
+  {
+    "file": "scripts/check-knowledge-ui.cjs",
+    "blob": "a39e312e713cb1263f33031e2e530d0b8ecb730a",
+    "size": 2783
+  },
+  {
+    "file": "scripts/check-pose-guides.cjs",
+    "blob": "9d20f4870f7ca6a2e2f8b569c6b1d4f6c83d18d5",
+    "size": 3863
+  },
+  {
+    "file": "scripts/check-site-motion.cjs",
+    "blob": "4eab02fa56d97ff7dd6292f19d78d70191943e39",
+    "size": 2310
+  },
+  {
+    "file": "scripts/check-studio.mjs",
+    "blob": "5186720bff6d88447b39bc84b98cd451fbbc8caf",
+    "size": 2240
+  },
+  {
+    "file": "scripts/check-tools.cjs",
+    "blob": "8b2f159b272c48913de3f52203b0659d8d619fb5",
+    "size": 5507
+  },
+  {
+    "file": "scripts/composition/AUTHORING.md",
+    "blob": "60aaa1b819317c3d0e2b62a1258760645776f8d5",
+    "size": 6258
+  },
+  {
+    "file": "scripts/composition/ai-prompts.cjs",
+    "blob": "c545d341a2f12eb9747f95296a0c8ce3a29f7363",
+    "size": 40496
+  },
+  {
+    "file": "scripts/composition/build.cjs",
+    "blob": "9539c16c4027092e64dc376cefe33f005b410d64",
+    "size": 7092
+  },
+  {
+    "file": "scripts/composition/curated36.cjs",
+    "blob": "8dbacc2f6eb2a023b6b0803c8f61dab813e269bb",
+    "size": 11081
+  },
+  {
+    "file": "scripts/composition/entries/01-basics.cjs",
+    "blob": "c5bfdb7621d8ecc8ae5f894056e0ec74c2eefb64",
+    "size": 30592
+  },
+  {
+    "file": "scripts/composition/entries/02-balance.cjs",
+    "blob": "7445882a2f9c023036b225adac2f2cde55b26e6a",
+    "size": 31099
+  },
+  {
+    "file": "scripts/composition/entries/03-perception.cjs",
+    "blob": "a75d81be5e8736370ce8fe996020776dc28be060",
+    "size": 32295
+  },
+  {
+    "file": "scripts/composition/entries/04-depth.cjs",
+    "blob": "6d357f7c1cc3a50effd6265a28cae52c5e37865c",
+    "size": 35074
+  },
+  {
+    "file": "scripts/composition/entries/05-camera.cjs",
+    "blob": "b3e9a274a4f4d5a7e8de00d276040494005ecf07",
+    "size": 33238
+  },
+  {
+    "file": "scripts/composition/entries/06-value.cjs",
+    "blob": "66c5e976abe29197c1f905fe13bf06fdf5d86abb",
+    "size": 33104
+  },
+  {
+    "file": "scripts/composition/entries/07-narrative.cjs",
+    "blob": "8f55148189595fc7da6569df09ac5870ae5f99ed",
+    "size": 31169
+  },
+  {
+    "file": "scripts/composition/entries/08-sequence.cjs",
+    "blob": "3da49eef20b1a78cc9731a943ca7d5c5b1bde37b",
+    "size": 35720
+  },
+  {
+    "file": "scripts/composition/entries/09-application.cjs",
+    "blob": "b145f47caffa59b2d50c610d938f18fa38f263f0",
+    "size": 35209
+  },
+  {
+    "file": "scripts/composition/entries/10-ai.cjs",
+    "blob": "aae209b76be31ef58c4a2333699dfb0c21b1a2b9",
+    "size": 35420
+  },
+  {
+    "file": "scripts/composition/lib.cjs",
+    "blob": "7e295b349c3848be9889c8c756225d8fb4a7c6e6",
+    "size": 20860
+  },
+  {
+    "file": "scripts/composition/preview.cjs",
+    "blob": "0ffc6f1a7a50f6db103b725281e4532890bcb521",
+    "size": 3322
+  },
+  {
+    "file": "scripts/composition/render.cjs",
+    "blob": "ba3fd1f81a194a2d16535cce2656642cb4a7ce61",
+    "size": 5500
+  },
+  {
+    "file": "scripts/export-knowledge.cjs",
+    "blob": "3d752deae8956a3b3e4baf56576b049651b797e0",
+    "size": 4188
+  },
+  {
+    "file": "scripts/glass-tilt-hydrated.mjs",
+    "blob": "9248ffbf3b4fb99acdb4e1ac7aac8113636dcbf6",
+    "size": 15801
+  },
+  {
+    "file": "scripts/knowledge-baseline.json",
+    "blob": "5464812cf88a46101a0229016f98c34f8af76778",
+    "size": 36061
+  },
+  {
+    "file": "scripts/knowledge-provenance-baseline.json",
+    "blob": "b01fd271caaf455f847c7ac6ac097c4ffbdadd66",
+    "size": 732
+  },
+  {
+    "file": "scripts/knowledge-render.cjs",
+    "blob": "bea484470293bb95e54d3fa8b5bfb00c0aaea0c6",
+    "size": 4876
+  },
+  {
+    "file": "scripts/lint.cjs",
+    "blob": "42581517dc833cdff1ce34a9eff64c177d9e7122",
+    "size": 2663
+  },
+  {
+    "file": "scripts/load-data.cjs",
+    "blob": "b1d1349a16fd884e5d8b6458ed096a9828bbeda6",
+    "size": 1501
+  },
+  {
+    "file": "scripts/pattern-artifacts.cjs",
+    "blob": "7310b7bb812a19439b45484e22092c0001443bc5",
+    "size": 6452
+  },
+  {
+    "file": "scripts/pattern-manifest.cjs",
+    "blob": "889009a9bd1baf73b08a9fa291714c500b8a9469",
+    "size": 6358
+  },
+  {
+    "file": "scripts/pose-render/README.md",
+    "blob": "4eea928ea7402cc75c08b941ab777df6dda6b02b",
+    "size": 679
+  },
+  {
+    "file": "scripts/pose-render/generate.py",
+    "blob": "bb936115b6e75feb8dfbca292efba09f7e726bba",
+    "size": 1220
+  },
+  {
+    "file": "scripts/pose-render/index.html",
+    "blob": "4d77e1fe5d53c750b0243cb3c955d4b10da3f51d",
+    "size": 282
+  },
+  {
+    "file": "scripts/pose-render/render.js",
+    "blob": "89936b498359d0a5b0673784626cb449f0a8aa9b",
+    "size": 6125
+  },
+  {
+    "file": "scripts/practical-patterns.cjs",
+    "blob": "60741fdf6ba413161550362ce9c669f5e56bc7d6",
+    "size": 6099
+  },
+  {
+    "file": "scripts/render-composition-contact-sheets.cjs",
+    "blob": "68cbce6da90ffd70ed2dec2c0c5bfc80ce043ef7",
+    "size": 8407
+  },
+  {
+    "file": "scripts/test-composition-regressions.cjs",
+    "blob": "8763e4fd4492a39a001fa2a21a7c2be85c17e131",
+    "size": 1851
+  },
+  {
+    "file": "scripts/test-knowledge-exports.cjs",
+    "blob": "3efa90c8fe72864c15a82b014d44d456fb902c8f",
+    "size": 1094
+  },
+  {
+    "file": "scripts/test-knowledge-focus.cjs",
+    "blob": "fb0f85c14d8cbda0802ba1fe906b41cf7be3986e",
+    "size": 1483
+  },
+  {
+    "file": "scripts/test-knowledge-graph.cjs",
+    "blob": "5eaa7426048921d04606f55cd2713aaa74366503",
+    "size": 5296
+  },
+  {
+    "file": "scripts/test-knowledge-guards.cjs",
+    "blob": "d359669fe8ca11f8f6d145233963bd3de67d020b",
+    "size": 2333
+  },
+  {
+    "file": "tailwind.config.cjs",
+    "blob": "e219b42295cbeaf438eed49c0fcdb799719b4f94",
+    "size": 1497
+  },
+  {
+    "file": "tsconfig.json",
+    "blob": "d52a0103849be0032344799b02dcbed43c76e587",
+    "size": 584
+  },
+  {
+    "file": "types.ts",
+    "blob": "8b14a0d66a940b10217d1c59586a2d2f09799578",
+    "size": 3356
+  },
+  {
+    "file": "vercel.json",
+    "blob": "7d19f88da2b5a0880cb5776889081162dd2e4127",
+    "size": 134
+  },
+  {
+    "file": "vite.config.ts",
+    "blob": "a4ffac272a0b2f8c73457798a998b59f85ef03be",
+    "size": 4218
+  }
+]
