@@ -854,3 +854,23 @@ figcaption b {
     margin-top: 0;
   }
 }
+.cinema img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cinema .gallery {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 42px;
+  font: 600 19px/1.6 var(--serif);
+}
+.cinema h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+@media (max-width: 680px) {
+  .cinema .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 16px;
+  }
+}

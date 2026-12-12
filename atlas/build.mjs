@@ -1,4 +1,4 @@
-import { cameras, studio } from "./camera-build.mjs";
+import { cameras, studio, cameraIndex } from "./camera-build.mjs";
 import { plate } from "./plates.mjs";
 import {
   readFileSync as read,
@@ -140,6 +140,7 @@ const labLink = (key, text) =>
 
 const works = catalog.filter((x) => x.section === "composition");
 assert.equal(works.length, 36);
+put("/angles/", "港の撮影実験", cameraIndex(ids));
 const introWorks = [
   ["C-014", "余白", "小舟を目立たせるには？"],
   ["C-025", "輪郭", "くちばしの先はどこ？"],
@@ -401,5 +402,5 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-07B.html", file);
+  write(dest + "/Fragmenta-07B2.html", file);
 }
