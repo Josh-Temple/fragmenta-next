@@ -1,0 +1,11 @@
+<style>
+  * {
+    margin: 0;
+  }</style
+><canvas></canvas>
+<script type="module">
+  import { stage } from "./stage.js";
+  let draw = stage(document.querySelector("canvas"));
+  window.bake = (k, d = 6, v = 40) =>
+    draw(1440, 960, [[k, 0, 0, 1440, 960]], [d, v, 0.9, 0, 0], 0.94);
+</script>
