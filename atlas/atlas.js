@@ -38,7 +38,9 @@ function saved() {
       localStorage.setItem(key, JSON.stringify([...ids]));
       state();
       $("notice").textContent = ids.has(id)
-        ? pin.closest(".ferry-entry") ? "作品を保存しました。操作した値は「制作メモ」に残せます。" : "この端末に保存しました。"
+        ? pin.closest(".ferry-entry")
+          ? "作品を保存しました。操作した値は「制作メモ」に残せます。"
+          : "この端末に保存しました。"
         : "保存を解除しました。";
     } catch {
       $("notice").textContent =
@@ -130,13 +132,13 @@ function link(x) {
   el.prepend(create("small", x.label + " ／ " + x.status));
   if (x.s === "composition") el.prepend(preview(x.id));
   if (x.s === "styles") {
-    const image=document.createElement("img");
-    const path="/styles/images/"+x.id+".webp";
-    image.width=125;
-    image.height=100;
-    image.alt="";
-    image.loading="lazy";
-    image.src=off ? off.media[path] : "/styles/thumbs/"+x.id+".webp";
+    const image = document.createElement("img");
+    const path = "/styles/images/" + x.id + ".webp";
+    image.width = 125;
+    image.height = 100;
+    image.alt = "";
+    image.loading = "lazy";
+    image.src = off ? off.media[path] : "/styles/thumbs/" + x.id + ".webp";
     el.prepend(image);
   }
   el.append(create("em", x.id + " ↗"));
@@ -201,7 +203,8 @@ async function index(url) {
           const [a, b] = [...chosen];
           openPair.hidden = a?.s !== "styles" || b?.s !== "styles";
           if (!openPair.hidden) {
-            openPair.href = "/styles/compare/?"+new URLSearchParams({a:a.id,b:b.id});
+            openPair.href =
+              "/styles/compare/?" + new URLSearchParams({ a: a.id, b: b.id });
           } else openPair.removeAttribute("href");
           view.replaceChildren(
             ...[...chosen].map((x) => {
@@ -451,13 +454,16 @@ function init(url) {
   const workshop = document.querySelector("[data-ferry]");
   if (workshop) {
     if (off) styleDemo.mount(workshop, url);
-    else import("./styles/controls.mjs").then(
-      (m) => m.mount(workshop, url),
-      () => {
-        const alert = workshop.querySelector(".ferry-alert");
-        if (alert) alert.textContent = "操作を読み込めません。再読み込みしてお試しください。";
-      },
-    );
+    else
+      import("./styles/controls.mjs").then(
+        (m) => m.mount(workshop, url),
+        () => {
+          const alert = workshop.querySelector(".ferry-alert");
+          if (alert)
+            alert.textContent =
+              "操作を読み込めません。再読み込みしてお試しください。";
+        },
+      );
   }
   const demo = document.querySelector("[data-camera]");
   if (demo) {
@@ -516,7 +522,13 @@ document.addEventListener(
     const pair = document.querySelector(".pair");
     const demo = document.querySelector("[data-camera]");
     const book = document.querySelector("[data-ferry]");
-    if (!book && !demo && !$("dist") && !pair && !document.querySelector(".gallery"))
+    if (
+      !book &&
+      !demo &&
+      !$("dist") &&
+      !pair &&
+      !document.querySelector(".gallery")
+    )
       return;
     history.replaceState(
       {

@@ -1,4 +1,5 @@
 """Capture the actual SVG plates in Chromium. Optional, outside the site build."""
+
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -28,25 +29,25 @@ class Silent(SimpleHTTPRequestHandler):
         pass
 
 
-small = here.parent/"thumbs"
+small = here.parent / "thumbs"
 if args.thumbs:
     small.mkdir(exist_ok=True)
 
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
-    subprocess.run(["node", str(here/"proof.mjs"), tmp], check=True)
-    ids = args.ids or json.loads((Path(tmp)/"order.json").read_text())
+    subprocess.run(["node", str(here / "proof.mjs"), tmp], check=True)
+    ids = args.ids or json.loads((Path(tmp) / "order.json").read_text())
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=tmp))
     Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=os.getenv("CHROME_BIN"), args=["--disable-webgl"])
     width = 1000 if args.thumbs else args.width
     assert width % 5 == 0
-    page = browser.new_page(viewport={"width":width,"height":width*4//5})
+    page = browser.new_page(viewport={"width": width, "height": width * 4 // 5})
     errors = []
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda e: errors.append(e.text) if e.type == "error" else None)
-    dest = here.parent/"images" if args.thumbs else args.dest
-    dest.mkdir(parents=True,exist_ok=True)
+    dest = here.parent / "images" if args.thumbs else args.dest
+    dest.mkdir(parents=True, exist_ok=True)
     for name in ids:
         for i in range(4 if args.variants and not args.thumbs else 1):
             page.goto(f"http://127.0.0.1:{server.server_port}/{name}{i}.html")
@@ -56,15 +57,15 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
             if args.thumbs:
                 # Keep pixel clusters at a whole multiple of the 250 px grid.
                 im = Image.open(BytesIO(png))
-                im.save(dest/(name+".webp"), quality=88, method=6, lossless=name=="pixel-art")
+                im.save(dest / (name + ".webp"), quality=88, method=6, lossless=name == "pixel-art")
                 # Render at the target size to retain small type and hairlines.
                 compact = 500 if name == "pixel-art" else 600
-                page.set_viewport_size({"width":compact,"height":compact*4//5})
+                page.set_viewport_size({"width": compact, "height": compact * 4 // 5})
                 thumb = Image.open(BytesIO(page.screenshot()))
-                thumb.save(small/(name+".webp"), quality=84, method=6, lossless=name=="pixel-art")
-                page.set_viewport_size({"width":width,"height":width*4//5})
+                thumb.save(small / (name + ".webp"), quality=84, method=6, lossless=name == "pixel-art")
+                page.set_viewport_size({"width": width, "height": width * 4 // 5})
             else:
-                (dest/(name+("" if not i else "-"+str(i))+".png")).write_bytes(png)
-        print(name,flush=True)
+                (dest / (name + ("" if not i else "-" + str(i)) + ".png")).write_bytes(png)
+        print(name, flush=True)
     browser.close()
     server.shutdown()

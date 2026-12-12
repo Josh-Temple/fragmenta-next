@@ -199,7 +199,40 @@ def compare(p):
     fits(p)
 
 
-def replay(p,visit,base):
+def touch_scroll(p, visit):
+    """Use Chromium's native gesture handling, including pointercancel."""
+    visit("/entry/swiss/?value=0&layer=0")
+    p.wait_for_selector('[data-ferry="swiss"] #proof-value')
+    settle(p)
+    box = p.locator(".artboard").bounding_box()
+    value = p.locator("#proof-value")
+    session = p.context.new_cdp_session(p)
+    x = box["x"] + box["width"] * 0.2
+    y = box["y"] + box["height"] * 0.62
+
+    def gesture(dx, dy):
+        def send(event, part):
+            points = [] if event == "touchEnd" else [dict(x=x + dx * part, y=y + dy * part)]
+            session.send("Input.dispatchTouchEvent", dict(type=event, touchPoints=points))
+
+        send("touchStart", 0)
+        for i in range(1, 13):
+            send("touchMove", i / 12)
+        send("touchEnd", 1)
+        settle(p)
+
+    gesture(box["width"] * 0.45, 5)
+    assert 60 < int(value.input_value()) < 80 and p.evaluate("scrollY") == 0
+    p.tap(".rewind")
+    settle(p)
+    gesture(40, -140)
+    p.wait_for_function("scrollY > 60")
+    assert value.input_value() == "0", "Scrolling down a work changed the slider"
+    assert p.locator(".layer").get_attribute("aria-pressed") == "false"
+    session.detach()
+
+
+def replay(p, visit, base):
     visit("/entry/pixel-art/?value=27&layer=1&lens=9")
     p.wait_for_selector("#proof-value")
     settle(p)
@@ -207,24 +240,24 @@ def replay(p,visit,base):
     assert p.locator("#inspect").is_hidden()
     p.locator("#proof-value").press("ArrowLeft")
     p.tap(".layer")
-    p.select_option("#inspect",index=2)
+    p.select_option("#inspect", index=2)
     settle(p)
     p.locator(".output summary").press("Enter")
-    p.select_option("#note-format","json")
+    p.select_option("#note-format", "json")
     assert json.loads(p.locator("#edition-note").input_value())["detail"] == "灯台の光"
-    p.select_option("#note-format","link")
+    p.select_option("#note-format", "link")
     link = p.locator("#edition-note").input_value()
     prefix = "#" if base.startswith("file:") else base
     assert link == prefix + "/entry/pixel-art/?value=2&layer=1&lens=2"
     visit("/styles/")
     p.wait_for_selector("#unlabel")
-    visit(link[len(prefix):])
+    visit(link[len(prefix) :])
     p.wait_for_selector("#inspect")
     assert p.locator("#proof-value").input_value() == "2"
     assert p.locator("#inspect").input_value() == "灯台の光"
     p.locator(".print-data a").first.click()
     p.wait_for_selector("#study-note p")
-    assert [i.input_value() for i in p.locator(".pair-side select").all()] == ["pixel-art","flat"]
+    assert [i.input_value() for i in p.locator(".pair-side select").all()] == ["pixel-art", "flat"]
     p.go_back()
     p.wait_for_selector("#inspect")
     assert p.locator("#inspect").input_value() == "灯台の光"
@@ -299,21 +332,30 @@ def exercise(browser, engine, base, args):
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)[:300]))
         p.on("response", lambda r: errors.append((r.url[:120], r.status)) if r.status >= 400 else None)
-        p.on("request", lambda r: errors.append(r.url[:140])
-             if urlsplit(r.url).scheme in ("http","https") and (local or not r.url.startswith(base)) else None)
+        p.on(
+            "request",
+            lambda r: (
+                errors.append(r.url[:140])
+                if urlsplit(r.url).scheme in ("http", "https") and (local or not r.url.startswith(base))
+                else None
+            ),
+        )
         print("file" if local else "site", w, flush=True)
 
         def visit(path):
             p.goto(base + path)
 
         ids = collection(p, visit)
-        replay(p,visit,base)
+        replay(p, visit, base)
         assert not errors, errors[:4]
         for name in ids:
             visit("/entry/" + name + "/")
             plate(p, name)
             assert not errors, (name, errors[:4])
             print(name, end=" ", flush=True)
+        if engine == "chromium" and w < 768:
+            touch_scroll(p, visit)
+            assert not errors, errors[:4]
         print("PASS", flush=True)
         p.close()
 
@@ -322,10 +364,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="also exercise this single HTML file")
     parser.add_argument("--width", type=int, choices=SIZES)
-    parser.add_argument("--engine", choices=["chromium","webkit","firefox"], default="chromium")
+    parser.add_argument("--engine", choices=["chromium", "webkit", "firefox"], default="chromium")
     parser.add_argument("--executable", help="optional local Playwright-compatible browser")
     args = parser.parse_args()
-    with sync_playwright() as pw, ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=DIST)) as srv:
+    with sync_playwright() as pw, ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(Silent, directory=DIST)
+    ) as srv:
         Thread(target=srv.serve_forever, daemon=True).start()
         chromium = args.engine == "chromium"
         engine = getattr(pw, args.engine)

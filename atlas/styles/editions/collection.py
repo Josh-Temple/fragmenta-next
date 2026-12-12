@@ -4,6 +4,7 @@ The sheet uses the site's actual images, captions and ordering, with print
 margins and a running head instead of the web navigation. Phone and desktop
 examples are unmodified screens. No network access is needed.
 """
+
 import argparse
 from pathlib import Path
 
@@ -21,8 +22,9 @@ def ready(page):
 
 
 def sheet(browser, doc, out):
-    page = browser.new_page(viewport={"width": 1600, "height": 1000},
-                            device_scale_factor=2, offline=True)
+    page = browser.new_page(
+        viewport={"width": 1600, "height": 1000}, device_scale_factor=2, offline=True
+    )
     page.goto(doc)
     page.wait_for_selector("#families")
     page.evaluate("""() => {
@@ -61,41 +63,51 @@ def sheet(browser, doc, out):
     """)
     ready(page)
     assert page.locator(".edition").count() == 24
-    page.screenshot(path=out/"Last-Ferry-24.png", full_page=True)
+    page.screenshot(path=out / "Last-Ferry-24.png", full_page=True)
     page.locator(".ferry-index").evaluate("el=>el.classList.add('blank')")
-    page.screenshot(path=out/"Last-Ferry-24-blind.jpg", full_page=True, quality=94)
+    page.screenshot(path=out / "Last-Ferry-24-blind.jpg", full_page=True, quality=94)
     page.close()
 
 
 def screens(browser, doc, out):
-    for width, height, slug in [(360,800,"art-deco"),(390,844,"pixel-art"),
-                                (430,932,"y2k"),(768,1024,"glass"),(1440,940,"swiss")]:
-        page = browser.new_page(viewport={"width": width, "height": height},
-                                is_mobile=width < 800, has_touch=True, offline=True,
-                                reduced_motion="reduce", device_scale_factor=2 if width < 768 else 1)
+    for width, height, slug in [
+        (360, 800, "art-deco"),
+        (390, 844, "pixel-art"),
+        (430, 932, "y2k"),
+        (768, 1024, "glass"),
+        (1440, 940, "swiss"),
+    ]:
+        page = browser.new_page(
+            viewport={"width": width, "height": height},
+            is_mobile=width < 800,
+            has_touch=True,
+            offline=True,
+            reduced_motion="reduce",
+            device_scale_factor=2 if width < 768 else 1,
+        )
         page.goto(doc)
         page.wait_for_selector("#unlabel")
 
         def save(name):
             ready(page)
             assert page.evaluate("innerWidth >= document.documentElement.scrollWidth")
-            page.screenshot(path=out/f"{width}-{name}.png")
+            page.screenshot(path=out / f"{width}-{name}.png")
 
-        if width in [390,768,1440]:
+        if width in [390, 768, 1440]:
             save("gallery")
         page.locator(f'.edition[data-key="{slug}"]').click()
         page.wait_for_selector("#proof-value")
         save(slug)
         if slug == "pixel-art":
             page.locator(".layer").click()
-            page.wait_for_selector('.layer[aria-pressed=true]')
+            page.wait_for_selector(".layer[aria-pressed=true]")
             save("pixel-art-lens")
         if slug == "art-deco":
             page.locator(".magnify").click()
             page.locator(".zoom-tools button").nth(1).click()
             save("art-deco-2x")
-        if width in [390,1440]:
-            page.goto(doc+"#/styles/compare/?a=swiss&b=neo-brutalism&view=2")
+        if width in [390, 1440]:
+            page.goto(doc + "#/styles/compare/?a=swiss&b=neo-brutalism&view=2")
             page.wait_for_selector(".pair-side svg")
             save("timetable")
         page.close()

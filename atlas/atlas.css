@@ -968,7 +968,14 @@ figcaption b {
   display: none;
 }
 @media (min-width: 351px) and (max-width: 490px) {
-  header { gap: 6px; }
-  nav { gap: clamp(8px, 2.8vw, 16px); font-size: 12px; }
-  .logo { font-size: clamp(21px, 6.1vw, 24px); }
+  header {
+    gap: 6px;
+  }
+  nav {
+    gap: clamp(8px, 2.8vw, 16px);
+    font-size: 12px;
+  }
+  .logo {
+    font-size: clamp(21px, 6.1vw, 24px);
+  }
 }
