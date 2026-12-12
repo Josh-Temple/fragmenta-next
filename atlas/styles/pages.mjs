@@ -1,3 +1,4 @@
+import {comparison} from "./compare.mjs";
 import {readFileSync} from "node:fs";
 import {poster,order} from "./art.mjs";
 import {notes} from "./notes.mjs";
@@ -19,10 +20,17 @@ const tick=icon("M4 13l5 5L20 6");
 const split=icon("M2 4h8v16H2zM14 4h8v16h-8z");
 
 export function stylePages(ids,finishes) {
+  const styles=[...ids.values()].filter(x=>x.section==="styles");
+  assert.equal(styles.length,24);
+  for(const keys of [order,Object.keys(notes),Object.keys(refs)]) {
+    assert.deepEqual([...keys].sort(),styles.map(x=>x.id).sort());
+  }
   const items=order.map(id=>ids.get(id));
   for (const x of items){
     assert(x.section==="styles" && notes[x.id] && refs[x.id]);
     assert.equal(x.parameters.length,0);
+    assert.equal(x.publication,"live");
+    assert(readFileSync(new URL("images/"+x.id+".webp",import.meta.url)).length);
   }
   const categories=new Map(items.map(x=>[x.category,x.categoryLabel]));
   const name=id=>esc(ids.get(id).titleJa);
@@ -58,7 +66,7 @@ export function stylePages(ids,finishes) {
     const {id,description,use,why,avoid,checks,rights}=x;
     const n=notes[id], i=order.indexOf(id);
     const next=order[(i+1)%order.length], prev=order.at(i-1);
-    const pair=x.related.find(e=>order.includes(e.to))?.to || next;
+    const pair=({swiss:"neo-brutalism","neo-brutalism":"swiss"})[id]||x.related.find(e=>order.includes(e.to))?.to || next;
     const max=n.steps?n.steps.length-1:100;
     const value=n.steps?n.steps[n.start]:n.start+(n.unit||"%");
     return `<article class="ferry-entry" data-ferry="${id}">
@@ -75,7 +83,7 @@ export function stylePages(ids,finishes) {
       </div>
       <div class="press">
         <div class="artboard">${poster(id)}</div>
-        <div class="press-tools" hidden><span>${slide} 作品を左右にドラッグ</span><button class="magnify">${expand}拡大する</button></div>
+        <div class="press-tools" hidden><span>${slide} 左右にドラッグ・タップで切替</span><button class="magnify">${expand}拡大する</button></div>
       </div>
       <div class="work-controls">
        <h2>${esc(n.q)}</h2>
@@ -87,7 +95,7 @@ export function stylePages(ids,finishes) {
         <button class="rewind">${refresh}戻す</button></div>
        </div>
        <p class="ferry-alert" role="status"></p>
-       <p class="look-for">${esc(n.focus)}</p>
+       <p class="look-for">${esc(n.focus)}${["memphis","y2k"].includes(id)?" つまみを動かすと、外した効果が戻ります。":""}</p>
        <a class="another" href="${path(next)}">${image(next)}<span><small>次の作品　${num((i+1)%order.length+1)}</small>${name(next)}</span>${forward}</a>
       </div>
      </div>
@@ -99,7 +107,7 @@ export function stylePages(ids,finishes) {
         <a href="/styles/compare/?a=${id}&amp;b=${pair}">${split}ほかの作品と比べる</a>
         ${finishes[id]?`<a href="/make/?finish=${id}">制作室で仕上げに使う ↗</a>`:""}
         <details class="output"><summary>制作メモを取り出す</summary>
-         <p>作例から読み取った色と、今の操作条件を記録します。正本の設定値は未登録です。図版や書体の再配布許諾は含みません。</p>
+         <p>作例から読み取った色と、今の操作条件を記録します。正本のパラメーターは値未登録です。図版や書体の再配布許諾は含みません。</p>
          <label>形式<select id="note-format"><option value="memo">日本語のメモ</option><option value="css">CSS（配色）</option><option value="json">JSON（作例の記録）</option></select></label>
          <textarea id="edition-note" readonly rows="8" aria-label="単独作品の制作メモ"></textarea>
          <button id="select-note">全文を選択</button>
@@ -120,5 +128,5 @@ export function stylePages(ids,finishes) {
      </section>
     </article>`;
   }
-  return {home,index,detail};
+  return {home,index,detail,compare:comparison(items,back)};
 }

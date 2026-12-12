@@ -1,6 +1,5 @@
 import { stylePages } from "./styles/pages.mjs";
 import { assets } from "./styles/assets.mjs";
-import { works as styleArt } from "./styles/art.mjs";
 import { posePages } from "./poses.mjs";
 import { cameras, studio, cameraIndex } from "./camera-build.mjs";
 import { plate } from "./plates.mjs";
@@ -147,6 +146,7 @@ assert.equal(works.length, 36);
 const poses = posePages(ids);
 const styles = stylePages(ids, discovery.finishes);
 put("/styles/", "デザインスタイル図鑑", styles.index);
+put("/styles/compare/", "様式を比べる", styles.compare);
 put("/poses/", "ポーズと所作", poses.index);
 put("/angles/", "港の撮影実験", cameraIndex(ids));
 const introWorks = [
@@ -267,7 +267,7 @@ for (const x of catalog) {
   put(
     "/entry/" + id + "/",
     x.titleJa,
-    section === "styles" && Object.hasOwn(styleArt, id) ? styles.detail(x, rel) :
+    section === "styles" ? styles.detail(x, rel) :
     `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>

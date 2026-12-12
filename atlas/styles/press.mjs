@@ -163,8 +163,8 @@ export function scandinavian(){
   const wave=(x,y)=>at(x,y,line("M0 0q16 15 32 0q16 15 32 0q16 15 32 0",blue,5,'stroke-linecap="round"'));
   const motif = hill(sage)+hut(57,-46,1,red,blue)+fir(119,-36,.64,blue)+fir(153,-41,.90,sage)+
     hut(200,-23,.80,honey,red)+wave(14,17)+wave(122,17);
-  const archipelago=many(5,i=>at(-278+i*330,143,motif,0,.89))+
-    many(5,i=>at(-74+i*320,788,group("scale(-1 1)",motif),0,.86));
+  const archipelago=many(5,i=>at(-256+i*315,149,motif,0,.83))+
+    many(5,i=>at(-103+i*320,783,group("scale(-1 1)",motif),0,.79));
   const islands=at(0,492,hill(blue))+at(790,492,hill(sage))+
     fir(56,444,1.5,sage)+fir(124,458,1.11,red)+hut(175,464,1.34,honey,red)+
     fir(965,444,1.68,blue)+fir(828,466,.89,sage)+hut(893,457,1.4,red,blue);
@@ -184,5 +184,5 @@ export function scandinavian(){
     def('<filter id="warmth" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.16"/></filter><g id="woven">'+
       bind("shore",archipelago)+bind("waves",marks)+motifPrint+caption+'</g>')+
     bind("dyes",'<use href="#woven"/>')+bind("undyed",'<use href="#woven" filter="url(#warmth)"/>')+
-    transparent(.13,sheet(url("linen")))+grain(.29,"multiply");
+    transparent(.13,sheet(url("linen")))+grain(.25,"multiply");
 }

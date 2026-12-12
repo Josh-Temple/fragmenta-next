@@ -1,3 +1,4 @@
+import { skeuo, flat, postmodern, millennium } from "./devices.mjs";
 import { bauhaus, vapor, maximal, minimal } from "./seasons.mjs";
 import { organic, brutal, retro, neumorphism } from "./tides.mjs";
 import { constructivism, glass, wabi, neo } from "./surfaces.mjs";
@@ -16,6 +17,9 @@ export const works = {
   "retro-futurism":retro, "neumorphism":neumorphism,
   "bauhaus":bauhaus, "vaporwave":vapor,
   "maximalism":maximal, "minimalism":minimal,
+  "skeuomorphism":skeuo, "flat":flat,
+  "postmodern":postmodern,
+  "y2k":millennium,
 };
 export const order=Object.keys(works);
 

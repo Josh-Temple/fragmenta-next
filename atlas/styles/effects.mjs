@@ -21,6 +21,35 @@ function grow(t,alt) {
   return {...parts,stalk:{d},tip:move(x,y)};
 }
 
+function collage(t,alt) {
+  const pieces={
+    scraps:show(!alt), pillar:move(-61+17*t,93*t), mark:move(128-128*t,46-71*t),
+    wing:move(165-116*t,15+52*t),typecase:move(21,1+17*t),fare:rotate(-7*t,686,624)
+  };
+  [-6,9,-5,-9,8,-5,9,-7,7].forEach((a,i)=>{
+    pieces["letter"+i]={transform:`translate(0 ${(i%2?28:-18)*t}) rotate(${a*t} 46 0)`};
+  });
+  return pieces;
+}
+
+// The crest, dark horizon and sky are reflected in a rounded surface.
+// Moving the horizon changes the light direction without reshaping type.
+function metal(t,flat) {
+  const stops=[0x5a1caa,0xfceaff,0xb3bdfb,0x6948c4,0x25164e,0x6944a4,0xffbaf1,
+    0xfffffe,0xb7fafa,0x442a9e,0x180e54,0x291868,0x786ee4,0x9ad9fa,0xffffff,
+    0xffffff,0xc0b7ff,0x9863ea,0x716cea,0xb1efff,0xfffcff,0x8ac4fc,0x6741aa];
+  const channels=[[],[],[]];
+  for(let i=0;i<=64;i++){
+    const p=i/64*15+7*t,base=Math.floor(p);
+    channels.forEach((values,k)=>{
+      const component=n=>(n>>(16-k*8))&255;
+      const a=component(stops[base]),b=component(stops[base+1]??stops[base]);
+      values.push(flat?[.72,.67,1][k]:((a+(b-a)*(p-base))/255).toFixed(3));
+    });
+  }
+  return Object.fromEntries(channels.map((values,i)=>["lut"+"RGB"[i],{tableValues:values.join(" ")}]));
+}
+
 export function changes(id,value,alt) {
   const t=value/100;
   switch(id){
@@ -59,7 +88,7 @@ export function changes(id,value,alt) {
       waves:move(0,-12+22*t),dyes:show(!alt),undyed:show(alt)
     };
     case "constructivism": return {angle:rotate(-27*t,500,445),red:move(alt?10:0,alt?-9:0)};
-    case "glass": return {frost:{stdDeviation:t*37},veil:fade(alt?.86:0)};
+    case "glass": return {frost:{stdDeviation:t*37},veil:fade(alt?.65:0)};
     case "wabi-sabi": return {rough:fade(t),fibre:show(!alt)};
     case "neo-brutalism": return {
       shadow:move(32*t,39*t),outline:{stroke:"#141218","stroke-width":alt?0:11}
@@ -89,8 +118,18 @@ export function changes(id,value,alt) {
       filigree:fade(Math.max(0,t*3-2)),reserve:show(!alt)
     };
     case "minimalism": return {
-      time:move(85-198*t),letter:move(-97+223*t),small:show(!alt),sea:show(!alt)
+      time:move(58-174*t),letter:move(-71+197*t),small:show(!alt),sea:show(!alt)
     };
+    case "skeuomorphism": return {polish:fade(t),hinges:show(!alt)};
+    case "flat": {
+      const fill=(r,g,b)=>({fill:`rgb(${r},${g},${b})`});
+      return {available:fill(17,47,82),
+        boarding:fill(17+220*t,47+37*t,82-29*t),
+        closed:fill(17+105*t,47+102*t,82+73*t),
+        symbols:show(!alt)};
+    }
+    case "postmodern": return collage(t,alt);
+    case "y2k": return metal(t,alt);
     default: throw Error("Missing artwork controls for " + id);
   }
 }

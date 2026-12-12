@@ -46,25 +46,67 @@ function exportNote(root,id,range,layer){
 }
 
 function zoom(root,board,controls){
-  const button=one(root,".magnify"), modal=document.createElement("dialog");
+  const button=one(root,".magnify"),modal=document.createElement("dialog");
+  const name=one(root,"h1").textContent;
   modal.className="ferry-zoom";
-  modal.setAttribute("aria-label",one(root,"h1").textContent+"を拡大");
+  modal.setAttribute("aria-label",name+"を拡大");
+  const rail=document.createElement("div"),port=document.createElement("div");
+  rail.className="zoom-tools";
+  port.className="zoom-port";
+  port.setAttribute("role","region");
+  port.setAttribute("aria-label",name+"。拡大時は矢印キーかスワイプで移動");
   const close=document.createElement("button");
   close.textContent="閉じる ×";
-  const home=board.parentNode, panel=controls.parentNode, after=controls.nextSibling;
+  const scales=["全体","2倍","3倍"].map((text,index)=>{
+    const scaleButton=document.createElement("button");
+    scaleButton.textContent=text;
+    scaleButton.onclick=()=>resize(index+1);
+    return scaleButton;
+  });
+  const hint=document.createElement("span");
+  hint.setAttribute("role","status");
+  rail.append(...scales,hint,close);
+  modal.append(rail,port);
+  const home=board.parentNode,panel=controls.parentNode,after=controls.nextSibling;
   root.append(modal);
+  function resize(scale){
+    const x=(port.scrollLeft+port.clientWidth/2)/port.scrollWidth;
+    const y=(port.scrollTop+port.clientHeight/2)/port.scrollHeight;
+    port.classList.toggle("zoomed",scale>1);
+    port.tabIndex=scale>1?0:-1;
+    board.style.width=100*scale+"%";
+    port.scrollLeft=x*port.scrollWidth-port.clientWidth/2;
+    port.scrollTop=y*port.scrollHeight-port.clientHeight/2;
+    scales.forEach((el,i)=>pressed(el,i+1===scale));
+    hint.textContent=scale>1?"スクロールで移動":"";
+  }
+  // Touch and trackpad users can pan in the native scroll container.
+  let pan=null;
+  port.onpointerdown=e=>{
+    if(e.pointerType!=="mouse"||e.button!==0||!port.classList.contains("zoomed"))return;
+    pan={id:e.pointerId, x:e.clientX+port.scrollLeft,y:e.clientY+port.scrollTop};
+    port.setPointerCapture(e.pointerId);
+  };
+  port.onpointermove=e=>{
+    if(e.pointerId!==pan?.id)return;
+    port.scrollTo(pan.x-e.clientX,pan.y-e.clientY);
+  };
+  port.onpointerup=port.onlostpointercapture=port.onpointercancel=()=>{pan=null;};
   button.onclick=()=>{
-    modal.append(close,board,controls);
+    port.append(board);
+    modal.append(controls);
     document.documentElement.classList.add("ferry-open");
     modal.showModal();
+    resize(1);
     close.focus();
   };
   close.onclick=()=>modal.close();
   modal.onclose=()=>{
+    board.style.removeProperty("width");
     home.prepend(board);
     panel.insertBefore(controls,after);
     document.documentElement.classList.remove("ferry-open");
-    button.focus({preventScroll:true});
+    if(button.isConnected)button.focus({preventScroll:true});
   };
 }
 
@@ -100,9 +142,14 @@ function experiment(root) {
   function refresh(){
     if(!frame)frame=requestAnimationFrame(update);
   }
+  function adjust(){
+    // These two switches remove the very property changed by the range.
+    if(id==="memphis"||id==="y2k")alt=false;
+    refresh();
+  }
   for(const btn of all(root,"[data-edge]"))btn.onclick=()=>{
     range.value=btn.dataset.edge;
-    refresh();
+    adjust();
   };
   layer.onclick=()=>{alt=!alt;refresh();};
   one(root,".rewind").onclick=()=>{
@@ -110,19 +157,26 @@ function experiment(root) {
     alt=false;
     refresh();
   };
-  range.oninput=refresh;
+  range.oninput=adjust;
   let drag=null;
   board.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    drag={id:e.pointerId, x:e.clientX, start:+range.value, width:board.getBoundingClientRect().width};
+    if(!e.isPrimary||e.button!==0||board.closest(".zoomed"))return;
+    drag={id:e.pointerId, x:e.clientX,y:e.clientY,moved:false,start:+range.value, width:board.getBoundingClientRect().width};
     board.setPointerCapture(e.pointerId);
   };
   board.onpointermove=e=>{
     if(drag?.id!==e.pointerId)return;
+    if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    drag.moved=true;
     range.value=clamp(drag.start+(e.clientX-drag.x)*max/(drag.width*.63),max);
-    refresh();
+    adjust();
   };
-  board.onlostpointercapture=board.onpointerup=board.onpointercancel=e=>{
+  board.onpointerup=e=>{
+    if(e.pointerId!==drag?.id)return;
+    if(!drag.moved)layer.click();
+    drag=null;
+  };
+  board.onlostpointercapture=board.onpointercancel=e=>{
     if(e.pointerId===drag?.id)drag=null;
   };
   root.snapshot=()=>({id,value:+range.value,alt});
@@ -132,9 +186,101 @@ function experiment(root) {
   controls.hidden=one(root,".press-tools").hidden=false;
 }
 
+function compare(root,url) {
+  const panels=all(root,".pair-side");
+  const [a,b]=panels.map(panel=>one(panel,"select"));
+  const mode=one(root,"#example"),toggle=one(root,".study-mode");
+  const swap=one(root,"#swap"),blend=one(root,".blend");
+  const buttons=all(root,'input[name="blend"]');
+  const direction=one(root,"#direction");
+  const selection=one(root,"#choose-direction");
+  const study=one(root,"#study-note");
+  const base="swiss",other="neo-brutalism";
+  const ids=new Set(Array.from(a.options,opt=>opt.value));
+  const params=url.searchParams;
+  const left=params.get("a"),right=params.get("b");
+  a.value=ids.has(left)?left:base;
+  b.value=ids.has(right)&&right!==a.value?right:(a.value===other?base:other);
+  const requested=params.get("view");
+  mode.value=["1","2"].includes(requested)?requested:"0";
+  const amount=params.get("mix")||"50";
+  (buttons.find(button=>button.value===amount)||buttons[1]).checked=true;
+
+  function write(save) {
+    const [main,sub]=[a,b].map(input=>input.selectedOptions[0]);
+    const ratio=buttons.find(input=>input.checked).value;
+    const single=ratio==="0"?main:sub;
+    const text=ratio==="50"?
+      `主の${main.text}で${main.dataset.base}。副の${sub.text}を取り入れ、${sub.dataset.accent}。`:
+      `${single.text}だけを使う。${single.dataset.base}。`;
+    const subject=mode.value==="2"?"最終便が19:40、B乗り場の時刻表を組む。":"19:40、B乗り場発の最終便を知らせる。";
+    direction.textContent=subject+text+"縮小して時刻と乗り場が読めるか確かめる。";
+    if(save) {
+      const params=new URLSearchParams({a:a.value,b:b.value,view:mode.value,mix:ratio});
+      const href="/styles/compare/?"+params;
+      history.replaceState(history.state,"",window.bundle?"#"+href:href);
+    }
+  }
+  function display(save=true) {
+    const examples=[a.value,b.value].every(id=>id===base||id===other);
+    toggle.hidden=!examples;
+    if(!examples)mode.value="0";
+    for(const [i,input] of [a,b].entries()) {
+      const target=input.value;
+      for(const opt of input.options)opt.disabled=opt.value===(i?a:b).value;
+      const option=input.selectedOptions[0];
+      const panel=panels[i],frame=one(panel,".pair-image");
+      if(mode.value==="0"){
+        const path="/styles/images/"+target+".webp";
+        const img=document.createElement("img");
+        img.width=1000;img.height=800;
+        img.src=window.bundle?.media[path]||path;
+        img.alt=option.dataset.desc;
+        frame.replaceChildren(img);
+      } else {
+        const template=one(root,"#sample-"+target+"-"+mode.value);
+        frame.replaceChildren(template.content.cloneNode(true));
+      }
+      one(panel,"a").href="/entry/"+target+"/";
+      one(panel,"b").textContent=option.text+"を開く ↗";
+      one(panel,"p").textContent=option.dataset.base+"。";
+    }
+    study.replaceChildren();
+    if(examples){
+      study.textContent=[
+        "同じ情報で試すには「比べるもの」から告知ポスターか時刻表を選びます。",
+        "最終便の告知です。赤い円と太枠の札、どちらから乗り場のBへ目が移るでしょう。",
+        "どちらも3便の時刻表です。最終便だけを探した後、3便の出発時刻を上から順にたどってみましょう。"
+      ][+mode.value];
+    }else{
+      const link=document.createElement("a");
+      link.href="/styles/compare/?a=swiss&b=neo-brutalism&view=2";
+      link.textContent="同じ時刻表でスイス・スタイルとネオブルータリズムを比べる →";
+      study.append(link);
+    }
+    write(save);
+  }
+  for(const input of [a,b,mode])input.onchange=()=>display();
+  for(const button of buttons)button.onchange=()=>write(true);
+  swap.onclick=()=>{
+    [a.value,b.value]=[b.value,a.value];
+    display();
+  };
+  selection.onclick=()=>{
+    const range=document.createRange();
+    range.selectNodeContents(direction);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+  swap.hidden=blend.hidden=false;
+  display(false);
+}
+
 export function mount(root,url){
   if(!root.isConnected)return;
   if(root.dataset.ferry==="index")gallery(root);
+  else if(root.dataset.ferry==="compare")compare(root,url);
   else experiment(root);
   const to=history.state?.bookLink;
   if(to)requestAnimationFrame(()=>{

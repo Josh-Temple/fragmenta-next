@@ -135,9 +135,9 @@ export function maximal(){
     use("fans",78,399,-30,.93)+use("fans",355,613,39,.83)
   );
   const flowers=sym(use("anemone",74,65,-12,1.18)+use("anemone",347,169,16,.94)+
-     use("anemone",69,733,0,1.42)+use("anemone",281,684,3,.71)+
+     use("anemone",69,733,0,1.42)+use("anemone",304,692,3,.75)+
      use("anemone",86,517,14,.52)+use("anemone",404,645,19,.68));
-  const shoal=sym(use("koi",162,325,-67,1.19)+use("koi",246,564,-6,.77)+
+  const shoal=sym(use("koi",162,325,-67,1.19)+use("koi",192,594,-8,.73)+
     use("koi",341,66,173,.67));
   const jewel=path("M500 186C582 287 785 197 751 327Q704 398 804 455Q674 479 706 549Q552 527 500 618Q438 528 294 549Q325 462 196 455Q296 398 249 327C213 197 418 287 500 186Z",plum,`stroke="${gold}" stroke-width="7"`);
   const dots=sym(many(41,i=>at(500,416,circle(0,-331,4+(i%3),gold),-180+i*4.5))+
@@ -158,14 +158,19 @@ export function maximal(){
 // margins move. The negative space itself is the instrument.
 export function minimal(){
   const black="#15211d",blue="#1556d6",paper="#fcfbf6",grey="#56645f";
-  const horizon=line("M0 422H419M567 422H1000",grey,1.9);
-  const sail=path("M504 247V403H441Q485 347 504 247",blue)+
-    path("M511 326Q539 376 544 403H511Z",black)+
-    path("M425 412H562Q551 426 529 426H464Q445 426 425 412Z",black)+
-    line("M493 443H535M469 440H489M476 454H514",grey,1.8);
-  const caption=ink(497,94,"Last ferry",25,black,{anchor:"middle",tracking:2,weight:410});
+  const horizon=line("M0 422H401M591 422H1000",grey,1.9);
+  const sail=path("M506 218V403H430Q479 351 506 218",blue)+
+    path("M514 310Q537 370 565 403H514Z",black)+
+    path("M418 412H571Q557 427 530 427H457Q438 427 418 412Z",black)+
+    at(500,439,transparent(.73,
+      many(13,i=>{
+        const dx=6*Math.sin(i*2),h=5+2*Math.sin(i*4);
+        return transparent((13-i)/15,path(`M${dx-65+5*i} ${11*i}h${72-i*5}v${h}Z`,blue));
+      })))+
+    path("M518 440H562L522 495Z",black,'opacity=".18"');
+  const caption=ink(497,94,"Last ferry",29,black,{anchor:"middle",tracking:2,weight:410});
   return sheet(paper)+bind("sea",horizon)+sail+bind("small",caption)+
     bind("time",ink(331,405,"19:40",55,black,{anchor:"end",weight:420,tracking:-2,width:136}))+
     bind("letter",ink(669,405,"B",55,black,{weight:420}))+
-    bind("small",circle(499,713,5,blue));
+    bind("small",circle(499,713,7,blue));
 }

@@ -129,6 +129,16 @@ function link(x) {
   el.href = "/entry/" + x.id + "/";
   el.prepend(create("small", x.label + " ／ " + x.status));
   if (x.s === "composition") el.prepend(preview(x.id));
+  if (x.s === "styles") {
+    const image=document.createElement("img");
+    const path="/styles/images/"+x.id+".webp";
+    image.width=125;
+    image.height=100;
+    image.alt="";
+    image.loading="lazy";
+    image.src=off ? off.media[path] : path;
+    el.prepend(image);
+  }
   el.append(create("em", x.id + " ↗"));
   return el;
 }
@@ -170,7 +180,9 @@ async function index(url) {
       view.className = "compare";
       view.setAttribute("aria-live", "polite");
       const help = create("p", "2件を選ぶと、概要を並べて比較できます。");
-      list.append(help, view);
+      const openPair = create("a", "2つの様式を大きく比べる →");
+      openPair.hidden = true;
+      list.append(help, view, openPair);
       for (const item of items) {
         const row = create("div", ""),
           toggle = create("button", "比較に追加");
@@ -186,6 +198,11 @@ async function index(url) {
           help.textContent = "比較中　" + chosen.size + " / 2";
           toggle.textContent = chosen.has(item) ? "外す" : "比較に追加";
           toggle.setAttribute("aria-pressed", String(chosen.has(item)));
+          const [a, b] = [...chosen];
+          openPair.hidden = a?.s !== "styles" || b?.s !== "styles";
+          if (!openPair.hidden) {
+            openPair.href = "/styles/compare/?"+new URLSearchParams({a:a.id,b:b.id});
+          } else openPair.removeAttribute("href");
           view.replaceChildren(
             ...[...chosen].map((x) => {
               const block = create("div", "");
