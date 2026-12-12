@@ -1169,6 +1169,35 @@ details.output {
   justify-content: flex-start;
 }
 
+/* Reserve a finger-sized target around links set in smaller type. */
+@media screen {
+  .book-end a,
+  #study-note a,
+  .ferry-entry :is(.related, .refs) a,
+  body:has([data-ferry]) footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .press-tools .magnify {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 800px) {
+  .index-tools #families,
+  .ferry-entry .output :is(select, textarea),
+  .pair-side select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .pair-side select {
+    font-feature-settings: "palt";
+    letter-spacing: -0.04em;
+    padding-left: 3px;
+  }
+}
+
 /* A study sheet records the actual state of the SVG at print time. */
 @page ferry-study {
   size: A4 portrait;

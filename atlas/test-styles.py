@@ -222,12 +222,13 @@ def touch_scroll(p, visit):
         settle(p)
 
     gesture(box["width"] * 0.45, 5)
-    assert 60 < int(value.input_value()) < 80 and p.evaluate("scrollY") == 0
-    p.tap(".rewind")
-    settle(p)
+    adjusted = value.input_value()
+    assert 60 < int(adjusted) < 80 and p.evaluate("scrollY") == 0
+    # Preserve an intermediate position. A swipe back to a boundary could
+    # hide small accidental changes when the value is clamped.
     gesture(40, -140)
     p.wait_for_function("scrollY > 60")
-    assert value.input_value() == "0", "Scrolling down a work changed the slider"
+    assert value.input_value() == adjusted, "Scrolling down a work changed the slider"
     assert p.locator(".layer").get_attribute("aria-pressed") == "false"
     session.detach()
 

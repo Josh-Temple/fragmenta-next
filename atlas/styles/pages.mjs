@@ -120,7 +120,7 @@ export function stylePages(ids, finishes) {
       <div class="print-data">
         <div class="ferry-no">19:40　/　GATE B</div>
         <h2>${esc(description)}</h2>
-        <div class="inks" aria-label="この作例の主な色">${n.palette.map((c) => `<span><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join("")}</div>
+        <div class="inks" role="group" aria-label="この作例の主な色">${n.palette.map((c) => `<span><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join("")}</div>
         <a href="/styles/compare/?a=${id}&amp;b=${pair}">${split}<span>${name(pair)}と比べる</span></a>
         ${finishes[id] ? `<a href="/make/?finish=${id}">制作室で仕上げに使う ↗</a>` : ""}
         <button class="print-sheet" hidden>${icon("M6 9V2H18V9M5 17H2V9H22V17H19M6 14H18V22H6ZM18 12H19")}この状態を印刷・PDF保存</button>
