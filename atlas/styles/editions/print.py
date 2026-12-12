@@ -28,6 +28,10 @@ class Silent(SimpleHTTPRequestHandler):
         pass
 
 
+small = here.parent/"thumbs"
+if args.thumbs:
+    small.mkdir(exist_ok=True)
+
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     subprocess.run(["node", str(here/"proof.mjs"), tmp], check=True)
     ids = args.ids or json.loads((Path(tmp)/"order.json").read_text())
@@ -43,9 +47,6 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.on("console", lambda e: errors.append(e.text) if e.type == "error" else None)
     dest = here.parent/"images" if args.thumbs else args.dest
     dest.mkdir(parents=True,exist_ok=True)
-    small = here.parent/"thumbs"
-    if args.thumbs:
-        small.mkdir(exist_ok=True)
     for name in ids:
         for i in range(4 if args.variants and not args.thumbs else 1):
             page.goto(f"http://127.0.0.1:{server.server_port}/{name}{i}.html")

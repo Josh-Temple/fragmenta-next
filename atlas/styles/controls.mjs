@@ -30,9 +30,13 @@ function gallery(root) {
   update();
 }
 
-function exportNote(root,id,range,layer){
+function exportNote(root,id,range,layer,lens){
   const format=one(root,"#note-format"), area=one(root,"#edition-note");
   const name = one(root,"h1").textContent;
+  const hint=one(root,".url-hint");
+  hint.textContent=window.bundle ?
+    "同じHTMLを開き、アドレスの末尾にこの文字列を付けてください。すでに # があれば、そこから置き換えます。ファイル名は含みません。" :
+    "この図鑑と同じアドレスにアクセスできる環境で、作品と設定を開き直せます。";
   const palette=all(root,".inks span").map(el=>el.textContent);
   const instruction=one(root,".work-notes p").textContent;
   const axis=one(root,".range-head label").textContent;
@@ -40,16 +44,33 @@ function exportNote(root,id,range,layer){
   const update = () => {
     const value=range.getAttribute("aria-valuetext");
     const enabled=layer.getAttribute("aria-pressed")==="true";
-    const line=`${axis} ${value}　／　${option} ${enabled?"あり":"なし"}`;
+    const detail=enabled&&lens?lens.value:"";
+    const line=`${axis} ${value}　／　${option} ${enabled?"オン":"オフ"}${detail?"（"+detail+"）":""}`;
+    const state=one(root,".state");
+    const detailLine=document.createElement("span");
+    detailLine.textContent=option+"　"+(enabled?"オン":"オフ")+(detail?"（"+detail+"）":"");
+    state.replaceChildren(axis+"　"+value,detailLine);
+    one(root,".artboard > svg").setAttribute("aria-description","現在の設定　"+line);
+    hint.hidden=format.value!=="link";
+    if(!hint.hidden){
+      const query=new URLSearchParams({value:range.value,layer:enabled?"1":"0"});
+      if(lens)query.set("lens",String(lens.selectedIndex));
+      area.value=(window.bundle?"#":location.origin)+"/entry/"+id+"/?"+query;
+      return;
+    }
     area.value = format.value==="css" ?
       `/* Fragmenta 07D · ${id} · 作例の配色 */\n.${id} {\n${palette.map((c,i)=>`  --ink-${i+1}: ${c};`).join("\n")}\n}` :
-      format.value==="json" ? JSON.stringify({edition:"07D",example:id,palette,axis,value,option,enabled},null,2) :
+      format.value==="json" ? JSON.stringify({edition:"07D",example:id,palette,axis,value,option,enabled,...(detail?{detail}:{})},null,2) :
       `${name} （${id}）\n最終便　19:40　B乗り場\n${instruction}\n${line}\n${palette.join(" ")}`;
   };
   format.onchange=update;
   one(root,"#select-note").onclick=()=>{area.focus();area.select();};
   return update;
 }
+
+// Move the live artwork back into its print grid before a browser-initiated print.
+// The single handler also covers offline navigation while a dialog is open.
+window.addEventListener("beforeprint",()=>one(document,".ferry-zoom[open]")?.restore());
 
 function zoom(root,board,controls){
   const button=one(root,".magnify"),modal=document.createElement("dialog");
@@ -107,7 +128,10 @@ function zoom(root,board,controls){
     close.focus();
   };
   close.onclick=()=>modal.close();
-  modal.onclose=()=>{
+  modal.onclose=modal.restore=restore;
+  function restore(){
+    if(modal.open)modal.close();
+    if(board.parentNode===home)return;
     board.style.removeProperty("width");
     home.prepend(board);
     panel.insertBefore(controls,after);
@@ -116,23 +140,39 @@ function zoom(root,board,controls){
   };
 }
 
-function experiment(root) {
+function experiment(root,url) {
   const id=root.dataset.ferry;
   const board=one(root,".artboard"),range=one(root,"#proof-value"),
     out=one(root,"output"),layer=one(root,".layer");
   const steps=range.dataset.steps ? range.dataset.steps.split("|") : null;
   const max=+range.max;
-  const data=history.state?.book;
+  const params=url.searchParams;
+  // Only accept a complete set of in-range integer settings. Never display
+  // the raw query. Browser history takes precedence when returning to a work.
+  const read=(key,max)=>{
+    const raw=params.get(key);
+    return /^\d{1,3}$/.test(raw) && +raw<=max ? +raw : null;
+  };
+  const value=read("value",max),layerOn=read("layer",1);
+  const inspect=id==="pixel-art" ? read("lens",2) : 0;
+  const data=history.state?.book?.id===id ? history.state.book :
+    [value,layerOn,inspect].includes(null) ? null : {id,value,alt:!!layerOn,inspect};
   let alt=data?.id===id && !!data.alt;
   range.value=data?.id===id && Number.isFinite(data.value)?clamp(data.value,max):range.defaultValue;
   const parts=all(board,"[data-part]");
-  const note=exportNote(root,id,range,layer);
+  const lens=one(root,"#inspect");
+  if(lens){
+    lens.selectedIndex=data?.id===id && Number.isInteger(data.inspect)?clamp(data.inspect,2):0;
+    lens.onchange=refresh;
+  }
+  const note=exportNote(root,id,range,layer,lens);
   let frame=0;
   function update(){
     frame=0;
     if(!root.isConnected)return;
     const v=+range.value;
-    const attrs=changes(id,v,alt);
+    const attrs=changes(id,v,alt,lens?.selectedIndex);
+    if(lens)lens.parentNode.hidden=!alt;
     for(const el of parts){
       for(const [key,value] of Object.entries(attrs[el.dataset.part])){
         if(el.getAttribute(key)!==String(value))el.setAttribute(key,value);
@@ -160,6 +200,7 @@ function experiment(root) {
   layer.onclick=()=>{alt=!alt;refresh();};
   one(root,".rewind").onclick=()=>{
     range.value=range.defaultValue;
+    if(lens)lens.selectedIndex=0;
     alt=false;
     refresh();
   };
@@ -185,11 +226,16 @@ function experiment(root) {
   board.onlostpointercapture=board.onpointercancel=e=>{
     if(e.pointerId===drag?.id)drag=null;
   };
-  root.snapshot=()=>({id,value:+range.value,alt});
+  root.snapshot=()=>({id,value:+range.value,alt,inspect:lens?.selectedIndex});
   const controls=one(root,".work-live");
   zoom(root,board,controls);
   update();
-  controls.hidden=one(root,".press-tools").hidden=false;
+  controls.hidden=one(root,".press-tools").hidden=one(root,".output").hidden=false;
+  const print=one(root,".print-sheet");
+  if(typeof window.print==="function"){
+    print.hidden=false;
+    print.onclick=()=>window.print();
+  }
 }
 
 function compare(root,url) {
@@ -259,6 +305,14 @@ function compare(root,url) {
         "どちらも3便の時刻表です。最終便だけを探した後、3便の出発時刻を上から順にたどってみましょう。"
       ][+mode.value];
     }else{
+      for(const [panel,other] of [[a,b],[b,a]]){
+        const option=panel.selectedOptions[0];
+        if(option.dataset.peer!==other.value)continue;
+        const remark=document.createElement("p");
+        remark.textContent=option.text+"　"+option.dataset.difference;
+        study.append(remark);
+        break;
+      }
       const link=document.createElement("a");
       link.href="/styles/compare/?a=swiss&b=neo-brutalism&view=2";
       link.textContent="同じ時刻表でスイス・スタイルとネオ・ブルータリズムを比べる →";
@@ -287,7 +341,7 @@ export function mount(root,url){
   if(!root.isConnected)return;
   if(root.dataset.ferry==="index")gallery(root);
   else if(root.dataset.ferry==="compare")compare(root,url);
-  else experiment(root);
+  else experiment(root,url);
   const to=history.state?.bookLink;
   if(to)requestAnimationFrame(()=>{
     if(!root.isConnected)return;

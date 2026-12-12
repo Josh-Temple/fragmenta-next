@@ -1,4 +1,4 @@
-import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,sym,bind,ink,pic,url,def,clip,grad,glow,star,transparent,grain,soften,blur} from "./drawing.mjs";
+import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,bind,ink,pic,url,def,clip,grad,star,transparent,grain,soften,blur} from "./drawing.mjs";
 
 // A low viewpoint on a ship. The red plate holds the sending direction;
 // the black plate holds the type. Only the departure block stays level.

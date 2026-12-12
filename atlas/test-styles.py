@@ -92,10 +92,24 @@ def plate(p, name):
     settle(p)
     assert layer.get_attribute("aria-pressed") == "true"
     assert int(value.input_value()) == start
-    assert difference(before, shot(target)) > 1, (name, "layer")
+    layered = shot(target)
+    assert difference(before, layered) > 1, (name, "layer")
+    if name == "pixel-art":
+        for i, label in enumerate(["猫の目元", "船室の窓", "灯台の光"]):
+            p.select_option("#inspect", index=i)
+            settle(p)
+            assert label in p.locator(".state").text_content()
+            assert label in p.locator("#edition-note").input_value()
+            if i:
+                updated = shot(target)
+                assert difference(layered, updated) > 1, ("lens", label)
+                layered = updated
     p.locator(".rewind").press("Enter")
     settle(p)
     assert layer.get_attribute("aria-pressed") == "false"
+    if name == "pixel-art":
+        assert p.locator("#inspect").is_hidden()
+        assert p.locator("#inspect").input_value() == "猫の目元"
     # Chromium sometimes resamples antialiased paths when compositing the
     # same SVG a second time. Require exact structure AND low raster error.
     assert target.evaluate("el=>window.originalPlate===el.innerHTML"), (name, "markup")
@@ -141,6 +155,14 @@ def interaction(p):
     assert p.locator(".magnify").evaluate("el=>document.activeElement===el")
     assert p.locator(".layer").get_attribute("aria-pressed") == "true"
     p.tap(".rewind")
+    settle(p)
+    # Printing while zoomed must move the live artwork out of the top layer.
+    p.locator(".magnify").press("Enter")
+    p.wait_for_selector("dialog[open]")
+    p.evaluate('window.dispatchEvent(new Event("beforeprint"))')
+    p.wait_for_selector(".press .artboard")
+    assert p.locator(".ferry-zoom[open]").count() == 0
+    assert p.locator(".print-sheet").is_visible()
     fits(p)
 
 
@@ -174,6 +196,38 @@ def compare(p):
     p.wait_for_selector("#swap")
     assert selects.first.input_value() == "pixel-art"
     assert p.locator('[name=blend][value="100"]').is_checked()
+    fits(p)
+
+
+def replay(p,visit,base):
+    visit("/entry/pixel-art/?value=27&layer=1&lens=9")
+    p.wait_for_selector("#proof-value")
+    settle(p)
+    assert p.locator("#proof-value").input_value() == "3"
+    assert p.locator("#inspect").is_hidden()
+    p.locator("#proof-value").press("ArrowLeft")
+    p.tap(".layer")
+    p.select_option("#inspect",index=2)
+    settle(p)
+    p.locator(".output summary").press("Enter")
+    p.select_option("#note-format","json")
+    assert json.loads(p.locator("#edition-note").input_value())["detail"] == "灯台の光"
+    p.select_option("#note-format","link")
+    link = p.locator("#edition-note").input_value()
+    prefix = "#" if base.startswith("file:") else base
+    assert link == prefix + "/entry/pixel-art/?value=2&layer=1&lens=2"
+    visit("/styles/")
+    p.wait_for_selector("#unlabel")
+    visit(link[len(prefix):])
+    p.wait_for_selector("#inspect")
+    assert p.locator("#proof-value").input_value() == "2"
+    assert p.locator("#inspect").input_value() == "灯台の光"
+    p.locator(".print-data a").first.click()
+    p.wait_for_selector("#study-note p")
+    assert [i.input_value() for i in p.locator(".pair-side select").all()] == ["pixel-art","flat"]
+    p.go_back()
+    p.wait_for_selector("#inspect")
+    assert p.locator("#inspect").input_value() == "灯台の光"
     fits(p)
 
 
@@ -220,6 +274,9 @@ def collection(p, visit):
     p.wait_for_selector("#list a")
     assert p.locator("#list img").count() == 24
     fits(p)
+    # A string alias must not be spread into individual characters.
+    visit("/find/?section=styles&q=シンプル")
+    p.wait_for_selector('#list a[href="/entry/minimalism/"]')
     return ids
 
 
@@ -250,6 +307,7 @@ def exercise(browser, engine, base, args):
             p.goto(base + path)
 
         ids = collection(p, visit)
+        replay(p,visit,base)
         assert not errors, errors[:4]
         for name in ids:
             visit("/entry/" + name + "/")

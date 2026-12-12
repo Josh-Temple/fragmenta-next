@@ -304,15 +304,16 @@ put(
   '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
 );
 const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/styles/">様式</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/find/">全項目 ↗</a></footer>`;
-const html = (title, body) =>
-  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/styles/gallery.css"><body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
+const galleryCSS = '<link rel="stylesheet" href="/styles/gallery.css">';
+const html = (title, body, gallery = false) =>
+  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/atlas.css">${gallery?galleryCSS:""}<body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
 const save = (path, body) => {
   mkdirSync(dirname(out + path), { recursive: true });
   write(out + path, body);
 };
 const styleAssets = assets(save, process.argv.includes("--offline"));
 for (const [path, { title, body }] of Object.entries(entries))
-  save(path === "/404/" ? "404.html" : path + "index.html", html(title, body));
+  save(path === "/404/" ? "404.html" : path + "index.html", html(title,body,path==="/" || body.includes("data-ferry=")));
 const previews = Object.fromEntries(
   works.map((x) => [
     x.id,
@@ -410,13 +411,13 @@ if (process.argv.includes("--offline")) {
     previews,
     media: styleAssets.media,
   }).replaceAll("<", "\\u003c");
-  const file = html("視覚表現の図鑑", "")
+  const file = html("視覚表現の図鑑", "",true)
     .replace(
       '<link rel="stylesheet" href="/atlas.css">',
       () => "<style>" + css + "</style>",
     )
     .replace(
-      '<link rel="stylesheet" href="/styles/gallery.css">',
+      galleryCSS,
       () => "<style>" + styleAssets.css + "</style>",
     )
     .replace(

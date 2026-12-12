@@ -1,4 +1,4 @@
-import { many, rect, sheet, circle, path, line, group, at, sym, bind, ink, pic, url, def, clip, grad, glow, star, transparent, grain } from "./drawing.mjs";
+import { many, rect, sheet, circle, path, line, at, sym, bind, ink, pic, url, def, clip, grad, glow, star, grain } from "./drawing.mjs";
 
 // A cutout sun and two ferry wakes, printed in vermilion and black.
 export function swiss() {
@@ -120,17 +120,19 @@ export function clay() {
     lettering;
 }
 
-// Integer-scaled art. A second viewBox samples the very same pixels as the
-// main plate. The lens covers the sign, leaving the selected cat visible.
-export function pixel() {
-  const paint = power => pic("pier-"+(4<<power)+".png",0,0,1000,800,'style="image-rendering:pixelated"');
-  const lens=rect(39,31,403,370,"#100e28",4,'stroke="#ffecb1" stroke-width="6"')+
-    '<svg x="53" y="45" width="375" height="340" viewBox="324 584 88 80" preserveAspectRatio="none"><use href="#quay"/>'+
-    many(23,i=>line(`M${324+i*4} 584v80`,"#ffffff52",.23))+
-    many(21,i=>line(`M324 ${584+i*4}h88`,"#ffffff52",.23))+
-    '</svg>'+rect(324,584,88,80,"none",0,'stroke="#ffecb1" stroke-width="3"')+
-    line("M334 402 368 584","#ffecb1",3,'stroke-dasharray="5 6"');
+// The inset samples the same integer pixel coordinates as the large scene.
+// Its grid stays at the origin while the print moves behind the lens.
+export function pixel(){
+  const paint=power=>pic("pier-"+(4<<power)+".png",0,0,1000,800,'style="image-rendering:pixelated"');
+  const box=(x,y,w,h,c)=>rect(x,y,w,h,c,4,'stroke="#ffecb1" stroke-width="4"');
+  const lens=box(39,31,403,370,"#100e28")+
+    '<svg x="53" y="45" width="375" height="340" viewBox="0 0 88 80" preserveAspectRatio="none">'+
+    bind("offset",'<use href="#quay"/>')+
+    many(23,i=>line(`M${i*4} 0v80`,"#ffffff52",.23))+
+    many(21,i=>line(`M0 ${i*4}h88`,"#ffffff52",.23))+
+    '</svg>';
   return '<g id="quay">'+paint(0)+
     [1,2,3].map(i=>bind("colors"+(4<<i),paint(i))).join("")+'</g>'+
-    bind("lens",lens);
+    bind("lens",bind("loupe",lens)+bind("source",box(0,0,88,80,"none"))+
+       '<path data-part="leader" fill="none" stroke="#ffecb1" stroke-width="3" stroke-dasharray="5 6"/>');
 }

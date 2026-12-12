@@ -1,4 +1,4 @@
-import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,sym,bind,ink,pic,url,def,clip,grad,glow,star,transparent,grain,soften,blur} from "./drawing.mjs";
+import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,bind,ink,url,def,clip,grad,star,transparent,grain,soften,blur} from "./drawing.mjs";
 
 // Develop the stem once per input in effects.mjs. Each pair of leaves sits
 // on a local tangent. Reuse the whole sprig across the other side of the bay.
@@ -118,9 +118,9 @@ export function retro(){
   const wake=path("M-144 665Q105 637 332 528L264 566L390 537Q203 637 421 581L386 604L774 535Q411 653 99 716Z",cream)+
     path("M-141 692Q184 641 436 583Q282 626 344 623L577 590L126 715Z",teal);
   return sky+sheet(url("distance"))+orbital+trails+spark+
-    many(14,i=>star(470+rand()*504,26+rand()*244,rand()*9+3,cream))+
+    many(14,()=>star(470+rand()*504,26+rand()*244,rand()*9+3,cream))+
     marks+skyline+sea+
-    bind("wake",wake+many(51,i=>ellipse(rand()*346,491+rand()*117,rand()*6,rand()*3,cream)))+
+    bind("wake",wake+many(51,()=>ellipse(rand()*346,491+rand()*117,rand()*6,rand()*3,cream)))+
     at(97,461,fins+hull,-5,.93)+
     path("M-20 669Q678 705 1023 558V830H-20Z",navy)+
     line("M0 660Q678 696 1023 550",gold,4)+
@@ -140,7 +140,7 @@ export function neumorphism(){
     grad("inset",["#c0d0e2","#fdffff"],45)+
     grad("hand",["#5f8ff3","#3561ce"],50));
   const pair=(shape,small=false)=>{
-    const f=small?"narrow":"wide",a=small?6:19;
+    const f=small?"narrow":"wide";
     return bind("relief",
       bind(small?"tipLight":"sunlight",blur(f,shape(bright)))+
       bind(small?"tipDark":"overcast",transparent(.85,blur(f,shape(shade)))));

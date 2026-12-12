@@ -38,7 +38,7 @@ function saved() {
       localStorage.setItem(key, JSON.stringify([...ids]));
       state();
       $("notice").textContent = ids.has(id)
-        ? "この端末に保存しました。"
+        ? pin.closest(".ferry-entry") ? "作品を保存しました。操作した値は「制作メモ」に残せます。" : "この端末に保存しました。"
         : "保存を解除しました。";
     } catch {
       $("notice").textContent =
@@ -239,7 +239,8 @@ async function index(url) {
     x,
     [
       x.id,
-      [x.t, x.en, ...[].concat(x.aliases)].join(" "),
+      // Some aliases are a single space-separated string, others are arrays.
+      [x.t, x.en].concat(x.aliases).join(" "),
       [x.label, x.topic, x.hints].join(" "),
       x.desc,
     ].map(normalize),

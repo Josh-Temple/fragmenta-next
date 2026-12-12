@@ -118,7 +118,7 @@ export function postmodern(){
   const paper="#ede6d9", k="#141316",pale="#fffded",ultra="#3435bb",acid="#d9fc49",red="#ff402f",pink="#fc94d0";
   const d=dice(6802);
   function torn(x,y,w,h,c) {
-    const side=(n,dx,dy)=>many(n,i=>`l${(dx/n+(dy?d()*5-2.5:0)).toFixed(2)} ${(dy/n+(dx?d()*5-2.5:0)).toFixed(2)}`);
+    const side=(n,dx,dy)=>many(n,()=>`l${(dx/n+(dy?d()*5-2.5:0)).toFixed(2)} ${(dy/n+(dx?d()*5-2.5:0)).toFixed(2)}`);
     return at(x,y,path("M0 0"+side(43,w,0)+side(14,0,h)+side(43,-w,0)+side(14,0,-h)+"Z",c));
   }
   const dots=def(`<pattern id="news" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-25)"><circle cx="2" cy="2" r="1.95" fill="${k}"/></pattern>`);

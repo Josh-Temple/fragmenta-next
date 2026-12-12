@@ -50,7 +50,7 @@ function metal(t,flat) {
   return Object.fromEntries(channels.map((values,i)=>["lut"+"RGB"[i],{tableValues:values.join(" ")}]));
 }
 
-export function changes(id,value,alt) {
+export function changes(id,value,alt,inspect=0) {
   const t=value/100;
   switch(id){
     case "swiss": return {
@@ -67,10 +67,17 @@ export function changes(id,value,alt) {
       rounded:show(!alt), sharp:show(alt), model:fade(t), block:fade(t),
       tag:fade(t), lip:move(0,t*9), card:{rx:alt?10:57}
     };
-    case "pixel-art": return {
-      colors8:show(value===1), colors16:show(value===2), colors32:show(value===3),
-      lens:show(alt)
-    };
+    case "pixel-art": {
+      const [x,y,loupe,from]=[
+        [324,584,0,"M334 402L368 584"],
+        [556,448,0,"M442 329L556 488"],
+        [228,248,518,"M557 227L316 288"]
+      ][inspect];
+      return {
+        colors8:show(value===1),colors16:show(value===2),colors32:show(value===3),
+        lens:show(alt),offset:move(-x,-y),source:move(x,y),loupe:move(loupe),leader:{d:from}
+      };
+    }
     case "editorial": {
       const heading=scale(.22+.78*t,47,243);
       return {image:show(!alt),folio:show(!alt),heading,over:heading,reverse:show(!alt)};

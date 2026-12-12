@@ -1,3 +1,4 @@
+import {notes} from "./notes.mjs";
 import {esc,rect,sheet,circle,path,line,group,at,ink,star,many} from "./drawing.mjs";
 
 // Two extra experiments from phase 03. The schedule and the poster carry
@@ -72,9 +73,9 @@ const ideas={
   "wabi-sabi":["均質に塗らず、素材の風合いと静かな空白を残す","絵の縁にだけ顔料のかすれを残す"],
 };
 export function comparison(items,back){
-  const options=items.map(({id,titleJa,description})=>{
+  const options=items.map(({id,titleJa})=>{
     const [base,accent]=ideas[id];
-    return `<option value="${id}" data-base="${esc(base)}" data-accent="${esc(accent)}" data-desc="${esc(description)}">${esc(titleJa)}</option>`;
+    return `<option value="${id}" data-base="${esc(base)}" data-accent="${esc(accent)}" data-desc="${esc(notes[id].scene)}" data-peer="${notes[id].compare}" data-difference="${esc(notes[id].difference)}">${esc(titleJa)}</option>`;
   }).join("");
   const side=(label,id,name)=>`<section class="pair-side">
     <label><span>${label}</span><select aria-label="${label}のスタイル">${options.replace('value="'+id+'"','selected value="'+id+'"')}</select></label>

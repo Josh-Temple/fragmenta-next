@@ -1,4 +1,4 @@
-import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,sym,bind,ink,pic,url,def,clip,grad,glow,star,transparent,grain,soften,blur} from "./drawing.mjs";
+import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,sym,bind,ink,url,def,clip,grad,star,transparent,grain,soften,blur} from "./drawing.mjs";
 
 // A basic course exercise. The circles in the word and the little row
 // of portholes are built from the same stroke and diameter.
@@ -31,7 +31,7 @@ export function bauhaus(){
 }
 
 export function vapor(){
-  const violet="#392463",w="#fff9da",pink="#ffc2ed",lilac="#b28bfd",mint="#8cffff",turq="#3ab7db",blue="#6657bb";
+  const violet="#392463",w="#fff9da",pink="#ffc2ed",lilac="#b28bfd",mint="#8cffff",blue="#6657bb";
   const defs=def(grad("sky",["#7b54d5","#d98ae7","#ffa7d7","#ffcfbf","#ffd6c2"])+
     grad("horizon",[mint,"#9fcfff","#7c6ade","#563584"])+
     grad("marble",[mint,"#d8faff","#ffcaef","#bc88e6",blue],0)+
@@ -46,9 +46,9 @@ export function vapor(){
   const disc=clip("sun",many(14,i=>rect(264,75+27*i,489,28-i*1.5,w)),
      circle(500,279,192,url("dawn")));
   const d=dice(38);
-  const clouds=transparent(.6,many(28,i=>ellipse(1000*d(),245+d()*166,20+131*d(),1+5*d(),pink)));
+  const clouds=transparent(.6,many(28,()=>ellipse(1000*d(),245+d()*166,20+131*d(),1+5*d(),pink)));
   const sea=rect(0,432,1000,383,url("horizon"))+
-    transparent(.6,many(108,i=>{
+    transparent(.6,many(108,()=>{
       const x=d()*1000;
       return rect(x,433+189*d(),4+93*d(),d()*4,Math.abs(x-475)<78?w:mint);
     }));
@@ -86,7 +86,7 @@ export function vapor(){
     path("M202 64L228 80L202 96Z",mint)+
     rect(694,50,248,58,violet)+ink(719,92,"GATE B",39,w,{face:"FMono",tracking:7});
   const scene=sheet(url("sky"))+transparent(.62,blur("pinklight",circle(500,279,201,pink)))+
-    many(29,i=>star(80+850*d(),238*d(),3+8*d(),w))+
+    many(29,()=>star(80+850*d(),238*d(),3+8*d(),w))+
     clouds+disc+bank+sea+tile+column(763,503,.27)+palm+arches+column(963,677,1.2)+time;
   return defs+sheet(violet)+blur("tape",scene)+label+osd+
     bind("signal",transparent(.17,many(158,i=>rect(0,i*5,1000,1.85,violet)))+

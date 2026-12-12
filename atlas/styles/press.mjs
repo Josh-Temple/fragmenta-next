@@ -1,4 +1,4 @@
-import {many,dice,rect,sheet,circle,ellipse,path,line,group,at,sym,bind,ink,pic,url,def,clip,grad,glow,star,transparent,grain,soften,blur} from "./drawing.mjs";
+import {many,dice,rect,sheet,circle,path,line,group,at,bind,ink,pic,url,def,clip,grad,transparent,grain,soften,blur} from "./drawing.mjs";
 
 // A magazine opener. The two cuts of the title share one baseline across
 // the fold. A reflected-light study fills the right hand page.
@@ -97,7 +97,7 @@ export function cyber(){
     path("M1020 0H821V76H778V167H720V452H678V584L1020 650Z",k)+
     many(6,i=>tower(-38+i*57,72,int(156)-75,k,["#11364f",mag,"#095373"],15))+
     many(4,i=>tower(744+i*73,78,int(150)-55,k,[blue,"#155777",mag],19));
-  const glass=many(38,i=>{
+  const glass=many(38,()=>{
     let x=742+int(235), y=100+int(348);
     return rect(x,y,int(5)+1,23+int(100),["#1d5761",blue,"#1b2842"][int(3)]);
   })+many(30,i=>rect(20,191+8*i,216,3,i%8?blue:mag));
@@ -113,7 +113,8 @@ export function cyber(){
     [..."最終便"].map((c,i)=>ink(76,121+133*i,c,119,paleRed,{face:"sans-serif",weight:900,anchor:"middle",more:`stroke="${mag}" stroke-width="4" paint-order="stroke"`})).join(""));
   const gate=group("translate(801 213) skewY(-9)",rect(-12,-20,131,176,"#093e49",0,`stroke="${neon}" stroke-width="4"`)+
     ink(54,16,"GATE",25,pale,{face:"FOrbit",weight:850,anchor:"middle",tracking:2})+
-    ink(52,129,"B",121,neon,{face:"FOrbit",weight:950,anchor:"middle"}));
+    // The vertical spine and unequal bowls must still read as B under bloom.
+    path("M12 39H72L90 53V72L79 81L96 94V116L80 130H12ZM34 56V74H64L69 69V61L63 56ZM34 91V112H68L74 106V98L67 91Z",neon,'fill-rule="evenodd"'));
   const bridge=path("M0 449L372 495H737L1000 391V443L718 522H374L0 503Z",k)+rect(378,485,334,9,blue)+
     line("M348 490H704L1024 372M342 476H704L1024 358",k,5)+many(22,i=>rect(360+i*16,475,4,12,k))+
     line("M14 500L363 516H712L1010 433",mag,4);
@@ -144,7 +145,7 @@ export function cyber(){
     bind("rain",transparent(.32,line(rain,pale,1.5)))+
     path("M0 558L277 613L339 800H0Z",k)+
     group("translate(30 646) skewY(9)",ink(0,0,"NIGHT LINE",30,mag,{face:"FOrbit",weight:930})+
-    ink(0,41,"PIER  /  02",26,pale,{face:"FMono"})+
+    ink(0,41,"ROUTE / 02",26,pale,{face:"FMono"})+
     many(28,i=>rect(i*8,62,1+int(6),32,pale)))+
     departure+bind("shine",group("",blur("halo",departure),'style="mix-blend-mode:screen"'))+
     transparent(.075,many(158,i=>rect(0,i*5,1000,2,k)))+grain(.225);
