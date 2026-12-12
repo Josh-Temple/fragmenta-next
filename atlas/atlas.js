@@ -136,7 +136,7 @@ function link(x) {
     image.height=100;
     image.alt="";
     image.loading="lazy";
-    image.src=off ? off.media[path] : path;
+    image.src=off ? off.media[path] : "/styles/thumbs/"+x.id+".webp";
     el.prepend(image);
   }
   el.append(create("em", x.id + " ↗"));

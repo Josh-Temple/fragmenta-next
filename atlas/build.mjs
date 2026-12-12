@@ -398,8 +398,12 @@ if (process.argv.includes("--offline")) {
     ";return {mount}})();\n" +
     load("atlas.js").split("\n").slice(2).join("\n") +
     "\n}";
+  // A single embedded image per work serves both the wall and comparisons.
+  const embedded = Object.fromEntries(Object.entries(entries).map(([path, entry])=>[
+    path, {...entry,body:entry.body.replace(/ srcset="\/styles\/thumbs\/[^"]+" sizes="[^"]+"/g,"")}
+  ]));
   const bundle = JSON.stringify({
-    entries,
+    entries: embedded,
     pack,
     recipes,
     study: lab,

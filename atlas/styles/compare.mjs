@@ -93,7 +93,7 @@ export function comparison(items,back){
     <p class="ferry-alert" role="status"></p>
     <div class="pair-sheets">
       ${side("主","swiss","スイス・スタイル")}
-      ${side("副","neo-brutalism","ネオブルータリズム")}
+      ${side("副","neo-brutalism","ネオ・ブルータリズム")}
     </div>
     <div id="study-note" aria-live="polite"></div>
     <section class="blend" hidden>

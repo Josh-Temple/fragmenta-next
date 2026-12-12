@@ -8,7 +8,11 @@ import assert from "node:assert/strict";
 const refs=JSON.parse(readFileSync(new URL("sources.json",import.meta.url)));
 const num=n=>String(n).padStart(2,"0");
 const path=id=>"/entry/"+id+"/";
-const image=(id,load="lazy")=>`<img src="/styles/images/${id}.webp" loading="${load}" width="1000" height="800" alt="">`;
+const image=(id,load="lazy",sizes="(max-width:760px) 45vw, (max-width:1150px) 30vw, 315px")=>{
+  const full="/styles/images/"+id+".webp";
+  const sizeset=`/styles/thumbs/${id}.webp ${id==="pixel-art"?500:600}w, ${full} 1000w`;
+  return `<img src="${full}" srcset="${sizeset}" sizes="${sizes}" loading="${load}" width="1000" height="800" alt="">`;
+};
 const icon=(d)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const grid=icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z");
 const back=icon("M15 5l-7 7 7 7");
@@ -30,12 +34,12 @@ export function stylePages(ids,finishes) {
     assert(x.section==="styles" && notes[x.id] && refs[x.id]);
     assert.equal(x.parameters.length,0);
     assert.equal(x.publication,"live");
-    assert(readFileSync(new URL("images/"+x.id+".webp",import.meta.url)).length);
+    for(const folder of ["images","thumbs"]) assert(readFileSync(new URL(folder+"/"+x.id+".webp",import.meta.url)).length);
   }
   const categories=new Map(items.map(x=>[x.category,x.categoryLabel]));
   const name=id=>esc(ids.get(id).titleJa);
   const thumb=({id,category,titleEn},i)=>`
-   <a class="edition" data-family="${esc(category)}" data-key="${id}" href="${path(id)}" aria-label="${name(id)}　${esc(notes[id].q)}">
+   <a class="edition" data-family="${esc(category)}" data-key="${id}" href="${path(id)}" data-scene="${esc(notes[id].scene)}" aria-description="${esc(notes[id].q)}">
      <div class="edition-art">${image(id,i<4?"eager":"lazy")}</div>
      <div class="edition-caption"><span>${num(i+1)}</span><div><b>${name(id)}</b><small lang="en">${esc(titleEn)}</small></div></div>
    </a>`;
@@ -96,7 +100,7 @@ export function stylePages(ids,finishes) {
        </div>
        <p class="ferry-alert" role="status"></p>
        <p class="look-for">${esc(n.focus)}${["memphis","y2k"].includes(id)?" つまみを動かすと、外した効果が戻ります。":""}</p>
-       <a class="another" href="${path(next)}">${image(next)}<span><small>次の作品　${num((i+1)%order.length+1)}</small>${name(next)}</span>${forward}</a>
+       <a class="another" href="${path(next)}">${image(next,"lazy","90px")}<span><small>次の作品　${num((i+1)%order.length+1)}</small>${name(next)}</span>${forward}</a>
       </div>
      </div>
      <section class="annotations">

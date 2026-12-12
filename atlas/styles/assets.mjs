@@ -19,6 +19,8 @@ export function assets(save,offline=false) {
     }
   }
   for (const name of [...files("fonts"),...files("images")]) asset(name,read(name));
+  // The single-file edition reuses its large comparison images throughout.
+  for (const name of files("thumbs")) save("styles/"+name, read(name));
   for (const [name,buf] of [...dusk(),["paper.png",paper()]])asset("images/"+name,buf);
   for (const name of ["effects.mjs","controls.mjs"])save("styles/"+name,read(name));
   const css = ["fonts.css","gallery.css"].map(name=>read(name).toString()).join("\n");

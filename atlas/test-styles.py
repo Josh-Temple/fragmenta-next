@@ -1,0 +1,285 @@
+"""Build first. Offline mode loads a local HTML file with networking disabled.
+
+The image comparison checks that each control works and resets. It does
+not measure aesthetic quality or identify the pictured design style.
+"""
+
+import argparse
+import json
+import os
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urlsplit
+
+from PIL import Image, ImageChops, ImageStat
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+SIZES = {360: 800, 390: 844, 430: 932, 768: 1024, 1440: 900}
+SOURCE = json.loads((ROOT / "docs/requirements/CONTENT_CATALOG.json").read_text())
+WORKS = {item["id"]: item for item in SOURCE if item["section"] == "styles"}
+assert len(SOURCE) == 334 and len(WORKS) == 24
+for name, item in WORKS.items():
+    assert item["publication"] == "live"
+    assert item["selectionReview"] == "draft_unreviewed"
+    assert item["parameters"] == []
+    page = (DIST / "entry" / name / "index.html").read_text()
+    assert item["titleJa"] in page and 'data-ferry="' + name + '"' in page
+    assert 'class="ferry-print"' in page and "値未登録" in page
+    assert (DIST / "styles/images" / (name + ".webp")).is_file()
+
+
+class Silent(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def settle(p):
+    p.evaluate("""async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    }""")
+
+
+def fits(p):
+    overflow = p.evaluate("document.documentElement.scrollWidth - innerWidth")
+    assert overflow <= 0, (p.url, overflow, p.viewport_size)
+    assert p.locator(".ferry-alert:not(:empty)").count() == 0
+
+
+def shot(target):
+    return Image.open(BytesIO(target.screenshot())).convert("RGB")
+
+
+def difference(first, second):
+    assert first.size == second.size
+    return max(ImageStat.Stat(ImageChops.difference(first, second)).rms)
+
+
+def plate(p, name):
+    p.wait_for_selector(f'[data-ferry="{name}"] #proof-value')
+    settle(p)
+    fits(p)
+    assert p.locator("h1").text_content() == WORKS[name]["titleJa"]
+    assert p.locator('[role="img"]').first.get_attribute("aria-label")
+    assert not p.locator("canvas").count()
+    assert p.evaluate("document.getAnimations().every(a=>a.effect.getTiming().iterations!==Infinity)")
+    assert p.evaluate("""() => {
+      const ids = [...document.querySelectorAll('[id]')].map(el=>el.id);
+      return new Set(ids).size===ids.length;
+    }"""), name
+    target = p.locator(".artboard")
+    value = p.locator("#proof-value")
+    layer = p.locator(".layer")
+    start = int(value.input_value())
+    limit = int(value.get_attribute("max"))
+    # A few of the posters begin at zero. Always visit the other end.
+    to = 0 if start * 2 >= limit else limit
+    target.evaluate("el=>{window.originalPlate=el.innerHTML}")
+    before = shot(target)
+    value.press("Home" if to == 0 else "End")
+    settle(p)
+    assert int(value.input_value()) == to, (name, "keyboard")
+    after = shot(target)
+    assert difference(before, after) > 1, (name, "slider")
+    p.locator(".rewind").press("Enter")
+    settle(p)
+    layer.press("Space")
+    settle(p)
+    assert layer.get_attribute("aria-pressed") == "true"
+    assert int(value.input_value()) == start
+    assert difference(before, shot(target)) > 1, (name, "layer")
+    p.locator(".rewind").press("Enter")
+    settle(p)
+    assert layer.get_attribute("aria-pressed") == "false"
+    # Chromium sometimes resamples antialiased paths when compositing the
+    # same SVG a second time. Require exact structure AND low raster error.
+    assert target.evaluate("el=>window.originalPlate===el.innerHTML"), (name, "markup")
+    delta = difference(before, shot(target))
+    assert delta < 2, (name, "reset", delta)
+    assert value.get_attribute("aria-valuetext") == p.locator("output").text_content()
+    # All exported example data is specific to this entry.
+    p.locator(".output summary").press("Enter")
+    p.select_option("#note-format", "json")
+    data = json.loads(p.locator("#edition-note").input_value())
+    assert data["example"] == name and data["enabled"] is False
+    p.select_option("#note-format", "css")
+    css = p.locator("#edition-note").input_value()
+    assert "." + name + " {" in css and "--ink-1" in css
+    fits(p)
+
+
+def interaction(p):
+    pos = p.locator(".artboard").bounding_box()
+    x = pos["x"] + pos["width"] * 0.22
+    y = pos["y"] + pos["height"] * 0.45
+    p.mouse.move(x, y)
+    p.mouse.down()
+    p.mouse.move(x + pos["width"] * 0.46, y, steps=6)
+    p.mouse.up()
+    settle(p)
+    value = p.locator("#proof-value")
+    assert 50 < int(value.input_value()) < 100
+    p.tap(".artboard")
+    settle(p)
+    assert p.locator(".layer").get_attribute("aria-pressed") == "true"
+    p.locator(".magnify").press("Enter")
+    p.wait_for_selector("dialog[open] #proof-value")
+    p.locator(".zoom-tools button").nth(1).press("Enter")
+    assert p.locator(".zoom-port").evaluate("el=>el.scrollWidth>1.95*el.clientWidth && el.scrollTop>0")
+    p.locator(".zoom-tools button").nth(2).press("Enter")
+    assert p.locator(".zoom-port").evaluate("el=>el.scrollHeight>2.9*el.clientHeight")
+    p.locator("dialog .extremes button").first.tap()
+    settle(p)
+    assert value.input_value() == "0"
+    p.keyboard.press("Escape")
+    p.wait_for_selector(".press .artboard")
+    assert p.locator(".magnify").evaluate("el=>document.activeElement===el")
+    assert p.locator(".layer").get_attribute("aria-pressed") == "true"
+    p.tap(".rewind")
+    fits(p)
+
+
+def compare(p):
+    p.wait_for_selector("#swap")
+    selects = p.locator(".pair-side select")
+    assert [select.input_value() for select in selects.all()] == ["swiss", "neo-brutalism"]
+    assert all(select.locator("option").count() == 24 for select in selects.all())
+    assert p.locator(".pair-image img").count() == 2
+    for mode in ["1", "2"]:
+        p.select_option("#example", mode)
+        drawings = p.locator(".pair-image svg")
+        assert drawings.count() == 2
+        labels = [el.get_attribute("aria-label") for el in drawings.all()]
+        assert labels[0] == labels[1] and "19:40" in labels[0]
+        fits(p)
+    for ratio in [0, 50, 100]:
+        p.locator(f'[name=blend][value="{ratio}"]').check()
+        text = p.locator("#direction").text_content()
+        assert (WORKS["swiss"]["titleJa"] in text) == (ratio != 100)
+        assert (WORKS["neo-brutalism"]["titleJa"] in text) == (ratio != 0)
+        if ratio == 50:
+            assert "整列" in text and "太枠" in text
+    p.click("#swap")
+    assert selects.first.input_value() == "neo-brutalism"
+    selects.first.select_option("pixel-art")
+    assert p.locator("#example").is_hidden()
+    p.locator(".pair-side a").first.click()
+    p.wait_for_selector('[data-ferry="pixel-art"] .work-live')
+    p.go_back()
+    p.wait_for_selector("#swap")
+    assert selects.first.input_value() == "pixel-art"
+    assert p.locator('[name=blend][value="100"]').is_checked()
+    fits(p)
+
+
+def collection(p, visit):
+    visit("/styles/")
+    p.wait_for_selector("#unlabel")
+    ids = p.locator(".edition").evaluate_all("els=>els.map(el=>el.dataset.key)")
+    assert len(ids) == 24 and set(ids) == set(WORKS)
+    p.evaluate("""async () => {
+        await Promise.all([...document.querySelectorAll('.edition img')].map(el=>{
+          el.loading='eager'; return el.decode()
+        }))
+    }""")
+    assert p.locator(".edition-caption:visible").count() == 24
+    fits(p)
+    p.tap("#unlabel")
+    assert not p.locator(".edition-caption:visible").count()
+    family = WORKS["swiss"]["category"]
+    p.select_option("#families", family)
+    assert p.locator(".edition:visible").count() == sum(x["category"] == family for x in WORKS.values())
+    p.tap('[data-key="swiss"]')
+    p.wait_for_selector("#proof-value")
+    interaction(p)
+    p.go_back()
+    p.wait_for_selector("#unlabel")
+    assert not p.locator(".edition-caption:visible").count()
+    assert p.locator("#families").input_value() == family
+    for name in ["swiss", "neo-brutalism"]:
+        visit("/entry/" + name + "/")
+        p.wait_for_selector("#proof-value")
+        p.tap("#pin")
+        assert p.locator("#pin").get_attribute("aria-pressed") == "true"
+    visit("/saved/")
+    p.wait_for_selector(".savedRow")
+    assert p.locator(".savedRow img").count() == 2
+    for btn in p.locator(".savedRow button").all():
+        btn.tap()
+    p.locator("#list>a[href^='/styles/compare/']").click()
+    compare(p)
+    visit("/styles/compare/?a=retired&b=missing")
+    p.wait_for_selector("#swap")
+    assert p.locator(".pair-side select").first.input_value() == "swiss"
+    visit("/find/?section=styles&n=40")
+    p.wait_for_selector("#list a")
+    assert p.locator("#list img").count() == 24
+    fits(p)
+    return ids
+
+
+def exercise(browser, engine, base, args):
+    local = base.startswith("file:")
+    width_list = [args.width] if args.width else list(SIZES)
+    for w in width_list:
+        p = browser.new_page(
+            viewport={"width": w, "height": SIZES[w]},
+            reduced_motion="reduce",
+            has_touch=True,
+            is_mobile=w < 800 and engine != "firefox",
+            # In Playwright WebKit, offline=True also blocks file: navigation.
+            offline=local and engine != "webkit",
+        )
+        if local:
+            p.route("http://**", lambda route: route.abort())
+            p.route("https://**", lambda route: route.abort())
+        p.set_default_timeout(12000)
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)[:300]))
+        p.on("response", lambda r: errors.append((r.url[:120], r.status)) if r.status >= 400 else None)
+        p.on("request", lambda r: errors.append(r.url[:140])
+             if urlsplit(r.url).scheme in ("http","https") and (local or not r.url.startswith(base)) else None)
+        print("file" if local else "site", w, flush=True)
+
+        def visit(path):
+            p.goto(base + path)
+
+        ids = collection(p, visit)
+        assert not errors, errors[:4]
+        for name in ids:
+            visit("/entry/" + name + "/")
+            plate(p, name)
+            assert not errors, (name, errors[:4])
+            print(name, end=" ", flush=True)
+        print("PASS", flush=True)
+        p.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--file", type=Path, help="also exercise this single HTML file")
+    parser.add_argument("--width", type=int, choices=SIZES)
+    parser.add_argument("--engine", choices=["chromium","webkit","firefox"], default="chromium")
+    parser.add_argument("--executable", help="optional local Playwright-compatible browser")
+    args = parser.parse_args()
+    with sync_playwright() as pw, ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=DIST)) as srv:
+        Thread(target=srv.serve_forever, daemon=True).start()
+        chromium = args.engine == "chromium"
+        engine = getattr(pw, args.engine)
+        binary = args.executable or (os.getenv("CHROME_BIN") if chromium else None)
+        browser = engine.launch(executable_path=binary, args=["--disable-webgl"] if chromium else [])
+        print(args.engine, browser.version, flush=True)
+        exercise(browser, args.engine, f"http://127.0.0.1:{srv.server_port}", args)
+        if args.file:
+            exercise(browser, args.engine, args.file.resolve().as_uri() + "#", args)
+        browser.close()
+        srv.shutdown()
+
+
+if __name__ == "__main__":
+    main()

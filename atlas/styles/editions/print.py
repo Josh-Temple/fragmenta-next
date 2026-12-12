@@ -43,6 +43,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.on("console", lambda e: errors.append(e.text) if e.type == "error" else None)
     dest = here.parent/"images" if args.thumbs else args.dest
     dest.mkdir(parents=True,exist_ok=True)
+    small = here.parent/"thumbs"
+    if args.thumbs:
+        small.mkdir(exist_ok=True)
     for name in ids:
         for i in range(4 if args.variants and not args.thumbs else 1):
             page.goto(f"http://127.0.0.1:{server.server_port}/{name}{i}.html")
@@ -53,6 +56,12 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                 # Keep pixel clusters at a whole multiple of the 250 px grid.
                 im = Image.open(BytesIO(png))
                 im.save(dest/(name+".webp"), quality=88, method=6, lossless=name=="pixel-art")
+                # Render at the target size to retain small type and hairlines.
+                compact = 500 if name == "pixel-art" else 600
+                page.set_viewport_size({"width":compact,"height":compact*4//5})
+                thumb = Image.open(BytesIO(page.screenshot()))
+                thumb.save(small/(name+".webp"), quality=84, method=6, lossless=name=="pixel-art")
+                page.set_viewport_size({"width":width,"height":width*4//5})
             else:
                 (dest/(name+("" if not i else "-"+str(i))+".png")).write_bytes(png)
         print(name,flush=True)

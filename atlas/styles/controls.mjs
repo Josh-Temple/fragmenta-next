@@ -12,7 +12,13 @@ function gallery(root) {
   menu.value = history.state?.book?.family || "";
   if (menu.selectedIndex === -1) menu.selectedIndex = 0;
   function update() {
-    for(const a of items) a.hidden = !!menu.value && a.dataset.family!==menu.value;
+    for(const a of items) {
+      a.hidden = !!menu.value && a.dataset.family!==menu.value;
+      // Normally derive the accessible name from the visible bilingual caption.
+      // Keep a scene description when the visitor hides titles.
+      if(compact) a.setAttribute("aria-label", "作品"+one(a,".edition-caption span").textContent+"　"+a.dataset.scene);
+      else a.removeAttribute("aria-label");
+    }
     one(root,"#edition-total").textContent = items.filter(a=>!a.hidden).length+"作";
     root.classList.toggle("unlabelled",compact);
     pressed(toggle,compact);
@@ -255,7 +261,7 @@ function compare(root,url) {
     }else{
       const link=document.createElement("a");
       link.href="/styles/compare/?a=swiss&b=neo-brutalism&view=2";
-      link.textContent="同じ時刻表でスイス・スタイルとネオブルータリズムを比べる →";
+      link.textContent="同じ時刻表でスイス・スタイルとネオ・ブルータリズムを比べる →";
       study.append(link);
     }
     write(save);
