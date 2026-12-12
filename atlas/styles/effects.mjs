@@ -27,6 +27,28 @@ export function changes(id,value,alt) {
       colors8:show(value===1), colors16:show(value===2), colors32:show(value===3),
       lens:show(alt)
     };
+    case "editorial": {
+      const heading=scale(.22+.78*t,47,243);
+      return {image:show(!alt),folio:show(!alt),heading,over:heading,reverse:show(!alt)};
+    }
+    case "memphis": {
+      const space = n=>({width:n*(1.75-t),height:n*(1.75-t)});
+      return {spots:space(28),bands:space(36),squiggle:space(79),
+        prints:show(!alt),rim:show(!alt),post:show(!alt),wedge:show(!alt)};
+    }
+    case "cyberpunk": return {
+      static:show(!alt),rain:show(!alt),banners:show(!alt),stray:show(!alt),neon:fade(t*.92),shine:fade(t*.7)
+    };
+    case "scandinavian": return {
+      shore:{transform:`translate(500 400) scale(${.78+.38*t} ${.96+.16*t}) translate(-500 -400)`},
+      waves:move(0,-12+22*t),dyes:show(!alt),undyed:show(alt)
+    };
+    case "constructivism": return {angle:rotate(-27*t,500,445),red:move(alt?10:0,alt?-9:0)};
+    case "glass": return {frost:{stdDeviation:t*37},veil:fade(alt?.86:0)};
+    case "wabi-sabi": return {rough:fade(t),fibre:show(!alt)};
+    case "neo-brutalism": return {
+      shadow:move(32*t,39*t),outline:{stroke:"#141218","stroke-width":alt?0:11}
+    };
     default: throw Error("Missing artwork controls for " + id);
   }
 }

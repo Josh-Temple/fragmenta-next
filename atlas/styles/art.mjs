@@ -1,3 +1,5 @@
+import { constructivism, glass, wabi, neo } from "./surfaces.mjs";
+import { editorial, memphis, cyber, scandinavian } from "./press.mjs";
 import {swiss,deco,clay,pixel} from "./first.mjs";
 import {changes} from "./effects.mjs";
 import {esc,attrs} from "./drawing.mjs";
@@ -5,6 +7,9 @@ import {notes} from "./notes.mjs";
 
 export const works = {
   "swiss":swiss, "art-deco":deco, "claymorphism":clay, "pixel-art":pixel,
+  "editorial":editorial, "memphis":memphis, "cyberpunk":cyber, "scandinavian":scandinavian,
+  "constructivism":constructivism, "glass":glass,
+  "wabi-sabi":wabi, "neo-brutalism":neo,
 };
 export const order=Object.keys(works);
 
