@@ -1,3 +1,4 @@
+import { posePages } from "./poses.mjs";
 import { cameras, studio, cameraIndex } from "./camera-build.mjs";
 import { plate } from "./plates.mjs";
 import {
@@ -140,6 +141,8 @@ const labLink = (key, text) =>
 
 const works = catalog.filter((x) => x.section === "composition");
 assert.equal(works.length, 36);
+const poses = posePages(ids);
+put("/poses/", "ポーズと所作", poses.index);
 put("/angles/", "港の撮影実験", cameraIndex(ids));
 const introWorks = [
   ["C-014", "余白", "小舟を目立たせるには？"],
@@ -183,6 +186,7 @@ put(
 </section>
 <section class="start"><h2>構図36作から、まず３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
 ${cameras}
+${poses.home}
 <section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
 <section><h2>「渡し場」から続く港の連作</h2><div class="studies">
 <a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
@@ -260,11 +264,11 @@ for (const x of catalog) {
     `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
- ${section === "composition" ? compare(x) : studio(id)}
+ ${section === "composition" ? compare(x) : section === "poses" ? poses.detail(x) : studio(id)}
  <p class="lead">${esc(description)}</p>
  ${id === "tool-japanese-typography" ? typeTool : ""}${demos[id] ? labLink(id, demos[id]) : id === "tool-color-contrast" ? specimen : ""}
  ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
- ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${section === "composition" ? "" : `${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}`}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
+ ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${["composition", "poses"].includes(section) ? "" : `${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}`}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
  ${rel ? "<section><h2>" + (section === "collections" ? "収録項目" : "関連する項目") + '</h2><ul class="related">' + rel + "</ul></section>" : ""}
  <section class="refs"><h2>出典と利用条件</h2>${detail || "<p>個別の参照資料は未登録です。</p>"}<p>${typeof rights === "string" ? esc(rights) : "旧版の許諾は対象の出力例に限られます。このページや図版への一括許諾はありません。"}</p></section></article>`,
   );
@@ -402,5 +406,5 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-07B2.html", file);
+  write(dest + "/Fragmenta-07C.html", file);
 }

@@ -407,7 +407,7 @@ async function make(url) {
 }
 function bindPair(root) {
   const frame = root.querySelector(".pair"),
-    range = root.querySelector("input"),
+    range = root.querySelector(".wipe input"),
     buttons = root.querySelectorAll("button");
   function render(v) {
     const side = v === null;
@@ -425,6 +425,8 @@ function bindPair(root) {
   }
   buttons.forEach((btn, i) => (btn.onclick = () => render([100, 0, null][i])));
   range.oninput = () => render(+range.value);
+  for (const box of root.querySelectorAll(".layers input"))
+    box.checked = !!history.state?.[box.name];
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 function init(url) {
@@ -491,6 +493,9 @@ document.addEventListener(
         ...history.state,
         top: scrollY,
         camera: demo?.snapshot?.(),
+        guide: document.querySelector(".layers [name=guide]")?.checked,
+        silhouette: document.querySelector(".layers [name=silhouette]")
+          ?.checked,
         distance: $("dist")?.value,
         side: pair?.classList.contains("side"),
         split: pair ? +document.querySelector(".wipe input").value : undefined,

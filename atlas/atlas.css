@@ -874,3 +874,96 @@ figcaption b {
     font-size: 16px;
   }
 }
+.poses .print {
+  aspect-ratio: 6/5;
+  background: #ffdfab;
+}
+.poses .pair.side {
+  aspect-ratio: 12/5;
+}
+.poses .trace {
+  display: none;
+}
+.poses:has([name="guide"]:checked) .trace {
+  display: block;
+  stroke: #fff6bd;
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000);
+}
+.poses:has([name="silhouette"]:checked) .person path {
+  fill: #0c1420;
+}
+.poses:has([name="silhouette"]:checked) .scene {
+  display: none;
+}
+.poses:has([name="silhouette"]:checked) .print {
+  background: #fff7e6;
+}
+.poses .layers {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.poses .layers label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.poses .layers input {
+  accent-color: var(--red);
+  width: 18px;
+  height: 18px;
+}
+.reader:has(figure.poses) h1 {
+  font-size: clamp(21px, 4vw, 32px);
+  margin: 6px 0;
+}
+.reader:has(figure.poses) :is(.row, .kicker) {
+  margin: 6px 0;
+  padding: 4px 0;
+}
+.reader:has(figure.poses) #notice:empty {
+  display: none;
+}
+.reader figure.poses h2 {
+  font-size: clamp(17px, 3vw, 23px);
+  margin: 12px 0;
+}
+@media (min-width: 980px) {
+  .reader:has(figure.poses) {
+    max-width: 1120px;
+  }
+  .reader:has(figure.poses) > :is(section, p) {
+    max-width: 740px;
+    margin-inline: auto;
+  }
+  figure.poses {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    column-gap: 4%;
+    grid-template-rows: auto auto auto auto auto 1fr;
+  }
+  figure.poses h2 {
+    grid-column: 1/-1;
+  }
+  figure.poses .print {
+    grid-row: 2/7;
+    grid-column: 1;
+  }
+  figure.poses .switch {
+    margin-top: 0;
+  }
+  figure.poses .next {
+    align-self: start;
+  }
+}
+.poses:has([name="silhouette"]:checked) .support path {
+  fill: #adaba4;
+}
+.poses:has([name="silhouette"]:checked) .print:after {
+  display: none;
+}
