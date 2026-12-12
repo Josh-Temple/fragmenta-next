@@ -719,3 +719,48 @@ figcaption b {
     margin: 0;
   }
 }
+#list a:has(img) {
+  display: flow-root;
+}
+#list img {
+  float: left;
+  margin-right: 16px;
+  width: min(29%, 130px);
+  height: auto;
+}
+#sketch img,
+#suggest > img {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin: 16px 0 8px;
+}
+.intro .kicker {
+  letter-spacing: 0.05em;
+  font-size: clamp(12px, 1.15vw, 14px);
+}
+@media (min-width: 660px) and (max-width: 900px) {
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    align-items: center;
+  }
+  .intro > * {
+    grid-column: 2;
+  }
+  .intro .kicker,
+  .intro h1,
+  .intro p {
+    grid-column: 1;
+  }
+  .intro h1 {
+    grid-row: 2;
+  }
+  .intro p {
+    grid-row: 3/6;
+  }
+  #first {
+    grid-row: 1/3;
+  }
+}

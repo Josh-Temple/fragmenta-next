@@ -30,7 +30,14 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Silent,directory=str(dist)))
 Thread(target=server.serve_forever,daemon=True).start()
 online='http://127.0.0.1:'+str(server.server_port)+'/'
 urls=[online]
-if os.getenv('OFFLINE'):urls.append(Path(os.environ['OFFLINE']).resolve().as_uri())
+if os.getenv('OFFLINE'):
+    standalone=Path(os.environ['OFFLINE']).resolve()
+    class Preview(Silent):
+        def translate_path(self,path):
+            return str(standalone)
+    httpPreview=ThreadingHTTPServer(('127.0.0.1',0),Preview)
+    Thread(target=httpPreview.serve_forever,daemon=True).start()
+    urls.extend([standalone.as_uri(),'http://127.0.0.1:'+str(httpPreview.server_port)+'/preview.html'])
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN'),args=['--enable-unsafe-swiftshader'])
     for url in urls:
@@ -153,8 +160,51 @@ with sync_playwright() as pw:
         width()
         click('#resetAll')
         assert not p.input_value('#prompt')
+        for w,h in [(360,740),(390,844),(430,932),(768,1024),(1440,900)]:
+            p.set_viewport_size(dict(width=w,height=h))
+            visit('')
+            p.wait_for_selector('#first')
+            p.locator('#dist').fill("8.7")
+            bird=p.locator('.start .studies a').nth(1)
+            bird.scroll_into_view_if_needed()
+            y=p.evaluate('scrollY')
+            bird.tap()
+            p.wait_for_selector('[data-plate="C-025"]')
+            p.go_back()
+            p.wait_for_selector('#first')
+            p.wait_for_function('document.querySelector("#dist").value==="8.7"')
+            p.wait_for_function('y=>Math.abs(scrollY-y)<4',arg=y)
+            p.locator('.intro a').tap()
+            study=p.frame_locator('iframe') if local else p
+            study.locator('#only').wait_for()
+            assert "8.7 m" in study.locator('#measures').inner_text()
+            for value in ['40°','20.63°']:
+                study.locator('#only').tap()
+                assert value in study.locator('#measures').inner_text()
+            study.locator('#marks').evaluate('e=>e.scrollIntoView({block:"center"})')
+            study.locator('#marks').tap()
+            box=study.locator('#frame').bounding_box()
+            assert box['y']>=-1 and box['y']+box['height']<=h+1,(w,box)
+            study.locator('#tab0').tap()
+            assert study.locator('.distance').count()==2
+            for title in ['堤防の一本松','夜の乗船券','最終便','渡し場']:
+                study.locator('#next').tap()
+                study.locator('#title',has_text=title).wait_for()
+                if title=='夜の乗船券':
+                    study.locator('#editB').tap()
+                    assert study.locator('#flight').input_value()=='AB12'
+                    assert 'AB123' in study.locator('#feedback').inner_text()
+                if title=='最終便':
+                    before=study.locator('#editB').bounding_box()['y']
+                    study.locator('#editB').tap()
+                    assert abs(before-study.locator('#editB').bounding_box()['y'])<2
+            study.locator('nav a').nth(1).tap()
+            p.wait_for_selector('#list img')
+            assert p.locator('#list img').first.evaluate('e=>e.naturalWidth>0')
+            print('Review scenarios passed',w)
         assert not errors,errors
-        print('PASS','single file' if local else 'static site')
+        print('PASS',url)
         p.close()
     b.close()
 server.shutdown()
+if os.getenv('OFFLINE'):httpPreview.shutdown()
