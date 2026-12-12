@@ -428,6 +428,11 @@ function bindPair(root) {
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 function init(url) {
+  const demo = document.querySelector("[data-camera]");
+  if (demo) {
+    if (off) cameraDemo.mount(demo);
+    else import("./camera.mjs").then((m) => m.mount(demo));
+  }
   const pair = document.querySelector("[data-plate]");
   if (pair) bindPair(pair);
   if ($("maker")) make(url);
@@ -478,11 +483,14 @@ document.addEventListener(
   (e) => {
     if (!e.target.closest("a")) return;
     const pair = document.querySelector(".pair");
-    if (!$("dist") && !pair && !document.querySelector(".gallery")) return;
+    const demo = document.querySelector("[data-camera]");
+    if (!demo && !$("dist") && !pair && !document.querySelector(".gallery"))
+      return;
     history.replaceState(
       {
         ...history.state,
         top: scrollY,
+        camera: demo?.snapshot?.(),
         distance: $("dist")?.value,
         side: pair?.classList.contains("side"),
         split: pair ? +document.querySelector(".wipe input").value : undefined,

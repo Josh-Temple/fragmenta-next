@@ -201,7 +201,45 @@ with sync_playwright() as pw:
             study.locator('nav a').nth(1).tap()
             p.wait_for_selector('#list img')
             assert p.locator('#list img').first.evaluate('e=>e.naturalWidth>0')
-            print('Review scenarios passed',w)
+            visit('')
+            p.locator('.angles .studies a').first.tap()
+            for id in ['A-008','A-014','A-021']:
+                demo=p.locator('[data-camera="'+id+'"]')
+                demo.locator('output').wait_for()
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                canvas=demo.locator('canvas')
+                canvas.scroll_into_view_if_needed()
+                def pixels():
+                    p.wait_for_timeout(220)
+                    return canvas.evaluate('c=>c.toDataURL()')
+                a=pixels()
+                demo.locator('.switch button').nth(1).tap()
+                bshot=pixels()
+                assert a!=bshot,(id,w)
+                if id=='A-008':
+                    demo.locator('#horizon').check()
+                    assert '80%' in demo.locator('.observation').inner_text()
+                    assert pixels()!=bshot
+                if id=='A-021':
+                    demo.locator('.fixed input').check()
+                    assert '3.00 m' in demo.locator('output').inner_text()
+                    assert pixels()!=bshot
+                    demo.locator('.fixed input').uncheck()
+                demo.locator('.switch button').last.tap()
+                assert demo.evaluate('e=>e.classList.contains("beside")')
+                assert pixels() not in [a,bshot] and canvas.evaluate("e=>e.width===e.height*3")
+                demo.locator('#motion').press('End')
+                assert not demo.evaluate('e=>e.classList.contains("beside")')
+                canvas.scroll_into_view_if_needed()
+                box=canvas.bounding_box()
+                x,y=box['x']+.8*box['width'],box['y']+.45*box['height']
+                p.mouse.move(x,y)
+                p.mouse.down()
+                p.mouse.move(x-.33*box['width'],y,steps=4)
+                p.mouse.up()
+                assert demo.locator('#motion').evaluate('e=>+e.value>0&&+e.value<+e.max')
+                if id!='A-021':demo.locator('.next a').last.tap()
+            print('Review scenarios and three camera lessons passed',w)
         assert not errors,errors
         print('PASS',url)
         p.close()
