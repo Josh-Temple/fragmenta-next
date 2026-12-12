@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>渡し場 ｜ Fragmenta</title
+  ><link rel="stylesheet" href="style.css" /><link rel="icon" href="data:," />
+  <body>
+    <a href="#title" class="skip">教材へ移動</a>
+    <header>
+      <div class="wrap row">
+        <a class="logo" href="#harbor"
+          ><svg width="37" height="36" viewBox="0 0 37 36" fill="currentColor">
+            <path
+              d="M0 34 12 2H36L32 12H17L9 34ZM15 34l6-17h10l-4 10h-5l-2 7Z"
+            /></svg
+          >Fragmenta</a
+        >
+        <nav>
+          <button id="find"><i data-i="search"></i>教材を探す</button
+          ><button id="shelf">
+            <i data-i="bookmark"></i>保存箱<span id="count"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title row">
+        <div>
+          <div id="kicker">STUDY　01　/　06</div>
+          <h1 id="title" tabindex="-1">渡し場</h1>
+          <span id="category">遠近感と画角</span>
+        </div>
+        <div class="arrows">
+          <button aria-label="前の教材" id="prev">←</button
+          ><button aria-label="次の教材" id="next">→</button>
+        </div>
+      </div>
+      <div id="lesson" class="grid">
+        <section>
+          <div class="frame">
+            <div id="print"><!--print--></div>
+          </div>
+          <p>人物の高さを保ったまま、対岸の倉庫を大きくできるだろうか。</p>
+        </section>
+      </div>
+      <noscript
+        >初期条件は距離6m、垂直画角40°。操作にはJavaScriptが必要です。</noscript
+      >
+      <div id="live" class="sr" role="status"></div>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="閉じる">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
