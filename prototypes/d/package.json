@@ -1,0 +1,14 @@
+{
+  "name": "fragmenta-d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server 3000 -d dist",
+    "test": "npm run build && node check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}
