@@ -1,0 +1,338 @@
+import {
+  readFileSync as read,
+  writeFileSync as write,
+  mkdirSync,
+  copyFileSync as copy,
+} from "node:fs";
+import { execFileSync } from "node:child_process";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import assert from "node:assert/strict";
+import { art, base } from "../prototypes/integrated/art.js";
+process.chdir(dirname(fileURLToPath(import.meta.url)));
+const src = "../prototypes/integrated/",
+  out = "../dist/",
+  load = (f) => read(f, "utf8"),
+  data = (f) => JSON.parse(load("../docs/requirements/" + f + ".json"));
+const catalog = data("CONTENT_CATALOG"),
+  discovery = data("DISCOVERY"),
+  ids = new Map(catalog.map((x) => [x.id, x]));
+const topics = new Map(
+  load("../docs/phase-03/catalog.md")
+    .split("\n")
+    .slice(6)
+    .filter(Boolean)
+    .map((l) => {
+      let f = l.split("|");
+      return [f[0], f[3]];
+    }),
+);
+const sections = new Map(),
+  byTopic = new Set(),
+  denied = discovery.excludedPairs.map((x) => x.ids.slice().sort().join("|"));
+assert.equal(ids.size, 334);
+assert.equal(catalog.length, 334);
+assert.equal(catalog.filter((x) => x.publication === "draft").length, 264);
+assert.equal(catalog.flatMap((x) => x.related).length, 1148);
+for (const x of catalog) {
+  assert.match(x.id, /^[\w-]+$/);
+  assert(topics.get(x.id));
+  sections.set(x.section, x.sectionJa);
+  byTopic.add(topics.get(x.id));
+  for (const edge of x.related) {
+    assert(ids.has(edge.to));
+    assert.equal(edge.from, x.id);
+    assert(!denied.includes([x.id, edge.to].sort().join("|")));
+  }
+}
+assert.equal(new Set(catalog.flatMap(x=>x.related.map(e=>[e.from,e.kind,e.to].join("|")))).size,1148);
+assert.equal(topics.size,334);
+assert.equal(byTopic.size,10);
+assert.equal(catalog.filter(x=>x.publication==="proposal").length,10);
+for(const [, ,group] of discovery.directions){
+  const [c,a,p,style]=group.split(" ");
+  for(const [id,section] of [[c,"composition"],[a,"angles"],[p,"poses"],[style,"styles"]])
+    assert.equal(ids.get(id)?.section,section,id);
+}
+const esc = (v) =>
+  String(v ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const pub = {
+  draft: "草稿・未検証",
+  proposal: "企画・未実装",
+  collection: "選集",
+  tool: "ツール",
+  live: "解説",
+};
+const entries = {},
+  put = (key, title, body) => (entries[key] = { title, body });
+const options = (arr) =>
+  [...arr]
+    .map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`)
+    .join("");
+const axes = [
+  ["c", "構図", "composition"],
+  ["a", "視点", "angles"],
+  ["p", "姿勢", "poses"],
+];
+const specs = Object.fromEntries(
+  catalog
+    .filter((x) => axes.some((a) => a[2] === x.section))
+    .map((x) => [x.id, x.promptSpec]),
+);
+assert.equal(Object.keys(specs).length, 84);
+put(
+  "/make/",
+  "制作指示を組み立てる",
+  `<section class="reader"><div class="kicker">制作室　／　構図・視点・姿勢</div><h1>一枚の絵を設計する</h1>
+<p>３つの条件から、使いたいものだけ選びます。元の図鑑は草稿です。指示文は制作のたたき台として使い、生成結果と利用条件を確認してください。</p>
+<div class="maker" id="maker">
+<label>主題<input id="subject" maxlength="200" placeholder="例　渡し船を待つ旅人"></label>
+<label>場所<input id="setting" maxlength="200" placeholder="例　雨上がりの港"></label>
+${axes.map(([k, title, s]) => `<label>${title}<select id="${k}"><option value="">指定しない</option>${options(catalog.filter((x) => x.section === s).map((x) => [x.id, x.id + "　" + x.titleJa]))}</select></label>`).join("")}
+<label>仕上げ<select id="finish"><option value="">指定しない</option>${options(Object.entries(discovery.finishes).map(([k, v]) => [k, v[0]]))}</select></label>
+<label>出力形式<select id="mode"><option value="ja">日本語の制作メモ</option><option value="stillEn">静止画</option><option value="videoEn">動画</option><option value="tokens">語彙一覧</option></select></label>
+<button id="resetAll">全解除</button></div>
+<p id="advice" role="status">指示の資料を読み込んでいます。</p>
+<label>制作指示<textarea id="prompt" readonly rows="9"></textarea></label>
+<button id="selectText">全文を選択</button><p id="avoid"></p>
+<small>入力文は外部に送信しません。静止画・動画の英文には主題と場所を入力した言語のまま挿入します。</small></section>`,
+);
+
+const find = (q) => "/find/?q=" + encodeURIComponent(q);
+const label = (x) => esc(x.titleJa);
+const simple = (id, text) =>
+  `<a href="/entry/${id}/">${text || label(ids.get(id))} <i>↗</i></a>`;
+const points = discovery.directions
+  .map(([t]) => `<a href="${find(t)}">${t}</a>`)
+  .join("");
+const form = `<form action="/find/" role="search"><input type="search" name="q" aria-label="図鑑を検索" placeholder="印象、技法、IDで探す"><button aria-label="検索する">検索 ↗</button></form>`;
+const links = `<div class="keys">${points}</div>`;
+const sectionLinks = [...sections]
+  .map(
+    ([k, v], i) =>
+      `<a href="/find/?section=${encodeURIComponent(k)}"><small>0${i + 1}</small>${esc(v)}<em>${catalog.filter((x) => x.section === k).length} →</em></a>`,
+  )
+  .join("");
+const labLink = (key, text) =>
+  `<a class="cta" href="/study/#${key}">${text} <span>↗</span></a>`;
+put(
+  "/",
+  "視覚表現の図鑑",
+  `
+<section class="cover">
+ <div class="print" id="print">${art(base, "cover")}<span>01　／　04</span></div>
+ <div class="intro"><div class="kicker">特集　 遠近法と画角</div><h1>渡し場</h1>
+ <p>人物の大きさを変えずに、<br>向こう岸を近くに見せるには？</p>
+ <label for="dist">撮影距離・人物高を固定 <output id="metre">6.0 m</output></label><input id="dist" type="range" min="6" max="12" step=".1" value="6">
+ ${labLink("harbor", "撮影を試す")}</div>
+</section>
+<section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
+<section><h2>連作をめくる</h2><div class="studies">
+<a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
+<a href="/study/#inline-validation"><div class="stub"><b>FERRY</b><span>B　—　07</span><strong>19:40</strong></div><small>03　入力と訂正</small>夜の乗船券　↗</a>
+<a href="/study/#tool-japanese-typography"><div class="type"><b>潮待ちの夜</b><span>海峡通信　　第七号</span></div><small>04　日本語組版</small>最終便　↗</a>
+</div></section><section><h2>分野から探す</h2><div class="sections">${sectionLinks}</div></section>`,
+);
+put(
+  "/find/",
+  "索引",
+  `<section class="reader"><h1>図鑑を探す</h1>${form}${links}
+<div class="filters"><select id="section" aria-label="分野"><option value="">全分野</option>${options(sections)}</select>
+<select id="topic" aria-label="主題"><option value="">全主題</option>${options([...byTopic].map((t) => [t, t]))}</select>
+<select id="state" aria-label="状態"><option value="">全状態</option>${options(Object.entries(pub))}</select><a href="/find/">条件解除</a></div>
+<div id="suggest"></div><p id="total" role="status">索引を読み込んでいます</p><div id="list"></div><button class="cta" hidden id="more">続きを見る ↓</button></section>`,
+);
+put(
+  "/saved/",
+  "保存した項目",
+  '<section class="reader"><h1>保存した項目</h1><p>このブラウザに保存されます。撮影条件は「渡し場」の「保存版」から確認できます。</p><div id="list"></div></section>',
+);
+const specimen = `<section id="tone"><div id="sample">海の向こうに、灯りがともる。</div><div class="filters"><label>文字 <input type="color" id="fg" value="#172623"></label><label>背景 <input type="color" id="bg" value="#f6f4eb"></label><button id="swap">色を交換 ⇄</button></div><output id="ratio"></output><p>通常の文字は AA 4.5、AAA 7 以上。大きな文字は AA 3、AAA 4.5 以上。判定には丸める前の比率を使います。</p><input id="css" aria-label="配色CSS" readonly></section>`;
+const typeTool = `<section id="typeTool"><h2>自分の文章で試す</h2><label>本文<textarea id="copyText" rows="4" maxlength="10000">最終便は19:40。Gate Bにはまだ灯りがある。岸壁にひとり残った切符売りが、風にめくれる時刻表を手で押さえた。</textarea></label>
+<div class="typeControls">${[
+  ["size", "文字サイズ", 12, 36, 1, 17],
+  ["line", "行高", 1, 2.5, 0.05, 1.8],
+  ["space", "字間", 0, 0.25, 0.01, 0.04],
+  ["width", "本文幅", 12, 48, 1, 32],
+]
+  .map(
+    ([id, t, min, max, step, v]) =>
+      `<label>${t} <output id="${id}Val"></output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`,
+  )
+  .join("")}</div>
+<label>書体 <select id="font"><option value="serif">明朝</option><option value="sans-serif">ゴシック</option></select></label>
+<div id="galley"><h3>潮待ちの夜</h3><p></p><a href="/study/#tool-japanese-typography">最終便の行間を比べる ↗</a></div><label>組版のCSS<textarea id="typeCSS" rows="7" readonly></textarea></label><small>入力した文章はこの画面だけで使います。</small></section>`;
+const bullets = (t, v) =>
+  !v || !v.length
+    ? ""
+    : `<section><h2>${t}</h2>${Array.isArray(v) ? "<ul>" + v.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ul>" : "<p>" + esc(v) + "</p>"}</section>`;
+const demos = {
+  "C-001": "一本松を動かす",
+  "inline-validation": "便名の訂正を試す",
+  "tool-japanese-typography": "行間を調整する",
+};
+const cards = [];
+for (const x of catalog) {
+  const {
+    id,
+    section,
+    sectionJa,
+    publication,
+    description,
+    related,
+    sources,
+    rights,
+  } = x;
+  const topic = topics.get(id),
+    s = pub[publication];
+  const detail = sources
+    .map(
+      (r) =>
+        `<p>${/^https?:\/\//.test(r.url) ? `<a href="${esc(r.url)}" rel="noreferrer">${esc(r.title || r.label || r.url)} ↗</a>` : esc(r.label || r.title)}<br>${esc(r.scope || r.note)} <small>${esc(r.rights)}</small></p>`,
+    )
+    .join("");
+  const rel = related
+    .map(
+      (e) =>
+        `<li>${simple(e.to)}${e.reason ? "<div>" + esc(e.reason) + "</div>" : ""}</li>`,
+    )
+    .join("");
+  put(
+    "/entry/" + id + "/",
+    x.titleJa,
+    `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
+ <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
+ <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
+ <p class="lead">${esc(description)}</p>
+ ${id === "tool-japanese-typography" ? typeTool : ""}${demos[id] ? labLink(id, demos[id]) : id === "tool-color-contrast" ? specimen : ""}
+ ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
+ ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
+ ${rel ? "<section><h2>" + (section === "collections" ? "収録項目" : "関連する項目") + '</h2><ul class="related">' + rel + "</ul></section>" : ""}
+ <section class="refs"><h2>出典と利用条件</h2>${detail || "<p>個別の参照資料は未登録です。</p>"}<p>${typeof rights === "string" ? esc(rights) : "旧版の許諾は対象の出力例に限られます。このページや図版への一括許諾はありません。"}</p></section></article>`,
+  );
+  cards.push({
+    id,
+    t: x.titleJa,
+    en: x.titleEn,
+    s: section,
+    label: sectionJa,
+    p: publication,
+    status: s,
+    topic,
+    aliases: x.aliases,
+    hints: [
+      x.categoryLabel,
+      ...x.tags,
+      ...(x.purposes || []).map((p) => p.titleJa),
+      ...(Array.isArray(x.use) ? x.use : [x.use]),
+    ].join(" "),
+    desc: description,
+  });
+}
+put(
+  "/404/",
+  "見つかりません",
+  '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
+);
+const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/find/">全項目 ↗</a></footer>`;
+const html = (title, body) =>
+  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="stylesheet" href="/atlas.css"><body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
+const save = (path, body) => {
+  mkdirSync(dirname(out + path), { recursive: true });
+  write(out + path, body);
+};
+for (const [path, { title, body }] of Object.entries(entries))
+  save(path === "/404/" ? "404.html" : path + "index.html", html(title, body));
+const recipes = { specs, finishes: discovery.finishes };
+save("recipes.json", JSON.stringify(recipes));
+copy("compose.mjs",out+"compose.mjs");
+const pack = { cards, ...discovery };
+save("catalog.json", JSON.stringify(pack));
+for (const name of ["atlas.js", "atlas.css"]) copy(name, out + name);
+mkdirSync(out + "study", { recursive: true });
+for (const f of [
+  "app.js",
+  "art.js",
+  "lab.css",
+  "lab.js",
+  "stage.js",
+  "grain.png",
+  "style.css",
+  "index.json",
+  "tilt.json",
+  "THREE-LICENSE.txt",
+])
+  copy(src + f, out + "study/" + f);
+const study = (s) =>
+  s
+    .replace('href="#harbor"', 'href="/"')
+    .replace('href="#index"', 'href="/find/"')
+    .replace("試作 v1", "撮影実験 v1");
+save(
+  "study/app.js",
+  load(src + "app.js")
+    .replace(
+      'if (key === "index") {',
+      'if (key === "index") { location.replace("/find/"); return;',
+    )
+    .replace(
+      "const id = library.retired[key.toUpperCase()] || key;",
+      'const id = library.retired[key.toUpperCase()] || key; if (extras.includes(id)) { location.replace("/entry/"+id+"/"); return; }',
+    ),
+);
+save("study/index.html", study(load(src + "index.html")));
+const redirects = [];
+assert.equal(Object.keys(discovery.retired).length, 84);
+for (const [old, id] of Object.entries(discovery.retired)) {
+  assert(ids.has(id));
+  for (const v of [old, old.toLowerCase()])
+    for (const from of ["/composition/" + v, "/entry/" + v + "/"])
+      redirects.push(from + " /entry/" + id + "/ 301");
+}
+save("_redirects", redirects.join("\n") + "\n");
+console.log("334 entries • 1148 references • 84 retired IDs");
+if (process.argv.includes("--offline")) {
+  const dest = resolve(process.env.OUTPUT || "../preview");
+  mkdirSync(dest, { recursive: true });
+  execFileSync("python3", [resolve(src + "offline.py")], { cwd: dest });
+  const lab = study(load(dest + "/Fragmenta-05.html"))
+    .replace('href="/"', 'href="#/" target="_top"')
+    .replace('href="/find/"', 'href="#/find/" target="_top"');
+  const css = load("atlas.css").replace(
+    "/study/grain.png",
+    "data:image/png;base64," + read(src + "grain.png").toString("base64"),
+  );
+  const code =
+    load(src + "art.js")
+      .replace("export { layers };", "")
+      .replaceAll("export ", "") +
+    "\n{\n" +
+    load("compose.mjs").replace("export function","function") + "\n" +
+    load("atlas.js").split("\n").slice(2).join("\n") +
+    "\n}";
+  const bundle = JSON.stringify({
+    entries,
+    pack,
+    recipes,
+    study: lab,
+  }).replaceAll("<", "\\u003c");
+  const file = html("視覚表現の図鑑", "")
+    .replace(
+      '<link rel="stylesheet" href="/atlas.css">',
+      () => "<style>" + css + "</style>",
+    )
+    .replace(
+      '<script type="module" src="/atlas.js"></script>',
+      () =>
+        '<script type="module">window.bundle=' +
+        bundle +
+        ";\n" +
+        code +
+        "</script>",
+    );
+  write(dest + "/Fragmenta-06.html", file);
+}

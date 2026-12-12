@@ -1,0 +1,123 @@
+"""Run after build.mjs. Set OFFLINE to the optional one-file preview path."""
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+from pathlib import Path
+from functools import partial
+import json,os,re
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parent.parent
+dist=root/'dist'
+catalog=json.loads((root/'docs/requirements/CONTENT_CATALOG.json').read_text())
+assert len(list((dist/'entry').glob('*/index.html')))==334
+for item in catalog:
+    html=(dist/'entry'/item['id']/'index.html').read_text()
+    assert html.count('<h1>')==1 and '[object Object]' not in html
+    for edge in item['related']:
+        assert '/entry/'+edge['to']+'/' in html
+    if item['publication']=='draft':assert '草稿・未検証' in html
+    if item['publication']=='proposal':assert '企画・未実装' in html
+    for path in re.findall('href="(/[^"]*)"',html):
+        target=dist/path.split('?')[0].split('#')[0].lstrip('/')
+        assert target.exists(),target
+assert len((dist/'_redirects').read_text().splitlines())==336
+print('334 static entries, publication states, local links and redirect count OK')
+
+class Silent(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Silent,directory=str(dist)))
+Thread(target=server.serve_forever,daemon=True).start()
+online='http://127.0.0.1:'+str(server.server_port)+'/'
+urls=[online]
+if os.getenv('OFFLINE'):urls.append(Path(os.environ['OFFLINE']).resolve().as_uri())
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN'),args=['--enable-unsafe-swiftshader'])
+    for url in urls:
+        local=url!=online
+        p=b.new_page(viewport=dict(width=390,height=844),has_touch=True)
+        p.set_default_timeout(4000)
+        errors=[]
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+        def visit(path):
+            p.goto(url+('#/' if local else '')+path)
+        def click(sel):p.locator(sel).first.click()
+        def width():
+            for w,h in [(360,800),(390,844),(430,930),(768,960),(800,360),(1440,900)]:
+                p.set_viewport_size({'width':w,'height':h})
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),[p.url,w]
+            p.set_viewport_size({'width':390,'height':844})
+        visit('')
+        width()
+        p.locator('#dist').press('End')
+        click('.intro a')
+        study=p.frame_locator('iframe') if local else p
+        study.locator('#launch').click()
+        assert '12 m' in study.locator('#metres').inner_text()
+        study.locator('#gpu').click()
+        study.locator('#model canvas').wait_for(state='visible')
+        study.locator('#quit').click()
+        study.locator('nav a').nth(1).click()
+        p.locator('#list a').first.wait_for()
+        width()
+        click('#more')
+        assert p.locator('#list a').count()==40
+        p.locator('#list a').nth(28).click()
+        p.locator('#pin').wait_for()
+        p.go_back()
+        p.locator('#list a').nth(28).wait_for()
+        assert p.locator('#list a').count()==40
+        q=p.locator('input[type=search]')
+        q.fill('Ｃ－００１')
+        assert p.locator('#list a').first.get_attribute('href')=='/entry/C-001/'
+        click('#list a');click('#pin')
+        assert 'この端末' in p.inner_text('#notice')
+        click('nav a')
+        q.fill('疾走感')
+        assert p.locator('#suggest a').count()==5
+        click('#suggest a:last-child')
+        p.wait_for_function("document.querySelector('#prompt')?.value.includes('C-005')",timeout=3000)
+        assert p.input_value('#p')=='P-014' and p.input_value('#a')=='A-015'
+        p.go_back()
+        p.locator('#list a').first.wait_for()
+        click('#list a');click('#pin')
+        click('nav a:last-child')
+        p.locator('.savedRow button').nth(0).click()
+        p.locator('.savedRow button').nth(1).click()
+        assert p.locator('.compare a').count()==2
+        visit('find/?q=c-015')
+        assert p.locator('#list a').first.get_attribute('href')=='/entry/C-004/'
+        q.fill('zzzzzzz00000')
+        assert '0 件' in p.inner_text('#total')
+        q.fill('')
+        p.select_option('#state','draft')
+        assert '264 件' in p.inner_text('#total')
+        visit('entry/tool-color-contrast/')
+        for ident,val in [('fg','#000000'),('bg','#ffffff'),('fg','#ffffff')]:
+            p.locator('#'+ident).evaluate("(el,v)=>{el.value=v; el.dispatchEvent(new Event('input'))}",val)
+            if ident=='bg':assert '21.00' in p.inner_text('#ratio')
+        assert '1.00' in p.inner_text('#ratio')
+        width()
+        visit('entry/tool-japanese-typography/')
+        p.fill('#copyText','海と船abc')
+        p.locator('#size').press('End')
+        assert '36px' in p.input_value('#typeCSS') and p.inner_text('#galley p')=='海と船abc'
+        width()
+        visit('make/?c=C-001')
+        p.locator('#a').select_option('A-008')
+        p.locator('#p').select_option('P-001')
+        p.fill('#subject','旅人')
+        p.fill('#setting','港')
+        p.select_option('#mode','stillEn')
+        p.wait_for_function("document.querySelector('#prompt').value.includes('rule of thirds')",timeout=3000)
+        p.select_option('#a','A-005')
+        assert 'A-002' in p.inner_text('#advice')
+        width()
+        click('#resetAll')
+        assert not p.input_value('#prompt')
+        assert not errors,errors
+        print('PASS','single file' if local else 'static site')
+        p.close()
+    b.close()
+server.shutdown()

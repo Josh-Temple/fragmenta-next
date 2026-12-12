@@ -1,0 +1,483 @@
+import { composeText } from "./compose.mjs";
+import { base, art, lock } from "/study/art.js";
+const $ = (id) => document.getElementById(id);
+const off = window.bundle;
+const normalize = (s) =>
+  String(s || "")
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase();
+const key = "fragmenta.atlas.v1";
+function pins() {
+  const list = JSON.parse(localStorage.getItem(key) || "[]");
+  if (!Array.isArray(list) || list.some((id) => typeof id !== "string"))
+    throw Error();
+  return list;
+}
+function saved() {
+  const pin = $("pin");
+  const state = () => {
+    const on = pins().includes(pin.dataset.id);
+    pin.textContent = on ? "保存を解除 −" : "保存する ＋";
+    pin.setAttribute("aria-pressed", String(on));
+  };
+  try {
+    state();
+  } catch {
+    $("notice").textContent = "保存された項目を読み込めません。";
+  }
+  pin.onclick = () => {
+    try {
+      const ids = new Set(pins()),
+        id = pin.dataset.id;
+      if (ids.has(id)) ids.delete(id);
+      else if (ids.size >= 100) {
+        $("notice").textContent = "100件まで保存できます。";
+        return;
+      } else ids.add(id);
+      localStorage.setItem(key, JSON.stringify([...ids]));
+      state();
+      $("notice").textContent = ids.has(id)
+        ? "この端末に保存しました。"
+        : "保存を解除しました。";
+    } catch {
+      $("notice").textContent =
+        "保存できません。ブラウザの保存設定を確認してください。";
+    }
+  };
+}
+function typography() {
+  const units = { size: "px", line: "", space: "em", width: "em" };
+  const paper = $("galley");
+  function render() {
+    const { size, line, space, width } = Object.fromEntries(
+      Object.entries(units).map(([id, unit]) => {
+        const value = $(id).value + unit;
+        $(id + "Val").textContent = value;
+        return [id, value];
+      }),
+    );
+    paper.querySelector("p").textContent = $("copyText").value;
+    const rules = [
+      "font-family: " + $("font").value,
+      "font-size: " + size,
+      "line-height: " + line,
+      "letter-spacing: " + space,
+      "max-width: " + width,
+      "overflow-wrap: anywhere",
+    ];
+    paper.style.cssText = rules.join(";");
+    $("typeCSS").value = ".article {\n  " + rules.join(";\n  ") + ";\n}";
+  }
+  $("typeTool").oninput = render;
+  $("typeCSS").onclick = () => $("typeCSS").select();
+  render();
+}
+function color() {
+  const fg = $("fg"),
+    bg = $("bg"),
+    lum = (c) =>
+      c
+        .slice(1)
+        .match(/../g)
+        .reduce((a, x, i) => {
+          const v = parseInt(x, 16) / 255;
+          return (
+            a +
+            [0.2126, 0.7152, 0.0722][i] *
+              (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+          );
+        }, 0);
+  function change() {
+    const [a, b] = [lum(fg.value), lum(bg.value)].sort((x, y) => x - y);
+    const r = (b + 0.05) / (a + 0.05);
+    $("css").value =
+      "color: " + fg.value + "; background-color: " + bg.value + ";";
+    $("sample").style.cssText = $("css").value;
+    $("ratio").textContent =
+      r.toFixed(2) +
+      " : 1　通常文字 " +
+      (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "AA未満") +
+      " ／ 大きな文字 " +
+      (r >= 4.5 ? "AAA" : r >= 3 ? "AA" : "AA未満");
+  }
+  fg.oninput = bg.oninput = change;
+  $("swap").onclick = () => {
+    [fg.value, bg.value] = [bg.value, fg.value];
+    change();
+  };
+  $("css").onclick = () => $("css").select();
+  change();
+}
+const create = (tag, t) => {
+  const el = document.createElement(tag);
+  el.textContent = t;
+  return el;
+};
+function link(x) {
+  const el = create("a", x.t);
+  el.href = "/entry/" + x.id + "/";
+  el.prepend(create("small", x.label + " ／ " + x.status));
+  el.append(create("em", x.id + " ↗"));
+  return el;
+}
+let packed;
+async function index(url) {
+  const list = $("list"),
+    total = $("total");
+  try {
+    if (!packed) {
+      const json = off
+        ? off.pack
+        : await fetch("/catalog.json").then((r) => {
+            if (!r.ok) throw Error();
+            return r.json();
+          });
+      if (!Array.isArray(json.cards) || json.cards.length !== 334)
+        throw Error();
+      packed = json;
+    }
+  } catch {
+    list.textContent = "索引を取得できませんでした。";
+    let retry = create("button", "再試行");
+    retry.onclick = () => location.reload();
+    list.append(retry);
+    if (total) total.textContent = "通信エラー";
+    return;
+  }
+  if (!list.isConnected) return;
+  const { cards, synonyms, directions, retired } = packed;
+  const byId = new Map(cards.map((x) => [x.id, x]));
+  if (!total) {
+    try {
+      const items = pins()
+        .map((id) => byId.get(id))
+        .filter(Boolean);
+      list.replaceChildren();
+      const chosen = new Set();
+      const view = create("div", "");
+      view.className = "compare";
+      view.setAttribute("aria-live", "polite");
+      const help = create("p", "2件を選ぶと、概要を並べて比較できます。");
+      list.append(help, view);
+      for (const item of items) {
+        const row = create("div", ""),
+          toggle = create("button", "比較に追加");
+        row.className = "savedRow";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", item.t + "を比較");
+        toggle.onclick = () => {
+          if (chosen.has(item)) chosen.delete(item);
+          else if (chosen.size === 2) {
+            help.textContent = "比較は2件までです。先に1件外してください。";
+            return;
+          } else chosen.add(item);
+          help.textContent = "比較中　" + chosen.size + " / 2";
+          toggle.textContent = chosen.has(item) ? "外す" : "比較に追加";
+          toggle.setAttribute("aria-pressed", String(chosen.has(item)));
+          view.replaceChildren(
+            ...[...chosen].map((x) => {
+              const block = create("div", "");
+              block.append(link(x), create("p", x.desc));
+              return block;
+            }),
+          );
+        };
+        row.append(link(item), toggle);
+        list.append(row);
+      }
+      if (!items.length) list.textContent = "まだ保存していません。";
+    } catch {
+      list.textContent = "保存した一覧を読み込めません。";
+    }
+    return;
+  }
+  const fields = {
+    q: document.querySelector("input[name=q]"),
+    section: $("section"),
+    topic: $("topic"),
+    state: $("state"),
+  };
+  for (const [k, el] of Object.entries(fields))
+    el.value = url.searchParams.get(k) || "";
+  let limit = Number(url.searchParams.get("n")) || 20;
+  limit = Math.max(20, Math.min(limit, 334));
+  const grouped = synonyms.map((g) => g.map(normalize));
+  const sorted = grouped
+    .flat()
+    .filter((v) => v.includes(" "))
+    .sort((a, b) => b.length - a.length);
+  const indexed = cards.map((x) => [
+    x,
+    [
+      x.id,
+      [x.t, x.en, ...x.aliases].join(" "),
+      [x.label, x.topic, x.hints].join(" "),
+      x.desc,
+    ].map(normalize),
+  ]);
+  function render() {
+    const q = normalize(fields.q.value);
+    const tokens = q.split(/\s+/),
+      terms = [];
+    while (tokens.length) {
+      const phrase = sorted.find(
+        (v) => tokens.join(" ") === v || tokens.join(" ").startsWith(v + " "),
+      );
+      const t = phrase || tokens[0];
+      tokens.splice(0, t.split(" ").length);
+      if (t) terms.push(grouped.find((g) => g.includes(t)) || [t]);
+    }
+    const theme = directions.find(([t, n]) =>
+      [t, ...n.split(" ")].map(normalize).includes(q),
+    );
+    const matches = theme ? theme[2].split(" ") : [];
+    const hint = $("suggest");
+    hint.replaceChildren();
+    if (theme) {
+      hint.append(
+        create("strong", theme[0] + "を作る４つの候補"),
+        create("p", theme[3]),
+      );
+      for (const id of matches) {
+        const a = create("a", byId.get(id).t + "・" + byId.get(id).status);
+        a.href = "/entry/" + id + "/";
+        hint.append(a);
+      }
+    }
+    if (theme) {
+      const jump=create("a","この組み合わせを制作室で開く →");
+      const [c,a,p,finish]=matches;
+      jump.href="/make/?"+new URLSearchParams({c,a,p,finish});
+      hint.append(jump);
+    }
+    if (q === "文字の余白") {
+      const jump = link(byId.get("tool-japanese-typography"));
+      hint.append(jump);
+    }
+    const hits = [];
+    for (const [x, parts] of indexed) {
+      if (
+        (fields.section.value && fields.section.value !== x.s) ||
+        (fields.topic.value && fields.topic.value !== x.topic) ||
+        (fields.state.value && fields.state.value !== x.p)
+      )
+        continue;
+      if (retired[q.toUpperCase()] === x.id || q === parts[0])
+        hits.push([x, -10]);
+      else if (matches.includes(x.id))
+        hits.push([x, -5 + matches.indexOf(x.id)]);
+      else {
+        const scores = terms.map((g) =>
+          parts.findIndex((s) => g.some((t) => s.includes(t))),
+        );
+        if (!scores.includes(-1))
+          hits.push([x, scores.reduce((a, b) => a + b, 0)]);
+      }
+    }
+    hits.sort((a, b) => a[1] - b[1]);
+    list.replaceChildren(...hits.slice(0, limit).map(([x]) => link(x)));
+    total.textContent = hits.length
+      ? hits.length + " 件中 " + list.children.length + " 件"
+      : "0 件。条件を解除するか別の語をお試しください。";
+    $("more").hidden = limit >= hits.length;
+  }
+  function update() {
+    const params = new URLSearchParams();
+    for (const [k, el] of Object.entries(fields))
+      if (el.value) params.set(k, el.value);
+    if (limit > 20) params.set("n", limit);
+    const path = "/find/?" + params;
+    history.replaceState(null, "", off ? "#" + path : path);
+    render();
+  }
+  for (const el of Object.values(fields))
+    el.oninput = (e) => {
+      if (!e.isComposing) {
+        limit = 20;
+        update();
+      }
+    };
+  fields.q.oncompositionend = () => {
+    limit = 20;
+    update();
+  };
+  fields.q.form.onsubmit = (e) => {
+    e.preventDefault();
+    update();
+  };
+  $("more").onclick = () => {
+    const start = list.children.length;
+    limit += 20;
+    update();
+    list.children[start]?.focus();
+  };
+  render();
+  list.addEventListener("click", (e) => {
+    const row = e.target.closest("a");
+    if (row)
+      history.replaceState(
+        {
+          row: row.getAttribute("href"),
+          offset: row.getBoundingClientRect().top,
+        },
+        "",
+      );
+  });
+  const prev = history.state;
+  if (prev?.row)
+    requestAnimationFrame(() => {
+      const row = [...list.children].find(
+        (a) => a.getAttribute("href") === prev.row,
+      );
+      if (row) {
+        row.focus({ preventScroll: true });
+        window.scrollBy(0, row.getBoundingClientRect().top - prev.offset);
+      }
+    });
+}
+async function make(url) {
+  const container = $("maker");
+  let recipes;
+  try {
+    recipes =
+      off?.recipes ||
+      (await fetch("/recipes.json").then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      }));
+  } catch {
+    if (container.isConnected)
+      $("advice").textContent =
+        "資料を読み込めません。再読み込みしてください。";
+    return;
+  }
+  if (!container.isConnected) return;
+  const axes = ["c", "a", "p"];
+  for (const k of [...axes,"finish"]) $(k).value = url.searchParams.get(k) || "";
+  function compose() {
+    const choice = Object.fromEntries(
+      [...container.querySelectorAll("input,select")].map(el=>[el.id,el.value])
+    );
+    const {text,advice,avoid}=composeText(recipes,choice);
+    $("prompt").value=text;
+    $("advice").textContent=advice;
+    $("avoid").textContent=avoid;
+    $("selectText").disabled=!text;
+  }
+  container.oninput = compose;
+  $("resetAll").onclick = () => {
+    for (const el of container.querySelectorAll("input,select"))
+      el.value = el.id === "mode" ? "ja" : "";
+    compose();
+  };
+  $("selectText").onclick = () => {
+    $("prompt").focus();
+    $("prompt").select();
+  };
+  compose();
+}
+function init(url) {
+  if ($("maker")) make(url);
+  if ($("dist")) {
+    const range = $("dist");
+    const project = () => {
+      const distance = +range.value;
+      $("metre").textContent = distance.toFixed(1) + " m";
+      draw(document.querySelector("#print"), distance);
+      document.querySelector(".intro a").href =
+        "/study/#harbor/" +
+        encodeURIComponent(
+          JSON.stringify({
+            schema: 1,
+            scene: "harbor-1",
+            distanceM: distance,
+            verticalDeg: lock(distance),
+            heightM: 0.9,
+            offsetM: 0,
+            pitchDeg: 0,
+          }),
+        );
+    };
+    range.oninput = project;
+    if (+range.value !== 6) project();
+  }
+  if ($("list")) index(url);
+  if ($("pin")) saved();
+  if ($("tone")) color();
+  if ($("typeTool")) typography();
+}
+function draw(target, d) {
+  art({ ...base, d, v: lock(d) }, "cover", false, false, 0, false, target);
+}
+if (off) {
+  let last = "";
+  function show() {
+    const path = location.hash.slice(1) || "/";
+    const u = new URL(
+      path.startsWith("/") ? path : "/404/",
+      "https://example.org",
+    );
+    const main = $("main");
+    const { title, body } = off.entries[u.pathname] || off.entries["/404/"];
+    if (u.pathname === "/study/") {
+      const frame = document.createElement("iframe");
+      frame.title = "撮影と組版の実験";
+      main.replaceChildren(frame);
+      document.body.classList.add("inside");
+      const data = off.study
+        .replace(
+          'href="#/" target="_top"',
+          'href="' + location.href.split("#")[0] + '#/" target="_top"',
+        )
+        .replace(
+          'href="#/find/" target="_top"',
+          'href="' + location.href.split("#")[0] + '#/find/" target="_top"',
+        );
+      const local = URL.createObjectURL(
+        new Blob([data], { type: "text/html" }),
+      );
+      frame.src = local + u.hash;
+      window.addEventListener("hashchange", () => URL.revokeObjectURL(local), {
+        once: true,
+      });
+      document.title = "実験 ｜ Fragmenta";
+    } else {
+      document.body.classList.remove("inside");
+      main.innerHTML = body;
+      document.title = title + " ｜ Fragmenta";
+      init(u);
+    }
+    window.scrollTo(0, 0);
+    if (last) main.focus({ preventScroll: true });
+    last = path;
+  }
+  window.addEventListener("hashchange", show);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a"),
+      href = a?.getAttribute("href");
+    if (href === "#main") {
+      e.preventDefault();
+      $("main").focus();
+    } else if (href?.startsWith("/")) {
+      e.preventDefault();
+      if (location.hash === "#" + href) show();
+      else location.hash = href;
+    }
+  });
+  document.addEventListener("submit", (e) => {
+    if (!e.defaultPrevented) {
+      e.preventDefault();
+      location.hash = "/find/?" + new URLSearchParams(new FormData(e.target));
+    }
+  });
+  show();
+} else {
+  init(new URL(location.href));
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      if ($("pin")) saved();
+      if ($("list") && !$("total")) index(new URL(location.href));
+    }
+  });
+}
