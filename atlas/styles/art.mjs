@@ -1,3 +1,5 @@
+import { bauhaus, vapor, maximal, minimal } from "./seasons.mjs";
+import { organic, brutal, retro, neumorphism } from "./tides.mjs";
 import { constructivism, glass, wabi, neo } from "./surfaces.mjs";
 import { editorial, memphis, cyber, scandinavian } from "./press.mjs";
 import {swiss,deco,clay,pixel} from "./first.mjs";
@@ -10,6 +12,10 @@ export const works = {
   "editorial":editorial, "memphis":memphis, "cyberpunk":cyber, "scandinavian":scandinavian,
   "constructivism":constructivism, "glass":glass,
   "wabi-sabi":wabi, "neo-brutalism":neo,
+  "organic":organic, "brutalism":brutal,
+  "retro-futurism":retro, "neumorphism":neumorphism,
+  "bauhaus":bauhaus, "vaporwave":vapor,
+  "maximalism":maximal, "minimalism":minimal,
 };
 export const order=Object.keys(works);
 

@@ -6,6 +6,21 @@ const move = (x,y=0) => ({transform:`translate(${x} ${y})`});
 const rotate = (a,x,y) => ({transform:`rotate(${a} ${x} ${y})`});
 const scale = (s,x,y) => ({transform:`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`});
 
+// Integrate a tapering spiral along the midrib. The angle is local to
+// each pair of leaves so the veins continue to meet when it curls.
+function grow(t,alt) {
+  const parts={foliage:show(!alt)};
+  let x=82+98*t,y=810,d=`M${x} 810`;
+  for(let i=0;i<=114;i++){
+    const u=i/114,angle=t*.959*(-.41+1.28*u+4.54*u**5);
+    x+=9.5*Math.sin(angle); y-=9.5*Math.cos(angle);
+    const pos=x.toFixed(2)+" "+y.toFixed(2);
+    d+="L"+pos;
+    if(!(i%6)&&i<108)parts["leaf"+i/6]={transform:`translate(${pos}) rotate(${angle*180/Math.PI})`};
+  }
+  return {...parts,stalk:{d},tip:move(x,y)};
+}
+
 export function changes(id,value,alt) {
   const t=value/100;
   switch(id){
@@ -48,6 +63,33 @@ export function changes(id,value,alt) {
     case "wabi-sabi": return {rough:fade(t),fibre:show(!alt)};
     case "neo-brutalism": return {
       shadow:move(32*t,39*t),outline:{stroke:"#141218","stroke-width":alt?0:11}
+    };
+    case "organic": return grow(t,alt);
+    case "brutalism": return {
+      weight:{style:`font-variation-settings:'wght' ${Math.round(100+800*t)}`},lines:show(!alt)
+    };
+    case "retro-futurism": return {
+      coral:move(alt?9:0,alt?6:0),
+      flight:scale(t,526,170),wake:scale(t,695,539)
+    };
+    case "neumorphism": {
+      const s=alt?-1:1;
+      return {relief:fade(t),sunlight:move(-20*s,-20*s),overcast:move(20*s,20*s),
+        tipLight:move(-6*s,-6*s),tipDark:move(6*s,6*s)};
+    }
+    case "bauhaus": return {
+      wheel:move(84*t,-52*t),stem:move(-45*t,-65*t),
+      flag:move(145*t,-48*t),wedge:move(-50*t,-31*t),cabin:move(64*t,-4*t),keel:move(-29*t,44*t),guide:show(alt)
+    };
+    case "vaporwave": return {
+      redHead:{dx:14*t},blueHead:{dx:-5*t},signal:show(!alt)
+    };
+    case "maximalism": return {
+      arabesque:fade(Math.min(1,t*3)),floret:fade(Math.max(0,Math.min(1,t*3-1))),
+      filigree:fade(Math.max(0,t*3-2)),reserve:show(!alt)
+    };
+    case "minimalism": return {
+      time:move(85-198*t),letter:move(-97+223*t),small:show(!alt),sea:show(!alt)
     };
     default: throw Error("Missing artwork controls for " + id);
   }
