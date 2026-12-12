@@ -1,0 +1,36 @@
+360 #find 3
+360 input[type=search] 9
+360 #list a 1
+360 #modes button:last-of-type 8
+360 #divider input 2
+360 #pos 3
+360 #end button 4
+390 #find 3
+390 input[type=search] 9
+390 #list a 1
+390 #modes button:last-of-type 8
+390 #divider input 2
+390 #pos 3
+390 #end button 4
+430 #find 3
+430 input[type=search] 9
+430 #list a 1
+430 #modes button:last-of-type 8
+430 #divider input 2
+430 #pos 3
+430 #end button 4
+768 #find 3
+768 input[type=search] 9
+768 #list a 1
+768 #modes button:last-of-type 8
+768 #divider input 2
+768 #pos 3
+768 #end button 4
+1440 #find 3
+1440 input[type=search] 9
+1440 #list a 1
+1440 #modes button:last-of-type 8
+1440 #divider input 2
+1440 #pos 3
+1440 #end button 4
+storage denial / share / version OK
