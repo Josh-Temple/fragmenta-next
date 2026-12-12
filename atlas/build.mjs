@@ -1,3 +1,4 @@
+import { plate } from "./plates.mjs";
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -45,14 +46,26 @@ for (const x of catalog) {
     assert(!denied.includes([x.id, edge.to].sort().join("|")));
   }
 }
-assert.equal(new Set(catalog.flatMap(x=>x.related.map(e=>[e.from,e.kind,e.to].join("|")))).size,1148);
-assert.equal(topics.size,334);
-assert.equal(byTopic.size,10);
-assert.equal(catalog.filter(x=>x.publication==="proposal").length,10);
-for(const [, ,group] of discovery.directions){
-  const [c,a,p,style]=group.split(" ");
-  for(const [id,section] of [[c,"composition"],[a,"angles"],[p,"poses"],[style,"styles"]])
-    assert.equal(ids.get(id)?.section,section,id);
+assert.equal(
+  new Set(
+    catalog.flatMap((x) =>
+      x.related.map((e) => [e.from, e.kind, e.to].join("|")),
+    ),
+  ).size,
+  1148,
+);
+assert.equal(topics.size, 334);
+assert.equal(byTopic.size, 10);
+assert.equal(catalog.filter((x) => x.publication === "proposal").length, 10);
+for (const [, , group] of discovery.directions) {
+  const [c, a, p, style] = group.split(" ");
+  for (const [id, section] of [
+    [c, "composition"],
+    [a, "angles"],
+    [p, "poses"],
+    [style, "styles"],
+  ])
+    assert.equal(ids.get(id)?.section, section, id);
 }
 const esc = (v) =>
   String(v ?? "")
@@ -119,17 +132,49 @@ const sectionLinks = [...sections]
   .join("");
 const labLink = (key, text) =>
   `<a class="cta" href="/study/#${key}">${text} <span>↗</span></a>`;
+
+const works = catalog.filter((x) => x.section === "composition");
+assert.equal(works.length, 36);
+const introWorks = [
+  ["C-014", "余白", "小舟を目立たせるには？"],
+  ["C-025", "輪郭", "くちばしの先はどこ？"],
+  ["C-001", "配置", "木を真ん中に置くと？"],
+];
+const opening = introWorks.map(([id]) => ids.get(id));
+const sequence = [...opening, ...works.filter((x) => !opening.includes(x))];
+const thumb = (x, title, question) =>
+  `<a href="/entry/${x.id}/"><div class="print">${plate(x.id)}</div><div><small>${esc(title)}</small>${esc(question)}</div></a>`;
+put(
+  "/composition/",
+  "構図を見比べる",
+  `<section><div class="kicker">構図　／　36作</div><h1>構図を見比べる</h1><p>絵を選んで、A と B を切り替えてみてください。図と解説はすべて検証前の草稿です。</p><div class="gallery">${sequence.map((x) => thumb(x, x.id, x.titleJa)).join("")}</div></section>`,
+);
+function compare(x) {
+  const a = plate(x.id),
+    b = plate(x.id, true);
+  assert.notEqual(a, b);
+  const follow = sequence[(sequence.indexOf(x) + 1) % sequence.length];
+  return `<figure data-plate="${x.id}">
+ <div class="print pair">${b}${a}<div class="cut" hidden></div></div>
+ <div class="switch"><button aria-pressed="true">A　作例</button><button aria-pressed="false">B　比較</button><button aria-pressed="false">並べる</button></div>
+ <label class="wipe">境界を動かす<input type="range" min="0" max="100" value="100" aria-label="左に作例A、右に比較B"></label>
+ <figcaption><div><b>A</b> ${esc(x.example)}</div><div><b>B</b> ${esc(x.contrast)}</div><small>変えた条件　${esc(x.changed)}</small></figcaption>
+ <div class="next"><a href="/composition/">構図36作の一覧</a><a href="/entry/${follow.id}/">次は${esc(follow.titleJa)} →</a></div></figure>`;
+}
 put(
   "/",
   "視覚表現の図鑑",
   `
 <section class="cover">
  <div class="print" id="print">${art(base, "cover")}<span>01　／　04</span></div>
- <div class="intro"><div class="kicker">特集　 遠近法と画角</div><h1>渡し場</h1>
- <p>人物の大きさを変えずに、<br>向こう岸を近くに見せるには？</p>
- <label for="dist">撮影距離・人物高を固定 <output id="metre">6.0 m</output></label><input id="dist" type="range" min="6" max="12" step=".1" value="6">
+ <div class="intro"><div class="kicker">見比べて学ぶ、視覚表現の図鑑</div><h1>渡し場</h1>
+ <p>旅人の背丈はそのままに、<br>向こう岸を近くに見せるには？</p>
+ <button id="first" class="cta">向こう岸を近づける</button>
+ <div id="hint" role="status">赤い鞄の旅人と、対岸の建物に注目。</div>
+ <label for="dist">撮影距離 <output id="metre">6.0 m</output></label><input id="dist" type="range" min="6" max="12" step=".1" value="6">
  ${labLink("harbor", "撮影を試す")}</div>
 </section>
+<section class="start"><h2>次に見比べる３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
 <section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
 <section><h2>連作をめくる</h2><div class="studies">
 <a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
@@ -207,10 +252,11 @@ for (const x of catalog) {
     `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
+ ${section === "composition" ? compare(x) : ""}
  <p class="lead">${esc(description)}</p>
  ${id === "tool-japanese-typography" ? typeTool : ""}${demos[id] ? labLink(id, demos[id]) : id === "tool-color-contrast" ? specimen : ""}
  ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
- ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
+ ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${section === "composition" ? "" : `${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}`}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
  ${rel ? "<section><h2>" + (section === "collections" ? "収録項目" : "関連する項目") + '</h2><ul class="related">' + rel + "</ul></section>" : ""}
  <section class="refs"><h2>出典と利用条件</h2>${detail || "<p>個別の参照資料は未登録です。</p>"}<p>${typeof rights === "string" ? esc(rights) : "旧版の許諾は対象の出力例に限られます。このページや図版への一括許諾はありません。"}</p></section></article>`,
   );
@@ -249,7 +295,7 @@ for (const [path, { title, body }] of Object.entries(entries))
   save(path === "/404/" ? "404.html" : path + "index.html", html(title, body));
 const recipes = { specs, finishes: discovery.finishes };
 save("recipes.json", JSON.stringify(recipes));
-copy("compose.mjs",out+"compose.mjs");
+copy("compose.mjs", out + "compose.mjs");
 const pack = { cards, ...discovery };
 save("catalog.json", JSON.stringify(pack));
 for (const name of ["atlas.js", "atlas.css"]) copy(name, out + name);
@@ -311,7 +357,8 @@ if (process.argv.includes("--offline")) {
       .replace("export { layers };", "")
       .replaceAll("export ", "") +
     "\n{\n" +
-    load("compose.mjs").replace("export function","function") + "\n" +
+    load("compose.mjs").replace("export function", "function") +
+    "\n" +
     load("atlas.js").split("\n").slice(2).join("\n") +
     "\n}";
   const bundle = JSON.stringify({
@@ -334,5 +381,5 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-06.html", file);
+  write(dest + "/Fragmenta-07A.html", file);
 }
