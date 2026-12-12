@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>渡し場 ｜ Fragmenta</title
+  ><link rel="stylesheet" href="style.css" /><link rel="icon" href="data:," />
+  <a class="skip" href="#title">作品へ</a>
+  <header>
+    <a class="brand" href="#harbor"
+      ><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M0 1H31L19 12H0ZM0 15H17L0 31Z" />
+        <circle cx="25" cy="23" r="6" fill="var(--red)" /></svg
+      >Fragmenta</a
+    ><span class="sub">比較の展覧会</span>
+    <nav>
+      <a href="#series">連作</a
+      ><a href="#index"
+        ><svg viewBox="0 0 20 20">
+          <circle cx="8" cy="8" r="6" />
+          <path d="M13 13L19 19" /></svg
+        >索引</a
+      ><button id="saved">
+        <svg viewBox="0 0 20 20"><path d="M4 2H16V18L10 14L4 18Z" /></svg>保存版
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div id="work">
+      <section class="wall">
+        <div class="left">
+          <div id="frame">
+            <div class="print"><!--print--></div>
+          </div>
+          <div class="under" aria-live="off">
+            <span id="edition">A　原版</span><span id="measures"></span
+            ><button id="expand" aria-label="作品だけを見る">
+              <svg viewBox="0 0 20 20">
+                <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12" />
+              </svg>
+            </button>
+          </div>
+          <div id="boundary"></div>
+        </div>
+        <article>
+          <div id="plate" class="rubric">PLATE　01 / 04</div>
+          <h1 id="title" tabindex="-1">渡し場</h1>
+          <div id="genre">遠近法　／　距離と画角</div>
+          <p id="question">向こう岸を、もう少し<br />近くに感じさせるには？</p>
+          <button id="flip" class="dark">もう一枚</button>
+          <div id="steps"></div>
+          <div id="tabs"></div>
+        </article>
+      </section>
+      <section id="sheet" hidden></section>
+      <a id="next"></a>
+    </div>
+    <section id="page" hidden></section>
+    <div class="sr" role="status" id="spoken"></div>
+    <div id="notice" role="status"></div>
+  </main>
+  <dialog>
+    <button id="close">閉じる　×</button>
+    <div id="modal"></div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</html>
