@@ -114,10 +114,21 @@ const create = (tag, t) => {
   el.textContent = t;
   return el;
 };
+function preview(id) {
+  const img = document.createElement("img");
+  img.alt = "";
+  img.width = 108;
+  img.height = 72;
+  img.src = off
+    ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(off.previews[id])
+    : "/plates/" + id + ".svg";
+  return img;
+}
 function link(x) {
   const el = create("a", x.t);
   el.href = "/entry/" + x.id + "/";
   el.prepend(create("small", x.label + " ／ " + x.status));
+  if (x.s === "composition") el.prepend(preview(x.id));
   el.append(create("em", x.id + " ↗"));
   return el;
 }
@@ -239,6 +250,7 @@ async function index(url) {
         create("strong", theme[0] + "を作る４つの候補"),
         create("p", theme[3]),
       );
+      if (matches[0]?.startsWith("C-")) hint.append(preview(matches[0]));
       for (const id of matches) {
         const a = create("a", byId.get(id).t + "・" + byId.get(id).status);
         a.href = "/entry/" + id + "/";
@@ -364,6 +376,18 @@ async function make(url) {
       ]),
     );
     const { text, advice, avoid } = composeText(recipes, choice);
+    const sketch = $("sketch");
+    sketch.replaceChildren();
+    if (choice.c)
+      sketch.append(
+        preview(choice.c),
+        create(
+          "small",
+          "構図の参考図　" +
+            $("c").selectedOptions[0].textContent +
+            "（視点・姿勢・仕上げは反映しません）",
+        ),
+      );
     $("prompt").value = text;
     $("advice").textContent = advice;
     $("avoid").textContent = avoid;
@@ -401,7 +425,7 @@ function bindPair(root) {
   }
   buttons.forEach((btn, i) => (btn.onclick = () => render([100, 0, null][i])));
   range.oninput = () => render(+range.value);
-  render(100);
+  render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 function init(url) {
   const pair = document.querySelector("[data-plate]");
@@ -438,7 +462,8 @@ function init(url) {
       project();
     };
     range.oninput = project;
-    if (+range.value !== 6) project();
+    range.value = history.state?.distance ?? 6;
+    project();
   }
   if ($("list")) index(url);
   if ($("pin")) saved();
@@ -448,7 +473,32 @@ function init(url) {
 function draw(target, d) {
   art({ ...base, d, v: lock(d) }, "cover", false, false, 0, false, target);
 }
+document.addEventListener(
+  "click",
+  (e) => {
+    if (!e.target.closest("a")) return;
+    const pair = document.querySelector(".pair");
+    if (!$("dist") && !pair && !document.querySelector(".gallery")) return;
+    history.replaceState(
+      {
+        ...history.state,
+        top: scrollY,
+        distance: $("dist")?.value,
+        side: pair?.classList.contains("side"),
+        split: pair ? +document.querySelector(".wipe input").value : undefined,
+      },
+      "",
+    );
+  },
+  true,
+);
 if (off) {
+  window.addEventListener("message", (e) => {
+    if (e.source !== document.querySelector("iframe")?.contentWindow) return;
+    if (e.data === "#/" || e.data === "#/find/") location.hash = e.data;
+    else if (typeof e.data === "string" && /^#[a-zA-Z0-9-]+$/.test(e.data))
+      location.hash = "/study/" + e.data;
+  });
   let last = "";
   function show() {
     const path = location.hash.slice(1) || "/";
@@ -486,7 +536,7 @@ if (off) {
       document.title = title + " ｜ Fragmenta";
       init(u);
     }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, history.state?.top ?? 0);
     if (last) main.focus({ preventScroll: true });
     last = path;
   }

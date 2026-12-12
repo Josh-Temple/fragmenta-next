@@ -756,3 +756,76 @@ article {
     padding: 4px 8px;
   }
 }
+#versions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--ink);
+}
+#versions button {
+  justify-content: center;
+  min-height: 46px;
+  font-size: 14px;
+  padding: 0;
+}
+#versions [aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+#lesson {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+#only {
+  flex-basis: 100%;
+}
+.distance {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 14px auto;
+}
+@media (max-width: 800px) {
+  .wall:has(.folio) article,
+  .wall:has(.ticket) article {
+    display: contents;
+  }
+  .wall:has(.folio),
+  .wall:has(.ticket) {
+    display: flex;
+    flex-direction: column;
+  }
+  .wall:is(:has(.folio), :has(.ticket)) .left {
+    order: 2;
+  }
+  .wall:is(:has(.folio), :has(.ticket)) #tabs {
+    order: 3;
+  }
+  .wall:has(#marks) .left {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+  }
+  .wall:has(#marks) #frame {
+    max-width: 55vh;
+    margin: auto;
+  }
+  .wall:has(#marks) #question {
+    margin: 8px 0;
+  }
+  .wall:has(#marks) #question br {
+    display: none;
+  }
+  .wall:has(#marks) #genre,
+  .wall:has(#marks) #plate {
+    display: none;
+  }
+  .wall:has(#marks) h1 {
+    font-size: 26px;
+    margin: 0;
+  }
+  .wall:has(#marks) article {
+    padding-top: 4px;
+  }
+}

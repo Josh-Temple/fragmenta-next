@@ -1,4 +1,4 @@
-import {installLab} from "./lab.js";
+import { installLab } from "./lab.js";
 import { art, base, match, camera, lock, tilt, setTilt } from "./art.js";
 const $ = (id) => document.getElementById(id);
 const works = [
@@ -191,23 +191,53 @@ function draw() {
   if ($("out")) output();
   f.dataset.version = version;
 }
+$("flip").insertAdjacentHTML(
+  "beforebegin",
+  '<div id="versions"></div><p id="lesson"></p>',
+);
+$("flip").remove();
 function buttons() {
   $("launch").hidden = n !== 0;
-  $("flip").textContent =
+
+  $("versions").innerHTML =
+    btn("orig", "A　元の例", !s.show && s.mode === "single") +
+    btn("editB", "B　変更後", s.show && s.mode === "single") +
+    btn("together", "並べる", n < 2 ? s.mode === "pair" : s.tab === "比較");
+  for (const key of ["orig", "editB", "together"])
+    act(key, () => {
+      const pair = key === "together";
+      s.mode = pair && n < 2 ? "pair" : "single";
+      s.show = key !== "orig";
+      if (n >= 2) s.tab = pair ? "比較" : "";
+      refresh(key);
+      if (pair && n >= 2) $("sheet").scrollIntoView({ block: "start" });
+      announce();
+    });
+  $("lesson").textContent = [
     s.mode !== "single"
-      ? "B だけを見る"
-      : s.show
-        ? "原版に戻す"
-        : n === 2
-          ? "訂正例を見る"
-          : "もう一枚";
+      ? "左は元の撮影位置。右の旅人と倉庫を見比べましょう。"
+      : !s.show
+        ? "旅人まで6 m。対岸の倉庫まで18 m。"
+        : s.b.d === 12 && s.b.v === 40 && !s.b.p && !s.b.x && s.b.h === base.h
+          ? "距離を倍にすると、旅人の高さは半分。次は画角を狭めます。"
+          : s.b.d === 12 &&
+              Math.abs(s.b.v - match.v) < 0.01 &&
+              !s.b.p &&
+              !s.b.x &&
+              s.b.h === base.h
+            ? "画角を狭めて旅人の高さを元に戻すと、倉庫の幅は元の1.5倍。"
+            : "同じ旅人と倉庫を、距離と画角を変えて比べます。",
+    "木の大きさは固定。中央で左右を揃えるか、片側に余白を残すかを比べます。",
+    "便名はそのまま。エラー文だけを変えます。どちらなら直せますか？",
+    "本文と文字サイズは同じ。「条件」で行間をさらに広げられます。",
+  ][n];
   $("steps").innerHTML =
-    n < 2 && s.mode === "single" && (s.show || s.guide || s.edge)
+    n < 2 && s.mode === "single"
       ? n
         ? btn("marks", "三分割線", !!s.guide)
         : btn("marks", "身長を測る", !!s.guide) +
           btn("edges", "倉庫の両端", s.edge) +
-          btn("only", "距離だけに戻す")
+          btn("only", "① 12 mまで下がる（40°）")
       : "";
   if ($("marks"))
     act("marks", () => {
@@ -222,14 +252,15 @@ function buttons() {
       refresh("edges");
     });
   if ($("only")) {
-    if (s.show && s.b.d === 12 && s.b.v === 40)
-      $("only").textContent = "画角を補正する";
-    act("only", () =>
-      preset(
-        $("only").textContent.startsWith("画") ? match : { ...base, d: 12 },
-        "only",
-      ),
-    );
+    const far =
+      s.show &&
+      s.b.d === 12 &&
+      s.b.v === 40 &&
+      !s.b.x &&
+      !s.b.p &&
+      s.b.h === base.h;
+    if (far) $("only").textContent = "② 画角を狭めて旅人の高さを戻す";
+    act("only", () => preset(far ? match : { ...base, d: 12 }, "only"));
   }
 }
 function refresh(focus) {
@@ -237,14 +268,15 @@ function refresh(focus) {
   buttons();
   draw();
   if (focus) $(focus)?.focus({ preventScroll: true });
+  if (
+    n < 2 &&
+    ["marks", "edges", "only", "orig", "editB", "together"].includes(focus)
+  ) {
+    const frame = $("frame").getBoundingClientRect();
+    if (frame.top < 0 || frame.bottom > innerHeight)
+      $("frame").scrollIntoView({ block: "start" });
+  }
 }
-act("flip", () => {
-  s.show = s.mode === "single" ? !s.show : true;
-  s.mode = "single";
-  refresh("flip");
-  announce();
-  if (n < 2 && s.show) performance.mark("comparison");
-});
 function preset(c, id) {
   s.b = { ...c };
   s.show = true;
@@ -292,7 +324,7 @@ function panel() {
     $("tools").innerHTML =
       bar(
         btn("single", "同位置", s.mode === "single"),
-        btn("pair", "並置", s.mode === "pair"),
+        btn("pair", "並べる", s.mode === "pair"),
         btn("wipe", "境界", s.mode === "wipe"),
       ) +
       range("guide", ["補助線 %", 0, 100, 1], s.guide) +
@@ -461,12 +493,23 @@ function data() {
   const deg = Math.PI / 180,
     hf = (2 * Math.atan(1.5 * Math.tan((b.v * deg) / 2))) / deg;
   const diagram = (side) => {
-    const x = 40 + b.d * 8,
-      y = side ? 75 - b.h * 8 : 65 - b.x * 8;
+    // Positions measured from the warehouse along the optical axis, in metres.
+    const k = 326 / (12 + Math.max(16, b.d)),
+      pos = (m) => 26 + m * k;
+    const x = pos(12 + b.d),
+      y = 85 - (side ? b.h : b.x) * k;
     const angle = side ? b.v : hf,
       pitch = side ? b.p : 0;
-    const end = (a) => y - (x + 56) * Math.tan((pitch + a) * deg);
-    return `<svg viewBox="0 0 420 136" role="img" aria-label="${side ? "側面" : "俯瞰"} カメラから人物、奥の倉庫への視野"><path fill="#c7d7c8" d="M${x} ${y} L-56 ${end(angle / 2)} V${end(-angle / 2)}Z"/><path fill="none" stroke="currentColor" d="M40 0V116M0 ${side ? 75 : 65}H420M136 0V116" stroke-dasharray="3 4"/><path stroke="var(--red)" stroke-width="5" d="M136 ${side ? 75 : 68}v${side ? -14.4 : -6}M40 45V76"/><circle cx="${x}" cy="${y}" r="6" fill="currentColor"/><text x="18" y="131" fill="currentColor">倉庫　　　　 人物　　　　　${side ? "側面" : "俯瞰"}　● 撮影位置</text></svg>`;
+    const end = (a) => y - (x - 26) * Math.tan((pitch + a) * deg);
+    const mark = (m, label, ty) =>
+      `<path d="M${pos(m)} 36V140" stroke="currentColor" stroke-dasharray="2 4"/><text x="${pos(m)}" y="${ty}">${label}</text>`;
+    return `<svg class="distance" viewBox="0 0 400 176" role="img" aria-label="${side ? "側面" : "俯瞰"}。倉庫から人物まで12 m。撮影位置は人物から奥行き方向に${b.d} m"><svg y="34" width="400" height="106" viewBox="0 34 400 106" overflow="hidden"><path fill="#c7d7c8" d="M${x} ${y}L26 ${end(angle / 2)}V${end(-angle / 2)}Z"/></svg>
+    <g fill="currentColor" text-anchor="middle" font-size="16">
+    <text x="200" y="20">${side ? "側面" : "俯瞰"}　● 撮影位置　${b.d} m</text>
+    <path stroke="currentColor" d="M26 85H380"/>
+    ${mark(0, "倉庫", 161)}${mark(12, "人物", 161)}${mark(18, "6 m", 161)}${mark(24, "12 m", 161)}
+    <path stroke="var(--red)" stroke-width="6" d="M26 85v-34 M${pos(12)} ${side ? 85 : 89}v${side ? -1.8 * k : -8}"/>
+    <circle cx="${x}" cy="${y}" r="6" stroke="white" stroke-width="2"/></g></svg>`;
   };
   $("data").innerHTML =
     `<h2>距離で変わる、大きさの比</h2><p>A 固定　6 m ／ 40° ／ 身長 41.21%<br>B　${b.d} m ／ ${round(b.v)}° ／ 投影高 ${round(height)}%<br>左右 ${b.x} m ・ 高さ ${b.h} m ・ 仰角 ${b.p}°<br>水平画角 ${round(hf)}° ・ 背景幅 ${round((18 * Math.tan(20 * deg)) / ((b.d + 12) * Math.cos(b.p * deg) * Math.tan((b.v * deg) / 2)), 3)} 倍（カメラ高で測定）</p>${diagram(false)}${diagram(true)}<p>人物から倉庫まで12 m。6 m 後ろへ下がると、人物までの距離は2倍、倉庫までは18 m から24 m へ。人物の高さを画角で戻すと、倉庫は元の1.5倍に映ります。</p><p>画角だけを狭めると両者が同じ倍率で拡大します。位置を変えることが比率の変化の鍵です。</p><small>水平・中央での画面高比 = 1.8 ÷ (2 × 距離 × tan(縦画角 ÷ 2))。画面外も含む投影値。俯瞰は水平に戻した場合の視野。</small>`;
@@ -476,7 +519,7 @@ const valid = () => /^[a-zA-Z]{2}[0-9]{3}$/.test(s.flight);
 const hint = "便名は英字2字と数字3桁です。例 AB123";
 function ticket() {
   $("frame").innerHTML =
-    `<div class="ticket ${s.night ? "night" : ""} ${s.narrow ? "narrow" : ""} ${s.still ? "still" : ""}"><div><b>FERRY　/　Nº 0194</b><h2>西埠頭　→　灯島</h2>19:40 発　　　片道 ・ 大人 1 名<hr><label for="flight">便名</label><input id="flight" autocomplete="off" spellcheck="false" aria-describedby="feedback help" ${s.phase === "無効" ? "disabled" : ""}><div role="status" id="feedback"></div></div></div><p id="help" class="note">練習用の架空の便です。${hint}　購入や送信は行いません。</p>`;
+    `<div class="ticket ${s.night ? "night" : ""} ${s.narrow ? "narrow" : ""} ${s.still ? "still" : ""}"><div><b>FERRY　/　Nº 0194</b><h2>西埠頭　→　灯島</h2>19:40 発　　　片道 ・ 大人 1 名<hr><label for="flight">便名</label><input id="flight" autocomplete="off" spellcheck="false" aria-describedby="feedback help" ${s.phase === "無効" ? "disabled" : ""}><div role="status" id="feedback"></div></div></div><p id="help" class="note">練習用の架空の便です。購入や送信は行いません。</p>`;
   const field = $("flight");
   field.value = s.flight;
   function feedback() {
@@ -489,7 +532,7 @@ function ticket() {
       : s.phase === "正常"
         ? "✓ 便名の形式が合っています"
         : "";
-    $("edition").textContent = s.show ? "B　訂正例" : "A　問題例";
+    $("edition").textContent = s.show ? "B　具体的な案内" : "A　問題例";
     $("measures").textContent = s.phase;
   }
   field.oninput = () => {
@@ -844,7 +887,11 @@ async function route() {
       const b = decode(JSON.parse(decodeURIComponent(fragment)));
       if (b.p) await loadTilt();
       if (generation !== loadNo) return;
-      states[0] = { ...initial(), b, show: true };
+      states[0] = Object.keys(base).every(
+        (k) => Math.abs(base[k] - b[k]) < 1e-6,
+      )
+        ? initial()
+        : { ...initial(), b, show: true };
     } catch {
       if (generation !== loadNo) return;
       say("復元できません。作業値を維持しました");
@@ -954,7 +1001,8 @@ async function route() {
 document.addEventListener("keydown", (event) => {
   if (
     event.key === "Escape" &&
-    !dialog.open && !$("lab").open &&
+    !dialog.open &&
+    !$("lab").open &&
     n >= 0 &&
     s.tab &&
     !event.isComposing
@@ -971,6 +1019,32 @@ document.querySelector(".skip").onclick = (e) => {
   target.tabIndex = -1;
   target.focus();
 };
-installLab({read: () => s.show || s.mode !== "single" ? s.b : base, apply: c => {s.mode="single"; s.tab=""; preset(c,"launch"); $("frame").scrollIntoView({block:"nearest"});}});
-window.onhashchange = () => { $("lab").close(); route(); };
+installLab({
+  read: () => (s.show || s.mode !== "single" ? s.b : base),
+  apply: (c) => {
+    s.mode = "single";
+    s.tab = "";
+    preset(c, "launch");
+    $("frame").scrollIntoView({ block: "nearest" });
+  },
+});
+// Local files cannot navigate a blob:null link in Chromium. Route via the outer document.
+if (location.protocol === "blob:" && parent !== window)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link?.target === "_top" && ["#/", "#/find/"].includes(link.hash)) {
+      e.preventDefault();
+      parent.postMessage(link.hash, "*");
+      return;
+    }
+    const href = link?.getAttribute("href");
+    if (/^#[a-zA-Z0-9-]+$/.test(href) && href !== "#title") {
+      e.preventDefault();
+      parent.postMessage(href, "*");
+    }
+  });
+window.onhashchange = () => {
+  $("lab").close();
+  route();
+};
 route();

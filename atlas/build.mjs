@@ -97,6 +97,10 @@ const specs = Object.fromEntries(
     .map((x) => [x.id, x.promptSpec]),
 );
 assert.equal(Object.keys(specs).length, 84);
+specs["P-001"].templates.jaGuide =
+  "片足に重心を移し、肩と腰を反対方向に傾ける。";
+specs["P-013"].templates.jaGuide =
+  "前足のかかとが地面に触れる瞬間を捉え、反対側の腕を前に振る。";
 put(
   "/make/",
   "制作指示を組み立てる",
@@ -105,11 +109,11 @@ put(
 <div class="maker" id="maker">
 <label>主題<input id="subject" maxlength="200" placeholder="例　渡し船を待つ旅人"></label>
 <label>場所<input id="setting" maxlength="200" placeholder="例　雨上がりの港"></label>
-${axes.map(([k, title, s]) => `<label>${title}<select id="${k}"><option value="">指定しない</option>${options(catalog.filter((x) => x.section === s).map((x) => [x.id, x.id + "　" + x.titleJa]))}</select></label>`).join("")}
+${axes.map(([k, title, s]) => `<label>${title}<select id="${k}"><option value="">指定しない</option>${options(catalog.filter((x) => x.section === s).map((x) => [x.id, x.titleJa]))}</select></label>`).join("")}
 <label>仕上げ<select id="finish"><option value="">指定しない</option>${options(Object.entries(discovery.finishes).map(([k, v]) => [k, v[0]]))}</select></label>
 <label>出力形式<select id="mode"><option value="ja">日本語の制作メモ</option><option value="stillEn">静止画</option><option value="videoEn">動画</option><option value="tokens">語彙一覧</option></select></label>
 <button id="resetAll">全解除</button></div>
-<p id="advice" role="status">指示の資料を読み込んでいます。</p>
+<div id="sketch"></div><p id="advice" role="status">指示の資料を読み込んでいます。</p>
 <label>制作指示<textarea id="prompt" readonly rows="9"></textarea></label>
 <button id="selectText">全文を選択</button><p id="avoid"></p>
 <small>入力文は外部に送信しません。静止画・動画の英文には主題と場所を入力した言語のまま挿入します。</small></section>`,
@@ -156,9 +160,10 @@ function compare(x) {
   const follow = sequence[(sequence.indexOf(x) + 1) % sequence.length];
   return `<figure data-plate="${x.id}">
  <div class="print pair">${b}${a}<div class="cut" hidden></div></div>
- <div class="switch"><button aria-pressed="true">A　作例</button><button aria-pressed="false">B　比較</button><button aria-pressed="false">並べる</button></div>
+ <div class="switch"><button aria-pressed="true">A　元の例</button><button aria-pressed="false">B　変更後</button><button aria-pressed="false">並べる</button></div>
  <label class="wipe">境界を動かす<input type="range" min="0" max="100" value="100" aria-label="左に作例A、右に比較B"></label>
  <figcaption><div><b>A</b> ${esc(x.example)}</div><div><b>B</b> ${esc(x.contrast)}</div><small>変えた条件　${esc(x.changed)}</small></figcaption>
+ ${{ "C-014": "小舟の位置と大きさは同じです。一人旅の静けさを伝えたいときと、港のにぎわいを伝えたいときで、どちらを選びますか？", "C-025": "鳥の形は同じです。鳥の種類を見せたいなら先端までくっきりと。正体を隠したいなら、背景の黒に輪郭を溶かす手もあります。", "C-001": "木と地平線の大きさは同じです。中央に置けば左右の空きが揃い、右に寄せれば左側に見出しを置けます。" }[x.id] || ""}
  <div class="next"><a href="/composition/">構図36作の一覧</a><a href="/entry/${follow.id}/">次は${esc(follow.titleJa)} →</a></div></figure>`;
 }
 put(
@@ -166,17 +171,17 @@ put(
   "視覚表現の図鑑",
   `
 <section class="cover">
- <div class="print" id="print">${art(base, "cover")}<span>01　／　04</span></div>
- <div class="intro"><div class="kicker">見比べて学ぶ、視覚表現の図鑑</div><h1>渡し場</h1>
+ <div class="print" id="print">${art(base, "cover")}<span>港の連作　01　／　04</span></div>
+ <div class="intro"><div class="kicker">見比べて学ぶ、視覚表現の図鑑　全334項目</div><h1>渡し場</h1>
  <p>旅人の背丈はそのままに、<br>向こう岸を近くに見せるには？</p>
  <button id="first" class="cta">向こう岸を近づける</button>
  <div id="hint" role="status">赤い鞄の旅人と、対岸の建物に注目。</div>
  <label for="dist">撮影距離 <output id="metre">6.0 m</output></label><input id="dist" type="range" min="6" max="12" step=".1" value="6">
  ${labLink("harbor", "撮影を試す")}</div>
 </section>
-<section class="start"><h2>次に見比べる３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
+<section class="start"><h2>構図36作から、まず３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
 <section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
-<section><h2>連作をめくる</h2><div class="studies">
+<section><h2>「渡し場」から続く港の連作</h2><div class="studies">
 <a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
 <a href="/study/#inline-validation"><div class="stub"><b>FERRY</b><span>B　—　07</span><strong>19:40</strong></div><small>03　入力と訂正</small>夜の乗船券　↗</a>
 <a href="/study/#tool-japanese-typography"><div class="type"><b>潮待ちの夜</b><span>海峡通信　　第七号</span></div><small>04　日本語組版</small>最終便　↗</a>
@@ -293,6 +298,14 @@ const save = (path, body) => {
 };
 for (const [path, { title, body }] of Object.entries(entries))
   save(path === "/404/" ? "404.html" : path + "index.html", html(title, body));
+const previews = Object.fromEntries(
+  works.map((x) => [
+    x.id,
+    plate(x.id).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '),
+  ]),
+);
+for (const [id, svg] of Object.entries(previews))
+  save("plates/" + id + ".svg", svg);
 const recipes = { specs, finishes: discovery.finishes };
 save("recipes.json", JSON.stringify(recipes));
 copy("compose.mjs", out + "compose.mjs");
@@ -366,6 +379,7 @@ if (process.argv.includes("--offline")) {
     pack,
     recipes,
     study: lab,
+    previews,
   }).replaceAll("<", "\\u003c");
   const file = html("視覚表現の図鑑", "")
     .replace(
@@ -381,5 +395,5 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-07A.html", file);
+  write(dest + "/Fragmenta-07A2.html", file);
 }
