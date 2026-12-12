@@ -1,3 +1,4 @@
+import { cameras, studio } from "./camera-build.mjs";
 import { plate } from "./plates.mjs";
 import {
   readFileSync as read,
@@ -180,6 +181,7 @@ put(
  ${labLink("harbor", "撮影を試す")}</div>
 </section>
 <section class="start"><h2>構図36作から、まず３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
+${cameras}
 <section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
 <section><h2>「渡し場」から続く港の連作</h2><div class="studies">
 <a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
@@ -257,7 +259,7 @@ for (const x of catalog) {
     `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
- ${section === "composition" ? compare(x) : ""}
+ ${section === "composition" ? compare(x) : studio(id)}
  <p class="lead">${esc(description)}</p>
  ${id === "tool-japanese-typography" ? typeTool : ""}${demos[id] ? labLink(id, demos[id]) : id === "tool-color-contrast" ? specimen : ""}
  ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
@@ -308,6 +310,7 @@ for (const [id, svg] of Object.entries(previews))
   save("plates/" + id + ".svg", svg);
 const recipes = { specs, finishes: discovery.finishes };
 save("recipes.json", JSON.stringify(recipes));
+copy("camera.mjs", out + "camera.mjs");
 copy("compose.mjs", out + "compose.mjs");
 const pack = { cards, ...discovery };
 save("catalog.json", JSON.stringify(pack));
@@ -372,6 +375,9 @@ if (process.argv.includes("--offline")) {
     "\n{\n" +
     load("compose.mjs").replace("export function", "function") +
     "\n" +
+    "const cameraDemo=(()=>{" +
+    load("camera.mjs").replaceAll("export ", "") +
+    ";return {mount}})();\n" +
     load("atlas.js").split("\n").slice(2).join("\n") +
     "\n}";
   const bundle = JSON.stringify({
@@ -395,5 +401,5 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-07A2.html", file);
+  write(dest + "/Fragmenta-07B.html", file);
 }
