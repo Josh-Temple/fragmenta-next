@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>渡し場 ｜ Fragmenta 比較読本</title
+  ><link rel="stylesheet" href="paper.css" /><link rel="icon" href="data:," />
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" gradientUnits="userSpaceOnUse" x2="0" y2="165">
+        <stop stop-color="#70abc4" />
+        <stop offset="1" stop-color="#fff4da" />
+      </linearGradient>
+      <linearGradient
+        id="water"
+        gradientUnits="userSpaceOnUse"
+        x2="0"
+        y1="214"
+        y2="380"
+      >
+        <stop stop-color="#81b4b6" />
+        <stop offset="1" stop-color="#215573" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <a href="#question" class="skip">問いへ</a>
+  <header>
+    <a class="brand" href="#harbor"
+      ><svg width="30" height="32" viewBox="0 0 30 32">
+        <path
+          fill="currentColor"
+          d="M0 0H30L22 8H0ZM0 11H22L14 19H0ZM0 22H11L0 32Z"
+        /></svg
+      >Fragmenta</a
+    ><span>比較読本</span>
+    <button id="find">
+      <svg viewBox="0 0 20 20">
+        <path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12" /></svg
+      >索引
+    </button>
+    <button id="book">
+      <svg viewBox="0 0 20 20">
+        <path d="M3 2h14v12l-4 4H3ZM7 7h6m-6 4h5m1 7v-4h4" /></svg
+      >制作メモ <b id="count">0</b>
+    </button>
+  </header>
+  <main>
+    <div class="folio">
+      <em id="num">01</em><span id="subject">視点と遠近　／　渡し場</span>
+    </div>
+    <h1 id="question" tabindex="-1">
+      <button>人物の大きさ</button>を保って、<br /><button>背景</button
+      >を<button>近く見せたい</button>。
+    </h1>
+    <noscript
+      >比較操作には JavaScript
+      が必要です。距離だけを倍にすると人物の像は半分になります。</noscript
+    >
+    <div class="spread">
+      <div>
+        <div id="pictures"></div>
+        <div id="modes" class="row"></div>
+        <div id="divider" hidden>
+          <span></span><button id="zero">0%</button
+          ><input aria-label="境界" type="range" value="50" /><button id="full">
+            100%
+          </button>
+        </div>
+        <div id="tools"></div>
+      </div>
+      <section id="chapter"></section>
+    </div>
+    <section id="end"></section>
+    <footer>
+      <small>FRAGMENTA　 /　 比較読本</small
+      ><button onclick="openIndex()">別の問いを探す ↗</button>
+    </footer>
+  </main>
+  <dialog>
+    <button id="close">閉じる　×</button>
+    <article></article>
+  </dialog>
+  <div role="status" class="skip" id="status"></div>
+  <script src="art.js"></script>
+  <script src="reader.js"></script>
+</html>
