@@ -35,9 +35,9 @@ def active(p):
     return p.evaluate("""()=>{
         const outer=document.activeElement;
         const a=outer.shadowRoot?.activeElement||outer;
-        // A transparent native file input is overlaid by its full-size label.
-        // Check that the label itself has the visible keyboard indication.
-        const control=a.matches('input[type=file]') ? a.closest('label') : a;
+        // A transparent native file input is overlaid on its full-size control.
+        // Check that the visible wrapper has the visible keyboard indication.
+        const control=a.matches('input[type=file]') ? a.closest('.picker') : a;
         const r=control.getBoundingClientRect(),cs=getComputedStyle(control);
         let node=control,visible=true;
         while(node && node!==document.body){

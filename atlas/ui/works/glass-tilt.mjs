@@ -162,6 +162,7 @@ export default {
       padding: clamp(18px, 3.5cqi, 32px);
       border-radius: inherit;
       background:
+        radial-gradient(ellipse 47% 40% at 92% 12%, #001334a3 5%, #00133477 42%, transparent 86%),
         linear-gradient(90deg, #001334a6, #0013348c 43%, #00133400 70%),
         linear-gradient(0deg, #001334ab, #00133400 30%, #00133400 75%, #001334aa);
       text-shadow: 0 1px 3px #00132e80;
@@ -174,7 +175,7 @@ export default {
       flex-wrap: wrap;
     }
     .mast {
-      font-size: clamp(0.65rem, 1.6cqi, 0.88rem);
+      font-size: clamp(0.75rem, 1.6cqi, 0.88rem);
       letter-spacing: 0.14em;
       font-weight: 650;
     }
@@ -183,7 +184,7 @@ export default {
     }
     .serial {
       margin-left: auto;
-      font: 400 clamp(0.72rem, 1.65cqi, 0.89rem)/1.4 var(--mono);
+      font: 400 clamp(0.81rem, 1.65cqi, 0.89rem)/1.4 var(--mono);
       letter-spacing: 0;
     }
     .name {

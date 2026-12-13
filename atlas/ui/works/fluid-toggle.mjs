@@ -90,8 +90,17 @@ export default {
       position: absolute;
       left: 5.4%;
       top: 10%;
-      font: 400 clamp(0.74rem, 1.95cqi, 1.06rem)/1.2 var(--mono);
+      font: 400 clamp(0.81rem, 1.95cqi, 1.06rem)/1.2 var(--mono);
       letter-spacing: 0.11em;
+    }
+    .station {isolation:isolate}
+    .station::before {
+      content:"";
+      position:absolute;
+      inset:-10px -11px;
+      z-index:-1;
+      background:#061a2cc2;
+      filter:blur(6px);
     }
     .station b {
       display: block;

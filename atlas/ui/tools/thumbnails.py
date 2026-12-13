@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[3]
 # The right-hand setting is the vertical focal point in the full size print.
 CROPS = {
-    "before-after-slider": (".image", 0.5),
+    "before-after-slider": (".work", 0.0),
     "aurora-gradient": (".sky", 0.5),
     "kinetic-typography": (".print", 0.23),
     "smart-skeleton": (".roll", 0.52),
@@ -18,9 +18,10 @@ CROPS = {
     "glitch-text": (".tube", 0.44),
     "warm-neo-brutalist-editorial": (".extra", 0.06),
     "editorial-split-layout": (".journal", 0.04),
-    "elastic-button": (".work", 0.8),
+    "elastic-button": (".work", 1.0),
     "ai-chat-interface": (".chat", 0.4),
 }
+VIEWPORTS = {"modal-dialog-drawer": 674, "smart-skeleton": 521}
 STATES = {
     "smart-skeleton": "loaded",
     "glass-tilt": "tilted",
@@ -63,14 +64,13 @@ def main():
             slug = item["id"]
             if item["section"] != "browse" or (config.ids and slug not in config.ids):
                 continue
+            p.set_viewport_size({"width": VIEWPORTS.get(slug, 1440), "height": 1240})
             p.goto(config.base + "/entry/" + slug + "/")
             p.wait_for_selector("[data-ready]")
             p.evaluate("document.fonts.ready")
             if slug in STATES:
                 p.locator(f'[data-pick="{STATES[slug]}"]').click()
-            if slug == "kinetic-typography":
-                p.locator("ui-work .phase").press("Home")
-            if slug == "glitch-text":
+            if slug in ("kinetic-typography", "glitch-text"):
                 p.locator("ui-work .phase").press("Home")
             p.mouse.move(1, 1)
             p.wait_for_timeout(550 if slug in STATES else 95)

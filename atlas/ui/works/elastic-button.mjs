@@ -43,7 +43,7 @@ export default {
   html: `<div class="device" data-box>
    <div class="legend">
     <div class="brand"><svg viewBox="0 0 54 32" width="54" aria-hidden="true"><path d="M1 17h8l4-8 6 17 7-23 7 25 6-18 4 7h10" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>PULSE<span>01</span></div>
-    <div class="count"><span>押下</span><b aria-label="押下回数">000</b></div>
+    <div class="count"><span>押下<span class="sr">回数</span></span><b>000</b></div>
    </div>
    <div class="scope" data-box>
     <div class="display"><span class="lamp"></span><span class="trace">見本・0.25 秒押下</span><strong>0.0 px</strong></div>

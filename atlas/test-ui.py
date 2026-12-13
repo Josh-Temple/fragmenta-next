@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, expect
-from ui.tools import access, actions, exports, gallery, states, touch
+from ui.tools import access, actions, comparisons, exports, gallery, states, touch
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = {
@@ -99,6 +99,10 @@ def run(p, cfg, suite, slug):
             size[suite] = getattr(access, suite)(p)
         else:
             size[suite] = getattr(access, suite)(p, ITEMS[slug])
+        bounds(p)
+        return size
+    if suite == "comparisons":
+        size["changes"] = comparisons.verify(p, ITEMS[slug])
         bounds(p)
         return size
     if suite == "states":

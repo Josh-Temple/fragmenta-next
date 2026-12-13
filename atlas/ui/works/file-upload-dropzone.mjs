@@ -31,7 +31,7 @@ export default {
         <div class="prompt">
         <h2>表紙の画像を選ぶ</h2><p class="drop">ここにドロップもできます</p>
         <p class="limit" id="limit"></p>
-        <label class="picker">${icon("M4 6h6l2 2h8v12H4zM5 15l4-4 5 4 4-3 2 2")}<span>画像を選択</span><input type="file" id="cover-file" accept="image/png,image/jpeg" aria-label="表紙画像を選択" aria-describedby="limit"></label>
+        <span class="picker">${icon("M4 6h6l2 2h8v12H4zM5 15l4-4 5 4 4-3 2 2")}<span>画像を選択</span><input type="file" id="cover-file" accept="image/png,image/jpeg" aria-label="表紙画像を選択" aria-describedby="limit"></span>
         </div>
       </div>
       <div class="report">

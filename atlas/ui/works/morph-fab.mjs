@@ -120,6 +120,14 @@ export default {
       letter-spacing: 0.12em;
       font-weight: 750;
     }
+    .place::before {
+      content:"";
+      position:absolute;
+      inset:-2px -5px;
+      z-index:-1;
+      background:#d6e3b3ed;
+      filter:blur(2px);
+    }
     .dock {
       position: absolute;
       right: max(20px, 5cqi);
@@ -219,6 +227,9 @@ export default {
     }
     [data-theme="dark"] .place {
       color: white;
+    }
+    [data-theme="dark"] .place::before {
+      background:#0e2331e8;
     }
     [data-bad] .add[aria-expanded="true"] svg {
       transform: none;
