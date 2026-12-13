@@ -33,6 +33,7 @@ function shore(south) {
 }
 const pools=[["北の磯","ヒトデ","岩の斜面に星形のヒトデが見えます。"],["南の浜","ウニ","丸いくぼみにウニが集まっています。"]];
 export default {
+  access:"タブは左右矢印で切り替え、対応するパネルと名前を関連付けます。時間帯は独立したラジオボタンの組で選びます。",
   fonts:["FInter","FArchi"],
   lead:"radius",
   html:`<div class="notebook">

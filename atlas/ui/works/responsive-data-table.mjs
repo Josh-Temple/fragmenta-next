@@ -78,7 +78,7 @@ export default {
     .info,.end {justify-content:space-between;padding-block:4px}
     .sort {border:none;background:transparent;font-size:.875rem;color:var(--tag);font-weight:700;padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
     .total {font-weight:750}
-    .info label {color:var(--weak);font-size:.84rem}
+    .info label {color:var(--weak);font-size:.84rem;flex-wrap:wrap;max-width:100%}
     .scroll {overflow:auto;max-height:clamp(266px,46cqi,396px);scroll-padding:54px 0 0 104px;background:var(--cell);overscroll-behavior-x:contain;scrollbar-color:var(--weak) var(--ground)}
     .work .scroll:focus-visible {outline-offset:-3px!important}
     table {border-collapse:separate;border-spacing:0;width:100%;text-align:left;min-width:950px}
@@ -135,6 +135,13 @@ export default {
       .sign time span {display:none}
       .sign small {letter-spacing:0}
       .tools button {padding-inline:6px}
+    }
+    @container(max-width:18rem) {
+      .tools {display:flex}
+      .tools .search {margin:0;flex-basis:100%}
+      .tools button {width:100%;white-space:normal}
+      .end span {max-width:100%}
+      .sign strong {text-wrap:balance}
     }`,
   setup: function departures(api) {
     const { $,all,on,state,resize,stage }=api;

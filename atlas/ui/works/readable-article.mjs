@@ -11,6 +11,7 @@ const types=svg("0 0 174 123",`
     <text x="125" y="92" text-anchor="middle" font-family="FBodoni,Georgia,serif" font-size="85" fill="#fcdf61">A</text>
   </g>`);
 export default {
+  access:"本文をキーボードでスクロールできます。引用に blockquote を使い、文字を大きくしても長い欧文で横にあふれないか確認してください。",
   fonts:["FInter","FBodoni","FMono"],
   lead:"spacing",
   html:`<div class="press">

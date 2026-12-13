@@ -135,8 +135,8 @@ export default {
       const next=1.05/(light+.05);
       if(lowest?.toFixed(2)!==next.toFixed(2)){
         $(".ratio b").textContent=next.toFixed(2)+" : 1";
-        $(".ratio").classList.toggle("low",next<4.5);
       }
+      $(".ratio").classList.toggle("low",next<4.5);
       lowest=next;
     }
     function advance(ms){

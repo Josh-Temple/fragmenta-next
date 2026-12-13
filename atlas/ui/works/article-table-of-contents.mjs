@@ -15,6 +15,7 @@ const chapters=[
     "遠く海の上からは光の点に見えた場所に、いま立っている。下りは岬の西を回って、船が戻る前に桟橋へ。"],
 ];
 export default {
+  access:"現在地の印と aria-current を連動させます。目次のリンクから見出しへ移り、本文だけをスクロールしても読んでいる場所を追えるか確認してください。",
   fonts:["FInter","FMono","FBodoni"],
   lead:"spacing",
   html:`<div class="book">

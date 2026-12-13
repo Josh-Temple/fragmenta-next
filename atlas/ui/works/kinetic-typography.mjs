@@ -1,6 +1,7 @@
 import { svg, repeat } from "../art.mjs";
 const wave = svg("0 0 86 42",repeat(4,i=>`<path d="M0 ${10+i*7}q10-14 21 0t21 0t21 0t21 0" stroke="currentColor" stroke-width="4" fill="none"/>`));
 export default {
+  access:"見出し全体に読み上げ名を一つ付け、分割した文字は読み上げ対象から外します。動きを止めても本文の意味と順序を変えないでください。",
   fonts:["FArchi","FInter","FMono"],
   lead:"stagger",
   extra:[

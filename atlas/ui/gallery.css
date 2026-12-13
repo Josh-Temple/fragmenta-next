@@ -29,6 +29,9 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
 .ui-minor, .ui .ui-settings p {font-size:.875rem;color:var(--muted)}
 .ui-index {padding-top:clamp(20px,3vw,44px)}
 .ui-front {display:grid;align-items:center;grid-template-columns:39fr 56fr;column-gap:5%;grid-template-areas:"intro scene" "invite scene";row-gap:24px}
+.ui-front-links {display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:center}
+.ui-front-links [data-shelf] {border:0;padding:4px 0;gap:6px;min-height:44px;font-size:.905rem}
+.ui-shelf-head h2 {scroll-margin-top:22px}
 .ui-front-title {grid-area:intro;align-self:end}
 .ui-front-title h1 {font-size:clamp(2.125rem,4.25vw,4rem);letter-spacing:0;margin:.18em 0 .25em}
 .ui-front-title p {font-size:clamp(1rem,1.25vw,1.25rem);line-height:1.9}
@@ -52,6 +55,7 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
 .ui-tile img {display:block;width:100%;height:auto}
 .ui-tile span {font:400 .875rem/1.8 FMono,monospace;color:var(--red)}
 .ui-tile h3 {font-size:clamp(1.06rem,1.35vw,1.3rem)}
+.ui-tile h3, .ui-tile p {line-break:strict;text-wrap:balance}
 .ui-tile p {font-size:.92rem;color:var(--muted);margin-top:4px}
 .ui [data-none] {text-align:center;padding:36px}
 .ui [data-none] button {margin-top:12px}
@@ -75,7 +79,14 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
 .ui-summary {gap:12px;padding:4px 0;flex-wrap:wrap;font-size:.875rem}
 .ui-summary [data-state-name] {font-weight:660;color:var(--red)}
 .ui-summary [data-dim] {color:var(--muted);font-variant-numeric:tabular-nums}
-.ui-summary button {border:0;margin-left:auto;padding:8px 0}
+.ui-summary button {border:0;padding:8px 0;gap:6px}
+.ui-summary [data-inspect] {margin-left:auto}
+.ui-summary [data-tune] {margin-left:8px}
+.ui-summary [aria-expanded=true] {color:var(--red);text-decoration:underline;text-underline-offset:5px}
+#tuner {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:12px 14px 4px;background:var(--faint);margin-bottom:10px;scroll-margin-bottom:18px}
+#tuner select {width:100%;max-width:340px;font-size:.93rem;min-height:44px}
+#tuner b {color:var(--red);font-variant-numeric:tabular-nums}
+#tuner input {grid-column:1/-1}
 .ui-compare {display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line);padding-top:16px;min-height:6em;font-size:.98rem;line-height:1.85}
 .ui-compare b {flex-shrink:0}
 .ui-title {grid-area:title;padding:8px 0 21px}
@@ -183,7 +194,11 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
   .ui-shelf-head {gap:8px 14px}
   .ui-search {width:100%;margin:0}
   .ui-shelf-head h2 {font-size:1.5rem}
-  .ui-filters {margin:16px 0 24px}
+  .ui-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 24px}
+  .ui-index {padding-top:9px}
+  .ui-front-links [data-shelf] {font-size:.845rem}
+  .ui-front-title h1 {margin-top:0}
+  .ui-summary [data-tune] {margin-left:2px}
   .ui-filters button {font-size:.875rem;padding-inline:10px}
   .ui-tile {grid-template-columns:1fr;gap:8px}
   .ui-tile span {display:none}
@@ -199,7 +214,13 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
   .ui-copy-tools {gap:6px}
   .ui-copy-tools button {padding-inline:10px;font-size:.91rem}
 }
+@media(max-width:479px){
+  .ui-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:365px){
+  .ui-summary button svg {display:none}
+  .ui .ui-front-links .ui-eyebrow {font-size:.645rem;letter-spacing:.09em}
+  .ui-summary {font-size:.815rem}
   .ui-folio>div a {width:34px}
   .ui-folio button,.ui-folio>a {font-size:.78rem}
   .ui-folio span {font-size:.69rem!important}
@@ -217,7 +238,6 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
 }
 .ui [data-meter]:not([hidden]) {display:flex;gap:4px 22px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:var(--faint);font-size:.86rem;font-weight:560;font-variant-numeric:tabular-nums}
 .ui [data-next] {margin:8px 0}
-.ui [data-inspect][aria-expanded=true] {color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .ui-viewport {scroll-margin-block:12px}
 .ui [data-stale],.ui [data-font-warning],.ui [data-result] {font-weight:630;color:var(--red);overflow-wrap:anywhere}
 .ui [data-stale] {margin-top:10px;font-size:.93rem}

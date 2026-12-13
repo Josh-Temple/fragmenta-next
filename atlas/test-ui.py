@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, expect
-from ui.tools import actions, exports, states
+from ui.tools import access, actions, exports, gallery, states, touch
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = {
@@ -75,6 +75,10 @@ def bounds(p):
 
 
 def run(p, cfg, suite, slug):
+    if suite == "touch":
+        return touch.exercise(p, cfg)
+    if suite in gallery.INDEX:
+        return gallery.visit(p, cfg, suite, ITEMS)
     url = entry(cfg, slug, suite)
     p.goto(url)
     if suite in ("standalone", "split", "changed"):
@@ -87,6 +91,16 @@ def run(p, cfg, suite, slug):
         exports.changed(p, slug, cfg.exports)
         return screen(p)
     size = bounds(p)
+    if suite in ("axe", "axe-dark"):
+        size["axe"] = access.axe(p, suite == "axe-dark")
+        return size
+    if suite in ("preferences", "forced", "settings", "keyboard", "enlarged"):
+        if suite in ("keyboard", "enlarged"):
+            size[suite] = getattr(access, suite)(p)
+        else:
+            size[suite] = getattr(access, suite)(p, ITEMS[slug])
+        bounds(p)
+        return size
     if suite == "states":
         size["states"] = states.verify(p, ITEMS[slug])
         return size
@@ -106,10 +120,14 @@ def check(browser, cfg, suite, width, rows):
     h = dimensions[1] if len(dimensions) > 1 else (844 if w < 768 else 960)
     p = browser.new_page(
         viewport={"width": w, "height": h},
-        has_touch=w <= 768,
+        has_touch=suite == "touch" or w <= 768,
+        is_mobile=True if suite == "touch" else None,
+        device_scale_factor=2 if suite == "touch" else 1,
+        java_script_enabled=suite != "faq-static",
         locale="ja-JP",
-        color_scheme="light",
-        reduced_motion="no-preference",
+        color_scheme="dark" if suite in ("axe-dark", "preferences") else "light",
+        reduced_motion="reduce" if suite == "preferences" else "no-preference",
+        forced_colors="active" if suite == "forced" else "none",
     )
     p.set_default_timeout(6500)
     issue = []
@@ -118,14 +136,16 @@ def check(browser, cfg, suite, width, rows):
         dest = urlsplit(req.url)
         if dest.scheme in ("http", "https", "ws", "wss") and (
             dest.netloc != urlsplit(cfg.base).netloc
-            or suite in ("standalone", "split", "changed", "offline")
+            or suite in ("standalone", "split", "changed", "offline", "gallery-offline")
             or req.method != "GET"
         ):
             issue.append(f"network {req.method} {req.url[:128]}")
 
     p.on("request", network)
     p.on("pageerror", lambda err: issue.append(str(err)))
-    for slug in cfg.ids:
+    for slug in (["ui"] if suite in (*gallery.INDEX, "touch") else cfg.ids):
+        if suite == "preferences":
+            p.emulate_media(reduced_motion="reduce")
         start = time.monotonic()
         row = {
             "engine": browser.browser_type.name,

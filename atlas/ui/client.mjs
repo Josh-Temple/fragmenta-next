@@ -1,7 +1,7 @@
 import { runStudy } from "./runtime.mjs";
 import { bindReuse } from "./reuse.mjs";
 
-function browse(page, url, study, on) {
+function browse(page, url, on) {
   const field = page.querySelector(".ui-search input");
   const groups = Array.from(page.querySelectorAll("[data-route]"));
   const tiles = Array.from(page.querySelectorAll(".ui-tile"));
@@ -38,6 +38,11 @@ function browse(page, url, study, on) {
       window.bundle ? "#" + next : next,
     );
   }
+  on(page.querySelector("[data-shelf]"), "click", () => {
+    const head = page.querySelector(".ui-shelf-head h2");
+    head.focus({ preventScroll: true });
+    head.scrollIntoView({ block: "start" });
+  });
   on(field, "input", (e) => {
     if (!e.isComposing) update();
   });
@@ -109,7 +114,7 @@ export function mount(page, url, { meta, setup }) {
         $("[data-invite]").textContent =
           "手を離すと線が跳ねます。続けて押すと、前の動きが残ります。";
     });
-    browse(page, url, api, on);
+    browse(page, url, on);
     page.dataset.ready = "";
     return dispose;
   }
@@ -125,6 +130,49 @@ export function mount(page, url, { meta, setup }) {
   const meter = $("[data-meter]");
   const board = $(".ui-viewport");
   const width = $("[data-width]");
+  // The short control next to the study and the complete list share values.
+  const tune = $("[data-tune]");
+  const tuner = $("#tuner");
+  const select = $("[data-tune-key]");
+  const range = $("[data-tune-range]");
+  function tuneValue() {
+    if (tuner.hidden) return;
+    const key = select.value;
+    const value = cfg.values[key];
+    const text = value + cfg.units[key];
+    if (range.dataset.key !== key) {
+      const { min, max, step, label } = meta.controls.find(
+        (p) => p.key === key,
+      );
+      Object.assign(range, { min, max, step });
+      range.setAttribute("aria-label", label + "を調整");
+      range.dataset.key = key;
+    }
+    range.value = value;
+    range.setAttribute("aria-valuetext", text);
+    $("[data-tune-value]").textContent = text;
+  }
+  on(tune, "click", (event) => {
+    tuner.hidden = !tuner.hidden;
+    tune.setAttribute("aria-expanded", String(!tuner.hidden));
+    if (tuner.hidden) return;
+    tuneValue();
+    if (!event.detail) select.focus({ preventScroll: true });
+    tuner.scrollIntoView({ block: "nearest" });
+  });
+  on(tuner, "keydown", (e) => {
+    if (e.key === "Escape" && !e.isComposing) {
+      tune.click();
+      tune.focus();
+    }
+  });
+  on(select, "change", tuneValue);
+  on(range, "input", () => api.change(select.value, range.valueAsNumber));
+  on(range, "change", () => recordParameter(select.value));
+  function recordParameter(key) {
+    const p = meta.controls.find((p) => p.key === key);
+    record(p.label + " " + cfg.values[key] + cfg.units[key]);
+  }
   function record(action) {
     const row = document.createElement("li");
     row.textContent = action;
@@ -235,6 +283,7 @@ export function mount(page, url, { meta, setup }) {
         control.setAttribute("aria-valuetext", text);
         $('[data-number="' + p.key + '"]').textContent = text;
       }
+      tuneValue();
       width.value = String(cfg.width);
       $("[data-dark]").checked = cfg.dark;
       const forced = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -249,7 +298,7 @@ export function mount(page, url, { meta, setup }) {
           String((b.dataset.bad === "true") === cfg.bad),
         );
       $("[data-why-title]").textContent = cfg.bad ? "問題例" : "改善例";
-      $("[data-why]").textContent = cfg.bad ? meta.bad : meta.lesson;
+      $("[data-why]").textContent = cfg.bad ? meta.example : meta.lesson;
       reuse?.update();
     }
     if (inspector.open) measure();
@@ -323,14 +372,7 @@ export function mount(page, url, { meta, setup }) {
   for (const input of all("[data-param]")) {
     const key = input.dataset.param;
     on(input, "input", () => api.change(key, input.valueAsNumber));
-    on(input, "change", () =>
-      record(
-        meta.controls.find((p) => p.key === key).label +
-          " " +
-          input.value +
-          cfg.units[key],
-      ),
-    );
+    on(input, "change", () => recordParameter(key));
   }
   on(width, "change", () => {
     board.scrollLeft = 0;

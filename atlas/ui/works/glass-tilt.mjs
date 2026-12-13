@@ -2,6 +2,7 @@ import { plate, repeat, svg } from "../art.mjs";
 const jelly=svg("0 0 64 58",`<g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 29a26 25 0 0 1 52 0Q32 36 6 29ZM20 30Q20 7 32 4Q44 8 44 30M32 5v26"/>
 ${repeat(4,i=>`<path d="M${14+i*12} 37q-6 4 0 9t-2 9"/>`)}</g>`);
 export default {
+  access:"横に動かすほか、つまみと矢印キーでも傾きを調整できます。縦のスクロールを妨げず、一時停止と端末の動き低減を優先します。センサーの許可は不要です。",
   fonts:["FInter","FMono","FBodoni"],
   lead:"intensity",
   extra:[
@@ -55,7 +56,6 @@ export default {
     [data-bad] .print {background:none;color:#ffffffa6;text-shadow:none}
     [data-bad] .lens {background:#a8daea15}
     [data-bad] .pass {backdrop-filter:blur(1px)}
-    [data-bad] .pause {visibility:hidden}
     [data-reduced] .tank {cursor:default}
     @container(max-width:520px) {
       .pass {margin-left:8%;width:73%}

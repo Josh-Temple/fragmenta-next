@@ -64,6 +64,7 @@ export default {
     .paper h2 {font-size:clamp(1.4rem,4.2cqi,2rem);line-height:1.3}
     .card-copy {font-size:.96rem;margin-block:12px}
     .open {gap:12px;text-decoration:underline;text-underline-offset:5px;font-weight:660}
+    .desk:has(#palette:not([hidden])) {overflow:clip}
     .desk:has(#palette:not([hidden])) .paper {transform:rotate(-8deg) scale(1.035);color:transparent;max-height:88%}
     .paper[inert] * {visibility:hidden}
     #palette {z-index:1;background:var(--screen);box-shadow:0 2cqi 4cqi #100d39a0;align-self:center}

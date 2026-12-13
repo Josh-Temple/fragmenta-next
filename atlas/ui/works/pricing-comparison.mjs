@@ -12,6 +12,7 @@ const plans=[
   {name:"Studio",use:"共同制作",fee:2480,limits:["毎月 150 音まで","最大 5 人で共有","WAV・48 / 96 kHz"]},
 ];
 export default {
+  access:"月払いと年払いは同じラジオボタンの組です。切り替えた後も金額の単位と支払い総額を確認でき、選んだプランは色以外でも識別できるようにします。",
   fonts:["FInter","FArchi"],
   lead:"radius",
   html:`<div class="plans">

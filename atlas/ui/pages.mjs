@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { guide, routes } from "./guide.mjs";
+import { comparisons } from "./comparison.mjs";
 
 const file = (path) => new URL(path, import.meta.url);
 const read = (path) => readFileSync(file(path), "utf8");
@@ -29,6 +30,7 @@ const right = icon("M9 5l7 7-7 7");
 const grid = icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z");
 const code = icon("M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16");
 const download = icon("M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5");
+const sliders = icon("M3 7h4m5 0h9M3 17h9m5 0h4M7 4h5v6H7zM12 14h5v6h-5z", 18);
 const ruler = icon("M3 6h18v12H3zM7 6v5m5-5v3m5-3v5");
 const search = icon("M20 20l-4.5-4.5M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0");
 const excerpt = (x) => {
@@ -94,6 +96,7 @@ function buildIndex(items, discovery) {
       g.question,
       g.action,
       routes[g.route],
+      "コード 実装 HTML CSS JavaScript AI指示文 プロンプト",
     ].join(" ");
     return `<a href="${path(x.id)}" class="ui-tile" data-key="${x.id}" data-group="${g.route}" data-terms="${esc(keywords)}">
       <div>${pic(x.id, i < 4)}</div><span>${num(i + 1)}</span><section><h3>${esc(x.titleJa)}</h3><p>${esc(g.question)}</p></section>
@@ -102,18 +105,20 @@ function buildIndex(items, discovery) {
   return `<article class="ui ui-index" data-ui="elastic-button" data-synonyms="${esc(JSON.stringify(discovery.synonyms))}">
   <div class="ui-front">
     <div class="ui-front-title">
-      <div class="ui-eyebrow" lang="en">Interactive studies　/　30 works</div>
+      <div class="ui-front-links"><div class="ui-eyebrow" lang="en">Interactive studies</div>
+        <button data-shelf>30作から探す ${icon("M12 3v18m-7-7 7 7 7-7", 17)}</button>
+      </div>
       <h1>UIパターン図鑑</h1>
       <p>使いやすさは、どこで変わる？<br>触って比べて、コードやAI指示文を持ち帰れます。</p>
     </div>
+    <div class="ui-hero">${excerpt(hero)}</div>
     <div class="ui-invite"><h2>赤いキーを押して、離す。</h2><p data-invite role="status">長く押すと、沈んでいる時間が線に残ります。</p>
     <a class="ui-go" href="${path(hero.id)}">ばねの強さを変えてみる ${arrow}</a></div>
-    <div class="ui-hero">${excerpt(hero)}</div>
   </div>
   <p class="ui-error" role="alert"></p>
   <div class="ui-shortcuts"><b>次に試すなら</b>${feature.map((id, i) => `<a href="${path(id)}">${["入力ミスを直す", "ガラスを傾ける", "キーで作品を探す"][i]} ${right}</a>`).join("")}</div>
   <div class="ui-shelf">
-    <div class="ui-shelf-head"><h2>目的から探す</h2><span data-count role="status">30作</span>
+    <div class="ui-shelf-head"><h2 tabindex="-1">目的から探す</h2><span data-count role="status">30作</span>
     <label class="ui-search">${search}<input aria-label="UI作品を検索" type="search" placeholder="例　押す、読み込み、エラー"></label></div>
     <div class="ui-filters" role="group" aria-label="目的を選択">
       ${Object.entries({ all: "すべて", ...routes })
@@ -135,6 +140,7 @@ export function uiPages(ids, discovery) {
     items.map((x) => x.id),
     Object.keys(guide),
   );
+  assert.deepEqual(Object.keys(comparisons), Object.keys(guide));
   assert.equal(items.flatMap((x) => x.states).length, 120);
   assert.equal(items.flatMap((x) => x.parameters).length, 63);
   for (const x of items) {
@@ -169,7 +175,14 @@ export function uiPages(ids, discovery) {
         <button data-bad="false" aria-pressed="true">改善例</button><button data-bad="true" aria-pressed="false">問題例</button></div>
         <button data-reset>${clear} 初期化</button></div>
         <div class="ui-viewport">${excerpt(x)}</div>
-        <div class="ui-summary"><span data-state-name></span><span data-dim></span><button data-inspect aria-expanded="false" aria-controls="inspect">${ruler} 仕組み</button></div>
+        <div class="ui-summary"><span data-state-name></span><span data-dim></span>
+          <button data-inspect aria-expanded="false" aria-controls="inspect">${ruler} 仕組み</button>
+          <button data-tune aria-expanded="false" aria-controls="tuner">${sliders} 調整</button></div>
+        <div id="tuner" hidden>
+          <select aria-label="作品のそばで調整する値" data-tune-key>${[...parameters, ...extra].map((p, i) => `<option value="${p.key}"${p === lead ? " selected" : ""}>${esc(p.label)}${i >= parameters.length ? "（実験）" : ""}</option>`).join("")}</select>
+          <b data-tune-value></b>
+          <input type="range" aria-label="値を調整" data-tune-range>
+        </div>
         <p class="ui-error" role="alert"></p>
         <div data-meter hidden aria-hidden="true"></div>
         <div class="ui-compare" role="status"><b data-why-title>改善例</b><span data-why>${esc(g.lesson)}</span></div>
@@ -200,7 +213,7 @@ export function uiPages(ids, discovery) {
     ${exportsPanel(x, work)}
     <section class="ui-notes">
       <div><div class="ui-eyebrow">${esc(g.subject)}</div><h2>${esc(c.changedElement)}</h2><p>${esc(x.description)}</p></div>
-      <div><h3>改善例で試すこと</h3><p>${esc(c.goodReason)}</p><h3>問題例で起きること</h3><p>${esc(c.badReason)}</p><p class="ui-minor">問題例は比較用です。図鑑側の操作経路、フォーカスの印、端末の動き低減は保ちます。</p></div>
+      <div><h3>改善例で試すこと</h3><p>${esc(c.goodReason)}</p><h3>実際の製品で起こりうる問題</h3><p>${esc(c.badReason)}</p><p class="ui-minor">比較画面で再現するのはこのうち一部です。図鑑の操作経路、フォーカスの印、端末の動き低減は保ちます。</p></div>
       <div><h3>使いどころ</h3><p>${esc(x.use)}</p><h3>注意点</h3><p>${esc(x.avoid)}</p><h3>確かめ方</h3><p>${esc(x.checks)}</p></div>
     </section>
     <div class="ui-follow"><div><h2>あわせて試す</h2><ul class="related">${rel}</ul></div>
@@ -259,6 +272,7 @@ export function uiAssets(save, ids, offline) {
       ...guide[id],
       good: x.comparison.goodReason,
       bad: x.comparison.badReason,
+      example: comparisons[id],
       use: x.use,
       avoid: x.avoid,
       checks: x.checks,
@@ -272,12 +286,11 @@ export function uiAssets(save, ids, offline) {
     const spec = `{ meta:${JSON.stringify(meta)}, setup:${work.setup.toString()} }`;
     save(`ui/works/${id}.mjs`, "export default " + spec + ";\n");
     const thumb = "ui/thumbs/" + id + ".webp";
-    if (existsSync(file("thumbs/" + id + ".webp"))) {
-      const buf = readFileSync(file("thumbs/" + id + ".webp"));
-      save(thumb, buf);
-      if (offline)
-        media["/" + thumb] = "data:image/webp;base64," + buf.toString("base64");
-    }
+    const buf = readFileSync(file("thumbs/" + id + ".webp"));
+    assert.equal(buf.toString("ascii", 8, 12), "WEBP", thumb);
+    save(thumb, buf);
+    if (offline)
+      media["/" + thumb] = "data:image/webp;base64," + buf.toString("base64");
     if (!offline) continue;
     modules.push(JSON.stringify(id) + ":" + spec);
     for (const face of faces) {

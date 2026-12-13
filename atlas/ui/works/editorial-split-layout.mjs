@@ -23,6 +23,7 @@ const map = svg("0 0 720 233",`
   </g>
 `);
 export default {
+  access:"補足、本文の順をHTMLに書き、狭い幅では上から同じ順で読めるようにします。長い資料名と文字拡大でも読み順が変わらないか確認してください。",
   fonts:["FBodoni","FInter","FMono"],
   lead:"rail",
   html:`<div class="journal">

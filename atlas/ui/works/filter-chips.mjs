@@ -10,6 +10,7 @@ const events=[
   ["金管の昼","東広場　12:30","音楽 屋外 入場無料"],
 ];
 export default {
+  access:"条件ごとに押されているかを aria-pressed とチェック印で伝えます。0件になっても条件を解除する操作を残し、変化した件数を知らせます。",
   fonts:["FInter","FArchi","FBodoni"],
   lead:"spacing",
   html:`<div class="posters">

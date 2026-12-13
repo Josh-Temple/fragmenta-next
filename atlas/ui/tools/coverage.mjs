@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { guide, routes } from "../guide.mjs";
+import { comparisons } from "../comparison.mjs";
 
 const root = new URL("../../../", import.meta.url);
 const catalog = JSON.parse(
@@ -30,6 +31,8 @@ const clean = (s) =>
   s.replaceAll("|", "&#124;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 for (const [index, x] of items.entries()) {
   const g = guide[x.id];
+  const work = (await import("../works/" + x.id + ".mjs")).default;
+  assert.ok(work.access && comparisons[x.id]);
   assert.equal(x.publication, "live");
   assert.deepEqual(x.rights, { status: "CONFIRMED", grantActive: true });
   assert.deepEqual(
@@ -56,6 +59,8 @@ for (const [index, x] of items.entries()) {
     "- " + x.description + " " + x.use,
     "- 改善例　" + clean(x.comparison.goodReason),
     "- 問題例　" + clean(x.comparison.badReason),
+    "- 画面で比べる点　" + clean(comparisons[x.id]),
+    "- 操作上の配慮　" + clean(work.access),
     "- 観察　" + g.observation + "。" + g.technique + " を使う。",
     "- 調整と出力　" +
       x.parameters

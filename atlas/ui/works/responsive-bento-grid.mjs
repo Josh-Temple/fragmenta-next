@@ -28,6 +28,7 @@ const cards=[
  ["採水記録","第3測点　採水完了","07:40　湾の中央で採水しました。記録番号は B-03。採水量は500 mLです。",""],
 ];
 export default {
+  access:"幅を変えても見た目の順序とTabでたどる順序を揃えます。各記録は見出しから開き、文字拡大でも末尾まで読める高さにします。",
   fonts:["FArchi","FInter","FMono"],
   lead:"gap",
   html:`<div class="deck">

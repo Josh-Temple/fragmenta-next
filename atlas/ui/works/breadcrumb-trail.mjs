@@ -1,6 +1,7 @@
 import {plate,icon} from "../art.mjs";
 
 export default {
+  access:"順序のあるリストで階層を示し、現在地に aria-current を付けます。省略した親階層もボタンとキーボードでたどれるようにします。",
   fonts:["FInter","FMono","FBodoni"],
   lead:"spacing",
   html:`<div class="cabinet">

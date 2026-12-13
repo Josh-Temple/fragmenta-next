@@ -39,6 +39,7 @@ const press = svg("0 0 315 256",`
 `);
 
 export default {
+  access:"日時や場所は文字で残し、飾りの欧文は重ねて読み上げません。強制色で影が消えても、開閉できる箇所とフォーカスの位置を見分けられるか確認します。",
   fonts:["FArchi","FInter","FMono","FAnton"],
   lead:"shadow",
   html:`<div class="extra">

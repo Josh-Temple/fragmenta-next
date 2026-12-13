@@ -24,6 +24,7 @@ const faqs=[
   ["港ではどこに並びますか？","汐見港ではB乗り場の緑の線へ。係員の案内まで、自転車から降りてお待ちください。"],
 ];
 export default {
+  access:"質問を summary に、回答を同じ details に入れます。Enter と Space の標準操作を保ち、スクリプトを止めた状態でも回答を開けるか確認します。",
   fonts:["FArchi","FInter"],
   lead:"radius",
   html:`<div class="service">
