@@ -78,7 +78,7 @@ export default {
     const selected=new Set(buttons.slice(0,2));
     let found=[], zoom=null;
     function mark(){
-      state(buttons.includes(api.root.activeElement)&&api.root.activeElement.matches(":focus-visible")?"focus":!found.length?"empty":selected.size>1?"multi":selected.size?"1条件":"all");
+      state(buttons.includes(api.root.activeElement)&&api.focusVisible(api.root.activeElement)?"focus":!found.length?"empty":selected.size>1?"multi":selected.size?"1条件":"all");
     }
     function sync(){
       for(const b of buttons)b.setAttribute("aria-pressed",String(selected.has(b)));

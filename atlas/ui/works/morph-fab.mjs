@@ -73,7 +73,7 @@ export default {
       toggle.setAttribute("aria-expanded",String(opened));
       toggle.setAttribute("aria-label","記録の種類を"+(opened?"閉じる":"開く"));
       message.textContent=toggle.disabled?"このノートは閲覧専用です。":opened?"種類を選ぶと説明が出ます。":choice||off;
-      state(toggle.disabled?"disabled":opened?"open":toggle.matches(":focus-visible")?"focus":"closed");
+      state(toggle.disabled?"disabled":opened?"open":api.focusVisible(toggle)?"focus":"closed");
     }
     function set(value,focus=true) {
       if(value&&toggle.disabled)return;

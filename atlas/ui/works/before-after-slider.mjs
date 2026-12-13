@@ -28,7 +28,7 @@ export default {
     .bar {position:absolute;inset:0 auto 0 var(--position);transform:translateX(-50%);width:48px;display:grid;place-items:center}
     .bar:before {content:"";position:absolute;height:100%;width:3px;background:#fff;box-shadow:0 1px 5px #0009}
     .bar span {position:relative;display:grid;place-items:center;width:48px;aspect-ratio:1;border-radius:100%;background:#fff;color:#182126;box-shadow:0 2px 18px #13212866}
-    .lab:has(input:focus-visible) .bar span {outline:3px solid #075cff;outline-offset:2px}
+    .lab:has(input:focus-visible) .bar span, [data-guide-focus] .lab:has(input:focus) .bar span {outline:3px solid #075cff;outline-offset:2px}
     .controls {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3cqi,28px);align-items:center;padding:14px 6px 0}
     .controls button {display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:44px;padding:8px 2px;font-size:.94rem;font-weight:650;text-decoration:underline;text-underline-offset:6px}
     .controls b {font:500 1rem var(--mono);min-width:3.4ch}

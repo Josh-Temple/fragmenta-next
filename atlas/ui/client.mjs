@@ -7,229 +7,359 @@ function browse(page, url, study, on) {
   const tiles = Array.from(page.querySelectorAll(".ui-tile"));
   const synonyms = JSON.parse(page.dataset.synonyms);
   const count = page.querySelector("[data-count]");
-  const normalize = s=>s.normalize("NFKC").toLowerCase().trim();
-  let route = groups.find(el=>el.dataset.route === url.searchParams.get("for"))?.dataset.route || "all";
-  field.value=history.state?.uiQuery || "";
+  const normalize = (s) => s.normalize("NFKC").toLowerCase().trim();
+  let route =
+    groups.find((el) => el.dataset.route === url.searchParams.get("for"))
+      ?.dataset.route || "all";
+  field.value = history.state?.uiQuery || "";
   function filter() {
-    const terms=normalize(field.value).split(/\s+/).map(term=>synonyms.find(group=>group.includes(term))||[term]);
-    for(const b of groups) b.setAttribute("aria-pressed",String(b.dataset.route===route));
-    let n=0;
-    for(const tile of tiles) {
-      const text=normalize(tile.dataset.terms);
-      tile.hidden = (route!=="all" && tile.dataset.group!==route) || !terms.every(group=>group.some(word=>text.includes(word)));
-      if(!tile.hidden) n++;
+    const terms = normalize(field.value)
+      .split(/\s+/)
+      .map((term) => synonyms.find((group) => group.includes(term)) || [term]);
+    for (const b of groups)
+      b.setAttribute("aria-pressed", String(b.dataset.route === route));
+    let n = 0;
+    for (const tile of tiles) {
+      const text = normalize(tile.dataset.terms);
+      tile.hidden =
+        (route !== "all" && tile.dataset.group !== route) ||
+        !terms.every((group) => group.some((word) => text.includes(word)));
+      if (!tile.hidden) n++;
     }
-    page.querySelector("[data-none]").hidden=!!n;
-    count.textContent=n+"作";
+    page.querySelector("[data-none]").hidden = !!n;
+    count.textContent = n + "作";
   }
   function update() {
     filter();
-    const next="/ui/"+(route==="all"?"":"?for="+route);
-    history.replaceState({...history.state,uiQuery:field.value}, "", window.bundle?"#"+next:next);
+    const next = "/ui/" + (route === "all" ? "" : "?for=" + route);
+    history.replaceState(
+      { ...history.state, uiQuery: field.value },
+      "",
+      window.bundle ? "#" + next : next,
+    );
   }
-  on(field,"input",e=>{if(!e.isComposing)update()});
-  on(field,"compositionend",update);
-  for(const b of groups) on(b,"click",()=>{route=b.dataset.route; update()});
-  on(page.querySelector("[data-undo]"),"click",()=>{field.value="";route="all";update();field.focus()});
+  on(field, "input", (e) => {
+    if (!e.isComposing) update();
+  });
+  on(field, "compositionend", update);
+  for (const b of groups)
+    on(b, "click", () => {
+      route = b.dataset.route;
+      update();
+    });
+  on(page.querySelector("[data-undo]"), "click", () => {
+    field.value = "";
+    route = "all";
+    update();
+    field.focus();
+  });
   filter();
-  on(page,"click",e=>{
-    const link=e.target.closest("a");
-    if(link) history.replaceState({...history.state,top:scrollY,uiIndex:Array.from(page.querySelectorAll("a")).indexOf(link)},"");
+  on(page, "click", (e) => {
+    const link = e.target.closest("a");
+    if (link)
+      history.replaceState(
+        {
+          ...history.state,
+          top: scrollY,
+          uiIndex: Array.from(page.querySelectorAll("a")).indexOf(link),
+        },
+        "",
+      );
   });
-  const back=page.querySelectorAll("a")[history.state?.uiIndex];
-  if(back && !back.hidden) requestAnimationFrame(()=>{
-    if(page.isConnected) {back.focus({preventScroll:true});window.scrollTo(0,history.state.top)}
-  });
+  const back = page.querySelectorAll("a")[history.state?.uiIndex];
+  if (back && !back.hidden)
+    requestAnimationFrame(() => {
+      if (page.isConnected) {
+        back.focus({ preventScroll: true });
+        window.scrollTo(0, history.state.top);
+      }
+    });
 }
 
-export function mount(page, url, {meta, setup}) {
-  const $ = s=>page.querySelector(s);
-  const all = s=>Array.from(page.querySelectorAll(s));
+export function mount(page, url, { meta, setup }) {
+  const $ = (s) => page.querySelector(s);
+  const all = (s) => Array.from(page.querySelectorAll(s));
   const host = $("ui-work");
   const scope = new AbortController();
-  const on = (target, type, handler, options={})=>
-    (typeof target==="string"?$(target):target).addEventListener(type,handler,{...options,signal:scope.signal});
+  const on = (target, type, handler, options = {}) =>
+    (typeof target === "string" ? $(target) : target).addEventListener(
+      type,
+      handler,
+      { ...options, signal: scope.signal },
+    );
   const initial = () => ({
-    values:Object.fromEntries(meta.controls.map(p=>[p.key,p.default])),
-    units:Object.fromEntries(meta.controls.map(p=>[p.key,p.unit||""])),
-    dark:matchMedia("(prefers-color-scheme:dark)").matches,
-    reduce:false, bad:false, width:0, initial:meta.states[0].id,
+    values: Object.fromEntries(meta.controls.map((p) => [p.key, p.default])),
+    units: Object.fromEntries(meta.controls.map((p) => [p.key, p.unit || ""])),
+    dark: matchMedia("(prefers-color-scheme:dark)").matches,
+    reduce: false,
+    bad: false,
+    width: 0,
+    initial: meta.states[0].id,
   });
-  let cfg = initial(), api;
-  const dispose=()=>{scope.abort();api?.dispose()};
-  if(page.classList.contains("ui-index")) {
-    api=runStudy(host,setup,cfg,(event,id)=>{
-      if(event==="state" && id==="active")
-        $("[data-invite]").textContent="手を離すと線が跳ねます。続けて押すと、前の動きが残ります。";
+  let cfg = initial(),
+    api,
+    simulatedReduction = false;
+  const dispose = () => {
+    scope.abort();
+    api?.dispose();
+  };
+  if (page.classList.contains("ui-index")) {
+    api = runStudy(host, setup, cfg, (event, id) => {
+      if (event === "state" && id === "active")
+        $("[data-invite]").textContent =
+          "手を離すと線が跳ねます。続けて押すと、前の動きが残ります。";
     });
-    browse(page,url,api,on);
-    page.dataset.ready="";
+    browse(page, url, api, on);
+    page.dataset.ready = "";
     return dispose;
   }
 
-  const source = host.shadowRoot?.innerHTML ?? host.querySelector("template").innerHTML;
-  const states = new Map(meta.states.map(s=>[s.id,s.label]));
-  const inspector=$(".ui-inspector");
-  const summary=$("[data-state-name]");
-  const log=$("[data-log]");
-  let reuse, previousValue="";
-  const meter=$("[data-meter]");
-  const board=$(".ui-viewport");
-  const width=$("[data-width]");
+  const source =
+    host.shadowRoot?.innerHTML ?? host.querySelector("template").innerHTML;
+  const states = new Map(meta.states.map((s) => [s.id, s.label]));
+  const inspector = $(".ui-inspector");
+  const summary = $("[data-state-name]");
+  const log = $("[data-log]");
+  let reuse,
+    previousValue = "";
+  const meter = $("[data-meter]");
+  const board = $(".ui-viewport");
+  const width = $("[data-width]");
   function record(action) {
-    const row=document.createElement("li");
-    row.textContent=action;
+    const row = document.createElement("li");
+    row.textContent = action;
     log.prepend(row);
-    if(log.children.length>5) log.lastElementChild.remove();
+    if (log.children.length > 5) log.lastElementChild.remove();
   }
   function measure() {
     if (!api || !inspector.open) return;
-    const read=api.measure();
-    const active=api.root.activeElement;
-    const focus=active && (active.getAttribute("aria-label") || active.labels?.[0]?.innerText || active.localName);
-    const fingerprint=JSON.stringify([read,focus]);
-    if(previousValue===fingerprint)return;
-    previousValue=fingerprint;
-    $("[data-focus]").textContent=focus?"フォーカス　"+focus.slice(0,35):"フォーカスは作品の外です。";
-    const rows=[];
-    for(const [k,value] of Object.entries(read)){
-      const dt=document.createElement("dt"),dd=document.createElement("dd");
-      dt.textContent=k; dd.textContent=value; rows.push(dt,dd);
+    const read = api.measure();
+    const active = api.root.activeElement;
+    const focus =
+      active &&
+      (active.getAttribute("aria-label") ||
+        active.labels?.[0]?.innerText ||
+        active.localName);
+    const fingerprint = JSON.stringify([read, focus]);
+    if (previousValue === fingerprint) return;
+    previousValue = fingerprint;
+    $("[data-focus]").textContent = focus
+      ? "フォーカス　" + focus.slice(0, 35)
+      : "フォーカスは作品の外です。";
+    const rows = [];
+    for (const [k, value] of Object.entries(read)) {
+      const dt = document.createElement("dt"),
+        dd = document.createElement("dd");
+      dt.textContent = k;
+      dd.textContent = value;
+      rows.push(dt, dd);
     }
     $("[data-measure]").replaceChildren(...rows);
-    meter.replaceChildren(...Object.entries(read).slice(0,3).map(([k,value])=>{
-      const s=document.createElement("span");s.textContent=k+"　"+value;return s;
-    }));
+    meter.replaceChildren(
+      ...Object.entries(read)
+        .slice(0, 3)
+        .map(([k, value]) => {
+          const s = document.createElement("span");
+          s.textContent = k + "　" + value;
+          return s;
+        }),
+    );
   }
   // Poll only the open instrument panel. It never runs the example itself.
-  let timer=0, inView=false;
+  let timer = 0,
+    inView = false;
   function observe() {
     clearInterval(timer);
-    if(inspector.open && inView && !document.hidden){
+    if (inspector.open && inView && !document.hidden) {
       measure();
-      timer=setInterval(measure,120);
+      timer = setInterval(measure, 120);
     }
   }
-  const visible=new Set();
-  const observer=new IntersectionObserver(entries=>{
-    for(const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
-    inView=visible.size>0;
+  const visible = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries)
+      e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    inView = visible.size > 0;
     observe();
   });
   observer.observe(inspector);
   observer.observe($(".ui-preview"));
-  on(inspector,"toggle",()=>{
-    meter.hidden=!inspector.open;
-    $("[data-inspect]").setAttribute("aria-expanded",String(inspector.open));
-    if(inspector.open) previousValue="";
+  on(inspector, "toggle", () => {
+    meter.hidden = !inspector.open;
+    $("[data-inspect]").setAttribute("aria-expanded", String(inspector.open));
+    if (inspector.open) previousValue = "";
     observe();
     measure();
   });
-  on(document,"visibilitychange",observe);
-  const dimensions = new ResizeObserver(entries=>{
-    const w=Math.round(entries.at(-1).contentRect.width);
-    $("[data-dim]").textContent="幅 "+w+" px";
-    if(w>board.clientWidth+1){
-      board.tabIndex=0; board.setAttribute("role","region"); board.setAttribute("aria-label","作品を横にスクロール");
+  on(document, "visibilitychange", observe);
+  const dimensions = new ResizeObserver((entries) => {
+    const w = Math.round(entries.at(-1).contentRect.width);
+    $("[data-dim]").textContent = "幅 " + w + " px";
+    if (w > board.clientWidth + 1) {
+      board.tabIndex = 0;
+      board.setAttribute("role", "region");
+      board.setAttribute("aria-label", "作品を横にスクロール");
     } else {
-      board.removeAttribute("tabindex");board.removeAttribute("role");board.removeAttribute("aria-label");
+      board.removeAttribute("tabindex");
+      board.removeAttribute("role");
+      board.removeAttribute("aria-label");
     }
   });
   dimensions.observe(host);
-  scope.signal.addEventListener("abort",()=>{clearInterval(timer);observer.disconnect();dimensions.disconnect()});
+  scope.signal.addEventListener("abort", () => {
+    clearInterval(timer);
+    observer.disconnect();
+    dimensions.disconnect();
+  });
 
-  function notice(event,key) {
-    if(event==="state"){
-      const label=states.get(key) || key;
-      summary.textContent=label;
-      $("[data-read]").textContent=states.has(key) ? label+"　／　"+meta.steps[key] : label;
-      for(const b of all("[data-pick]"))b.setAttribute("aria-pressed",String(b.dataset.pick===key));
-      const other=[...states.keys()].filter(id=>id!==key);
-      $("[data-next]").textContent="ほかに試せる操作　"+other.map(id=>meta.steps[id]).join("、");
+  function notice(event, key) {
+    if (event === "state") {
+      const label = states.get(key) || key;
+      summary.textContent = label;
+      $("[data-read]").textContent = states.has(key)
+        ? label + "　／　" + meta.steps[key]
+        : label;
+      for (const b of all("[data-pick]"))
+        b.setAttribute("aria-pressed", String(b.dataset.pick === key));
+      const other = [...states.keys()].filter((id) => id !== key);
+      $("[data-next]").textContent =
+        "ほかに試せる操作　" + other.map((id) => meta.steps[id]).join("、");
       record(label);
     }
-    if(event==="change"){
-      for(const p of meta.controls){
-        const control=$('[data-param="'+p.key+'"]');
-        const value=cfg.values[p.key];
-        const text=value+(p.unit||"");
-        control.value=value;
-        control.setAttribute("aria-valuetext",text);
-        $('[data-number="'+p.key+'"]').textContent=text;
+    if (event === "change") {
+      for (const p of meta.controls) {
+        const control = $('[data-param="' + p.key + '"]');
+        const value = cfg.values[p.key];
+        const text = value + (p.unit || "");
+        control.value = value;
+        control.setAttribute("aria-valuetext", text);
+        $('[data-number="' + p.key + '"]').textContent = text;
       }
-      width.value=String(cfg.width);
-      $("[data-dark]").checked=cfg.dark;
-      const forced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-      $("[data-reduce]").checked=forced||cfg.reduce;
-      $("[data-reduce]").disabled=forced;
-      $("[data-motion]").textContent=forced?"端末の設定に合わせて動きを減らしています。":"";
-      for(const b of all("[data-bad]")) b.setAttribute("aria-pressed", String((b.dataset.bad==="true")===cfg.bad));
-      $("[data-why-title]").textContent=cfg.bad?"問題例":"改善例";
-      $("[data-why]").textContent=cfg.bad?meta.bad:meta.lesson;
+      width.value = String(cfg.width);
+      $("[data-dark]").checked = cfg.dark;
+      const forced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      $("[data-reduce]").checked = forced || cfg.reduce;
+      $("[data-reduce]").disabled = forced;
+      $("[data-motion]").textContent = forced
+        ? "端末の設定に合わせて動きを減らしています。"
+        : "";
+      for (const b of all("[data-bad]"))
+        b.setAttribute(
+          "aria-pressed",
+          String((b.dataset.bad === "true") === cfg.bad),
+        );
+      $("[data-why-title]").textContent = cfg.bad ? "問題例" : "改善例";
+      $("[data-why]").textContent = cfg.bad ? meta.bad : meta.lesson;
       reuse?.update();
     }
-    if(inspector.open) measure();
+    if (inspector.open) measure();
   }
   function start() {
-    api=runStudy(host,setup,cfg,notice);
+    api = runStudy(host, setup, cfg, notice);
     onWorkFocus();
-    previousValue="";
+    previousValue = "";
     measure();
   }
-  function onWorkFocus(){
-    for(const type of ["focusin","focusout"]) api.on(api.root,type,()=>queueMicrotask(measure));
+  function onWorkFocus() {
+    for (const type of ["focusin", "focusout"])
+      api.on(api.root, type, () => queueMicrotask(measure));
   }
   start();
-  for(const b of all("[data-bad]"))on(b,"click",()=>{
-    api.conditions({bad:b.dataset.bad==="true"});
-    record(cfg.bad?"問題例に切り替え":"改善例に切り替え");
-  });
+  for (const b of all("[data-bad]"))
+    on(b, "click", () => {
+      api.conditions({ bad: b.dataset.bad === "true" });
+      record(cfg.bad ? "問題例に切り替え" : "改善例に切り替え");
+    });
   function showResult(event) {
-    if(!event.detail || api.root.activeElement) return;
-    const rect=board.getBoundingClientRect();
-    if(rect.bottom<innerHeight*.56 || rect.top<0 && rect.height<innerHeight-78)
-      board.scrollIntoView({block:"nearest"});
+    const focused = api.root.activeElement;
+    if (focused) {
+      const r = focused.getBoundingClientRect();
+      if (!focused.closest("dialog") && (r.top < 0 || r.bottom > innerHeight))
+        focused.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (!event.detail) return;
+    const rect = board.getBoundingClientRect();
+    if (
+      rect.bottom < innerHeight * 0.56 ||
+      (rect.top < 0 && rect.height < innerHeight - 78)
+    )
+      board.scrollIntoView({ block: "nearest" });
   }
-  for(const b of all("[data-pick]"))on(b,"click",event=>{
-    const id=b.dataset.pick;
-    if(id==="reduced") api.conditions({reduce:true});
-    else if(cfg.reduce && ["playing","active","idle","tilted","paused","loading"].includes(id))
-      api.conditions({reduce:false});
-    api.pick(id);
-    measure();
-    showResult(event);
-  });
-  on("[data-reset]","click",()=>{
+  for (const b of all("[data-pick]"))
+    on(b, "click", (event) => {
+      const id = b.dataset.pick;
+      if (id === "reduced" && !cfg.reduce) {
+        simulatedReduction = true;
+        api.conditions({ reduce: true });
+      } else if (id !== "reduced" && simulatedReduction) {
+        simulatedReduction = false;
+        api.conditions({ reduce: false });
+      }
+      api.pick(id);
+      measure();
+      showResult(event);
+    });
+  on("[data-reset]", "click", () => {
     api.dispose();
-    api=null;
-    cfg=initial();
+    api = null;
+    simulatedReduction = false;
+    cfg = initial();
     log.replaceChildren();
-    host.shadowRoot.innerHTML=source;
-    $("[data-bounds]").checked=false;
-    board.scrollLeft=0;
+    host.shadowRoot.innerHTML = source;
+    $("[data-bounds]").checked = false;
+    board.scrollLeft = 0;
     start();
     record("初期化");
   });
-  on("[data-bounds]","change",e=>api.stage.toggleAttribute("data-bounds",e.target.checked));
-  on("[data-inspect]","click",event=>{
-    inspector.open=!inspector.open;
-    if(inspector.open&&!event.detail) inspector.querySelector("summary").focus();
+  on("[data-bounds]", "change", (e) =>
+    api.stage.toggleAttribute("data-bounds", e.target.checked),
+  );
+  on("[data-inspect]", "click", (event) => {
+    inspector.open = !inspector.open;
+    if (inspector.open && !event.detail)
+      inspector.querySelector("summary").focus();
   });
-  for(const input of all("[data-param]")){
-    const key=input.dataset.param;
-    on(input,"input",()=>api.change(key,input.valueAsNumber));
-    on(input,"change",()=>record(meta.controls.find(p=>p.key===key).label+" "+input.value+cfg.units[key]));
+  for (const input of all("[data-param]")) {
+    const key = input.dataset.param;
+    on(input, "input", () => api.change(key, input.valueAsNumber));
+    on(input, "change", () =>
+      record(
+        meta.controls.find((p) => p.key === key).label +
+          " " +
+          input.value +
+          cfg.units[key],
+      ),
+    );
   }
-  on(width,"change",()=>{board.scrollLeft=0;api.conditions({width:Number(width.value)})});
-  on("[data-dark]","change",e=>api.conditions({dark:e.target.checked}));
-  on("[data-reduce]","change",e=>api.conditions({reduce:e.target.checked}));
-  on("[data-take]","click",()=>{
-    const panel=$(".ui-output");
-    panel.open=true;
-    panel.querySelector("summary").focus();
-    panel.scrollIntoView({block:"start"});
+  on(width, "change", () => {
+    board.scrollLeft = 0;
+    api.conditions({ width: Number(width.value) });
   });
-  reuse=bindReuse({$,on,meta,setup,source,getConfig:()=>cfg,initial,runStudy,signal:scope.signal});
-  page.dataset.ready="";
+  on("[data-dark]", "change", (e) =>
+    api.conditions({ dark: e.target.checked }),
+  );
+  on("[data-reduce]", "change", (e) => {
+    simulatedReduction = false;
+    api.conditions({ reduce: e.target.checked });
+  });
+  on("[data-take]", "click", () => {
+    const panel = $(".ui-output");
+    panel.open = true;
+    panel.querySelector("summary").focus();
+    panel.scrollIntoView({ block: "start" });
+  });
+  reuse = bindReuse({
+    $,
+    on,
+    meta,
+    setup,
+    source,
+    getConfig: () => cfg,
+    initial,
+    runStudy,
+    signal: scope.signal,
+  });
+  page.dataset.ready = "";
   return dispose;
 }

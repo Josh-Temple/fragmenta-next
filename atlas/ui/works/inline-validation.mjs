@@ -61,7 +61,10 @@ export default {
   .field input::placeholder {color:var(--muted);opacity:.94}
   #hint,.bottom span {font-size:.84rem;line-height:1.65;color:var(--muted)}
   #response {font-weight:660;line-height:1.6;font-size:.93rem;color:var(--error)}
-  #response:empty {display:none}
+  /* Keep the next touch target in place when blur triggers validation. */
+  #hint, #response {grid-column:1;grid-row:3}
+  .field:has(#response:not(:empty)) #hint {visibility:hidden}
+  #response {min-height:1.6em}
   [data-result=valid] #response {color:var(--correct)}
   .check {background:var(--print);color:var(--sheet);padding:10px 17px;min-height:48px;justify-content:center;font-weight:700;border-radius:calc(.48 * var(--radius))}
   .field input:disabled, .check:disabled {opacity:.63}
@@ -82,7 +85,8 @@ export default {
     .check {width:100%}
     .bottom {justify-content:center;flex-direction:column-reverse}
     .details {padding-top:4px}
-    #hint {font-size:.8rem}
+    #hint {font-size:.88rem}
+    #response {min-height:3.2em}
   }
   @container(max-width:330px) {
     .route:after {display:none}
@@ -115,7 +119,7 @@ export default {
       if(input.matches(":focus")&&!inspected)result="focus";
       $(".field").dataset.result=result;
       input.setAttribute("aria-label",api.bad?"メールアドレス":"メールアドレス 必須");
-      input.setAttribute("aria-describedby",api.bad?"response":"hint response");
+      input.setAttribute("aria-describedby",api.bad||checked?"response":"hint response");
       input.setAttribute("aria-invalid",String(checked&&!!error));
       input.placeholder=api.bad?"メールアドレス":"umi@example.com";
       note.textContent=input.disabled?"この便の受付は終了しました。":!checked?"":error?api.bad?"無効な値":"！ "+error:api.bad?"OK":"✓ 形式を確認しました。送信はしていません。";

@@ -90,7 +90,7 @@ export default {
       const checked=button.getAttribute("aria-checked")==="true";
       $(".harbour").classList.toggle("lit-up",checked);
       $(".readout").textContent=button.disabled?"操作休止":checked?"点灯　ON":"消灯　OFF";
-      state(button.disabled?"disabled":drag?.moved?"ドラッグ中":button.matches(":focus-visible")?"focus":checked?"on":"off");
+      state(button.disabled?"disabled":drag?.moved?"ドラッグ中":api.focusVisible(button)?"focus":checked?"on":"off");
     }
     // Deform two joined cubic halves along the sliding axis, conserving a
     // rounded leading edge. The tail lags as a function of measured velocity.

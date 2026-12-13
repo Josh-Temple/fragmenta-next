@@ -219,3 +219,11 @@ body:has(.ui) > header a[href="/ui/"] {text-decoration:underline 2px; text-under
 .ui [data-next] {margin:8px 0}
 .ui [data-inspect][aria-expanded=true] {color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .ui-viewport {scroll-margin-block:12px}
+.ui [data-stale],.ui [data-font-warning],.ui [data-result] {font-weight:630;color:var(--red);overflow-wrap:anywhere}
+.ui [data-stale] {margin-top:10px;font-size:.93rem}
+.ui [data-font-warning]:empty {display:none}
+.ui [data-filename] {font:400 .9rem/1.65 FMono,monospace;overflow-wrap:anywhere}
+.ui .ui-copy {min-width:0}
+.ui .ui-copy select {min-width:0;width:100%}
+.ui [data-code] {font-size:1rem;width:100%}
+.ui [data-code][wrap="soft"] {font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}

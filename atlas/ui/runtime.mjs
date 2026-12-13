@@ -7,8 +7,8 @@ export function runStudy(host, setup, config, notify = () => {}) {
     template.remove();
   }
   const root = host.shadowRoot;
-  const $ = selector => root.querySelector(selector);
-  const all = selector => Array.from(root.querySelectorAll(selector));
+  const $ = (selector) => root.querySelector(selector);
+  const all = (selector) => Array.from(root.querySelectorAll(selector));
   const stage = $(".work");
   const controller = new AbortController();
   const { signal } = controller;
@@ -24,9 +24,14 @@ export function runStudy(host, setup, config, notify = () => {}) {
   }
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const v = config.values;
-  const clamp = (n, low, high) => Math.max(low, Math.min(high,n));
-  let current = "", study, intersecting = false, visible = false;
-  let request = 0, previous, animate;
+  const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+  let current = "",
+    study,
+    intersecting = false,
+    visible = false;
+  let request = 0,
+    previous,
+    animate;
   // At most one pending frame per study. Resume with a fresh timestamp.
   function tick(now) {
     request = 0;
@@ -59,39 +64,69 @@ export function runStudy(host, setup, config, notify = () => {}) {
     }
     study?.visibility?.(live);
   }
-  const intersection = new IntersectionObserver(entries => {
+  const intersection = new IntersectionObserver((entries) => {
     intersecting = entries.at(-1).isIntersecting;
     visibility();
   });
   intersection.observe(host);
   on(document, "visibilitychange", visibility);
 
+  // Pointer-triggered focus() may not match :focus-visible. A study that
+  // explicitly requests a focus demonstration needs a visible target too.
+  const clearFocus = () => stage.removeAttribute("data-guide-focus");
+  on(root, "pointerdown", clearFocus, { capture: true });
+  on(root, "focusout", clearFocus);
   function state(id) {
     if (current === id) return;
     current = id;
     host.dataset.state = id;
-    notify("state",id);
+    notify("state", id);
   }
 
   function render(key) {
-    stage.toggleAttribute("data-bad",config.bad);
-    stage.toggleAttribute("data-reduced",api.reduced);
+    stage.toggleAttribute("data-bad", config.bad);
+    stage.toggleAttribute("data-reduced", api.reduced);
     stage.dataset.theme = config.dark ? "dark" : "light";
-    host.style.width = config.width === 360 ? "min(360px, 100%)" : config.width ? config.width + "px" : "";
-    for (const [name,value] of Object.entries(v)) {
+    host.style.width =
+      config.width === 360
+        ? "min(360px, 100%)"
+        : config.width
+          ? config.width + "px"
+          : "";
+    for (const [name, value] of Object.entries(v)) {
       const unit = config.units[name] || "";
-      stage.style.setProperty("--" + name,value + unit);
+      stage.style.setProperty("--" + name, value + unit);
     }
     study?.update?.(key);
-    notify("change",key);
+    notify("change", key);
   }
   const api = {
-    root, stage, $, all, on, signal, clamp, resize, frame, state, v,
-    get bad() { return config.bad; },
-    get dark() { return config.dark; },
-    get reduced() { return config.reduce || motion.matches; },
-    get visible() { return visible; },
-    get current() { return current; },
+    root,
+    stage,
+    $,
+    all,
+    on,
+    signal,
+    clamp,
+    resize,
+    frame,
+    state,
+    v,
+    get bad() {
+      return config.bad;
+    },
+    get dark() {
+      return config.dark;
+    },
+    get reduced() {
+      return config.reduce || motion.matches;
+    },
+    get visible() {
+      return visible;
+    },
+    get current() {
+      return current;
+    },
     change(name, value) {
       if (!(name in v) || !Number.isFinite(value)) return;
       v[name] = value;
@@ -111,17 +146,28 @@ export function runStudy(host, setup, config, notify = () => {}) {
         render("environment");
       }
     },
-    pick(id) { study.pick(id); },
-    measure() { return study.measure?.() || {}; },
+    focusVisible(node) {
+      return (
+        node.matches(":focus-visible") ||
+        (node === root.activeElement && stage.hasAttribute("data-guide-focus"))
+      );
+    },
+    pick(id) {
+      stage.toggleAttribute("data-guide-focus", id === "focus");
+      study.pick(id);
+    },
+    measure() {
+      return study.measure?.() || {};
+    },
     dispose() {
       controller.abort();
       cancelAnimationFrame(request);
       intersection.disconnect();
-      disposal.forEach(fn => fn());
+      disposal.forEach((fn) => fn());
       study.dispose?.();
     },
   };
-  on(motion,"change",()=>render("motion"));
+  on(motion, "change", () => render("motion"));
   render("start");
   study = setup(api);
   study.update?.("start");

@@ -207,7 +207,7 @@ export default {
       if(lock.checked || down)return;
       down=true;
       frozen=false;
-      keyboard=key.matches(":focus-visible");
+      keyboard=api.focusVisible(key);
       
       move();
     }
@@ -252,7 +252,7 @@ export default {
     });
     on(key,"pointercancel",cancel);
     on(key,"lostpointercapture",e=>{if(e.pointerId===pointer)cancel()});
-    on(key,"focus",()=>{keyboard=key.matches(":focus-visible");move()});
+    on(key,"focus",()=>{keyboard=api.focusVisible(key);move()});
     on(key,"blur",cancel);
     on(window,"blur",()=>{if(!frozen)cancel()});
     on(key,"keydown",e=>{
