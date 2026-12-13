@@ -148,3 +148,184 @@ def ai_chat_interface(p):
     state(p, "empty")
     assert a(".words").count() == 0
 
+
+
+def smart_skeleton(p):
+    a = p.locator("ui-work").locator
+    a(".delay").press("Home")
+    pause = a(".pause")
+    pause.click()
+    state(p, "paused")
+    before = a(".watch").inner_text()
+    p.wait_for_timeout(550)
+    assert a(".watch").inner_text() == before
+    pause.click()
+    state(p, "loaded")
+    expect(a(".watch")).to_contain_text("移動 0 px")
+    assert float(a(".watch").inner_text().split()[0]) >= .50
+    a(".style").select_option("spin")
+    expect(a(".spinner")).to_be_visible()
+    state(p, "loaded")
+    expect(a(".watch")).to_contain_text("移動 0 px")
+    a(".result").select_option("fail")
+    state(p, "取得失敗")
+    expect(a(".problem")).to_contain_text("届きません")
+    a(".again").click()
+    state(p, "loaded")
+    a(".result").select_option("none")
+    state(p, "0 件")
+    a(".result").select_option("ok")
+    state(p, "loaded")
+    expect(a(".photo img")).to_be_visible()
+
+
+
+def native_faq(p):
+    a = p.locator("ui-work").locator
+    rows, questions = a("details"), a("summary")
+    assert rows.count() == 4
+    assert min(questions.evaluate_all("els=>els.map(e=>e.offsetHeight)")) >= 44
+    questions.nth(1).press("Enter")
+    expect(a("details[open]")).to_have_count(2)
+    expect(rows.nth(1)).to_contain_text("1,580")
+    questions.first.press("Space")
+    expect(a("details[open]")).to_have_count(1)
+    expect(rows.first.locator("p")).not_to_be_visible()
+    expect(rows.nth(1).locator("p")).to_be_visible()
+
+
+def article_table_of_contents(p):
+    a = p.locator("ui-work").locator
+    reader = a(".reader")
+    second = a(".toc a").nth(1)
+    second.press("Enter")
+    expect(second).to_have_attribute("aria-current","location")
+    h = a("#leg-1")
+    active(h)
+    assert 0 <= h.bounding_box()["y"] - reader.bounding_box()["y"] < 18
+    assert reader.evaluate("e=>e.scrollTop>200")
+    reader.press("End")
+    expect(a(".toc a").last).to_have_attribute("aria-current","location")
+    reader.press("Home")
+    expect(a(".toc a").first).to_have_attribute("aria-current","location")
+
+
+def readable_article(p):
+    a = p.locator("ui-work").locator
+    story = a(".story")
+    base = story.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
+    a("button[data-mode=large-text]").click()
+    size, line = story.evaluate("e=>['fontSize','lineHeight'].map(k=>parseFloat(getComputedStyle(e)[k]))")
+    assert size > base and abs(line/size-1.8)<.01
+    a("button[data-mode=quote]").click()
+    expect(a("blockquote")).to_be_in_viewport()
+    a("button[data-mode=focus-reading]").click()
+    expect(a(".running")).to_be_hidden()
+    a("button[data-mode=default]").click()
+    expect(a(".running")).to_be_visible()
+
+
+
+def pricing_comparison(p):
+    a = p.locator("ui-work").locator
+    cards = a(".card")
+    assert [x.inner_text() for x in a(".sum b").all()] == ["¥980","¥2,480"]
+    a("[value=year]").check()
+    state(p,"annual")
+    assert [x.inner_text() for x in a(".sum b").all()] == ["¥9,800","¥24,800"]
+    expect(cards.last).to_contain_text("4,960")
+    cards.last.locator("button").click()
+    expect(a(".chosen")).to_contain_text("24,800")
+    a("[value=month]").check()
+    expect(a(".chosen")).to_contain_text("2,480")
+    expect(a(".chosen")).to_contain_text("月払い")
+    left,right=[card.bounding_box() for card in cards.all()]
+    assert (abs(left["y"]-right["y"])<1 and abs(left["height"]-right["height"])<1) or left["y"]+left["height"]<=right["y"]
+
+
+def release_timeline(p):
+    a = p.locator("ui-work").locator
+    times = a("time").evaluate_all("all=>all.map(t=>[t.dateTime,t.innerText])")
+    assert times == sorted(times, reverse=True) and len(times)==5
+    assert all(i==j for i,j in times)
+    a("input").check()
+    state(p,"filtered")
+    visible = a("li:visible")
+    assert visible.count()==2
+    for row in visible.all():
+        expect(row.locator("em")).to_have_text("破壊的変更")
+    visible.first.locator("summary").press("Enter")
+    expect(visible.first.locator("p")).to_be_visible()
+    expect(visible.first.locator("p")).to_contain_text("更新前")
+    a("input").uncheck()
+    assert visible.count()==5
+
+
+def metric_summary(p):
+    a = p.locator("ui-work").locator
+    def check():
+        numbers=[float(x.inner_text().replace(",","")) for x in a("dd b").all()]
+        days=a(".chart rect").evaluate_all("bars=>bars.map(e=>Math.round(e.height.baseVal.value*800/180))")
+        assert numbers==[sum(days),round(sum(days)/len(days)),max(days)]
+        return numbers[0]
+    nov=check()
+    a("input[type=range]").press("Home")
+    expect(a(".daily span")).to_contain_text("710人")
+    a(".compare").click()
+    state(p,"positive")
+    expect(a("#formula")).to_contain_text("10月は31日間")
+    expected=a(".diff").first.inner_text()
+    a(".stale").check()
+    state(p,"stale")
+    oct_count=check()
+    assert f"{(nov/oct_count-1)*100:.1f}%" in expected
+    a(".load").click()
+    state(p,"loading")
+    expect(a("dd b").first).to_have_text("—")
+    state(p,"default")
+    assert check()==nov
+
+
+
+def breadcrumb_trail(p):
+    a=p.locator("ui-work").locator
+    expect(a("[aria-current]")).to_have_text("二枚貝")
+    a(".deep").click()
+    expect(a("[aria-current]")).to_have_text("赤いひだの標本")
+    if a(".ellipsis").count():
+        a(".ellipsis").click()
+        active(a("ol a").nth(1))
+    expect(a("li")).to_have_count(5)
+    assert min(a("ol a").evaluate_all("els=>els.map(e=>e.offsetHeight)"))>=44
+    a("ol a").last.press("Enter")
+    expect(a("h2")).to_have_text("北の砂浜で見つけた扇形の殻")
+    expect(a("[aria-current=page]")).to_have_text(a("h2").inner_text())
+    a("ol a").first.click()
+    expect(a("li")).to_have_count(1)
+    a(".descend").click()
+    expect(a("li")).to_have_count(2)
+
+
+def empty_state(p):
+    a=p.locator("ui-work").locator
+    expect(a(".zero")).to_be_visible()
+    a("summary").press("Enter")
+    state(p,"tips-open")
+    a(".any").click()
+    assert a("input").input_value()=="雨"
+    expect(a("li")).to_have_count(1)
+    a(".test").click()
+    state(p,"取得中")
+    state(p,"取得失敗")
+    a(".retry").click()
+    expect(a("li")).to_be_visible()
+    assert a("input").input_value()=="雨"
+    a("select").select_option("海上")
+    a(".all").click()
+    expect(a("li")).to_have_count(3)
+    expect(a(".base span")).to_contain_text("3 件")
+    a(".listen").first.click()
+    expect(a(".listen").first).to_have_text("停止")
+    a(".listen").first.click()
+    expect(a(".listen").first).to_have_text("試聴")
+

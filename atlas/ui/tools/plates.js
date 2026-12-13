@@ -208,3 +208,51 @@ plates.wake={w:900,h:500,scale:1.42,quality:.8,seed:581,
   },
 };
 
+
+// Shell study. The radius describes successive growth fronts. Radial
+// folds, growth bands, pores and lighting are evaluated in shell coordinates.
+plates.shell={w:550,h:465,scale:1.8,quality:.89,seed:9765,render({c,rand,linear,trace,PI,sin,cos,pow,sqrt,abs}){
+  const W=c.canvas.width,H=c.canvas.height;
+  const scale=W/550;
+  const data=c.createImageData(W,H), pixels=data.data;
+  const sat=x=>Math.max(0,Math.min(x,1));
+  const tone=a=>.5+.5*sin(a);
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const X=i/scale-252,Y=j/scale-38;
+    const x=X*.995-Y*.0998, y=Y*.995+X*.0998;
+    const a=Math.atan2(x,y);
+    const r=sqrt(x*x+y*y);
+    const s=x/211,t=y/370;
+    const rib=a*62+.08*sin(a*24)+.00094*r+.022*sin(.14*r);
+    const perimeter=376*(1-.337*a*a+.026*sin(a*4))*(1-.21*pow(abs(a),6))+
+      4.1*cos(rib)+1.1*sin(a*175)+.63*sin(a*443);
+    const u=r/perimeter;
+    const side=abs(a);
+    if((side>1.12+.018*sin(.15*r)-.13*sat((r-167)/95)||u>1+rand()*.004||r<6)&&
+       !(abs(x)<128-y*.085&&y>8+abs(x)*.012+sin(x*.19)*.45&&y<86-abs(x)*.096+sin(x*.16)*2))continue;
+    const fan=side<1.1;
+    const layer=fan?u*359:r+.36*x;
+    const q=layer+.7*sin(a*26+layer*.06)+.22*sin(192*a)+.9*sin(a*13);
+    const growth=sin(q*3.6)+sin(q*1.8)+.95*cos(q*4.8);
+    const grooves=sin(3*rib)+.78*cos(5*rib)+.5*sin(17*rib);
+    const ridge=fan?pow(.5+.5*cos(rib),.65):.44;
+    const bump=fan?sin(rib)*.24+.025*grooves:sin(rib*2)*.046;
+    const luster=pow(sat(1-Math.hypot(s+.27,t-.36)),3)*.7;
+    const crease=fan?1-.42*pow(1-ridge,3):.89;
+    const shade=(.87+.11*ridge-.25*s-.13*t*t+bump+luster)*crease;
+    const ring=tone(.088*layer+.7*sin(q*.19)+.6*sin(22*a+q*.04));
+    const color=fan?sat(.38+.36*cos(3.5*rib+1.55*q)+.33*ring+.24*sin(7*a)+.12*sin(53*a)-.28*ridge):.4;
+    const undertone=sat((abs(a)-.78)*2+(1-u)*.13+.09*sin(q*.12));
+    const red=1-.29*color+.13*ring;
+    const patina=rand()*.045+growth*.026+.012*grooves+.033*sin(q*1.14);
+    const edge=sat((1-u)*31);
+    const k=(j*W+i)*4;
+    const bleached=fan?sat(.55*pow(sat(u),9)+.7*pow(1-sat(u),6)+.22*ridge):.4;
+    const ink=(1-bleached)*(.78+.18*tone(a*157+q*.07));
+    pixels[k]=255*sat(red*(.83*shade+.19)+patina);
+    pixels[k+1]=242*sat((1-.84*ink*(color+.43))*(.85*shade+.1)+patina+.07*undertone);
+    pixels[k+2]=215*sat((1-.85*ink*(color+.63))*(.84*shade+.18)+patina+.09*undertone);
+    pixels[k+3]=255*(fan?.88+.12*edge:1);
+  }
+  c.putImageData(data,0,0);
+}};

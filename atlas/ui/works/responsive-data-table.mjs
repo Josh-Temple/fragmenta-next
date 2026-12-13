@@ -233,8 +233,7 @@ export default {
       pick(id) {
         cards=false;
         if(id==="default") {
-          api.conditions({width:0});
-          if (stage.clientWidth<=360) api.conditions({width:600});
+          api.layout(false,360);
           order.value="time";clear();
         } else {
           if (id==="compact") api.conditions({width:360});

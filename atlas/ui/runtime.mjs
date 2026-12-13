@@ -101,6 +101,16 @@ export function runStudy(host, setup, config, notify = () => {}) {
       Object.assign(config, patch);
       render("environment");
     },
+    // A wide study on a phone scrolls inside the work. Narrow studies
+    // always respect the actual space available on the device.
+    layout(narrow, breakpoint = 540) {
+      config.width = narrow ? 360 : 0;
+      render("environment");
+      if (!narrow && stage.clientWidth <= breakpoint) {
+        config.width = breakpoint < 600 ? 600 : 840;
+        render("environment");
+      }
+    },
     pick(id) { study.pick(id); },
     measure() { return study.measure?.() || {}; },
     dispose() {

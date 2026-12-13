@@ -100,3 +100,34 @@ export function chart(){
       <path d="M0-25-12 17 0 11 12 17Z" fill="#ff4920" stroke="#762913" stroke-width="2"/>
     </g>`,'preserveAspectRatio="xMidYMid slice"');
 }
+
+// A small travel print for the contents exercise. Three inks and unprinted
+// paper, with one plate for the broken reflections in the sound.
+export function beacon() {
+  const rnd=random(189);
+  return svg("0 0 720 310",`
+    <path fill="#e8ddba" d="M0 0h720v310H0z"/>
+    <circle cx="239" cy="119" r="84" fill="#dc5530"/>
+    <path d="m0 66 117-6 52 7 151 7-185 4L0 77m232 17 129-9 43 3 11 7 91 3-143 2zM39 44l110-8 46 4-12 3z" fill="#fff4d5"/>
+    <path d="M0 141l59-14 38 3 21 7 70 15 26 13 68-1 56-12 43-1 60-17 99 16 180-9v80H0" fill="#879996"/>
+    <path d="m0 160 85-10 28 3 44 14 108 10 41-9 54-3 57 7 70-3 102-5 131 12v134H0z" fill="#154f61"/>
+    ${repeat(115,i=>`<path d="M${Math.round(520*rnd())} ${Math.round(183+123*rnd())}h${Math.round(rnd()*64+3)}" stroke="${i%3?"#368092":"#fff0d3"}" stroke-width="${i%3?2:1}"/>`)}
+    ${repeat(32,i=>`<path d="M${Math.round(156+rnd()*99)} ${182+i*4}h${Math.round(23+rnd()*69)}" stroke="${i%3?"#efa84d":"#f8e9c6"}" stroke-width="2.7"/>`)}
+    <path fill="#1a3837" d="M230 310l32-39 54-10 7-18 16-6 44-6 33-46 58-15 25-11 51 3 19 20 33-10 91 9 27-14v143z"/>
+    <path fill="#8d8e4f" d="M307 263l83-39 33-54 70-24 60 10 28 17 59-27 80 9v55l-82 14-62-3-21 11-46-1-58 27-86-6Z"/>
+    <path fill="#163c36" d="M377 246l50-64-9 41 32 14 57-49-32 46 80-10-75 35-10 25 63-12 149-42 38-29v109H389z"/>
+    <path d="M503 169q6 16 71 19t110 12q15 7-66 13T470 244q-88 22-57 25l307 40" stroke="#f7d18e" stroke-width="8" fill="none"/>
+    <g transform="translate(483 15)">
+      <path fill="#fdf8e4" d="M-18 57h36l11 98h-58z"/>
+      <path fill="#b4c1b9" d="M4 57h14l11 98H9L4 114Z"/>
+      <path fill="#1c3836" d="M-5 137h10v18H-5zm-4-38h7v11h-7zm0-26h7v12h-7zM-26 53H26v8h-52z"/>
+      <path fill="#d24a23" d="M-18 53V29h36v24zm-4-24L0 11l22 18zm19-16V2h6v11Z"/>
+      <path fill="#122f37" d="M-16 31h32v14h-32Z"/>
+      <path fill="#f2af3b" d="M-13 32h6v10h-6Zm10 0h6v10h-6ZM7 32h6v10H7Z"/>
+      <path d="M-26 54V42h52v12m-46 0V42m40 12V42" fill="none" stroke="#1c3836" stroke-width="2"/>
+    </g>
+    <path d="M516 147h51v28h-51" fill="#fff6d8"/><path d="M510 147l8-14h45l10 14Z" fill="#cb451d"/>
+    <path fill="#202a22" d="M526 152h8v12h-8zm16 0h8v12h-8z"/>
+    <g fill="#19343d"><g transform="translate(111 102)">${bird}</g><g transform="translate(79 95) scale(.7)">${bird}</g><g transform="translate(388 41) scale(1.3)">${bird}</g></g>`);
+}
+
