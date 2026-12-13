@@ -329,19 +329,17 @@ function alternate(root, panels) {
   const modal = one(root, ".pair-focus");
   if (!modal.showModal) return;
   const flip = one(modal, ".pair-flip");
+  const prints = one(modal, ".pair-prints");
+  const label = one(modal, ".pair-title");
   const choices = all(modal, ".pair-choices button");
   let visible = 0;
   function choose(index) {
     visible = index;
     for (const [i, button] of choices.entries()) {
-      const frame = flip.children[i];
-      frame.hidden = i !== visible;
+      prints.children[i].hidden = i !== visible;
       pressed(button, i === visible);
-      if (i === visible) {
-        const art = frame.firstElementChild;
-        const description = art.getAttribute("aria-label") || art.alt;
-        one(modal, "#pair-detail").textContent = button.textContent + "　" + description;
-      }
+      if (i === visible)
+        label.textContent = (i ? "副の様式は" : "主の様式は") + one(button, "b").textContent + "。";
     }
   }
   open.onclick = () => {
@@ -349,7 +347,7 @@ function alternate(root, panels) {
       const title = one(panel, "select").selectedOptions[0].text;
       pairCaption(one(choices[i], "b"), title);
     }
-    flip.replaceChildren(...panels.map((panel) => one(panel, ".pair-image").cloneNode(true)));
+    prints.replaceChildren(...panels.map((panel) => one(panel, ".pair-image").cloneNode(true)));
     choose(0);
     document.documentElement.classList.add("ferry-open");
     modal.showModal();
@@ -368,8 +366,8 @@ function alternate(root, panels) {
   one(modal, ".pair-close").onclick = () => modal.close();
   modal.onclose = () => {
     if (!modal.isConnected || modal.open) return;
-    flip.replaceChildren();
-    one(modal, "#pair-detail").textContent = "";
+    prints.replaceChildren();
+    label.textContent = "";
     document.documentElement.classList.remove("ferry-open");
     open.focus({ preventScroll: true });
   };

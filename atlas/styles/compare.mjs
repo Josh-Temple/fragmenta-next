@@ -191,8 +191,13 @@ export function comparison(items, back) {
           <span>タップ・左右キーで切替</span>
           <button type="button" class="pair-close">閉じる ×</button>
         </div>
-        <button type="button" class="pair-flip" aria-label="もう一方の絵に切り替える" aria-describedby="pair-detail"></button>
-        <span id="pair-detail" role="status"></span>
+        <div class="pair-proof">
+          <div id="pair-detail" role="status" aria-atomic="true">
+            <span class="pair-title"></span>
+            <div class="pair-prints"></div>
+          </div>
+          <button type="button" class="pair-flip" aria-label="もう一方の絵に切り替える" aria-describedby="pair-detail"></button>
+        </div>
         <div class="pair-choices">
           <button type="button"><span>主</span><b></b></button>
           <button type="button"><span>副</span><b></b></button>

@@ -183,7 +183,9 @@ def alternate(p, tag, close_button=False):
         assert choice.nth(side).get_attribute("aria-pressed") == "true"
         assert choice.nth(1 - side).get_attribute("aria-pressed") == "false"
         assert WORKS[pair[side]]["titleJa"] in p.locator("#pair-detail").text_content()
-        displayed = flip.locator(".pair-image:visible " + tag)
+        displayed = p.locator("#pair-detail .pair-image:visible " + tag)
+        assert p.locator("#pair-detail").get_by_role("img").count() == 1
+        assert flip.get_attribute("aria-describedby") == "pair-detail"
         assert displayed.count() == 1
         assert displayed.evaluate(
             "(el,i)=>el.isEqualNode(document.querySelectorAll('.pair-side .pair-image > *')[i])",
