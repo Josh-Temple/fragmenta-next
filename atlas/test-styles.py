@@ -360,9 +360,15 @@ def collection(p, visit):
     assert p.locator("#families").input_value() == family
     for name in ["swiss", "neo-brutalism"]:
         visit("/entry/" + name + "/")
-        p.wait_for_selector("#proof-value")
-        p.tap("#pin")
-        assert p.locator("#pin").get_attribute("aria-pressed") == "true"
+        # A fragment change can leave the previous work's controls visible
+        # until hashchange. Only operate on the requested work.
+        p.wait_for_selector(f'[data-ferry="{name}"] #proof-value')
+        pin = f'#pin[data-id="{name}"]'
+        p.wait_for_selector(pin + '[aria-pressed="false"]')
+        settle(p)
+        p.tap(pin)
+        p.wait_for_selector(pin + '[aria-pressed="true"]')
+    assert p.evaluate("JSON.parse(localStorage.getItem('fragmenta.atlas.v1'))") == ["swiss", "neo-brutalism"]
     visit("/saved/")
     p.wait_for_selector(".savedRow")
     assert p.locator(".savedRow img").count() == 2
@@ -379,6 +385,7 @@ def collection(p, visit):
     fits(p)
     # A string alias must not be spread into individual characters.
     visit("/find/?section=styles&q=シンプル")
+    p.wait_for_function("document.querySelector('input[name=q]')?.value==='シンプル'")
     p.wait_for_selector('#list a[href="/entry/minimalism/"]')
     return ids
 
