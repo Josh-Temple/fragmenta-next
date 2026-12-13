@@ -60,3 +60,43 @@ import { readFileSync } from "node:fs";
 export function plate(name) {
   return "data:image/webp;base64,"+readFileSync(new URL("images/"+name+".webp",import.meta.url)).toString("base64");
 }
+
+// Imaginary chart. Polar contours stay registered around the same coast.
+export function chart(){
+  function island(cx,cy,rx,ry,start) {
+    const ring=(level)=>repeat(92,i=>{
+      const a=2*Math.PI*i/92, s=a+start;
+      const r=1+.13*Math.sin(s*3)+.11*Math.cos(s*6)+.08*Math.sin(s*8)+.076*Math.sin(s*13)+.036*Math.cos(s*24);
+      const x=Math.round(Math.cos(a)*(rx*r+level)+cx);
+      const y=Math.round(Math.sin(a)*(ry*r+level)+cy);
+      return (i?" ":"M")+x+" "+y;
+    })+"Z";
+    return '<path d="'+ring(19)+'" fill="#62b9cd"/>'+
+      '<g fill="none" stroke="#107088" stroke-width=".85">'+
+        [76,56,38,19,9].map(n=>'<path d="'+ring(n)+'"/>').join("")+'</g>'+
+      '<path d="'+ring(0)+'" fill="#fff1d0" stroke="#244c58" stroke-width="2"/>'+
+      '<path d="'+ring(-9)+'" fill="#cad6a4"/>'+
+      '<path d="'+ring(-17)+'" stroke="#71936a" fill="none"/>';
+  }
+  return svg("0 0 760 460",`
+    <path fill="#90d6dd" d="M0 0h760v460H0z"/>
+    ${island(-22,75,154,144,2.2)}
+    ${island(186,486,138,100,.3)}
+    ${island(687,14,169,125,.7)}
+    ${island(407,210,62,62,1.1)}
+    ${island(515,173,31,34,2.3)}
+    ${island(800,440,155,92,.4)}
+    <path d="${repeat(11,i=>"M"+i*76+" 0v460")}${repeat(7,i=>"M0 "+i*76+"h760")}" stroke="#103850" opacity=".23"/>
+    <g fill="none" stroke="#20436a" stroke-width="1.4" transform="translate(561,367)">
+      <circle r="52"/><circle r="46"/><circle r="27"/>
+      ${repeat(32,i=>'<path transform="rotate('+i*11.25+')" d="M0 52v-'+(i%4?6:11)+'"/>')}
+      <path d="M0-65V65M-65 0H65M0-44 11 0 0 44-11 0Z"/>
+      <path fill="#20436a" d="M0-44 11 0H0L0 44-11 0H0Z"/>
+    </g>
+    <path d="M69 122C140 192 195 351 324 315S599 223 682 70" stroke="#9c2c18" fill="none" stroke-width="4" stroke-dasharray="9 9"/>
+    <g stroke="#9c2c18" fill="#fff2d5" stroke-width="5"><circle cx="69" cy="122" r="8"/><circle cx="682" cy="70" r="8"/></g>
+    <g transform="translate(324,315) rotate(73)">
+      <circle r="31" fill="#ffffff97" stroke="#122e42" stroke-width="2"/>
+      <path d="M0-25-12 17 0 11 12 17Z" fill="#ff4920" stroke="#762913" stroke-width="2"/>
+    </g>`,'preserveAspectRatio="xMidYMid slice"');
+}

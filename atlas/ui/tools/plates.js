@@ -142,3 +142,69 @@ plates.drift={w:900,h:680,quality:.78,scale:1.6,seed:821,render({c,rand,trace,li
   c.globalCompositeOperation='source-over';
   grain(5);
 }};
+
+plates.wake={w:900,h:500,scale:1.42,quality:.8,seed:581,
+  render({w,h,c,dot,rand,linear,light,trace,grain,sin,cos,abs,pow,sqrt}){
+    // Aft, the headlands recede and foam fans out towards the viewer.
+    const horizon=146, center=492;
+    c.fillStyle=linear(0,0,0,horizon,"#386cad","#7fb9df","#e8e4cf");
+    c.fillRect(0,0,w,horizon);
+    light(192,62,240,"255,236,176",.6);
+    for(let i=0;i<2800;i++){
+      const x=rand()*w, y=42+rand()*102;
+      const ridge=105+16*sin(x/52)+14*sin(x/24)+4*sin(.18*x);
+      if(y>ridge||y<53&&rand()>.88) {
+        c.fillStyle="rgba(255,251,237,"+rand()*.14+")";
+        c.fillRect(x,y,rand()*49,rand()*4);
+      }
+    }
+    for(let j=0;j<4;j++){
+      c.beginPath();c.moveTo(0,horizon);
+      for(let x=0;x<w;x++){
+        const ridge=22+12*sin(.014*x+2*j)+9*cos(.043*x-j*.4)+7*sin(x*.023+j*2)+2*sin(x*.15)+rand()*1.3;
+        const z=1.6*(abs(x-450)/450)**.67;
+        c.lineTo(x,Math.min(horizon,horizon-ridge*z+j*7));
+      }
+      c.lineTo(w,horizon);
+      c.fillStyle=["#909da8","#71889a","#436878","#2f525d"][j];c.fill();
+    }
+    c.fillStyle=linear(0,horizon,0,h,"#538a9c","#146a86","#005973","#065170","#163852");
+    c.fillRect(0,horizon,w,h-horizon);
+    function foam(x,y){
+      return .7*sin(x*.028+y*.07)+.44*cos(x*.15+y*.053)+.33*sin(x*.27-y*.3)+.32*cos(x*.5+y*.47);
+    }
+    for(let i=0;i<148000;i++){
+      const d=pow(rand(),1.52),y=horizon+1+d*(h-horizon),x=rand()*w;
+      const scale=.15+d, length=(rand()**2*24+2)*scale;
+      const tone=sin(5*sqrt(y-horizon)+sin(x*.016)+sin(x*.1)*.6+sin(.42*y)*.7);
+      const curve=center-70*d+37*sin(d*4)+sin(d*17)*14*d;
+      const distance=abs((x-curve)/(3+d*310));
+      const stripe=sin(x*.026+y*.04)+cos(y*.084-x*.021);
+      const kick=.11*foam(x,y)+.07*stripe;
+      const edge=distance+kick;
+      const sun=Math.exp(-.000072*(x-188+34*stripe)**2);
+      let color=tone>.4?"#8cc5ce":"#0b3458",alpha=(rand()*.28+.05)*abs(tone);
+      if(sun>.5&&tone>.6&&rand()<.24){color="#fff2c4";alpha=sun*rand()}
+      if(edge<1.4&&edge>.99){color="#3ea2a5";alpha=rand()*.77}
+      if(edge<.93){
+        color=foam(x+11,y*1.2)>.35?"#d9fff7":"#5bc0c2";alpha=rand()*.75;
+      }
+      if(abs(edge-1)<.09||edge<.66&&stripe+foam(x,y)>.88||abs(edge-.66)<.034){
+        color="#fffdf0";alpha=.65+rand()*.35;
+      }
+      c.globalAlpha=alpha;
+      c.fillStyle=color;
+      c.fillRect(x,y,length,(rand()*2.8+.65)*scale);
+    }
+    c.globalAlpha=1;
+    for(let i=0;i<7;i++){
+      const x=500+rand()*252,y=30+rand()*60,k=.31+rand()*.45;
+      c.save();c.translate(x,y);c.scale(k,k);c.rotate(rand()*.9-.45);
+      c.beginPath();c.moveTo(-19,-5);c.quadraticCurveTo(-5,-5,0,1);
+      c.quadraticCurveTo(6,-5,19,-6);c.quadraticCurveTo(5,-2,0,5);
+      c.quadraticCurveTo(-4,-1,-19,-5);c.fillStyle="#1e3646";c.fill();c.restore();
+    }
+    grain(11);
+  },
+};
+
