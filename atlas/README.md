@@ -1,6 +1,6 @@
-# Fragmenta Next　Phase 07C
+# Fragmenta Next　Phase 07D
 
-PR #13 の改訂版を出発点とした図鑑本体。トップで撮影距離を動かし、そのまま撮影実験に入れる。「索引」で疾走感を選び、提案を制作室に送ると、構図・視点・姿勢・仕上げを個別に変更できる。選択した項目の概要は「保存」で2件ずつ比較する。撮影実験の変更版Bは実験内に別枠で保存する。
+PR #14（`feature/07c-poses` の `8249827721d723871c4e0089066d101e8174581a`）からデザインスタイル図鑑を追加。ヘッダーの「様式」で24作を見渡せる。トップで撮影距離を動かし、そのまま撮影実験に入れる。「索引」で疾走感を選び、提案を制作室に送ると、構図・視点・姿勢・仕上げを個別に変更できる。選択した項目の概要は「保存」で2件ずつ比較する。撮影実験の変更版Bは実験内に別枠で保存する。
 
 ## 再現手順
 
@@ -10,19 +10,21 @@ PR #13 の改訂版を出発点とした図鑑本体。トップで撮影距離�
 node atlas/build.mjs
 node atlas/test-prompts.mjs
 node atlas/test-camera.mjs
-python3 -m http.server 8080 --directory dist --bind 127.0.0.1
+node atlas/test-style-effects.mjs
+python3 -m http.server 3000 --directory dist --bind 127.0.0.1
 ```
 
-ブラウザで http://127.0.0.1:8080/ を開く。単体版は Python 3 が必要。テストは Playwright Python と Chromium を利用し、自動的にローカルサーバーを起動する。既設の Chromium を使う場合は CHROME_BIN に絶対パスを指定する。
+図鑑本体は http://127.0.0.1:3000/ 、デザインスタイル図鑑は http://127.0.0.1:3000/styles/ 。単体版の生成には Python 3 が必要。テストは Playwright Python、Chromium、Pillow を利用し、自動的にローカルサーバーを起動する。既設の Chromium を使う場合は CHROME_BIN に絶対パスを指定する。
 
 ```sh
 node atlas/build.mjs --offline
-OFFLINE=preview/Fragmenta-07C.html python3 atlas/test.py
-OFFLINE=preview/Fragmenta-07C.html python3 atlas/test-gallery.py
-OFFLINE=preview/Fragmenta-07C.html python3 atlas/test-poses.py
+OFFLINE=preview/Fragmenta-07D.html python3 atlas/test.py
+OFFLINE=preview/Fragmenta-07D.html python3 atlas/test-gallery.py
+OFFLINE=preview/Fragmenta-07D.html python3 atlas/test-poses.py
+python3 atlas/test-styles.py --file preview/Fragmenta-07D-Styles.html
 ```
 
-preview/Fragmenta-07C.html は画像と立体描画のコードを内包する確認用ファイル。ローカルでの保存機能や立体表示は端末と閲覧アプリに依存する。静的サイトはルート配信を想定し、立体描画は希望時のみ読み込む。単体版のサイズをオンラインの初期通信量と混同しない。
+`preview/Fragmenta-07D-Styles.html` は様式一覧から、`preview/Fragmenta-07D.html` はトップから始まる。どちらも334件、画像、書体、撮影実験を1ファイルにまとめた確認用HTML。ダウンロード後、JavaScriptの動くブラウザで開く。ローカルでの保存機能や立体表示は端末と閲覧アプリに依存する。静的サイトはルート配信を想定し、立体描画は希望時のみ読み込む。単体版のサイズをオンラインの初期通信量と混同しない。
 
 ## データと境界
 
@@ -65,3 +67,13 @@ test-camera.mjs で投影条件と画像の変化を確認する。test.py は5�
 poses.mjs がカタログの example、contrast、changed に対応する2枚のSVGを同じ画角で生成する。関節の位置や重なり、服の形、補助線は作例ごとに設定した。補助線は見比べる場所を示すための略図。重心や荷重の測定値ではない。輪郭表示でも椅子、壁、床の影は接地の手がかりとして残す。外部の人体モデルや画像の追加はない。
 
 test-poses.py は単体版の24作について5画面幅で横幅を検査する。390px幅ではA、B、並列、輪郭、補助線の5状態で描画の差を確認し、境界操作を試す。最初の1作では次の作例から戻ったときの設定の復元も確認する。実機と人体表現の専門的な評価は未実施。
+
+## 07D　Last Ferry
+
+[制作記録と自己批評](../docs/phase-07d/README.md) ・ [24作の設計](../docs/phase-07d/plan.md) ・ [検証](../docs/phase-07d/verification.md) ・ [出典と利用条件](../docs/phase-07d/licenses.md) ・ [原版の再生成](styles/editions/README.md)
+
+- `/styles/` で作品を選ぶ。「絵だけで見る」で名前を伏せたり、正本の分類に従って絞り込んだりできる。19時40分、B乗り場発の最終便を題材にした24作が、正本にある各 `/entry/<id>/` に対応する。
+- 作品を左右にドラッグすると特徴の強さが変わる。タップで別の要素を切り替える。キーボードではスライダー、両端のボタン、切り替えと「戻す」を使う。「拡大する」で2倍・3倍を選び、スクロールか矢印キーで移動する。Escで閉じる。
+- `/styles/compare/` で任意の2作を並べる。「交互に見る」では同じ位置に1作ずつ大きく表示し、タップまたは左右キーで切り替える。スイス・スタイルとネオ・ブルータリズムの組み合わせでは同内容の告知と時刻表に切り替えられる。副の割合は制作の指示文に反映する。
+- 保存一覧には従来どおり項目IDを保存する。作品別の「制作メモ」で配色、操作値、再現用のリンクを取得できる。印刷では現在の絵と解説をA4にまとめる。正本のパラメーターは値未登録のまま。個別の配色は作例を元にした参考値。
+- WebGLを使わずに全24作を動かせる。図版はSVGとローカル素材から静的生成し、操作時に該当部分の属性だけを更新する。原版の生成ツールやBlenderは通常のビルドには不要。

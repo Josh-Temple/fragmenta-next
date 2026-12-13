@@ -1,3 +1,5 @@
+import { stylePages } from "./styles/pages.mjs";
+import { assets } from "./styles/assets.mjs";
 import { posePages } from "./poses.mjs";
 import { cameras, studio, cameraIndex } from "./camera-build.mjs";
 import { plate } from "./plates.mjs";
@@ -142,6 +144,9 @@ const labLink = (key, text) =>
 const works = catalog.filter((x) => x.section === "composition");
 assert.equal(works.length, 36);
 const poses = posePages(ids);
+const styles = stylePages(ids, discovery.finishes);
+put("/styles/", "デザインスタイル図鑑", styles.index);
+put("/styles/compare/", "様式を比べる", styles.compare);
 put("/poses/", "ポーズと所作", poses.index);
 put("/angles/", "港の撮影実験", cameraIndex(ids));
 const introWorks = [
@@ -187,6 +192,7 @@ put(
 <section class="start"><h2>構図36作から、まず３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
 ${cameras}
 ${poses.home}
+${styles.home}
 <section class="explore"><div><div class="kicker">図鑑　／　334 項目</div><h2>どんな印象にしたい？</h2></div><div>${form}${links}</div></section>
 <section><h2>「渡し場」から続く港の連作</h2><div class="studies">
 <a href="/study/#C-001"><div class="print">${art(base, "pine", true)}</div><small>02　構図　／　草稿</small>堤防の一本松　↗</a>
@@ -261,7 +267,9 @@ for (const x of catalog) {
   put(
     "/entry/" + id + "/",
     x.titleJa,
-    `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
+    section === "styles"
+      ? styles.detail(x, rel)
+      : `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
  ${section === "composition" ? compare(x) : section === "poses" ? poses.detail(x) : studio(id)}
@@ -296,15 +304,20 @@ put(
   "見つかりません",
   '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
 );
-const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/find/">全項目 ↗</a></footer>`;
-const html = (title, body) =>
-  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="stylesheet" href="/atlas.css"><body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
+const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/styles/">様式</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/find/">全項目 ↗</a></footer>`;
+const galleryCSS = '<link rel="stylesheet" href="/styles/gallery.css">';
+const html = (title, body, gallery = false) =>
+  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/atlas.css">${gallery ? galleryCSS : ""}<body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
 const save = (path, body) => {
   mkdirSync(dirname(out + path), { recursive: true });
   write(out + path, body);
 };
+const styleAssets = assets(save, process.argv.includes("--offline"));
 for (const [path, { title, body }] of Object.entries(entries))
-  save(path === "/404/" ? "404.html" : path + "index.html", html(title, body));
+  save(
+    path === "/404/" ? "404.html" : path + "index.html",
+    html(title, body, path === "/" || body.includes("data-ferry=")),
+  );
 const previews = Object.fromEntries(
   works.map((x) => [
     x.id,
@@ -383,20 +396,42 @@ if (process.argv.includes("--offline")) {
     "const cameraDemo=(()=>{" +
     load("camera.mjs").replaceAll("export ", "") +
     ";return {mount}})();\n" +
+    "const styleDemo=(()=>{" +
+    load("styles/effects.mjs").replaceAll("export ", "") +
+    "\n" +
+    load("styles/controls.mjs")
+      .replace(/^import .+;\n/, "")
+      .replaceAll("export ", "") +
+    ";return {mount}})();\n" +
     load("atlas.js").split("\n").slice(2).join("\n") +
     "\n}";
+  // A single embedded image per work serves both the wall and comparisons.
+  const embedded = Object.fromEntries(
+    Object.entries(entries).map(([path, entry]) => [
+      path,
+      {
+        ...entry,
+        body: entry.body.replace(
+          / srcset="\/styles\/thumbs\/[^"]+" sizes="[^"]+"/g,
+          "",
+        ),
+      },
+    ]),
+  );
   const bundle = JSON.stringify({
-    entries,
+    entries: embedded,
     pack,
     recipes,
     study: lab,
     previews,
+    media: styleAssets.media,
   }).replaceAll("<", "\\u003c");
-  const file = html("視覚表現の図鑑", "")
+  const file = html("視覚表現の図鑑", "", true)
     .replace(
       '<link rel="stylesheet" href="/atlas.css">',
       () => "<style>" + css + "</style>",
     )
+    .replace(galleryCSS, () => "<style>" + styleAssets.css + "</style>")
     .replace(
       '<script type="module" src="/atlas.js"></script>',
       () =>
@@ -406,5 +441,10 @@ if (process.argv.includes("--offline")) {
         code +
         "</script>",
     );
-  write(dest + "/Fragmenta-07C.html", file);
+  const preview = file + "\n<!-- " + styleAssets.notices.join("\n") + " -->";
+  write(dest + "/Fragmenta-07D.html", preview);
+  write(
+    dest + "/Fragmenta-07D-Styles.html",
+    preview.replace("<body>", '<body data-landing="/styles/">'),
+  );
 }

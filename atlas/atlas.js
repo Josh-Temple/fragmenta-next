@@ -38,7 +38,9 @@ function saved() {
       localStorage.setItem(key, JSON.stringify([...ids]));
       state();
       $("notice").textContent = ids.has(id)
-        ? "この端末に保存しました。"
+        ? pin.closest(".ferry-entry")
+          ? "作品を保存しました。操作した値は「制作メモ」に残せます。"
+          : "この端末に保存しました。"
         : "保存を解除しました。";
     } catch {
       $("notice").textContent =
@@ -129,6 +131,16 @@ function link(x) {
   el.href = "/entry/" + x.id + "/";
   el.prepend(create("small", x.label + " ／ " + x.status));
   if (x.s === "composition") el.prepend(preview(x.id));
+  if (x.s === "styles") {
+    const image = document.createElement("img");
+    const path = "/styles/images/" + x.id + ".webp";
+    image.width = 125;
+    image.height = 100;
+    image.alt = "";
+    image.loading = "lazy";
+    image.src = off ? off.media[path] : "/styles/thumbs/" + x.id + ".webp";
+    el.prepend(image);
+  }
   el.append(create("em", x.id + " ↗"));
   return el;
 }
@@ -170,7 +182,9 @@ async function index(url) {
       view.className = "compare";
       view.setAttribute("aria-live", "polite");
       const help = create("p", "2件を選ぶと、概要を並べて比較できます。");
-      list.append(help, view);
+      const openPair = create("a", "2つの様式を大きく比べる →");
+      openPair.hidden = true;
+      list.append(help, view, openPair);
       for (const item of items) {
         const row = create("div", ""),
           toggle = create("button", "比較に追加");
@@ -186,6 +200,12 @@ async function index(url) {
           help.textContent = "比較中　" + chosen.size + " / 2";
           toggle.textContent = chosen.has(item) ? "外す" : "比較に追加";
           toggle.setAttribute("aria-pressed", String(chosen.has(item)));
+          const [a, b] = [...chosen];
+          openPair.hidden = a?.s !== "styles" || b?.s !== "styles";
+          if (!openPair.hidden) {
+            openPair.href =
+              "/styles/compare/?" + new URLSearchParams({ a: a.id, b: b.id });
+          } else openPair.removeAttribute("href");
           view.replaceChildren(
             ...[...chosen].map((x) => {
               const block = create("div", "");
@@ -222,7 +242,8 @@ async function index(url) {
     x,
     [
       x.id,
-      [x.t, x.en, ...x.aliases].join(" "),
+      // Some aliases are a single space-separated string, others are arrays.
+      [x.t, x.en].concat(x.aliases).join(" "),
       [x.label, x.topic, x.hints].join(" "),
       x.desc,
     ].map(normalize),
@@ -430,6 +451,20 @@ function bindPair(root) {
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 function init(url) {
+  const workshop = document.querySelector("[data-ferry]");
+  if (workshop) {
+    if (off) styleDemo.mount(workshop, url);
+    else
+      import("./styles/controls.mjs").then(
+        (m) => m.mount(workshop, url),
+        () => {
+          const alert = workshop.querySelector(".ferry-alert");
+          if (alert)
+            alert.textContent =
+              "操作を読み込めません。再読み込みしてお試しください。";
+        },
+      );
+  }
   const demo = document.querySelector("[data-camera]");
   if (demo) {
     if (off) cameraDemo.mount(demo);
@@ -483,15 +518,27 @@ function draw(target, d) {
 document.addEventListener(
   "click",
   (e) => {
-    if (!e.target.closest("a")) return;
+    const link = e.target.closest("a");
+    if (!link) return;
     const pair = document.querySelector(".pair");
     const demo = document.querySelector("[data-camera]");
-    if (!demo && !$("dist") && !pair && !document.querySelector(".gallery"))
+    const book = document.querySelector("[data-ferry]");
+    if (
+      !book &&
+      !demo &&
+      !$("dist") &&
+      !pair &&
+      !document.querySelector(".gallery")
+    )
       return;
     history.replaceState(
       {
         ...history.state,
         top: scrollY,
+        book: book?.snapshot?.(),
+        // A folio arrow and the next-work card can lead to the same address.
+        bookLink: book && link.getAttribute("href"),
+        bookIndex: book && Array.from(document.links).indexOf(link),
         camera: demo?.snapshot?.(),
         guide: document.querySelector(".layers [name=guide]")?.checked,
         silhouette: document.querySelector(".layers [name=silhouette]")
@@ -514,7 +561,8 @@ if (off) {
   });
   let last = "";
   function show() {
-    const path = location.hash.slice(1) || "/";
+    document.documentElement.classList.remove("ferry-open");
+    const path = location.hash.slice(1) || document.body.dataset.landing || "/";
     const u = new URL(
       path.startsWith("/") ? path : "/404/",
       "https://example.org",
@@ -545,7 +593,10 @@ if (off) {
       document.title = "実験 ｜ Fragmenta";
     } else {
       document.body.classList.remove("inside");
-      main.innerHTML = body;
+      main.innerHTML = body.replace(
+        /((?:src|href)=")(\/styles\/images\/[a-z0-9.-]+)"/g,
+        (_, attribute, path) => attribute + off.media[path] + '"',
+      );
       document.title = title + " ｜ Fragmenta";
       init(u);
     }
