@@ -98,7 +98,10 @@ function exportNote(root, id, range, layer, lens) {
 
 // Move the live artwork back into its print grid before a browser-initiated print.
 // The single handler also covers offline navigation while a dialog is open.
-window.addEventListener("beforeprint", () => one(document, ".ferry-zoom[open]")?.restore());
+window.addEventListener("beforeprint", () => {
+  one(document, ".ferry-zoom[open]")?.restore();
+  one(document, ".pair-focus[open]")?.close();
+});
 
 function zoom(root, board, controls) {
   const button = one(root, ".magnify"),
@@ -310,6 +313,69 @@ function experiment(root, url) {
   }
 }
 
+// Offer breaks between words in a long Japanese title before splitting a word.
+function pairCaption(element, title) {
+  element.replaceChildren();
+  for (const [i, word] of title.split("・").entries()) {
+    if (i) element.append("・", document.createElement("wbr"));
+    element.append(word);
+  }
+}
+
+// A narrow pair of timetables can make destinations hard to read.
+// Keep the larger prints perfectly registered, without changing either role.
+function alternate(root, panels) {
+  const open = one(root, "#alternate");
+  const modal = one(root, ".pair-focus");
+  if (!modal.showModal) return;
+  const flip = one(modal, ".pair-flip");
+  const choices = all(modal, ".pair-choices button");
+  let visible = 0;
+  function choose(index) {
+    visible = index;
+    for (const [i, button] of choices.entries()) {
+      const frame = flip.children[i];
+      frame.hidden = i !== visible;
+      pressed(button, i === visible);
+      if (i === visible) {
+        const art = frame.firstElementChild;
+        const description = art.getAttribute("aria-label") || art.alt;
+        one(modal, "#pair-detail").textContent = button.textContent + "　" + description;
+      }
+    }
+  }
+  open.onclick = () => {
+    for (const [i, panel] of panels.entries()) {
+      const title = one(panel, "select").selectedOptions[0].text;
+      pairCaption(one(choices[i], "b"), title);
+    }
+    flip.replaceChildren(...panels.map((panel) => one(panel, ".pair-image").cloneNode(true)));
+    choose(0);
+    document.documentElement.classList.add("ferry-open");
+    modal.showModal();
+    flip.focus({ preventScroll: true });
+  };
+  flip.onclick = () => choose(1 - visible);
+  choices.forEach((button, i) => (button.onclick = () => choose(i)));
+  modal.onkeydown = (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const index = event.key === "ArrowLeft" ? 0 : 1;
+    choose(index);
+    if (choices.includes(event.target)) choices[index].focus();
+  };
+  one(modal, ".pair-close").onclick = () => modal.close();
+  modal.onclose = () => {
+    if (!modal.isConnected || modal.open) return;
+    flip.replaceChildren();
+    one(modal, "#pair-detail").textContent = "";
+    document.documentElement.classList.remove("ferry-open");
+    open.focus({ preventScroll: true });
+  };
+  open.hidden = false;
+}
+
 function compare(root, url) {
   const panels = all(root, ".pair-side");
   const [a, b] = panels.map((panel) => one(panel, "select"));
@@ -374,7 +440,9 @@ function compare(root, url) {
         frame.replaceChildren(template.content.cloneNode(true));
       }
       one(panel, "a").href = "/entry/" + target + "/";
-      one(panel, "b").textContent = option.text + "を開く ↗";
+      const caption = one(panel, "b");
+      pairCaption(caption, option.text);
+      caption.append(document.createElement("wbr"), "を開く\u00a0↗");
       one(panel, "p").textContent = option.dataset.base + "。";
     }
     study.replaceChildren();
@@ -416,6 +484,7 @@ function compare(root, url) {
     selection.removeAllRanges();
     selection.addRange(range);
   };
+  alternate(root, panels);
   swap.hidden = blend.hidden = false;
   display(false);
 }
@@ -429,7 +498,9 @@ export function mount(root, url) {
   if (to)
     requestAnimationFrame(() => {
       if (!root.isConnected) return;
-      const link = all(root, "a").find((a) => a.getAttribute("href") === to && !a.hidden);
+      const previous = document.links[history.state?.bookIndex];
+      const matches = (a) => a?.getAttribute("href") === to && !a.hidden;
+      const link = matches(previous) ? previous : all(root, "a").find(matches);
       link?.focus({ preventScroll: true });
       if (typeof history.state?.top === "number") window.scrollTo(0, history.state.top);
     });

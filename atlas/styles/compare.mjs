@@ -149,11 +149,15 @@ export function comparison(items, back) {
     .join("");
   const side = (label, id, name) => `<section class="pair-side">
     <label><span>${label}</span><select aria-label="${label}のスタイル">${options.replace('value="' + id + '"', 'selected value="' + id + '"')}</select></label>
-    <a href="/entry/${id}/"><div class="pair-image"><img width="1000" height="800" alt="" src="/styles/images/${id}.webp"></div><b>${name}を開く ↗</b></a>
+    <a href="/entry/${id}/"><span class="pair-image"><img width="1000" height="800" alt="" src="/styles/images/${id}.webp"></span><b>${name}を開く ↗</b></a>
     <p></p>
   </section>`;
   return `<article class="ferry-pair" data-ferry="compare">
     <div class="pair-top"><a href="/styles/">${back}スタイル一覧</a>
+      <button type="button" id="alternate" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5H3V21H17V16M8 3H21V16H8Z"/></svg>
+        交互に見る
+      </button>
       <button type="button" id="swap" hidden>主と副を交換 ⇄</button>
     </div>
     <div class="pair-head"><h1>2つの様式を比べる</h1>
@@ -181,6 +185,20 @@ export function comparison(items, back) {
       <p class="fine">単独のCSS・JSONは各作品の制作メモから取り出せます。正本のパラメーターは値未登録です。</p>
      </div>
     </section>
+    <dialog class="pair-focus" aria-label="同じ位置で交互に見る">
+      <div class="pair-stage">
+        <div class="pair-rail">
+          <span>タップ・左右キーで切替</span>
+          <button type="button" class="pair-close">閉じる ×</button>
+        </div>
+        <button type="button" class="pair-flip" aria-label="もう一方の絵に切り替える" aria-describedby="pair-detail"></button>
+        <span id="pair-detail" role="status"></span>
+        <div class="pair-choices">
+          <button type="button"><span>主</span><b></b></button>
+          <button type="button"><span>副</span><b></b></button>
+        </div>
+      </div>
+    </dialog>
     ${samples()}
   </article>`;
 }

@@ -518,7 +518,8 @@ function draw(target, d) {
 document.addEventListener(
   "click",
   (e) => {
-    if (!e.target.closest("a")) return;
+    const link = e.target.closest("a");
+    if (!link) return;
     const pair = document.querySelector(".pair");
     const demo = document.querySelector("[data-camera]");
     const book = document.querySelector("[data-ferry]");
@@ -535,7 +536,9 @@ document.addEventListener(
         ...history.state,
         top: scrollY,
         book: book?.snapshot?.(),
-        bookLink: book && e.target.closest("a").getAttribute("href"),
+        // A folio arrow and the next-work card can lead to the same address.
+        bookLink: book && link.getAttribute("href"),
+        bookIndex: book && Array.from(document.links).indexOf(link),
         camera: demo?.snapshot?.(),
         guide: document.querySelector(".layers [name=guide]")?.checked,
         silhouette: document.querySelector(".layers [name=silhouette]")

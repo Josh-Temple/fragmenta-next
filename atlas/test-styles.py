@@ -91,7 +91,7 @@ def plate(p, name):
     layer.press("Space")
     settle(p)
     assert layer.get_attribute("aria-pressed") == "true"
-    assert int(value.input_value()) == start
+    assert int(value.input_value()) == start, (name, "layer after reset", start, value.input_value())
     layered = shot(target)
     assert difference(before, layered) > 1, (name, "layer")
     if name == "pixel-art":
@@ -166,6 +166,52 @@ def interaction(p):
     fits(p)
 
 
+def alternate(p, tag, close_button=False):
+    """The large prints must stay registered without swapping either role."""
+    open_pair = p.locator("#alternate")
+    options = p.locator(".pair-side select")
+    pair = [opt.input_value() for opt in options.all()]
+    link = p.url
+    small = p.locator(".pair-side .pair-image").first.bounding_box()["width"]
+    open_pair.press("Enter")
+    p.wait_for_selector(".pair-focus[open]")
+    flip = p.locator(".pair-flip")
+    choice = p.locator(".pair-choices button")
+    assert flip.evaluate("el=>document.activeElement===el")
+
+    def check(side):
+        assert choice.nth(side).get_attribute("aria-pressed") == "true"
+        assert choice.nth(1 - side).get_attribute("aria-pressed") == "false"
+        assert WORKS[pair[side]]["titleJa"] in p.locator("#pair-detail").text_content()
+        displayed = flip.locator(".pair-image:visible " + tag)
+        assert displayed.count() == 1
+        assert displayed.evaluate(
+            "(el,i)=>el.isEqualNode(document.querySelectorAll('.pair-side .pair-image > *')[i])",
+            side,
+        )
+        assert displayed.bounding_box()["width"] > small
+        fits(p)
+        return displayed.bounding_box()
+
+    start = check(0)
+    p.keyboard.press("ArrowRight")
+    assert start == check(1)
+    p.keyboard.press("ArrowLeft")
+    check(0)
+    flip.tap()
+    assert start == check(1)
+    choice.first.tap()
+    check(0)
+    if close_button:
+        p.locator(".pair-close").tap()
+    else:
+        p.keyboard.press("Escape")
+    p.wait_for_function("""document.activeElement===document.getElementById('alternate')
+        && !document.documentElement.classList.contains('ferry-open')""")
+    assert [opt.input_value() for opt in options.all()] == pair
+    assert p.url == link
+
+
 def compare(p):
     p.wait_for_selector("#swap")
     selects = p.locator(".pair-side select")
@@ -179,6 +225,7 @@ def compare(p):
         labels = [el.get_attribute("aria-label") for el in drawings.all()]
         assert labels[0] == labels[1] and "19:40" in labels[0]
         fits(p)
+    alternate(p, "svg")
     for ratio in [0, 50, 100]:
         p.locator(f'[name=blend][value="{ratio}"]').check()
         text = p.locator("#direction").text_content()
@@ -190,6 +237,7 @@ def compare(p):
     assert selects.first.input_value() == "neo-brutalism"
     selects.first.select_option("pixel-art")
     assert p.locator("#example").is_hidden()
+    alternate(p, "img", close_button=True)
     p.locator(".pair-side a").first.click()
     p.wait_for_selector('[data-ferry="pixel-art"] .work-live')
     p.go_back()
@@ -263,6 +311,25 @@ def replay(p, visit, base):
     p.wait_for_selector("#inspect")
     assert p.locator("#inspect").input_value() == "灯台の光"
     fits(p)
+
+
+def follow_card(p, visit):
+    # The top arrow goes to the same work. Restore the actual card used.
+    visit("/entry/swiss/")
+    p.wait_for_selector("#proof-value")
+    p.locator("#proof-value").press("End")
+    settle(p)
+    card = p.locator(".another")
+    card.evaluate("el=>{el.focus();el.scrollIntoView({block:'center'})}")
+    p.keyboard.press("Enter")
+    p.wait_for_selector('[data-ferry="art-deco"] #proof-value')
+    p.go_back()
+    p.wait_for_selector('[data-ferry="swiss"] #proof-value')
+    p.wait_for_function("document.activeElement===document.querySelector('.another')")
+    assert card.evaluate(
+        """e=>e.getBoundingClientRect().top<innerHeight && e.getBoundingClientRect().bottom>0"""
+    )
+    assert p.locator("#proof-value").input_value() == "100"
 
 
 def collection(p, visit):
@@ -347,6 +414,7 @@ def exercise(browser, engine, base, args):
             p.goto(base + path)
 
         ids = collection(p, visit)
+        follow_card(p, visit)
         replay(p, visit, base)
         assert not errors, errors[:4]
         for name in ids:

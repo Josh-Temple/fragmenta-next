@@ -211,6 +211,12 @@ def screens(browser, doc, out):
             page.goto(doc + "#/styles/compare/?a=swiss&b=neo-brutalism&view=2")
             page.wait_for_selector(".pair-side svg")
             save("timetable")
+            page.locator("#alternate").tap()
+            page.wait_for_selector(".pair-focus[open]")
+            save("main")
+            page.locator(".pair-flip").tap()
+            page.wait_for_selector(".pair-choices button:nth-child(2)[aria-pressed=true]")
+            save("secondary")
         page.close()
 
 
