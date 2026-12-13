@@ -1,0 +1,62 @@
+// Static vectors are drawn once during the build. All random detail uses
+// a local seed, so the reader can compare two treatments at the same point.
+export function random(seed) {
+  return () => {
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  };
+}
+export function repeat(n,draw) {
+  return Array.from({length:n},(_,i)=>draw(i)).join("");
+}
+export const svg = (box,body,attrs="")=>`<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ${attrs}>${body}</svg>`;
+export const icon = (d,n=22) => svg("0 0 24 24",`<path d="${d}"/>`,`width="${n}" height="${n}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"`);
+export const bird = `<path d="M0 0Q7-2 12 3Q15-5 27-5Q17-2 12 7Q9 2 0 0Z"/>`;
+
+export function crossing(){
+  const rand=random(74);
+  return svg("0 0 620 285",`
+  <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#71bfd2"/><stop offset="1" stop-color="#ffe1ae"/></linearGradient>
+  <linearGradient id="sound" x2="0" y2="1"><stop stop-color="#0879aa"/><stop offset="1" stop-color="#053568"/></linearGradient>
+  <clipPath id="sun"><circle cx="424" cy="117" r="92"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h620v211H0z"/>
+  <circle cx="424" cy="117" r="92" fill="#ff653d"/>
+  <g fill="#ff9162" clip-path="url(#sun)">${repeat(13,i=>`<path d="M300 ${108+i*6}h230v${i*.34}H300z"/>`)}</g>
+  <g fill="#fff4d7">
+  <path d="M0 60h79q4-6 11-7 6-12 24-9 23-37 51-4 11-1 16 11 10 1 12 5h66l-24 3h-77l-20 4H0zM47 70h158l-26 3H62zM255 92h84l17 4H236zM492 67h28q8-11 30-9 18-22 39-8l17-3 14-5v26zM449 81h144l-18 3H427z"/>
+  </g>
+  <g fill="#112f46"><g transform="translate(258 39) scale(.8)">${bird}</g><g transform="translate(281 59) scale(.54)">${bird}</g><g transform="translate(225 64) scale(.44)">${bird}</g></g>
+  <path fill="#5a92a3" d="M0 94l35 8 29-8 41 18 51-4 60 25 41-4 50 9 50 20 65-1 87-41 22 2 44-26 45 4v87H0z"/>
+  <path fill="#266987" d="M0 133l31-11 48 6 34 17 53 8 22 24h243l28-13 42-19 46-9 26-18 47-10v83H0z"/>
+  <path fill="#124568" d="M487 179l41-11 30-14 25-3 37-21v58H459zM0 146l45 8 54 21H0z"/>
+  <g transform="translate(547 123)">
+   <path d="M-7 40l4-35h7l5 35z" fill="#fff1cd"/><path d="M-5 18H6l1 8H-6zM-5 3h10v6H-5z" fill="#fa5638"/>
+   <path d="M0-4l-6 6H6zM-8 10H8v3H-8z" fill="#123247"/>
+  </g>
+  <path fill="url(#sound)" d="M0 177h620v108H0z"/>
+  ${repeat(205,()=>{const t=rand();return `<path stroke="${rand()<.24?"#d0f0e0":"#42b4d7"}" opacity="${(.3+rand()*.65).toFixed(2)}" stroke-width="${(.6+2.7*t).toFixed(2)}" d="M${Math.round(rand()*675-45)} ${Math.round(178+t*109)}l${Math.round(6+rand()*45)} -1"/>`})}
+  ${repeat(60,()=>`<path stroke="${rand()<.54?"#ff824e":"#ffe5ae"}" stroke-width="${1+Math.round(rand()*3)}" d="M${Math.round(402+rand()*86-32)} ${Math.round(180+rand()*105)}h${Math.round(12+rand()*49)}"/>`)}
+  <g transform="translate(56 38) rotate(-2 233 162)">
+   <path d="M100 169L-71 179l84 3-74 4 160-2 95-10z" fill="#caeddf"/>
+   <path d="M30 134l47-2v-23h22V90h39V69h90v13h65l4 19 38 10 16 19 63-2-31 34-328 5z" fill="#fff6d8"/>
+   <path fill="#d8361d" d="M142 76l-14-43h32l27 43zM76 125h260l7 5H76z"/>
+   <path fill="#062944" d="M127 34h34l7 10h-38zM95 88h209v5H94zM132 68h156v5H132z"/>
+   <path d="M200 69V14m-19 29h40m-34-12h27m41 45V45m-10 13h24M201 29l80 47M200 19L99 88M31 130v-11m5 11v-11m9 11v-11m9 11v-11m9 11v-11M29 119h57M340 129v-12h72V93" fill="none" stroke="#0a2f46" stroke-width="2"/>
+   <path d="M202 14l27 3-27 8zM413 93l-22 5 22 4z" fill="#eb4222"/>
+   <path d="M215 63v-9h48v7h22l16 25h-84z" fill="#fff5da"/>
+   <path d="M211 52h57v4h-57zM222 59h42l5 6h-47z" fill="#102d44"/>
+   <g fill="#10314e">${repeat(12,i=>`<rect x="${107+16*i}" y="97" width="11" height="7" rx="1"/>`)}${repeat(8,i=>`<rect x="${151+17*i}" y="76" width="13" height="6" rx="1"/>`)}${repeat(16,i=>`<rect x="${86+15*i}" y="113" width="11" height="8" rx="1"/>`)}</g>
+   <path d="M21 130Q233 148 425 119l-44 50H60z" fill="#09263b"/>
+   <path d="M53 160l338-4-12 17H64z" fill="#f1512d"/>
+   <g fill="#f9e6bb">${repeat(15,i=>`<circle cx="${112+i*16}" cy="146" r="2.25"/>`)}</g>
+   <path d="M-8 171l47-9 26 6 239 2 58-6 32-11 30 15-23-1 8 6-79-1-199 7-73-6z" fill="#fff8dc"/>
+  </g>
+  `);
+}
+
+import { readFileSync } from "node:fs";
+export function plate(name) {
+  return "data:image/webp;base64,"+readFileSync(new URL("images/"+name+".webp",import.meta.url)).toString("base64");
+}

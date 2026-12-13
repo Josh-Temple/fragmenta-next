@@ -450,7 +450,23 @@ function bindPair(root) {
     box.checked = !!history.state?.[box.name];
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
+let disposeUI;
 function init(url) {
+  const example = document.querySelector("[data-ui]");
+  if (example) {
+    function failed() {
+      example.querySelector(".ui-error").textContent =
+        "操作の読み込みに失敗しました。接続を確認し、ページを再読み込みしてください。";
+    }
+    if (off) disposeUI = uiDemo.mount(example, url);
+    else
+      Promise.all([
+        import("./ui/client.mjs"),
+        import("./ui/works/" + example.dataset.ui + ".mjs"),
+      ]).then(([ui,work]) => {
+        if (example.isConnected) disposeUI = ui.mount(example, url, work.default);
+      }).catch(error=>{failed(); console.error(error);});
+  }
   const workshop = document.querySelector("[data-ferry]");
   if (workshop) {
     if (off) styleDemo.mount(workshop, url);
@@ -561,6 +577,8 @@ if (off) {
   });
   let last = "";
   function show() {
+    disposeUI?.();
+    disposeUI = undefined;
     document.documentElement.classList.remove("ferry-open");
     const path = location.hash.slice(1) || document.body.dataset.landing || "/";
     const u = new URL(
@@ -594,7 +612,7 @@ if (off) {
     } else {
       document.body.classList.remove("inside");
       main.innerHTML = body.replace(
-        /((?:src|href)=")(\/styles\/images\/[a-z0-9.-]+)"/g,
+        /((?:src|href)=")(\/(?:styles\/images|ui\/thumbs)\/[a-z0-9.-]+)"/g,
         (_, attribute, path) => attribute + off.media[path] + '"',
       );
       document.title = title + " ｜ Fragmenta";
