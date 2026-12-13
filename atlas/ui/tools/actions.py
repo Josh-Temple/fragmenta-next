@@ -263,6 +263,17 @@ def release_timeline(p):
     expect(visible.first.locator("p")).to_contain_text("更新前")
     a("input").uncheck()
     assert visible.count() == 5
+    a("select").select_option("2.8")
+    expect(visible).to_have_count(2)
+    expect(a(".advice")).to_contain_text("1 件")
+    a("input").check()
+    expect(visible).to_have_count(1)
+    expect(visible).to_contain_text("v3.0")
+    a("select").select_option("3.1")
+    expect(visible).to_have_count(0)
+    expect(a(".none")).to_contain_text("新しい更新はありません")
+    a("select").select_option("all")
+    expect(visible).to_have_count(2)
 
 
 def metric_summary(p):

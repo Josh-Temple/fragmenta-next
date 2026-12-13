@@ -1,20 +1,17 @@
-import {svg,icon,repeat} from "../art.mjs";
-const folder=svg("0 0 226 154",`
-  <path fill="#183491" d="M24 136 9 33q-.5-10 10-10h65l13 11h103q9 0 9 9l-6 92z"/>
-  <g transform="rotate(-10 95 75)">
-   <rect x="38" y="8" width="115" height="131" rx="6" fill="#fffce8"/>
-   <path d="M48 18h95v69H48z" fill="#ff8867"/>
-   <circle cx="80" cy="44" r="15" fill="#fff79e"/>
-   <path d="M48 67l15-15 19 10 51-32 10 15v43H48Z" fill="#b23644"/>
+import {svg, icon, repeat} from "../art.mjs";
+// A blank proof is distinguishable from a user's image even without colour.
+const cover=svg("0 0 180 236",`
+  <path d="M0 0H180V236H0Z" fill="#fe653d"/>
+  <text x="19" y="48" fill="#16173a" font-size="50" letter-spacing="-3.3" font-weight="800" font-family="FArchi,sans-serif">Folio</text>
+  <text x="144" y="26" font-size="13" fill="#16173a" font-family="FMono,monospace">07</text>
+  <g transform="translate(98 129)" fill="#16173a">
+    ${repeat(16,i=>`<path transform="rotate(${i*22.5})" d="M-7-70H7L5-16H-5Z"/>`)}
+    <circle r="35"/>
+    <path stroke="#fff7cc" stroke-width="7" d="M-17 0H17M0-17V17"/>
   </g>
-  <g transform="rotate(11 138 74)">
-   <rect x="105" y="11" width="83" height="118" rx="5" fill="#e4f683"/>
-   ${repeat(6,i=>`<circle cx="146" cy="55" r="${31-i*4}" stroke="#144638" stroke-width="2" fill="none"/>`)}
-  </g>
-  <path d="M20 68h67q12-13 19-13h106q10 0 8 9l-13 74q-1 6-9 6H32q-10 0-12-11L11 80q-2-12 9-12Z" fill="#4259e7"/>
-  <path d="M34 81h37v10H34Z" fill="#d7fd85"/>
-  <path stroke="#fff" stroke-width="5" fill="none" d="M169 95h21m-10-10v21"/>
-  `);
+  <path stroke="#16173a" stroke-width="2" d="M20 207H161"/>
+  <text x="20" y="224" font-size="12" fill="#16173a" font-family="FMono,monospace">INSERT COVER</text>
+`);
 export default {
   fonts:["FInter","FMono","FArchi"],
   lead:"maxMb",
@@ -23,11 +20,15 @@ export default {
      <div class="mast spread"><b>Folio Press</b><span>表紙の準備</span></div>
      <div class="zone">
       <div class="slot" data-box>
-        <div class="art">${folder}</div>
-        <img hidden alt="選んだ表紙の端末内プレビュー">
-        <h2>表紙をここにドロップ</h2>
+        <label class="proof" for="cover-file"><span class="book">
+          <span class="art">${cover}</span>
+          <img hidden alt="選んだ表紙の端末内プレビュー">
+        </span></label>
+        <div class="prompt">
+        <h2>表紙の画像を選ぶ</h2><p class="drop">ここにドロップもできます</p>
         <p class="limit" id="limit"></p>
-        <label class="picker">${icon("M4 6h6l2 2h8v12H4zM5 15l4-4 5 4 4-3 2 2")}<span>画像を選択</span><input type="file" accept="image/png,image/jpeg" aria-label="表紙画像を選択" aria-describedby="limit"></label>
+        <label class="picker">${icon("M4 6h6l2 2h8v12H4zM5 15l4-4 5 4 4-3 2 2")}<span>画像を選択</span><input type="file" id="cover-file" accept="image/png,image/jpeg" aria-label="表紙画像を選択" aria-describedby="limit"></label>
+        </div>
       </div>
       <div class="report">
         <div class="spread saved" hidden><b></b><button class="remove">選択を解除</button></div>
@@ -36,20 +37,27 @@ export default {
       </div>
       <div class="tests"><button class="sample">見本を使う</button><button class="large">上限超過を試す</button></div>
      </div>
-     <p class="private">${icon("M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3",18)}端末内だけで処理します。外部送信なし。</p>
+     <p class="private">${icon("M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3",18)}画像は端末内だけで扱います。</p>
    </div>`,
   css:`
-    .desk {--paper:#e6e9fc;--sheet:#fbfbff;--ink:#182448;--blue:#233ca8;--hint:#455177;--button:#263db4;--pad:clamp(14px,5cqi,43px);background:var(--paper);color:var(--ink);padding:0 var(--pad)}
+    .desk {--paper:#d3d8fe;--sheet:#f9f8ef;--ink:#182448;--blue:#233ca8;--hint:#455177;--button:#263db4;--pad:clamp(12px,4.3cqi,38px);background:var(--paper);color:var(--ink);padding:0 var(--pad)}
     [data-theme=dark] .desk {--paper:#191f39;--sheet:#212941;--ink:#edf0ff;--blue:#b8cfff;--hint:#b0bee0;--button:#485cc8}
     .mast {padding:clamp(14px,3cqi,26px) 0;font-size:.92rem;font-weight:600}
-    .mast b {font:830 clamp(1.4rem,4.1cqi,2rem) FArchi,var(--sans);letter-spacing:-.04em}
-    .zone {background:var(--sheet);border-radius:var(--radius);padding:clamp(12px,3cqi,27px)}
-    .slot {position:relative;padding:20px 10px 23px;text-align:center;border:2px dashed var(--blue);border-radius:var(--radius);transition:background .2s}
+    .mast b {font:870 clamp(1.5rem,5.1cqi,2.7rem) FArchi,var(--sans);letter-spacing:-.065em}
+    .zone {background:var(--sheet);border-radius:var(--radius);padding:clamp(10px,2.8cqi,22px);box-shadow:0 3px 0 var(--ink)}
+    .slot {position:relative;display:grid;grid-template-columns:48% minmax(0,1fr);align-items:center;text-align:center;border:2px dashed var(--blue);border-radius:var(--radius);transition:background .2s;overflow:hidden}
+    .proof {align-self:stretch;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle,#8b8ebc80 1px,transparent 1.2px) center/12px 12px;padding:30px 0}
+    .book {display:block;width:clamp(104px,24cqi,196px);aspect-ratio:180/236;position:relative;isolation:isolate;box-shadow:1px 1px #282841,2px 3px #f7f6eb,4px 5px #8a705f,6px 7px #fff9e5,8px 9px #1c2140,14px 15px 14px #25194240;transform:rotate(-8deg);transition:transform .25s;background:#f3efd4}
+    .book::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21172583,transparent 3%,#fff8e640 5%,#13101f30 6%,transparent 8%,#fff8e610 80%);pointer-events:none}
+    .art,.book img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .prompt {padding:22px 12px 22px 0}
+    .drop {font-size:.9rem;color:var(--hint);margin:6px auto 0}
+    .slot:has(img:not([hidden])) .book {transform:rotate(-2deg)}
+    .slot.drag .book {transform:translateY(-4px) rotate(0deg)}
+    .slot.drag .drop {display:none}
     .slot.drag {background:var(--paper);border-style:solid;box-shadow:inset 0 0 0 4px var(--blue)}
-    .slot.drag .art {transform:translateY(-7px) rotate(-6deg)}
-    .art,.slot img {width:clamp(132px,30cqi,207px);height:clamp(101px,24cqi,155px);object-fit:contain;margin:0 auto 9px;transition:transform .25s}
-    .art svg {height:100%}
-    .slot h2 {font-size:clamp(1.06rem,3.2cqi,1.48rem);line-height:1.5}
+    .art svg {width:100%;height:100%}
+    .slot h2 {font-size:clamp(1.14rem,3.2cqi,1.6rem);line-height:1.5}
     .limit {font-size:.9rem;color:var(--hint);margin:6px 0 18px}
     .picker {display:inline-flex;align-items:center;justify-content:center;position:relative;gap:10px;background:var(--button);color:white;min-height:50px;padding:9px 22px;cursor:pointer;border-radius:var(--radius);font-weight:660}
     .picker input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
@@ -64,8 +72,17 @@ export default {
     button {font-size:.91rem;font-weight:610;text-decoration:underline;text-underline-offset:4px}
     .private {display:flex;gap:7px;align-items:center;justify-content:center;color:var(--hint);font-size:.87rem;padding:15px 0}
     .private svg {flex:none}
+    [data-bad] .proof {pointer-events:none;cursor:default}
     [data-bad] .slot :is(.limit,.picker:not(:focus-within)) {visibility:hidden}
     [data-bad] .message {font-weight:450;color:var(--hint)}
+    @container(max-width:578px){
+      .slot {grid-template-columns:minmax(0,1fr)}
+      .prompt {padding:10px 8px 17px}
+      .proof {padding:19px 0 22px}
+      .limit,.drop {margin:2px 0;font-size:.85rem}
+      .picker {margin-top:11px}
+      .book {width:clamp(97px,29cqi,140px)}
+    }
     @container(max-width:390px){.tests {gap:0 14px}.tests button {font-size:.84rem}.limit {font-size:.82rem}.private {font-size:.8rem}}
     @media(forced-colors:active){.work .picker input {opacity:0!important}.picker {border:2px solid ButtonText}.picker:has(input:focus-visible){outline-color:Highlight}}
   `,
@@ -81,9 +98,11 @@ export default {
     function sync(){
       const excess=entry&&entry.bytes>limit();
       slot.classList.toggle("drag",drag);
-      $("h2").textContent=drag?"ここで離してください":entry?"表紙のプレビュー":"表紙をここにドロップ";
+      $("h2").textContent=drag?"ここで離してください":entry?"表紙のプレビュー":api.bad?"ここにドロップ":"表紙の画像を選ぶ";
       $(".limit").textContent="PNG・JPEG　1枚 ／ "+v.maxMb+" MBまで";
       $(".picker span").textContent=entry?"画像を差し替え":"画像を選択";
+      field.setAttribute("aria-label",entry?"表紙の画像を差し替え":"表紙の画像を選択");
+      $(".drop").textContent=entry?entry.dimensions:api.bad?"":"ここにドロップもできます";
       $(".saved").hidden=image.hidden=!entry;
       $(".art").hidden=!!entry;
       $(".saved b").textContent=entry?entry.name+"　"+(entry.bytes/1000).toLocaleString("ja-JP",{maximumFractionDigits:1})+" kB":"";
@@ -121,7 +140,7 @@ export default {
         if(file.size>limit()){revoke(url);fail("上限が変わりました。画像を選び直してください。");return}
         if(entry)revoke(entry.url);
         image.src=url;
-        entry={url,name:file.name,bytes:file.size};
+        entry={url,name:file.name,bytes:file.size,dimensions:check.naturalWidth+" × "+check.naturalHeight+" px"};
         pending=false;sync();
       }catch{
         if(url)revoke(url);

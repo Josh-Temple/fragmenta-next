@@ -6,6 +6,27 @@ export default {
   extra:[{key:"rate",label:"1秒の表示文字数",min:10,max:120,step:5,default:45,unit:"字"}],
   access:"こちらは定型文で会話を再現する模擬画面です。入力欄での変換確定と送信を区別し、読み上げの通知は生成の開始・終了・停止・失敗に絞ります。送信や記録は行いません。",
   html:`<div class="chat">
+    <template class="pass">
+      <div class="sailing" aria-hidden="true">
+       <div><b></b><small>汐見港</small></div>
+       <div class="leg">
+          ${svg("0 0 128 49",`
+          <circle cx="80" cy="21" r="20" fill="#ffb588"/>
+          <path d="M0 36 20 28 42 36 52 31 80 38 108 30 128 35V48H0Z" fill="#477c75"/>
+          <path d="M17 33H105L94 41H29Z" fill="#0b2c2c"/>
+          <path d="M28 33V26H41V20H66V14H82L92 26V30H100V33Z" fill="#fff7d8"/>
+          <path d="M43 20V10H52L55 20Z" fill="#ff7644"/>
+          <path d="M43 10H52V13H43Z" fill="#142632"/>
+          <path d="M66 15H83L85 18H66ZM40 22H85V25H40Z" fill="#142632"/>
+          <path d="M59 20V5M57 9H64" stroke="#fff3cb" stroke-width="1.6"/>
+          <path d="M59 4 68 6 59 8Z" fill="#ff7754"/>
+          <path d="M9 39 30 41 90 42 103 38 110 42 73 45H3L20 43Z" fill="#f3f8df"/>
+          <path d="M86 8l5 2 4-4M101 14l4 1 4-4" fill="none" stroke="#eaffec" stroke-width="1.2"/>`)}
+          <small></small>
+       </div>
+       <div><b></b><small></small></div>
+      </div>
+    </template>
     <div class="head">
       <div class="avatar">${mark}</div>
       <div><b>島めぐりの相談室</b><div>模擬応答・外部送信なし</div></div>
@@ -38,9 +59,9 @@ export default {
     .avatar {width:clamp(42px,7cqi,60px);flex-shrink:0}
     .head .clear {margin-left:auto;font-size:.9rem;font-weight:650;min-width:44px;justify-content:center}
     .window {position:relative}
-    .messages {height:clamp(286px,43cqi,364px);overflow:auto;overflow-anchor:none;scrollbar-color:#788884 transparent;padding:var(--spacing) var(--sides)}
+    .messages {height:clamp(377px,47cqi,418px);overflow:auto;overflow-anchor:none;scrollbar-color:#788884 transparent;padding:var(--spacing) var(--sides)}
     .work .messages:focus-visible {outline-offset:-4px!important}
-    .bubble {display:grid;justify-items:start;gap:5px;font-size:1rem}
+    .bubble {display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:5px;font-size:1rem}
     .bubble+.bubble {margin-top:var(--spacing)}
     .person {justify-items:end}
     .who {font-size:.84rem;font-weight:650;color:var(--deep);display:flex;align-items:center;gap:7px}
@@ -49,6 +70,17 @@ export default {
     .person .words {background:var(--post);color:var(--deep);max-width:89%;border-radius:var(--radius) var(--radius) 2px var(--radius);padding:9px 16px}
     .bubble.failed .words {color:var(--accent);font-weight:640}
     .bubble.writing .words:after {content:"";width:.54em;height:.54em;border-radius:100%;background:var(--sea);display:inline-block;margin-left:.3em}
+    .sailing {display:grid;align-items:center;grid-template-columns:auto minmax(58px,1fr) auto;gap:6px;color:#f9fff8;background:#16433f;border-radius:var(--radius);padding:10px clamp(11px,3cqi,24px);margin-top:4px;width:min(100%, 31rem)}
+    .sailing div:last-child {text-align:right}
+    .sailing b {font:695 clamp(1.24rem,4.95cqi,1.94rem)/1.2 FInter,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .sailing small {display:block;color:#dbefda;font-size:.92rem;margin-top:4px}
+    .leg {position:relative;text-align:center}
+    .leg:before {content:"";position:absolute;top:35%;left:1%;right:1%;border-top:2px dotted #b5cbbc}
+    .leg svg {position:relative;width:102px;max-width:90%;margin:auto;background:#16433f}
+    .leg small {font-size:.85rem;margin-top:1px;font-weight:620}
+    .examples {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+    .examples button {font-size:.91rem;color:var(--deep);padding:7px 12px;border-radius:22px;border:1px solid var(--sea)}
+    .examples button:hover {background:var(--post)}
     .copy {font-size:.85rem;justify-self:start;color:var(--deep);font-weight:600;min-width:70px}
     .copy:hover,.clear:hover,.samples button:hover,.retry:hover {text-decoration:underline;text-underline-offset:4px}
     .jump {position:absolute;bottom:9px;left:50%;transform:translateX(-50%);font-size:.875rem;font-weight:660;background:var(--panel);border:1px solid var(--sea);padding:0 16px;border-radius:30px;color:var(--sea);white-space:nowrap;box-shadow:0 3px 12px #001e1e25}
@@ -68,6 +100,8 @@ export default {
     .welcome svg {width:58px;margin:0 auto 14px}
     .welcome b {font-size:1.25rem}
     .welcome p {margin:8px auto 0;max-width:22em}
+    @container(max-width:349px){.messages {height:435px}.who {font-size:.8rem}}
+    @media(forced-colors:active){.sailing {border:1px solid CanvasText}}
     [data-bad] .who {position:absolute;clip-path:inset(50%)}
     [data-bad] .retry,[data-bad] .stop {display:none}
     @container(max-width:550px) {
@@ -129,6 +163,21 @@ export default {
       log.append(node);
       return {node,words};
     }
+    function ticket(bubble){
+      const {answer,node}=bubble;
+      let trip;
+      if(answer===sample)trip=["07:15","07:50","灯島","35 分"];
+      else if(answer.startsWith("遠浅島へ"))trip=["08:30","09:55","遠浅島","85 分"];
+      else if(answer.startsWith("最終便は"))trip=["19:40","20:15","灯島","35 分"];
+      if(!trip)return;
+      const pass=$(".pass").content.firstElementChild.cloneNode(true);
+      const [from,to]=pass.querySelectorAll("b");
+      from.textContent=trip[0];
+      to.textContent=trip[1];
+      pass.lastElementChild.querySelector("small").textContent=trip[2];
+      pass.querySelector(".leg small").textContent=trip[3];
+      node.append(pass);
+    }
     function finish(next){
       if(!current)return;
       const {node,words}=current;
@@ -139,6 +188,7 @@ export default {
         words.textContent="応答を取得できませんでした。質問は残っています。";
         node.classList.add("failed");
       }else if(words.textContent){
+        if(next==="idle")ticket(current);
         const copy=document.createElement("button");
         copy.className="copy";
         copy.textContent="返答をコピー";
@@ -182,6 +232,7 @@ export default {
     }
     function newChat(){
       log.replaceChildren();
+      input.value="";input.style.height="";
       current=null;
       lastQuestion="";
       follow=true;
@@ -190,7 +241,7 @@ export default {
       mode="empty";
       const welcome=document.createElement("div");
       welcome.className="welcome";
-      welcome.innerHTML="<b>どの島へ行きますか？</b><p>「灯島の朝の便」や「散歩コース」を聞いてみましょう。</p>";
+      welcome.innerHTML="<b>どの島へ行きますか？</b><p>質問を選ぶか、下の欄に書いてください。</p><div class=examples><button>灯島の朝の便</button><button>遠浅島の料金</button><button>一日の散歩コース</button></div>";
       welcome.prepend($(".avatar svg").cloneNode(true));
       log.append(welcome);
       sync();
@@ -202,6 +253,7 @@ export default {
       ask(first);
       if(id==="idle")current.words.textContent=current.answer;
       finish(id);
+      log.scrollTop=0;
     }
     function grow(){
       input.style.height="auto";
@@ -235,9 +287,11 @@ export default {
     },{passive:true});
     on(jump,"click",()=>{bottom();log.focus({preventScroll:true})});
     on(log,"click",async e=>{
+      const example=e.target.closest(".examples button");
+      if(example){input.focus({preventScroll:true});ask(example.textContent);return}
       const button=e.target.closest(".copy");
       if(!button)return;
-      const words=button.previousElementSibling;
+      const words=button.closest(".bubble").querySelector(".words");
       try {
         await navigator.clipboard.writeText(words.textContent);
         if(button.isConnected)badge.textContent="返答をコピーしました";
