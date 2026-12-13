@@ -131,3 +131,44 @@ export function beacon() {
     <g fill="#19343d"><g transform="translate(111 102)">${bird}</g><g transform="translate(79 95) scale(.7)">${bird}</g><g transform="translate(388 41) scale(1.3)">${bird}</g></g>`);
 }
 
+
+// A set of invented two- and three-colour event posters. The text of each
+// event is also set in live HTML beside its print.
+export function poster(index){
+  const ring=(n,draw)=>repeat(n,i=>`<g transform="rotate(${i*360/n} 120 159)">${draw(i)}</g>`);
+  const titles=[
+    `<path fill="#ff573b" d="M0 0H240V320H0Z"/>
+     <text x="10" y="68" font-family="FArchi,sans-serif" font-size="77" font-weight="890" letter-spacing="-6" fill="#171c2e">TIDE!</text>
+     <g stroke="#171c2e" stroke-width="6" fill="none">${repeat(10,i=>`<path d="M-15 ${115+16*i}q33 -56 67 0t67 0 67 0 67 0" />`)}</g>
+     <circle cx="184" cy="206" r="27" fill="#fff2b3"/><text x="14" y="305" font-size="16" font-weight="750" fill="#171c2e">LIVE　AT　PIER 02</text>`,
+    `<path fill="#19285c" d="M0 0H240V320H0Z"/>
+     <g fill="#c6c5ff">${ring(17,()=>'<ellipse cx="120" cy="92" rx="19" ry="54"/>')}</g>
+     <circle cx="120" cy="159" r="40" fill="#ffbf26"/>
+     <text x="120" y="177" text-anchor="middle" fill="#19285c" font-size="70" font-family="FBodoni,serif" font-style="italic">n</text>
+     <text x="120" y="308" text-anchor="middle" fill="#fffaf0" font-family="FBodoni,serif" font-size="34">Nocturne</text>
+     <text x="120" y="22" text-anchor="middle" fill="#fffaf0" font-size="11" letter-spacing="2">PIANO　RECITAL</text>`,
+    `<path fill="#e2f258" d="M0 0H240V320H0Z"/>
+     <g transform="rotate(-25 120 140)" stroke="#112f27" fill="none" stroke-width="3">
+       ${repeat(18,i=>`<ellipse cx="${22+12*i}" cy="${114+Math.sin(.35*i)*45}" rx="40" ry="86"/>`)}
+     </g>
+     <rect y="203" width="240" height="117" fill="#e2f258"/><text x="10" y="268" fill="#112f27" font-size="60" font-weight="840" font-family="FArchi,sans-serif" letter-spacing="-4">ECHO</text>
+     <text x="12" y="302" fill="#112f27" font-weight="720" font-size="24">埠 頭 の 音 響 夜</text>`,
+    `<path fill="#f8e8bf" d="M0 0H240V320H0Z"/>
+     ${repeat(4,i=>`<circle cx="${i%2?175:65}" cy="${i<2?67:176}" r="54" fill="${["#ff6337","#fead11","#27748d","#ff6337"][i]}"/>`)}
+     <path d="M0 122h240M120 8v224" stroke="#f8e8bf" stroke-width="4"/>
+     <text x="12" y="278" fill="#164035" font-size="37" font-weight="790" letter-spacing="5">朝の市</text>
+     <path stroke="#164035" d="M15 297h210" stroke-width="3"/>`,
+    `<path fill="#131623" d="M0 0H240V320H0Z"/>
+     <path fill="#f6f2ec" d="M9 11h222v120H9z"/>
+     <path fill="#ed783e" d="M9 11h111l64 120H9z"/>
+     <circle r="53" cx="120" cy="73" fill="#131623"/>
+     <text x="14" y="189" font-size="48" fill="#f6f2ec" font-family="FBodoni,serif">Cinéma</text>
+     <text x="12" y="242" font-size="48" font-style="italic" fill="#f6f2ec" font-family="FBodoni,serif">en plein</text>
+     <text x="16" y="293" font-size="48" fill="#ed783e" font-family="FBodoni,serif">air</text>`,
+    `<path fill="#00a29e" d="M0 0H240V320H0Z"/>
+     <g transform="translate(12 0)">${repeat(7,i=>`<path fill="${i%2?"#0b3955":"#ffeed3"}" d="M${i*31} 24v186l30 30V54Z"/>`)}</g>
+     <text x="10" y="296" fill="#0b2843" font-size="48" font-weight="720" font-family="FArchi,sans-serif">BRASS</text>`,
+  ];
+  return svg("0 0 240 320",titles[index]);
+}
+

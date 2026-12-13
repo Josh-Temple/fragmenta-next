@@ -329,3 +329,149 @@ def empty_state(p):
     a(".listen").first.click()
     expect(a(".listen").first).to_have_text("試聴")
 
+
+
+def modal_dialog_drawer(p):
+    a=p.locator("ui-work").locator
+    edit=a(".edit")
+    dialog=a("dialog")
+    edit.press("Enter")
+    expect(dialog).to_be_visible()
+    assert dialog.evaluate("d=>d.matches(':modal')")
+    expected="mobile-sheet" if p.viewport_size["width"]<=480 or p.locator("ui-work").bounding_box()["width"]<=480 else "modal"
+    state(p,expected)
+    active(a("input").first)
+    p.keyboard.press("ArrowDown")
+    expect(a("input").last).to_be_checked()
+    a(".apply").press("Tab")
+    active(a(".dismiss"))
+    p.keyboard.press("Shift+Tab")
+    active(a(".apply"))
+    p.keyboard.press("Escape")
+    state(p,"closed")
+    active(edit)
+    expect(a(".room")).to_have_text("窓側個室")
+    a(".drawer").click()
+    state(p,"drawer")
+    a("input").last.check()
+    a(".apply").click()
+    active(a(".drawer"))
+    expect(a(".cost")).to_have_text("¥7,600")
+    expect(a(".room")).to_have_text("内側個室")
+    edit.press("Enter")
+    a(".dismiss").click()
+    active(edit)
+
+
+
+def toast_notifications(p):
+    a=p.locator("ui-work").locator
+    a("select").select_option("warning")
+    a(".mix").click()
+    expect(a("[role=status]")).to_contain_text("空き容量")
+    a(".close").focus()
+    state(p,"paused")
+    def progress():return a(".remaining i").evaluate("n=>n.style.transform")
+    start=progress()
+    p.wait_for_timeout(260)
+    assert start==progress()
+    a(".close").press("Enter")
+    expect(a(".toast")).to_be_hidden()
+    active(a(".resend"))
+    a(".resend").click()
+    a(".pause").click()
+    state(p,"paused")
+    a(".pause").click()
+    state(p,"warning")
+    a(".toast").hover()
+    state(p,"paused")
+    a("select").select_option("error")
+    a(".mix").click()
+    expect(a("[role=alert]")).to_contain_text("失敗")
+    expect(a(".remaining")).to_be_hidden()
+    a(".close").click()
+    expect(a(".toast")).to_be_hidden()
+    a("select").select_option("success")
+    a(".mix").click()
+    expect(a("[role=status]")).to_contain_text("完了")
+
+
+
+def tabs_segmented_control(p):
+    a=p.locator("ui-work").locator
+    tabs=a("[role=tab]")
+    tabs.first.press("ArrowRight")
+    active(tabs.last)
+    state(p,"tab-2")
+    expect(tabs.last).to_have_attribute("aria-selected","true")
+    expect(a("#pool-1")).to_be_visible()
+    expect(a("#pool-0")).to_be_hidden()
+    a("input").first.press("ArrowRight")
+    expect(a("input").nth(1)).to_be_checked()
+    expect(a("#pool-1 strong")).to_have_text("27")
+    tabs.last.press("ArrowRight")
+    active(tabs.first)
+    expect(a("#pool-0 strong")).to_have_text("33")
+    expect(a("input").nth(1)).to_be_checked()
+
+
+def filter_chips(p):
+    a=p.locator("ui-work").locator
+    cards=a(".list button:visible")
+    terms=a(".tools button")
+    assert cards.count()==3
+    terms.nth(2).press("Space")
+    assert cards.count()==1
+    expect(cards.first).to_contain_text("波止場ライブ")
+    terms.last.press("Space")
+    expect(a(".none")).to_be_visible()
+    assert cards.count()==0
+    a(".back").click()
+    assert cards.count()==1
+    a(".clear").click()
+    assert cards.count()==6
+    cards.last.press("Enter")
+    assert cards.count()==1
+    expect(cards.first).to_contain_text("金管の昼")
+    p.keyboard.press("Escape")
+    assert cards.count()==6
+
+
+
+def before_after_slider(p):
+    a=p.locator("ui-work").locator
+    screen=a(".image")
+    slider=a(".slider")
+    slider.press("ArrowLeft")
+    expect(slider).to_have_attribute("aria-valuetext","補正前 45%、補正後 55%")
+    slider.press("ArrowRight")
+    width=screen.bounding_box()["width"]
+    drag(p,screen,.3*width)
+    state(p,"before")
+    assert slider.input_value()=="80"
+    assert abs(a(".bar").bounding_box()["x"]+a(".bar").bounding_box()["width"]/2-
+               screen.bounding_box()["x"]-.8*width)<=1
+    a(".narrow").click()
+    state(p,"after")
+    assert slider.input_value()=="20"
+    for _ in range(6):slider.press("ArrowRight")
+    state(p,"split")
+
+
+
+def scroll_progress_reveal(p):
+    a=p.locator("ui-work").locator
+    box=a(".viewport")
+    bar=a("[role=progressbar]")
+    expect(bar).to_have_attribute("aria-valuenow","0")
+    a(".advance").click()
+    assert box.evaluate("e=>e.scrollTop>40")
+    box.evaluate("e=>e.scrollTop=(e.scrollHeight-e.clientHeight)*.55")
+    expect(bar).to_have_attribute("aria-valuenow","55")
+    box.press("End")
+    expect(bar).to_have_attribute("aria-valuenow","100")
+    assert box.evaluate("e=>Math.abs(e.scrollHeight-e.clientHeight-e.scrollTop)<2")
+    expect(a(".end")).to_be_in_viewport()
+    a(".up").click()
+    expect(bar).to_have_attribute("aria-valuenow","0")
+
