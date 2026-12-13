@@ -10,7 +10,8 @@ const rows = [
 ];
 const white = "#fff8e8",
   black = "#131319",
-  red = "#f23818",
+  // The last departure can be as small as 16px on a split phone screen.
+  red = "#d72d0d", // 4.65:1 against the timetable paper.
   purple = "#bdabff",
   pink = "#ff76b6",
   yellow = "#ffdf31";
