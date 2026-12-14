@@ -33,7 +33,7 @@ float noise(float x, float y) {
   return (grainHash(i, j) * (1 - x) + grainHash(i + 1, j) * x) * (1 - y) +
          (grainHash(i, j + 1) * (1 - x) + grainHash(i + 1, j + 1) * x) * y;
 }
-int w, h, variant;
+int w, h, studyMode;
 float scale, hor, cam, sun, alt, fog, t;
 vector<C> img, reflection;
 vector<unsigned char> dry;
@@ -90,7 +90,7 @@ void sky() {
       c = mix(c, paper, .86f / (1 + 35 * d * d));
       if (d < .069)
         c = {255, 254, 208};
-      if (variant == 1)
+      if (studyMode == 1)
         c = paper;
       img[y * w + x] = c;
     }
@@ -134,7 +134,7 @@ void ridge(int id, float base, C pigment, initializer_list<Peak> peaks) {
                     (id == 4 ? .76f : ((sun > x - offset) ? .62f : .17f));
       C stone = mix(c, gold, light * (id == 4 ? .62f : .14f + .36f * glow));
       float f = sat(1 - z * 6 + .18f * noise(x * 9, z * 35));
-      if (variant != 1)
+      if (studyMode != 1)
         stone = mix(stone, haze, f * f * mist * .88f);
       else
         stone = c;
@@ -142,7 +142,7 @@ void ridge(int id, float base, C pigment, initializer_list<Peak> peaks) {
         img[k * w + i] = stone;
     }
     seed = grainHash(int(floor(x * 334)), id) * 100000;
-    if (id >= 4 && variant != 1 &&
+    if (id >= 4 && studyMode != 1 &&
         floor(x * 334) != floor((x - 1 / scale) * 334)) {
       float size = (.008 + rand1() * .039) * scale * id / 7;
       if (y > 0 && y < level - size * .2)
@@ -202,7 +202,7 @@ int main(int argc, char **argv) {
   w = atoi(argv[1]);
   h = atoi(argv[2]);
   t = atof(argv[7]);
-  variant = atoi(argv[8]);
+  studyMode = atoi(argv[8]);
   if (!isfinite(t) || abs(t) > 30 || !(abs(atof(argv[3])) <= 2) ||
       !(abs(atof(argv[5])) <= 2) ||
       !(atof(argv[4]) >= .7 && atof(argv[4]) <= 1.31) ||
@@ -250,10 +250,10 @@ int main(int argc, char **argv) {
       c = mix(c, paper, shine * (.34f + wave));
       if (shine + n > 1.71f)
         c = {255, 243, 176};
-      if (variant != 1)
+      if (studyMode != 1)
         img[j * w + i] = c;
     }
-  if (variant != 1) {
+  if (studyMode != 1) {
     boat();
     seed = 125;
     for (int i = 0; i < 8; i++) {
@@ -274,7 +274,7 @@ int main(int argc, char **argv) {
   for (int i = 0; i < w * h; i++) {
     C c = img[i];
     float grain = (grainHash(i % w, i / w) - .5) * 13;
-    if (variant == 2)
+    if (studyMode == 2)
       c = C{1, 1, 1} * (.299 * c.r + .587 * c.g + .114 * c.b);
     for (float u : {c.r, c.g, c.b})
       rgb.push_back(clamp(u + grain, 0.f, 255.f));

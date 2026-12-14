@@ -123,10 +123,21 @@ function floor(unit) {
       line([new V(x, 0, -3), new V(x, 0, 3)], "#34445138", unit * 0.002);
   }
   if (mode === 4) return;
+  // A single diffuse mass under the pelvis anchors an airborne figure.
+  const lift = Math.min(point("footL").y, point("footR").y);
+  const airborne = Math.min(1, Math.max(0, (lift - 0.10) / 0.10));
+  if (airborne > 0) {
+    const hip = point("pelvis");
+    const [x, y] = project(new V(hip.x, 0, hip.z));
+    ctx.fillStyle = "rgba(18,30,45," + 0.18 * airborne + ")";
+    ctx.beginPath();
+    ctx.ellipse(x, y, unit * .16, unit * (.014 + .06 * Math.abs(Math.sin(+$("pitch").value * rad))), 0, 0, 7);
+    ctx.fill();
+  }
   for (const s of ["L", "R"]) {
     const p = point("foot" + s);
     const [x, y] = project(new V(p.x, 0, p.z + 0.07));
-    ctx.fillStyle = "rgba(18,30,45," + 0.2 / (1 + 5 * Math.abs(p.y)) + ")";
+    ctx.fillStyle = "rgba(18,30,45," + 0.2 * (1 - airborne) / (1 + 5 * Math.abs(p.y)) + ")";
     ctx.beginPath();
     ctx.ellipse(
       x,
@@ -263,8 +274,22 @@ function draw() {
   overlay(u);
   $("time").value = t;
 }
+let dragging = false, settle;
+function orbit() {
+  if (!dragging) {
+    dragging = true;
+    resolution();
+  }
+  draw();
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    dragging = false;
+    resolution();
+    draw();
+  }, 180);
+}
 function resolution() {
-  const scale = running && !capture ? Math.min(1, 800 / Math.max(W, H)) : 1;
+  const scale = !capture && (dragging || running) ? Math.min(1, (dragging ? 288 : 640) / Math.max(W, H)) : 1;
   renderer.setSize(Math.round(W * scale), Math.round(H * scale), false);
 }
 function resize() {
@@ -307,6 +332,8 @@ function select(i) {
 function view(i) {
   $("view").value = i;
   [$("yaw").value, $("pitch").value] = views[i];
+  // A shallower three-quarter view leaves a gap behind the trailing elbow.
+  if (pose === 3 && i === 2) $("yaw").value = 68;
   $("zoom").value = 1;
 }
 function frame(now) {
@@ -358,7 +385,7 @@ function bind() {
     draw();
   };
   for (const id of ["bones", "guide", "yaw", "pitch", "zoom"])
-    $(id).oninput = draw;
+    $(id).oninput = ["bones", "guide"].includes(id) ? draw : orbit;
   $("play").onclick = () => {
     motion();
     play(!running);
@@ -389,7 +416,7 @@ function bind() {
       $("pitch").value = +$("pitch").value + (y - e.clientY) * 0.5;
       x = e.clientX;
       y = e.clientY;
-      draw();
+      orbit();
     };
   };
   canvas.onlostpointercapture = () => (canvas.onpointermove = null);

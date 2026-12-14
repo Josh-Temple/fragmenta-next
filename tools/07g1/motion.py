@@ -90,6 +90,7 @@ def pose(
 
 
 def gait(t, run=False, a=1):
+    t %= 1.0  # Start spans two complete strides.
     # Stance travels linearly with ground. Swing returns with matched endpoint velocity.
     duty = 0.30 if run else 0.56
     stride = 2.4 if run else 1.2

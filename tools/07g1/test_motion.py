@@ -7,6 +7,9 @@ from motion import clips, length, REST
 def test_motion():
     library = clips()
     assert len(library) == 17
+    for step, walk in zip(library["Start"][24:], library["Walk"]):
+        for bone in REST:
+            np.testing.assert_allclose(step[bone][:2], walk[bone][:2], atol=1e-7)
     for clip in library.values():
         for frame in clip:
             assert set(frame) == set(REST)
