@@ -1,3 +1,7 @@
+const sceneLessons={
+ camera:["片側に余白を残し、背面の静かな面を見せます。","卓上を広く取ると、小さな機体が孤立して見えます。","低い視点で底辺を強調。重量感を伝える商品写真に。","水平を崩すと不安定に。形の記録には水平が向きます。","鏡筒の突出と背景の斜線が視線を横に運びます。","明暗差で外形が際立つ一方、革の細部は読みづらくなります。"],
+ cape:["空を広く残し、岬の静けさを強めます。背面は指示文のみ。","海と空に対して塔を小さくすると、距離が孤独を伝えます。","見上げる空を広げて塔の高さを強調します。","水平線を傾けると足場が揺らぐ印象に。穏やかな海には逆効果です。","斜線に波頭を重ね、海から岬へ視線を走らせます。側面は指示文のみ。","空との明度差で塔の輪郭を読ませます。"]
+};
 import { STUDIO_OPTIONS,STUDIO_PRIVATE,STUDIO_DEFAULT,STUDIO_RANGE,clean,studioIsPerson } from "./schema.mjs";
 import { composeStudio,coverage,studioScopes } from "./prompt.mjs";
 import { paintStudio,studioAspect,studioInks,focal,mixInk } from "./render.mjs";
@@ -33,6 +37,8 @@ export function mount(root,{url,recipes}) {
  const snapshot=()=>({public:{...state.public},personal:{...state.personal}});
  const flattened=()=>({...state.public,...state.personal});
  function setControls(){
+  const media={stillEn:"image",videoEn:"video",story:"video"}[state.public.mode];
+  if(media)state.public.view=media;
   const vals=flattened();
   for(const field of controls)field.value=vals[field.id]??({scene:hasImage(vals)?"harbor":"",space:42,mode:"ja",view:"image"})[field.id]??"";
   $("pressUndo").disabled=!undo.length;
@@ -98,7 +104,7 @@ export function mount(root,{url,recipes}) {
     lastPaint=stamp;
    }
    if(fixed&&!same&&!fast){
-    paint(a,fixed.public,pixels);
+    paint(a,fixed.public,pixels,{t:fixed.frame});
     a.setAttribute("aria-label","固定した案 "+describe(fixed.public));
    }
    failed=false;
@@ -126,7 +132,7 @@ export function mount(root,{url,recipes}) {
   const trace=$("pressTrace");trace.replaceChildren();
   const axes=["c","a","p","finish"], selection=axes.map(k=>s[k]||"");
   const idea=recipes.directions.find(row=>row[2]===selection.join(" "));
-  $("pressReason").textContent=idea?idea[3]+" どの条件も下で調整できます。":"一つ選ぶと、構図・視点・姿勢・様式を一緒に変更します。";
+  $("pressReason").textContent=idea?(studioIsPerson(s)?idea[3]:sceneLessons[s.scene][recipes.directions.indexOf(idea)])+" 固定して構図だけ調整してみましょう。":"印象を選ぶと構図・視点・様式が変わります。旅人は姿勢も変わります。";
   for(const button of root.querySelectorAll("[data-direction]"))button.setAttribute("aria-pressed",String(recipes.directions[+button.dataset.direction]===idea));
   let explain="";
   for(const k of axes){
@@ -136,7 +142,7 @@ export function mount(root,{url,recipes}) {
    const [type,why]=coverage(id,s);
    const a=studioNode("a",recipes.names[id][0]+"・"+studioScopes[type]);a.href=link.getAttribute("href");a.title=why;
    trace.append(a);
-   if(!explain||changed===k||type==="X")explain=why;
+   if(!explain||changed===k)explain=why;
   }
   $("pressExplanation").textContent=explain;
   const text=describe(s);
@@ -221,7 +227,7 @@ export function mount(root,{url,recipes}) {
   try{state=clean(next)}catch{feedback("設定を読み取れません。直前の条件を保ちます。");return}
   if(privateKey){writePrompt();signalSave();return}
   if(!state.public.scene)$("scene").value=hasImage(state.public)?"harbor":"";
-  if(k!=="mode")resetClock();
+  if(k!=="guide"&&(k!=="mode"||state.public.view!=="video"))resetClock();
   feedback();refresh(el.type==="range");signalSave();
  }
  for(const el of controls){
@@ -249,7 +255,7 @@ export function mount(root,{url,recipes}) {
   }catch{$("palette").value=state.public.palette||"";feedback("色を取り込めません。配色ツールで3色を確かめてください。")}
  }
  $("pressImport").onclick=importColors;
- $("pressGrid").onclick=()=>change({guide:state.public.guide?"":"thirds"});
+ $("pressGrid").onclick=()=>change({guide:state.public.guide?"":"thirds"},{},false);
  $("pressUndo").onclick=()=>{
   if(!undo.length)return;
   state=undo.pop();drag=null;resetClock();setControls();refresh();signalSave();feedback("一つ前の条件に戻しました。");
@@ -259,13 +265,13 @@ export function mount(root,{url,recipes}) {
   signalSave();feedback("制作条件を解除しました。保存済みの案はそのままです。");
  };
  $("pressFreeze").onclick=()=>{
-  fixed=fixed?null:snapshot();lastPaint="";$("pressWipe").value="50";resetClock();refresh();
+  stop();fixed=fixed?null:{...snapshot(),frame};lastPaint="";$("pressWipe").value="50";$("pressWipe").oninput();clock();refresh();
   feedback(fixed?"左が固定、右が編集中。設定を一つ動かして比べてください。":"比較を終了しました。");
  };
  $("pressReturn").onclick=()=>{
   if(!fixed)return;
-  capture();state={public:{...fixed.public},personal:{...fixed.personal}};fixed=null;
-  resetClock();setControls();refresh();signalSave();feedback("固定した案に戻しました。");
+  capture();state={public:{...fixed.public},personal:{...fixed.personal}};stop();frame=fixed.frame;fixed=null;
+  clock();setControls();refresh();signalSave();feedback("固定した案に戻しました。");
  };
  $("pressWipe").oninput=()=>{
   art.style.setProperty("--press-wipe",$("pressWipe").value+"%");
@@ -294,7 +300,10 @@ export function mount(root,{url,recipes}) {
   else $("pressDialog").open=false;
  };
  $("pressDialog").onclose=()=>{$("pressLarge").width=$("pressLarge").height=1;$("pressFull").focus({preventScroll:true})};
- $("pressTime").oninput=()=>{stop();frame=Number($("pressTime").value)/100;clock();draw(true)};
+ function ensureVideo(){
+  if(state.public.view!=="video")change({view:"video",mode:"videoEn"});
+ }
+ $("pressTime").oninput=()=>{const value=Number($("pressTime").value);ensureVideo();stop();frame=value/100;clock();draw(true)};
  $("pressTime").onchange=()=>draw();
  $("pressSample").onclick=()=>{
   change({movement:"push",tempo:"ease",duration:5,view:"video",mode:"videoEn"});
@@ -302,6 +311,7 @@ export function mount(root,{url,recipes}) {
   if(!reduced.matches)$("pressPlay").click();
  };
  $("pressPlay").onclick=()=>{
+  ensureVideo();
   if(playing){stop();draw();return}
   if(frame>=1)frame=0;
   const duration=(state.public.duration||5)*1000;

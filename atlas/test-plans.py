@@ -95,8 +95,14 @@ def test(browser, edition, base):
 
     def save(q, name):
         field(q,"name").fill(name)
+        ids = [item["id"] for item in (read(q,v2) or {}).get("plans",[])]
         field(q,"save").tap()
-        expect(field(q,"status")).to_contain_text("保存しました")
+        q.wait_for_function("""([key,ids,name])=>{
+          const plans=JSON.parse(localStorage.getItem(key))?.plans||[];
+          return plans.length===ids.length+1 && plans.some(p=>p.name===name&&!ids.includes(p.id))
+        }""",arg=[v2,ids,name])
+        expect(field(q,"status")).to_contain_text(f"「{name}」を保存しました")
+        expect(field(q,"subject")).not_to_be_checked()
 
     p=page()
     visit(p,"/entry/swiss/","#pin")

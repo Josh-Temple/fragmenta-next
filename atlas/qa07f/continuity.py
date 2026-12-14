@@ -77,6 +77,7 @@ def share(room):
     assert not receiver.input_value("#subject")
     assert stored(receiver) == before
     room.load_plan(receiver, url)
+    expect(receiver.locator("#subject")).to_have_value(SUBJECT)
     assert receiver.input_value("#subject") == SUBJECT and receiver.input_value("#setting") == ""
     assert receiver.input_value("#finish") == "bauhaus" and receiver.input_value("#mode") == "tokens"
     assert SUBJECT in receiver.input_value("#prompt")

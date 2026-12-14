@@ -439,8 +439,14 @@ function buildShelf(root) {
     }
     $("name").value = a.selected?.name || "";
     $("update").hidden = !a.selected;
-    $("save").onclick = safe(() => save(false));
-    $("update").onclick = safe(() => save(true));
+    const persist = update => safe(async () => {
+      if ($("save").disabled) return;
+      $("save").disabled = $("update").disabled = true;
+      try { await save(update); }
+      finally { $("save").disabled = $("update").disabled = false; }
+    });
+    $("save").onclick = persist(false);
+    $("update").onclick = persist(true);
     a.expire = () => {
       if (!$("packet").hidden) say("条件を変えたため、共有内容をもう一度確認してください。");
       $("packet").hidden=true;

@@ -6,7 +6,7 @@ import { studioInks } from "./render.mjs";
 const compositionNotes={
  "001":["L","右の三分割線に主役を置き、左側を開ける","Use the rule of thirds. Set the focal point on the right third and leave the opposite side open."],
  "002":["L","主役を中央に据え、左右の量を見比べる","Centre the subject so that neither margin dominates."],
- "003":["A","左右に同じ柱を立てる。街や人物は鏡像にしない","Balance the two sides with a pair of matching verticals."],
+ "003":["A","左右に同じ柱を立てる。背景全体は鏡像にしない","Balance the two sides with a pair of matching verticals."],
  "004":["L","大きな主題を小さな差し色で受ける","Balance a large, quiet mass against a small accent across the frame."],
  "005":["L","背景の斜線と画面の傾きをそろえる","Lead a strong diagonal through the subject, carrying momentum from lower left to upper right."],
  "006":["G","主役を包む三角の面で頂点と底辺を示す","Gather the main shapes into a triangle with a broad base and a single apex."],
@@ -16,11 +16,11 @@ const compositionNotes={
  "010":["L","手前から主役へ線を集める","Direct the foreground lines towards the subject."],
  "011":["L","暗い前景を内枠として使う","Frame the scene with a darker opening in the foreground."],
  "012":["G","黄金比の位置と螺旋を重ねる","Place the focal point near the inner turn of a golden spiral."],
- "013":["A","小さな鳥と大きい主役に差をつける","Keep the secondary motif small enough not to compete with the main subject."],
+ "013":["A","小さな副題と大きい主役に差をつける","Keep the secondary motif small enough not to compete with the main subject."],
  "014":["L","主役を小さくし、広い空きを残す","Reduce the apparent size of the subject and preserve a broad, uninterrupted field around it."],
  "017":["L","主役の占有率を下げ、周囲の大きさを見せる","Dwarf the subject against the larger forms around it."],
  "020":["A","大きな形と細かい反復を左右に分ける","Contrast a dense area of small marks with a quiet expanse."],
- "021":["A","同じ高さを建物の列で繰り返す","Repeat a clear visual unit at a steady interval."],
+ "021":["A","同じ高さの形を規則的に繰り返す","Repeat a clear visual unit at a steady interval."],
  "022":["A","反復する列に一か所だけ段差をつける","Break one interval in an otherwise regular sequence."],
  "023":["L","主役を画面端に寄せ、先の空間を短くする","Place the subject near the edge so the clipped lead room creates tension."],
  "025":["L","背景を明るくし、主役を暗い輪郭で分離する","Separate the silhouette from a light ground; keep important contours clear of other dark edges."],
@@ -34,13 +34,43 @@ const compositionNotes={
  "054":["A","水平線を下げ、見上げる量を増やす","Lower the viewpoint and look up to emphasise height."],
  "056":["A","画面と奥行きの線を傾ける","Roll the frame and emphasise the near end of the perspective lines."],
  "061":["L","明度の境で二色に分ける","Reduce the frame to two connected masses of light and shadow."],
- "065":["A","空を暗くし、明るい面を絞る","Use a low key, reserving a few bright planes for the focal area."],
+ "065":["A","背景を暗くし、明るい面を絞る","Use a low key, reserving a few bright planes for the focal area."],
  "067":["A","主役のすぐそばに明るい面を作る","Keep the strongest light–dark contrast immediately beside the subject."],
  "068":["A","主役の背後に光源を置き、縁に光を残す","Backlight the subject with a thin rim of light along the silhouette."],
  "070":["A","抑えた色面に強い差し色を置く。面積比は固定しない","Concentrate a single saturated accent against quieter colour fields."],
  "072":["A","手前を鮮明に、遠景を柔らかくする","Soften distant edges while keeping the subject sharply defined."],
  "088":["A","視線の先に鳥を置く。視線方向の自動追跡はしない","Use the subject’s gaze to lead towards a second focal point."],
 };
+// Each pair is a production instruction. Preview limitations stay in coverage.
+const objectViews={
+ 2:["主役の上端から接地面まで収める","Include the entire subject from top to base."],
+ 3:["下部の四分の一を切り、主要な形を残す","Crop the lower quarter while retaining the defining shapes."],
+ 4:["上半分で画面を満たす","Fill the frame with the upper half."],
+ 5:["上部の構造に寄る","Move close to the upper structure."],
+ 6:["最上部の細部を一点だけ切り取る","Isolate one detail at the top."],
+ 7:["主役の中心と同じ高さで水平に構える","Shoot level from the height of the subject’s centre."],
+ 11:["真上から外形と接地面の関係を見せる","Look straight down to relate the outline to its base."],
+ 12:["接地面すれすれで水平に構える","Keep the camera level just above the ground."],
+ 17:["手前の遮蔽物の縁越しに主役を捉える","Frame the subject past the edge of a foreground obstruction."],
+ 18:["観察者の位置から手前の空間を含める","Include the near foreground from the observer’s viewpoint."],
+ 22:["主役にピントを合わせて背景をぼかす","Focus on the subject and soften the background."],
+ 23:["手前から遠景まで輪郭を鮮明に保つ","Keep edges sharp from foreground to distance."]
+};
+const orbitViews={
+ camera:[
+ ["正面から二つのレンズを縦にそろえる","Align both lenses vertically in a straight frontal view."],
+ ["斜めから正面と側面を同時に見せる","Show both front and side panels in a three-quarter view."],
+ ["真横から本体の厚みと鏡筒の突出を見せる","Show the body depth and projecting lens barrels in profile."],
+ ["背面から裏蓋の輪郭を見せる","Show the outline of the film door from behind."]],
+ cape:[
+ ["海から塔の正面を捉える","Face the tower from the sea."],
+ ["岬を斜めから捉え、海岸線を奥へ導く","Show the headland obliquely with the shore receding into depth."],
+ ["岬を横から捉え、断崖の稜線を見せる","Show the headland in profile to reveal the cliff edge."],
+ ["陸から塔の背面越しに海を見せる","Look past the back of the tower towards the sea from inland."]]
+};
+function subjectView(s,n){
+ return studioIsPerson(s)?null:orbitViews[s.scene]?.[n-13]||objectViews[n];
+}
 const viewNotes=[
  ["L","環境を主役にして遠く離れる","Step far back so the setting dominates the frame."],
  ["L","頭から足元までを収める","Frame the full figure with both the crown and the soles visible."],
@@ -67,6 +97,21 @@ const viewNotes=[
  ["A","奥の建物の縁をくっきりさせる","Keep foreground and background in focus."],
  ["L","画面を斜めに傾ける","Tilt the horizon deliberately."],
 ];
+const poseJa=[
+ "片脚に重心を移し、肩と腰を逆向きに傾ける","背骨をS字に曲げ、頭と骨盤の位置をずらす","両足を広く開き、肩を水平に張る","壁にもたれ、片膝を緩める",
+ "片膝を立て、もう一方の足を下ろして座る","椅子に深くもたれて脚を組む","片方の肩越しに振り向く","胴のねじれと逆に頭を向ける",
+ "両腕と胴の間に細い隙間を残す","胸の前で腕を組む","顎を上げて空に向けて胸を開く","肩から前へ上体を傾ける",
+ "歩行の踵が着く瞬間に反対の腕を振る","上体を前傾させ、脚と逆に腕を振って疾走する","跳躍の頂点で後ろ足と地面の間を空ける","片手をレンズへ伸ばし遠近差を強調する",
+ "動き出す直前に腰を落とす","旋回の途中で上着を遅れてなびかせる","レンズの少し先へ視線を外す","指先を軽く顎に添える",
+ "背中で両手をゆるく組む","腰に両手を当て、肘を外へ張る","片手で帽子のつばを直す","両腕を頭上へ長く伸ばす"
+];
+function directionJa(id){
+ const n=Number(id.slice(2));
+ if(id.startsWith("P-"))return poseJa[n-1];
+ if(id.startsWith("A-"))return ({11:"真上から見下ろす",22:"主役にピントを合わせ遠景をぼかす",23:"手前から遠景まで鮮明に写す"})[n]||viewNotes[n-1][1];
+ if(id.startsWith("C-"))return compositionNotes[id.slice(2)][1].split("。")[0];
+ return styleActions[id][0];
+}
 const poseActions=[
  "Shift the figure’s weight onto one leg. Tilt the shoulders and hips in opposition.",
  "Curve the spine into an S and offset the head from the pelvis.",
@@ -112,10 +157,10 @@ const styleActions={
  claymorphism:["丸い面とやわらかな陰影で量感を出す","Shape rounded masses with soft modelling like coloured clay."],
  "art-deco":["段状の枠と扇形を反復する","Repeat stepped frames and geometric fans."],
  y2k:["金属光沢と細い軌道の線を重ねる","Cross glossy metallic forms with slender orbital lines."],
- vaporwave:["夕日の帯と遠近の格子を組み合わせる","Set a banded sunset above a receding neon grid."],
- "retro-futurism":["夕日を分割し、流線と金属色を重ねる","Slice the sunset into bands and echo its motion with streamlined chrome accents."],
+ vaporwave:["光の帯と遠近の格子を組み合わせる","Set bands of light above a receding neon grid."],
+ "retro-futurism":["背景光を帯に分け、流線と金属色を重ねる","Slice the background light into bands and echo its motion with streamlined chrome accents."],
  "pixel-art":["低解像度に描き直し、画素の段差を残す","Resolve the silhouette into crisp, deliberately stepped pixel clusters."],
- cyberpunk:["暗い輪郭とネオンの筋を対比する","Break the dark urban silhouette with sparse neon reflections."],
+ cyberpunk:["暗い輪郭とネオンの筋を対比する","Break the dark silhouette with sparse neon reflections."],
  organic:["葉の反復と土の色を使う","Echo leaf forms in an earth-toned palette."],
  "wabi-sabi":["抑えた土色に欠けた円を添える","Keep the earth tones quiet and leave an irregular circular brush mark."],
 };
@@ -129,9 +174,8 @@ export function coverage(id,s={}) {
   return compositionNotes[id.slice(2)];
  }
  if(id.startsWith("A-")){
-  if(!person&&[2,3,4,5,6].includes(n))return ["A","人物の代わりに主役の一部を切り取る"];
-  if(!person&&[7,12,17].includes(n))return ["A","基準面または手前の形で視点を示す"];
-  if(!person&&n===11)return ["A","背景の基準面を移動。真上からの立体投影ではない"];
+  const pair=subjectView(s,n);
+  if(pair)return ["A",pair[0]+(n===11?"。絵では基準面の移動で近似":"")];
   if(n===20&&s.lens)return ["A","個別の焦点距離を優先"];
   return viewNotes[n-1];
  }
@@ -142,7 +186,7 @@ export function coverage(id,s={}) {
 }
 const studioSubjects={
  harbor:["埠頭にいる旅人","a traveller","対岸の見える港","a harbour with the far shore in view"],
- city:["高架を渡る旅人","a lone traveller","高層街の歩道","a walkway between city towers"],
+ city:["高架を渡る旅人","a lone traveller","高層街の歩道","an elevated walkway between city towers"],
  camera:["二眼レフカメラ","a twin-lens reflex camera","斜めの光が入る卓上","a table crossed by diagonal light"],
  cape:["岬の灯台","a lighthouse","岩礁の連なる岬","a rocky headland above the water"],
 };
@@ -159,11 +203,11 @@ export function studioWarnings(s) {
  const words=[s.subject,s.action,s.gaze,s.mood,s.lock,s.change].filter(Boolean).join(" ");
  if(studioIsPerson(s)&&["A-005","A-006"].includes(s.a)&&s.p)
   note("顔の寄りでは足元や全身の重心が見えません。全身を見せるなら A-002 が向きます。","a","A-002");
- if(s.a==="A-011"&&(/正面|カメラ目線|front|look at (?:the )?camera/i.test(words)||s.p==="P-019"))
+ if(studioIsPerson(s)&&s.a==="A-011"&&(/正面|カメラ目線|front|look at (?:the )?camera/i.test(words)||s.p==="P-019"))
   note("真上からは正面の表情が隠れます。目の高さで試せます。","a","A-007");
  if((s.a==="A-021"&&s.lens&&s.lens<70)||(s.a==="A-019"&&s.lens>80)||((s.a==="A-021"||s.lens>80)&&/広角|wide.angle/i.test(words)))
   note("望遠の圧縮と広角の誇張は同じ撮影条件では両立しません。両方を広角にそろえるなら A-019・24 mm に。","lens",24,{a:"A-019",lens:24});
- if((["A-003","A-004","A-005","A-006"].includes(s.a)||s.lens>=135)&&/全身|足元|head.to.toe|full.body/i.test(words))
+ if(studioIsPerson(s)&&(["A-003","A-004","A-005","A-006"].includes(s.a)||s.lens>=135)&&/全身|足元|head.to.toe|full.body/i.test(words))
   note("全身が必要なら、寄りをやめて足元まで収めるか、撮影距離を確保します。","a","A-002",s.lens>=135?{a:"A-002",lens:50}:undefined);
  if(studioIsPerson(s)&&s.p==="P-014"&&/完全に静止|直立不動|静止した|動かない|still figure|motionless/i.test(words))
   note("疾走と完全な静止が混在しています。止まる直前の溜めに置き換えられます。","p","P-017");
@@ -192,14 +236,21 @@ function imageDirective(s,id) {
  if(id.startsWith("C-"))return compositionNotes[id.slice(2)][2];
  if(id.startsWith("P-")) return poseActions[n-1];
  if(id.startsWith("A-")){
-  if(!studioIsPerson(s)&&n>=2&&n<=6)return ["Keep the entire subject visible.","Crop the lower edge of the subject.","Show just the upper half.","Move in for a close view of the subject.","Isolate one small detail."][n-2];
-  if(s.lens&&[19,20,21].includes(n))return "Keep the subject size steady while changing the perspective.";
+  const pair=subjectView(s,n);
+  if(pair)return pair[1];
+  if(s.lens&&[19,20,21].includes(n))return "Maintain the subject size at the specified focal length.";
   return viewNotes[n-1][2];
  }
  return styleActions[id][1];
 }
 export function composeStudio(recipes,choice,ref) {
- const s=choice, mode=s.mode||"ja";
+ const mode=choice.mode||"ja",s={...choice};
+ const video=mode==="videoEn"||mode==="story"||(mode!=="stillEn"&&s.view==="video");
+ const motionKeys=["movement","end","tempo","duration","continuity"];
+ if(!video)for(const key of motionKeys)delete s[key];
+ if(!studioIsPerson(s))delete s.gaze;
+ const pair=s.a&&!studioIsPerson(s)&&(subjectView(s,Number(s.a.slice(2)))||viewNotes[Number(s.a.slice(2))-1].slice(1));
+ const adapted=id=>id===s.a&&pair?pair:!studioIsPerson(s)&&id.startsWith("C-")&&id!=="C-088"?[compositionNotes[id.slice(2)][1].split("。")[0],imageDirective(s,id)]:null;
  const label=(k)=>studioLabel(recipes,k,s[k]);
  const ids=[s.c,s.a,s.p,s.finish].filter(Boolean);
  const active=ids.filter(id=>coverage(id,s)[0]!=="X");
@@ -214,25 +265,25 @@ export function composeStudio(recipes,choice,ref) {
  const subjectEn=s.subject?.trim()?q(subject):scene[1], placeEn=s.setting?.trim()?q(place):scene[3];
  const start=s.c&&active.includes(s.c)?s.c:"";
  const end=s.end&&coverage(s.end,s)[0]!=="X"?s.end:start, reference=ref?{...ref.public,...ref.personal}:null;
- const video=mode==="videoEn"||mode==="story"||s.view==="video";
+
  const note=(key,v=s[key])=>(v||v===0)?studioLabels[key]+"："+studioLabel(recipes,key,v):"";
  const values=(keys)=>keys.map(k=>note(k)).filter(Boolean);
  const colors=s.palette?studioInks(s).filter((_,i)=>[0,4,6].includes(i)).join(" / "):"";
- const source=active.map(id=>id+"　"+recipes.names[id][0]);
+ const source=active.map(id=>id+"　"+(adapted(id)?.[0]||recipes.names[id][0]));
  if(video&&end&&end!==start)source.push("終了 "+end+"　"+recipes.names[end][0]);
- const fields=active.map(id=>[id,recipes.specs[id]?.primaryTokens || [recipes.names[id][1],recipes.finishes[id]?.[1]].filter(Boolean)]);
- const avoidWords=studioJoin(active.flatMap(id=>recipes.specs[id]?.avoidTokens||[])," / ");
- const prevent=studioJoin(active.flatMap(id=>recipes.specs[id]?.negativeHints||[])," / ");
+ const fields=active.map(id=>[id,adapted(id)||recipes.specs[id]?.primaryTokens || [recipes.names[id][1],recipes.finishes[id]?.[1]].filter(Boolean)]);
+ const avoidWords=studioJoin(active.filter(id=>!adapted(id)).flatMap(id=>recipes.specs[id]?.avoidTokens||[])," / ");
+ const prevent=studioJoin(active.filter(id=>!adapted(id)).flatMap(id=>recipes.specs[id]?.negativeHints||[])," / ");
  const avoid=studioJoin([s.avoid&&"指定："+s.avoid,avoidWords&&"曖昧な語　"+avoidWords,prevent&&"破綻を防ぐ観点　"+prevent],"\n");
  const jpDirectives=active.map(id=>{
   if(s.lens&&["A-019","A-020","A-021"].includes(id))return id+"　焦点距離は個別の指定を優先し、主役の大きさを保つ。";
-  const explanation=recipes.specs[id]?.templates.jaGuide||styleActions[id][0]+"。";
-  return id+"　"+recipes.names[id][0]+"｜"+(!studioIsPerson(s)&&id.startsWith("A-")?coverage(id,s)[1]:explanation);
+  if(adapted(id))return id+"　"+adapted(id)[0]+"。";
+  return id+"　"+recipes.names[id][0]+"｜"+directionJa(id)+"。";
  });
  const lightEn=natural.light[s.light],styleEn=natural.art[s.art];
  const cues=[
   natural.purpose[s.purpose],
-  "Show "+subjectEn+" in "+placeEn+".",
+  "Show "+subjectEn+(s.setting?". Setting: ":s.scene==="harbor"||!s.scene?" in ":" on ")+placeEn+".",
   s.time&&"Set the scene at "+q(s.time)+".",
   ...active.map(id=>imageDirective(s,id)),
   s.lens&&"Use a "+s.lens+" mm focal length as a reference.",
@@ -246,11 +297,11 @@ export function composeStudio(recipes,choice,ref) {
   s.lock&&"Preserve "+q(s.lock)+".",s.change&&"Allow changes to "+q(s.change)+".",
  ];
  const startLabel=start?recipes.names[start][0]:"自由";
- const endLabel=end?recipes.names[end][0]:"開始時の構図を保つ";
+ const endLabel=end?recipes.names[end][0]:"開始時の配置";
  const dur=s.duration||5;
  const shot=[
-  "0 秒　"+startLabel+"から開始。"+subject+"を"+place+"に置く。",
-  "途中　被写体："+(s.action|| (active.includes("P-014")?"前方へ走る":"選んだ姿勢・形を保つ"))+"。カメラ："+(label("movement")==="指定なし"?"位置を保つ":label("movement"))+"。"+(s.tempo?"速度："+label("tempo")+"。":""),
+  "0 秒　"+(start?startLabel+"から開始。":"")+subject+"を"+place+"に置く。",
+  "途中　被写体："+(s.action|| (active.includes("P-014")?"前方へ走る":"主役の形を保つ"))+"。カメラ："+(label("movement")==="指定なし"?"位置を保つ":label("movement"))+"。"+(s.tempo?"速度："+label("tempo")+"。":""),
   dur+" 秒　"+endLabel+"で終える。"+(s.continuity||"次のカットと光の方向を合わせる。"),
   "固定："+(s.lock||"主役の形と色")+"　／　変更可："+(s.change||"カメラ位置と背景の見える範囲"),
  ];
@@ -276,9 +327,9 @@ export function composeStudio(recipes,choice,ref) {
   case "tokens":text=studioJoin([subject,place,...fields.map(([k,v])=>k+"　"+studioJoin(v,", ")),...values(["gaze","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
   case "short":text=studioJoin([subject,place,...fields.map(([,v])=>v[0]),s.art&&label("art"),s.light&&label("light"),s.aspect],", ");break;
   case "story":text=shot.join("\n")+ (source.length?"\n\n参照　"+source.join(" / "):"");break;
-  case "brief":text=studioJoin(["方向｜"+(s.mood||s.purpose&&label("purpose")||"未指定"),intent,"再確認｜"+(warnings.length?warnings.map(v=>v.text).join(" "):"意図した主役が、縮小しても見分けられるか。"),s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
+  case "brief":text=studioJoin(["方向｜"+(s.mood||s.purpose&&label("purpose")||"未指定"),intent,"再確認｜意図した主役が、縮小しても見分けられるか。",s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
   case "changes":
-   text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
+   text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&(video||!motionKeys.includes(k))&&(studioIsPerson(s)||!["p","gaze"].includes(k))&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
    if(reference&&["customInk","customPaper","customAccent"].some(k=>s[k]!==reference[k]))text+="\n配色："+(colors||"標準");
    if(!text)text=reference?"比較を固定してからの変更はありません。":"「今を固定」で比較の基準を作ります。";
    break;
@@ -289,6 +340,6 @@ export function composeStudio(recipes,choice,ref) {
  if(mode==="short")omitted.push("短い形式は主題・環境・主要語彙・画風・光・比率に絞ります。");
  if(!s.avoid&&mode!=="negative")omitted.push("明示しない回避語は本文に混ぜません。");
  if(s.avoid&&!["negative","brief","json"].includes(mode))omitted.push("避けたい表現は下の別欄から取得できます。");
- if(!video&&[s.movement,s.end,s.continuity,s.tempo,s.duration].some(Boolean))omitted.push("ショット設定は動画・ショット設計にのみ反映します。");
+ if(!video&&motionKeys.some(k=>choice[k]))omitted.push("ショット設定は動画・ショット設計にのみ反映します。");
  return {text,advice:warnings.map(v=>v.text).join("　")||"参照　"+(source.join(" ／ ")||"入力した条件"),avoid,warnings,omitted};
 }

@@ -67,6 +67,7 @@ function frameParams(s,w) {
  const dim=1.28-(s.space??42)*.0067;
  const widthLimit=studioIsPerson(s)?(s.p==="P-014"||s.p==="P-015"?w*.84:w*1.12):w*.66;
  let size=Math.min(widthLimit,461*z*dim)*zoom;
+ if(a==="A-001")size=Math.max(size,Math.min(w*.23,studioIsPerson(s)?94:145));
  let x=w*(tx+(w<800&&c!=="C-001"?(.5-tx)*.28:0));
  const direction=c==="C-023"?1:x>w*.555?-1:1;
  const bottom=studioIsPerson(s) ? (c==="C-001"?Math.min(744,800/3+size*.88):670) : 621;
@@ -97,7 +98,7 @@ function frameParams(s,w) {
    x-=cx*u*direction;
    anchor=faceY+(340-cy)*u;
   }else {
-   anchor=400+size*.43;
+   anchor=400+size*(a==="A-006"?(s.scene==="cape"?.647:.85):a==="A-005"?.61:.43)+(s.scene==="cape"?44:0);
   }
  }
  if(a==="A-011")anchor=470;
@@ -272,11 +273,30 @@ function skyline(ctx,p,v,r) {
   const sx=xx(x>w*.53?w*.305:w*.715);
   ferry(ctx,p,sx,y+Math.max(23,(654-y)*.28),Math.min(w/1400,.69)*(.72+z*.28),col);
  }else if(city){
+  // Street canyon. Project the lane edges back to the common horizon.
+  for(const sign of [-1,1]){
+   const edge=sign<0?0:w, span=w*(Math.abs(edge-x)<w*.25?.045:sparse?.12:.19);
+   ctx.save();ctx.translate(edge,y);ctx.scale(-sign,1);
+   p.box(K,-w,-930,w+span*.65,1040);
+   p.fill(N,span*.65,-800,span,-y*.76,span,52,span*.65,110);
+   for(let j=1;j<(sparse?4:16);j++){
+    const h=-j*39;
+    p.fill(j%5?M:H,span*.65,h,span,h*.62,span,h*.62+4,span*.65,h+7);
+   }
+   if(!sparse){
+    if(span<w*.1){ctx.restore();continue}
+    p.box(R,span*.42,-263,25,146);
+    for(let j=0;j<4;j++)p.box(H,span*.42+6,-249+j*32,13,17);
+   }
+   ctx.restore();
+   p.fill(N,vanish,y,edge,y+125,edge,y+350);
+   p.line(sign<0?R:H,3,vanish,y,edge,y+180);
+  }
   p.line(K,9,-120,y+57,w+150,y-7);
   p.line(R,4,-120,y+64,w+150,y);
   for(let i=0;i<12;i++){const u=i*w/11;p.box(K,u,y+58-u/w*66,8,478)}
  }
- if(!sparse)birds(ctx,p,sunX+77,Math.max(32,y-290),.69,N);
+ if(!sparse&&!city)birds(ctx,p,sunX+77,Math.max(32,y-290),.69,N);
 }
 function sunAndWater(ctx,p,v,r){
  const {w,s,col,y,x,sunX,sunY,sunR}=v;
@@ -297,7 +317,7 @@ function sunAndWater(ctx,p,v,r){
   const flare=ctx.createRadialGradient(x,sunY,sunR*.44,x,sunY,sunR*1.88);
   flare.addColorStop(0,H);flare.addColorStop(1,H+"00");p.oval(flare,x,sunY,2*sunR);
  }
- if(!["swiss","bauhaus","memphis","maximalism","flat","neumorphism","skeuomorphism","organic","wabi-sabi","y2k","postmodern","claymorphism","neo-brutalism","art-deco","scandinavian"].includes(s.finish)||s.light==="back"||s.c==="C-025")p.oval(sunColor,sunX,sunY,sunR);
+ if((s.scene!=="city"&&s.scene!=="cape"||s.c==="C-068"||s.finish==="retro-futurism"||s.finish==="vaporwave")&&!["swiss","bauhaus","memphis","maximalism","flat","neumorphism","skeuomorphism","organic","wabi-sabi","y2k","postmodern","claymorphism","neo-brutalism","art-deco","scandinavian"].includes(s.finish)||s.light==="back"||s.c==="C-025")p.oval(sunColor,sunX,sunY,sunR);
  if(s.finish==="retro-futurism"||s.finish==="vaporwave"){
   for(let j=0;j<9;j++){
    const d=sunR*j*.108,b=Math.sqrt(sunR**2-d*d);
@@ -314,6 +334,13 @@ function sunAndWater(ctx,p,v,r){
  }
  p.box(flat?M:p.tint(L,N,y,842),-w,y,3*w,1150);
  if(s.scene==="city")return;
+ if(s.scene==="harbor"&&!flat){
+  const ripple=randomPress(23);
+  for(let j=0;j<44;j++){
+   const a=ripple(),u=sunX+(ripple()-.5)*(48+180*a);
+   p.box(j%4?P:H,u,y+8+a*168,6+ripple()*57,1+a*2);
+  }
+ }
  const small=s.finish==="minimalism"?32:170;
  for(let i=0;i<small;i++){
   const a=8+r()*Math.max(80,810-y), b=r()*w*1.4-w*.2;
@@ -544,6 +571,12 @@ function cape(ctx,p,v,r){
   mountain(p,r,y,178*scale,-w,3*w,mixInk(P,M,.36),.55);
   mountain(p,r,y,107*scale,-w,3*w,mixInk(P,M,.59),2.11);
  }
+ // Lantern beam dissolves into the sea mist.
+ const lamp=bottom-44-size*1.28*224/443;
+ const dir=x<w*.47?1:-1;
+ const beam=ctx.createLinearGradient(x,lamp,x+dir*w*.6,lamp);
+ beam.addColorStop(0,H+"dc");beam.addColorStop(1,H+"00");
+ if(s.light!=="flat")p.fill(beam,x,lamp-8,x+dir*w*.66,lamp-112,x+dir*w*.66,lamp+61,x,lamp+8);
  const mirror=x<w*.47?-1:1;
  ctx.save();ctx.translate(x,bottom);ctx.scale(mirror,1);
  // Corroded strata run down to the shore. The light always seats on the same ledge.
@@ -557,6 +590,13 @@ function cape(ctx,p,v,r){
  for(let i=0;i<32;i++){
   const u=-236*q+r()*w*1.35, h=-9+r()*127;
   p.fill(i%3?N:M,u,h,u+15+r()*57,h-19,u+3,h+4,u-32,h+31);
+ }
+ if(s.c==="C-005"||s.c==="C-023"){
+  for(let i=0;i<9;i++){
+   const u=-q*(290+i*55),a=28+Math.sin(i*4)*22;
+   ctx.save();ctx.translate(u,a);ctx.scale(.6+i%4*.21,.18+i%3*.22);ctx.translate(-u,-a);
+   p.fill(H,u-115,a+26,u-12,a-8,u,a-24,u-23,a-17,u+9,a-45,u+18,a-8,u+52,a+4);ctx.restore();
+  }
  }
  const h=-44;
  lightHouse(ctx,p,0,h,q*1.28,col);
@@ -589,7 +629,9 @@ function cameraBackdrop(ctx,p,v){
  p.box(s.light==="low"?N:s.art==="flat"?P:p.tint(L,P,0,540),-w,-600,w*3,1850);
  const panel=s.light==="reverse"?w*.77:w*.23;
  p.fill(s.light==="back"?H:M,panel-650,-450,panel+200,-350,panel-192,690,panel-1290,690);
- p.oval(s.light==="low"?M:H,sunX,272,Math.min(w*.22,224));
+ // Broad studio strip light
+ const u=s.light==="reverse"?w*.2:w*.8;
+ p.fill(s.light==="low"?M:H,u-72,-500,u+104,-500,u-46,540,u-222,540);
  p.fill(s.light==="low"?M:L,-w,y+36,w*2,y-56,w*2,968,-w,980);
  p.fill(s.light==="low"?K:N,-w,900,w*2,620,w*2,1230,-w,1200);
  if(s.c==="C-007")for(let i=0;i<20;i++){
@@ -603,21 +645,38 @@ function cameraBackdrop(ctx,p,v){
 function cameraProp(ctx,p,v) {
  const {s,x,w,bottom,size,col,scale}=v,[K,N,M,L,P,H,R]=col;
  const side=s.a==="A-015",rear=s.a==="A-016",front=s.a==="A-013";
- const q=size/470,ax=side?.49:front?1:.9;
+ const q=size/470,ax=front?1:.9;
  const pitch=({"A-008":-.7,"A-009":-1.18,"A-010":.95,"A-011":1.65,"A-012":-.44})[s.a]??.5;
- const depth=(side?196:front?0:s.a==="A-014"?119:79)/scale;
+ const depth=(front?0:s.a==="A-014"?119:79)/scale;
  const tilt=34*pitch;
  ctx.save();ctx.translate(x,bottom);ctx.scale(q,q);
  ctx.rotate(s.c==="C-005"?-.08:-.012);
  const near=s.light==="reverse"?-1:1;
  if(s.light!=="flat"){
-  p.oval(K,13,1,172,9);
-  p.fill(K,-155,-4,162,-4,near*600,86,near*277,125,near*31,78);
+  const left=side?-105:-168*ax,right=side?128:168*ax;
+  p.fill(K,left,-6,right,-6,right+(side?0:depth),Math.max(5,-tilt+3),left,4);
+  p.fill(K,left,-4,right,-4,near*600,86,near*277,125,near*31,78);
   p.fill(N,near*373,59,near*923,113,near*330,101);
  }
  // The cloth strap is behind the body and re-emerges along the foreground.
  p.svg(R,"M113 -276C307 -335 292 -95 316 -50S415 0 500 28L462 66C235 42 315 11 270 -113S230 -292 153 -230Z");
  p.svg(K,"M145 -267C289 -298 272 -124 293 -74S335 15 427 38L434 30C318 6 323 -48 300 -108S277 -307 145 -283Z");
+ if(side){
+  // Orthographic side elevation with two different barrel depths.
+  p.box(K,-105,-385,233,385);p.box(N,-92,-337,207,316);
+  p.box(L,-105,-383,233,35);p.box(H,-105,-383,233,6);
+  p.fill(K,-88,-385,-61,-445,94,-445,111,-385);
+  for(const [y,r,d] of [[-258,67,66],[-111,81,92]]){
+   p.box(K,-105-d,y-r,d,2*r);
+   p.box(M,-105-d,y-r+12,d,16);
+   for(let j=6;j<d;j+=7)p.box(N,-105-j,y-r,3,2*r);
+   p.box(L,-105-d,y-r,4,2*r);
+  }
+  p.oval(K,12,-224,61);p.oval(L,12,-224,50);p.oval(K,12,-224,47);
+  p.oval(N,12,-224,36);p.oval(R,12,-224,9);
+  p.line(M,12,12,-224,65,-118);p.oval(K,65,-118,18);
+  ctx.restore();return;
+ }
  ctx.scale(ax,1);
  const b=168,t=-384,shift=depth/ax;
  p.fill(K,-b,t,b,t,b,0,-b,0);
@@ -661,7 +720,11 @@ function cameraProp(ctx,p,v) {
     p.line(j%6===0?R:P,j%6===0?3:1.7,r*.82*Math.cos(a),r*.82*Math.sin(a),r*.89*Math.cos(a),r*.89*Math.sin(a));
    }
    p.fill(N,-r*.55,0,-r*.18,-r*.56,r*.32,-r*.48,r*.52,-r*.16,-r*.31,-r*.18);
-   p.oval(K,0,0,r*.27);
+   const glass=ctx.createRadialGradient(0,0,0,0,0,r*.4);
+   glass.addColorStop(0,K);glass.addColorStop(.64,N);glass.addColorStop(.88,M);glass.addColorStop(1,K);
+   p.oval(glass,0,0,r*.4);
+   p.oval(K,0,0,r*.22);
+   if(s.light==="reverse")ctx.scale(-1,1);
    p.oval(H,-r*.27,-r*.27,r*.129);p.oval(R,r*.27,r*.18,r*.068);
    p.oval(P,-r*.07,-r*.38,r*.045);ctx.restore();
   };
