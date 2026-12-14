@@ -15,12 +15,12 @@ export default {
   ],
   access:
     "role=status は進捗の節目だけを伝えます。装飾は読み上げず、動き低減では光を止めます。後続行の上下移動を作品の内側で測ります。ページ全体の CLS とは異なります。",
-  html: `<div class="lab">
+  html: `<div class="lab loading">
     <div class="roll">
       <div class="head"><div>${icon("M2 5h20v14H2zM6 5v14M18 5v14M2 10h4m-4 4h4m12-4h4m-4 4h4", 29)}写真便</div>
       <span>SHIOMI FILM　▸　24</span></div>
       <div class="stage" data-box>
-        <figure>
+        <figure aria-hidden="true">
           <div class="photo">
             <img src="${plate("wake")}" alt="青い海に広がる白い航跡と遠くに見える島々のイラスト" width="1278" height="710">
             <i aria-hidden="true">${svg(
@@ -38,11 +38,11 @@ export default {
         <div class="problem" hidden></div>
       </div>
       <div class="timer" aria-hidden="true"><i></i></div>
-      <div class="after"><span>連絡船の記録　／　第24便り</span><span class="watch"></span></div>
+      <div class="after"><span>連絡船の記録　／　第24便り</span><span class="watch">0.00 s　／　移動 —</span></div>
     </div>
     <div class="experiment">
       <div class="spread">
-        <div class="state" role="status"></div>
+        <div class="state" role="status">読み込み中</div>
         <div class="row">
           <button class="pause minor">停止</button>
           <button class="again action">再読込</button>

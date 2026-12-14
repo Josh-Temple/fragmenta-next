@@ -7,7 +7,7 @@ export default {
   lead: "spacing",
   html: `<div class="cabinet">
     <div class="mast spread"><span>潮の標本室</span><span lang="en">Index marinus</span></div>
-    <nav aria-label="標本の分類" data-box><ol></ol></nav>
+    <nav aria-label="標本の分類" data-box><ol><li><a href="#level-0" data-index="0">標本室</a></li><li><a href="#level-1" data-index="1">海岸の採集物</a></li><li><span aria-current="page">二枚貝</span></li></ol></nav>
     <div class="entry">
       <figure>
         <img src="${plate("shell")}" width="990" height="837" alt="赤い放射状のひだを持つ、扇形の貝殻の図">
@@ -15,8 +15,8 @@ export default {
       </figure>
       <div class="card">
         <small>海岸採集録　／　08</small><h2 tabindex="-1">二枚貝</h2>
-        <p></p>
-        <button class="descend"><span>詳しい分類へ</span>${icon("M3 12h17m-7-7 7 7-7 7", 20)}</button>
+        <p>二つの殻を合わせた貝の仲間。ひだの形を手掛かりに、図の標本を探します。</p>
+        <button class="descend"><span>次の分類へ</span>${icon("M3 12h17m-7-7 7 7-7 7", 20)}</button>
       </div>
     </div>
     <div class="foot spread"><span>島の自然誌　標本案内</span><button class="deep">いちばん深い階層へ ↓</button></div>
@@ -217,16 +217,14 @@ export default {
   setup: function specimen(api) {
     const { $, all, on, resize, state } = api;
     const names = [
-      "標本室",
-      "海岸の採集物",
-      "二枚貝",
+      ...all("ol li").map((li) => li.textContent),
       "北の砂浜で見つけた扇形の殻",
       "赤いひだの標本",
     ];
     const notes = [
       "標本室の入口です。採集した場所から、海岸に流れ着いたものをたどります。",
       "浜辺で集めた標本の分類です。今日は両側に殻のある貝を開きます。",
-      "二つの殻を合わせた貝の仲間。ひだの形を手掛かりに、図の標本を探します。",
+      $(".card p").textContent,
       "北の浜を歩き、扇を広げたような輪郭のものを集めました。赤い標本を見てみましょう。",
       "標本 08。ふくらんだ面を上に置くと、放射状のひだを成長の線が横切ります。",
     ];

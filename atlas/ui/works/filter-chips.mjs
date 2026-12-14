@@ -9,6 +9,13 @@ const events = [
   ["野外上映会", "港公園　19:30", "夜 屋外 入場無料"],
   ["金管の昼", "東広場　12:30", "音楽 屋外 入場無料"],
 ];
+const initial = terms.slice(0, 2);
+const matches = events.filter(([, , tags]) =>
+  initial.every((term) => tags.split(" ").includes(term)),
+);
+const count = (term) =>
+  matches.filter(([, , tags]) => tags.split(" ").includes(term)).length;
+
 export default {
   access:
     "条件ごとに押されているかを aria-pressed とチェック印で伝えます。0件になっても条件を解除する操作を残し、変化した件数を知らせます。",
@@ -17,16 +24,16 @@ export default {
   html: `<div class="posters">
     <div class="heading spread"><h2>港のポスター市</h2><b lang="en">Poster Port</b></div>
     <div class="tools" role="group" aria-label="すべてに当てはまるもの">
-       ${terms.map((t, i) => `<button data-term="${t}" aria-pressed="${i < 2}"><span aria-hidden="true">✓</span>${t}<small aria-hidden="true"></small></button>`).join("")}
+       ${terms.map((t) => `<button data-term="${t}" aria-pressed="${initial.includes(t)}"><span aria-hidden="true">✓</span>${t}<small aria-hidden="true">${count(t)}件</small></button>`).join("")}
     </div>
-    <div class="info spread"><span role="status"></span><button class="clear">すべて解除</button></div>
-    <div class="list" data-box>
+    <div class="info spread"><span role="status">${matches.length} / ${events.length} 件　${initial.length} 条件</span><button class="clear">すべて解除</button></div>
+    <div class="list${matches.length <= 3 ? " short" : ""}" data-box>
       ${events
         .map(
           (
             [name, place, tags],
             i,
-          ) => `<button data-tags="${tags}" aria-expanded="false">
+          ) => `<button data-tags="${tags}" aria-expanded="false"${matches.includes(events[i]) ? "" : " hidden"}>
         <span class="print">${poster(i)}</span><strong>${name}</strong><span class="date">${place}</span>
         <span class="tags">${tags.split(" ").join("・")}</span>
       </button>`,
@@ -38,7 +45,7 @@ export default {
        <p>最後に足した条件を外すと、候補を増やせます。</p>
        <button class="back">一つ戻す</button>
     </div>
-    <p class="instruction">条件はすべて一致。ポスターを押すと拡大します。</p>
+    <p class="instruction">数字は追加後の件数。押すとポスターを拡大。</p>
   </div>`,
   css: `
     .posters {
@@ -287,7 +294,9 @@ export default {
     const buttons = all("[data-term]"),
       cards = all("[data-tags]"),
       cancel = $(".clear");
-    const selected = new Set(buttons.slice(0, 2));
+    const selected = new Set(
+      buttons.filter((b) => b.getAttribute("aria-pressed") === "true"),
+    );
     let found = [],
       zoom = null;
     function mark() {

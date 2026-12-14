@@ -11,9 +11,9 @@ export default {
        <div class="bar"><span>${icon("M9 6l-6 6 6 6m6-12 6 6-6 6", 27)}</span></div>
      </div>
      <div class="controls">
-       <button class="widen" title="補正前を80%に">補正前 <b></b></button>
+       <button class="widen" title="補正前を80%に">補正前 <b>50%</b></button>
        <input class="slider" type="range" aria-label="補正前の面積" aria-describedby="help" min="15" max="85" step="5" value="50">
-       <button class="narrow" title="補正後を80%に">補正後 <b></b></button>
+       <button class="narrow" title="補正後を80%に">補正後 <b>50%</b></button>
      </div>
      <div id="help">左右に動かして、同じ場所の色を比較</div>
    </div>`,

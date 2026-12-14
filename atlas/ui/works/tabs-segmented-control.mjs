@@ -1,4 +1,8 @@
 import { random, repeat, svg } from "../art.mjs";
+const tides = [
+  [58, 33, 71],
+  [46, 27, 59],
+];
 function shore(south) {
   const r = random(south ? 507 : 192);
   const seaweed = `<g fill="none" stroke-width="8" stroke-linecap="round">
@@ -15,7 +19,7 @@ function shore(south) {
     <path d="M0 0h620v300H0z" fill="var(--sky)"/>
     <circle fill="#fff7b9" cx="${south ? 423 : 161}" cy="55" r="32"/>
     <path d="M0 70Q150 55 236 87T471 64L620 88V300H0" fill="#4c96a8"/>
-    <g class="water">
+    <g class="water" style="transform:translateY(${158 - tides[south][0] * 1.42}px)">
       <path d="M0 0h620v300H0z" fill="url(#sea-${south})"/>
       <path d="M62 0 24 300h103L196 0Zm178 0L84 300h52L304 0Z" fill="#ecfdbc" opacity=".13"/>
       <path d="M0 0H620" stroke="white" stroke-width="4"/>
@@ -59,7 +63,7 @@ export default {
      <div class="art">${shore(i)}</div>
      <div class="caption">
        <div><b>${name}</b><p>${note}</p></div>
-       <div class="reading"><span></span><strong></strong> cm</div>
+       <div class="reading" data-depths="${tides[i].join(",")}"><span>07:00 の水深</span><strong>${tides[i][0]}</strong> cm</div>
      </div>
    </div>`,
      )
@@ -237,10 +241,9 @@ export default {
     const tabs = all('[role="tab"]'),
       pages = all('[role="tabpanel"]'),
       hours = all("input");
-    const depths = [
-      [58, 33, 71],
-      [46, 27, 59],
-    ];
+    const depths = pages.map((page) =>
+      page.querySelector(".reading").dataset.depths.split(",").map(Number),
+    );
     let site = 0,
       hour = 0,
       valueSet = false;

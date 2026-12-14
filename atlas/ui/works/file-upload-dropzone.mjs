@@ -30,13 +30,13 @@ export default {
         </span></label>
         <div class="prompt">
         <h2>表紙の画像を選ぶ</h2><p class="drop">ここにドロップもできます</p>
-        <p class="limit" id="limit"></p>
+        <p class="limit" id="limit">PNG・JPEG　1枚 ／ 10 MBまで</p>
         <span class="picker">${icon("M4 6h6l2 2h8v12H4zM5 15l4-4 5 4 4-3 2 2")}<span>画像を選択</span><input type="file" id="cover-file" accept="image/png,image/jpeg" aria-label="表紙画像を選択" aria-describedby="limit"></span>
         </div>
       </div>
       <div class="report">
         <div class="spread saved" hidden><b></b><button class="remove">選択を解除</button></div>
-        <p class="message" role="status"></p>
+        <p class="message" role="status">画像はまだ選ばれていません</p>
         <p class="error" role="alert"></p>
       </div>
       <div class="tests"><button class="sample">見本を使う</button><button class="large">上限超過を試す</button></div>

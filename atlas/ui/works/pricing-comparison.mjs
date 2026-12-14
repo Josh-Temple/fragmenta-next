@@ -64,10 +64,10 @@ export default {
           ) => `<div class="card" data-box data-month="${fee}">
        <div class="plot"><div><h3 lang="en">${name}</h3><span class="type">${use}</span></div>${oscillogram(i)}</div>
        <div class="inner">
-        <p class="sum"><b></b><span></span></p>
-        <p class="save"></p>
+        <p class="sum"><b>¥${fee.toLocaleString("ja-JP")}</b><span>／月・税込</span></p>
+        <p class="save">12か月分で ¥${(12 * fee).toLocaleString("ja-JP")}</p>
         <ul>${limits.map((l) => `<li>${l}</li>`).join("")}</ul>
-        <button aria-pressed="false" data-index="${i}">${name} を選ぶ</button>
+        <button aria-pressed="false" data-index="${i}"><span>${name} を</span>選ぶ</button>
        </div></div>`,
         )
         .join("")}

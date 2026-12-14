@@ -1,29 +1,70 @@
 import { icon } from "../art.mjs";
+const reports = [
+  [
+    329, 245, 316, 285, 647, 683, 315, 340, 359, 460, 360, 641, 614, 342, 323,
+    368, 348, 407, 634, 587, 693, 510, 425, 272, 318, 625, 696, 349, 371, 317,
+  ],
+  [
+    338, 405, 563, 641, 363, 331, 391, 413, 464, 657, 689, 746, 345, 361, 402,
+    409, 685, 718, 245, 356, 405, 392, 428, 643, 691, 252, 367, 407, 397, 461,
+    641,
+  ],
+  [
+    710, 497, 690, 384, 467, 517, 647, 699, 457, 451, 369, 462, 520, 698, 755,
+    386, 430, 407, 415, 513, 708, 736, 780, 425, 398, 402, 566, 675, 707, 482,
+  ],
+].map((days, i) => {
+  const total = days.reduce((a, b) => a + b, 0);
+  return {
+    month: 9 + i,
+    days,
+    values: [total, total / days.length, Math.max(...days)],
+  };
+});
+
+// Keep the opening totals and bars in the document even while the
+// interactive module is in flight. Values and comparisons share one series.
+const month = reports.at(-1);
+const previous = reports.at(-2);
+const initialMetrics = ["乗船者数", "1日平均", "最多日の乗船者"]
+  .map((name, k) => {
+    const v = month.values[k],
+      ref = previous.values[k];
+    const pct = ((v / ref - 1) * 100).toFixed(1);
+    return `<div><dt>${name}</dt><dd><b>${Math.round(v).toLocaleString("ja-JP")}</b> <span>人</span></dd><dd class="diff${v < ref ? " down" : ""}">前月比 ${v >= ref ? "+" : ""}${pct}%</dd></div>`;
+  })
+  .join("");
+const step = 600 / month.days.length;
+const initialBars = month.days
+  .map((value, index) => {
+    const height = (value * 180) / 800;
+    return `<rect x="${index * step + 2}" y="${182 - height}" width="${step - 4}" height="${height}" rx="2"${index === 14 ? ' class="today"' : ""}/>`;
+  })
+  .join("");
+
 export default {
   fonts: ["FInter", "FMono", "FArchi"],
   lead: "spacing",
   access:
     "総数・平均・ピークには集計月、単位、更新日時を添えます。グラフの値は日付スライダーでも読めます。データは乗船者数を仮定した例です。",
-  html: `<div class="dashboard">
+  html: `<div class="dashboard" data-reports='${JSON.stringify(reports)}'>
     <div class="head spread">
       <h2>${icon("M2 16q3 4 6 0t6 0 7 0M2 10q3 4 6 0t6 0 7 0M2 4q3 4 6 0t6 0 7 0", 29)}群島航路　月報</h2>
-      <span class="period"></span>
+      <span class="period">2026年${month.month}月1日〜${month.days.length}日（日本時間）</span>
     </div>
     <div class="line spread">
-      <p class="freshness" role="status"></p>
+      <p class="freshness" role="status">12/01 09:00 更新</p>
       <button class="load">${icon("M20 3v6h-6M20 9a8 8 0 1 0 0 7", 17)}再集計</button>
     </div>
-    <dl data-box>
-      ${["乗船者数", "1日平均", "最多日の乗船者"].map((k) => `<div><dt>${k}</dt><dd><b></b> <span>人</span></dd><dd class="diff"></dd></div>`).join("")}
-    </dl>
+    <dl data-box>${initialMetrics}</dl>
     <div class="viz" data-box>
       <div class="spread chart-title"><b>日別の乗船者数</b><span>人 ／ 日</span></div>
       <div class="graph">
         <div class="axis"><span>800</span><span>400</span><span>0</span></div>
-        <svg class="chart" viewBox="0 0 600 184" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <svg class="chart" viewBox="0 0 600 184" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2H600M0 92H600M0 182H600" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/>${initialBars}</svg>
       </div>
-      <div class="scale"><span>1日</span><span>10日</span><span>20日</span><span class="end"></span></div>
-      <label class="daily"><span></span><input type="range" min="1" max="30" value="15" aria-label="日別の人数を調べる"></label>
+      <div class="scale"><span>1日</span><span>10日</span><span>20日</span><span class="end">${month.days.length}日</span></div>
+      <label class="daily"><span>${month.month}月15日　${month.days[14]}人</span><input type="range" min="1" max="30" value="15" aria-label="日別の人数を調べる"></label>
     </div>
     <div class="spread settings">
       <button class="compare" aria-expanded="false" aria-controls="formula">前月比の内訳 ＋</button>
@@ -295,30 +336,7 @@ export default {
       stale = $(".stale"),
       button = $(".compare"),
       load = $(".load");
-    const reports = [
-      [
-        329, 245, 316, 285, 647, 683, 315, 340, 359, 460, 360, 641, 614, 342,
-        323, 368, 348, 407, 634, 587, 693, 510, 425, 272, 318, 625, 696, 349,
-        371, 317,
-      ],
-      [
-        338, 405, 563, 641, 363, 331, 391, 413, 464, 657, 689, 746, 345, 361,
-        402, 409, 685, 718, 245, 356, 405, 392, 428, 643, 691, 252, 367, 407,
-        397, 461, 641,
-      ],
-      [
-        710, 497, 690, 384, 467, 517, 647, 699, 457, 451, 369, 462, 520, 698,
-        755, 386, 430, 407, 415, 513, 708, 736, 780, 425, 398, 402, 566, 675,
-        707, 482,
-      ],
-    ].map((days, i) => {
-      const total = days.reduce((a, b) => a + b, 0);
-      return {
-        month: 9 + i,
-        days,
-        values: [total, total / days.length, Math.max(...days)],
-      };
-    });
+    const reports = JSON.parse($(".dashboard").dataset.reports);
     const comma = (n) => Math.round(n).toLocaleString("ja-JP");
     const pct = (x, y) => ((x / y - 1) * 100).toFixed(1);
     let current,

@@ -35,11 +35,11 @@ export default {
     <p>試聴は合成音です。書き出しは模擬で、ファイルを作りません。</p>
    </div>
    <div class="shelf">
-    <div class="history spread"><span>直近の結果</span><span class="last"></span></div>
-    <div class="toast" data-box>
+    <div class="history spread"><span>直近の結果</span><span class="last">書き出し完了</span></div>
+    <div class="toast" data-type="success" data-box>
       <div class="message">
-       <div class="symbol" aria-hidden="true"></div>
-       <div class="copy"><b></b><p></p></div>
+       <div class="symbol" aria-hidden="true">✓</div>
+       <div class="copy"><b>書き出し完了</b><p>航路チャイム.wav を書き出しました。</p></div>
        <button class="close" aria-label="通知を閉じる">${icon("M5 5l14 14M19 5 5 19", 20)}</button>
       </div>
       <div class="remaining"><i></i></div>
@@ -273,6 +273,11 @@ export default {
         width: 24px;
       }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .remaining {
+        display: none;
+      }
+    }
     @media (forced-colors: active) {
       .remaining i {
         background: Highlight;
@@ -282,7 +287,11 @@ export default {
   setup: function notification(api) {
     const { $, on, state, frame, v } = api;
     const messages = {
-      success: ["✓", "書き出し完了", "航路チャイム.wav を書き出しました。"],
+      success: [
+        $(".symbol").textContent,
+        $(".copy b").textContent,
+        $(".copy p").textContent,
+      ],
       warning: [
         "!",
         "空き容量に注意",
