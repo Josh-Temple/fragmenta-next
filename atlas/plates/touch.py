@@ -1,6 +1,7 @@
 """Exercise real touch-event dispatch in Chromium, including idle and page hiding."""
 
 import sys
+
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:

@@ -1,0 +1,110 @@
+{
+  "1": {
+    "city": {
+      "ready": 107.1,
+      "interval": [
+        16.6,
+        17.3
+      ],
+      "inputToDraw": [
+        16.6,
+        17.3
+      ],
+      "width": 360
+    },
+    "sea": {
+      "ready": 56,
+      "interval": [
+        16.7,
+        17.4
+      ],
+      "inputToDraw": [
+        16.7,
+        17.4
+      ],
+      "width": 360
+    },
+    "camera": {
+      "ready": 76.6,
+      "interval": [
+        16.6,
+        17.2
+      ],
+      "inputToDraw": [
+        16.6,
+        17.2
+      ],
+      "width": 360
+    },
+    "pose": {
+      "ready": 43.4,
+      "interval": [
+        16.7,
+        18
+      ],
+      "inputToDraw": [
+        16.6,
+        18
+      ],
+      "width": 360
+    }
+  },
+  "4": {
+    "city": {
+      "ready": 154.2,
+      "interval": [
+        20.4,
+        32
+      ],
+      "inputToDraw": [
+        20.4,
+        31.9
+      ],
+      "width": 360
+    },
+    "sea": {
+      "ready": 129.4,
+      "interval": [
+        23.9,
+        35.2
+      ],
+      "inputToDraw": [
+        23.9,
+        35.2
+      ],
+      "width": 360
+    },
+    "camera": {
+      "ready": 589.1,
+      "interval": [
+        37.4,
+        78.1
+      ],
+      "inputToDraw": [
+        37.3,
+        78.1
+      ],
+      "width": 360
+    },
+    "pose": {
+      "ready": 235,
+      "interval": [
+        19.1,
+        37.1
+      ],
+      "inputToDraw": [
+        19,
+        37.1
+      ],
+      "width": 360
+    }
+  },
+  "heapDelta": 568116,
+  "07F": {
+    "width": 355,
+    "interval": [
+      17.299999998882413,
+      23.699999999254942
+    ]
+  }
+}
