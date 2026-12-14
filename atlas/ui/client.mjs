@@ -152,24 +152,93 @@ export function mount(page, url, { meta, setup }) {
     range.setAttribute("aria-valuetext", text);
     $("[data-tune-value]").textContent = text;
   }
-  on(tune, "click", (event) => {
-    tuner.hidden = !tuner.hidden;
-    tune.setAttribute("aria-expanded", String(!tuner.hidden));
-    if (tuner.hidden) return;
-    tuneValue();
-    if (!event.detail) select.focus({ preventScroll: true });
-    tuner.scrollIntoView({ block: "nearest" });
-  });
+  // A history entry owns its controls, never the Shadow DOM, trial input
+  // or files. A named plan is a deliberate, independent copy of those values.
+  const front = $("[data-tune-access]");
+  const settings = $(".ui-settings");
+  const bounds = $("[data-bounds]");
+  const plans = window.FragmentaPlans;
+  const locationAtMount = location.href;
+  let trigger = tune;
+  let timerId;
+  function settingsOnly() {
+    return plans.checkUI({
+      id: meta.id, values: cfg.values, bad: cfg.bad, width: cfg.width,
+      dark: cfg.dark, reduce: cfg.reduce, bounds: bounds.checked,
+    });
+  }
+  function checkpoint() {
+    clearTimeout(timerId);
+    if (!page.isConnected || location.href !== locationAtMount) return;
+    try {
+      const ui = {
+        config: settingsOnly(), selected: select.value,
+        settings: settings.open, inspector: inspector.open,
+        tuning: !tuner.hidden, front: trigger === front,
+        x: board.scrollLeft,
+      };
+      history.replaceState({ ...history.state, ui }, "");
+    } catch {
+      // A sandbox or a rate limit may forbid replaceState. Do not lose
+      // live work or mistake navigation history for a permanent draft.
+      $("[data-send-result]").textContent =
+        "この環境では「戻る」で設定を復元できません。取得欄から設定を控えてください。";
+    }
+  }
+  function queueCheckpoint() {
+    clearTimeout(timerId);
+    timerId = setTimeout(checkpoint, 360);
+  }
+  function placeTray(button, open) {
+    trigger = button;
+    const bar = button === front ? $(".ui-bar") : $(".ui-summary");
+    if (tuner.previousElementSibling !== bar) bar.after(tuner);
+    tuner.hidden = !open;
+    for (const handle of [tune, front])
+      handle.setAttribute("aria-expanded", String(open));
+    if (open) tuneValue();
+  }
+  for (const button of [tune, front])
+    on(button, "click", (event) => {
+      placeTray(button, tuner.hidden);
+      checkpoint();
+      if (tuner.hidden) return;
+      if (!event.detail) select.focus({ preventScroll: true });
+      tuner.scrollIntoView({ block: "nearest" });
+    });
   on(tuner, "keydown", (e) => {
-    if (e.key === "Escape" && !e.isComposing) {
-      tune.click();
-      tune.focus();
+    if (e.key === "Escape" && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      placeTray(trigger, false);
+      checkpoint();
+      (trigger.clientWidth ? trigger : tune).focus();
     }
   });
-  on(select, "change", tuneValue);
+  on(select, "change", () => {
+    tuneValue();
+    checkpoint();
+  });
+  on("[data-send-ui]", "click", () => {
+    try {
+      plans.sendUI(settingsOnly());
+    } catch (error) {
+      $("[data-send-result]").textContent = error.message;
+    }
+  });
+  on(document, "click", (event) => {
+    if (event.target.closest("a")) checkpoint();
+  }, { capture: true });
+  // WebKit can expose the *incoming* entry before the old page's
+  // pagehide event. Never replace history from an outgoing lifecycle hook.
+  on(window, "pagehide", () => clearTimeout(timerId));
+  on(settings, "toggle", checkpoint);
+  on(inspector, "toggle", checkpoint);
+  on(board, "scroll", queueCheckpoint, { passive: true });
+  scope.signal.addEventListener("abort", () => clearTimeout(timerId));
   on(range, "input", () => api.change(select.value, range.valueAsNumber));
   on(range, "change", () => recordParameter(select.value));
   function recordParameter(key) {
+    checkpoint();
     const p = meta.controls.find((p) => p.key === key);
     record(p.label + " " + cfg.values[key] + cfg.units[key]);
   }
@@ -325,6 +394,7 @@ export function mount(page, url, { meta, setup }) {
       $("[data-why-title]").textContent = cfg.bad ? "問題例" : "改善例";
       $("[data-why]").textContent = cfg.bad ? meta.example : meta.lesson;
       reuse?.update();
+      if (key !== "start") queueCheckpoint();
     }
     if (inspector.open) measure();
   }
@@ -338,10 +408,39 @@ export function mount(page, url, { meta, setup }) {
     for (const type of ["focusin", "focusout"])
       api.on(api.root, type, () => queueMicrotask(measure));
   }
+  const saved = history.state?.ui;
+  let prior;
+  try {
+    if (saved?.config?.id === meta.id) prior = plans.checkUI(saved.config);
+    else prior = plans.restoreUI(meta.id, url);
+  } catch {
+    $("[data-send-result]").textContent =
+      "設定を読み込めませんでした。保存済みの内容は変わりません。";
+  }
+  if (prior) {
+    const { values, dark, reduce, bad, width } = prior;
+    Object.assign(cfg, { values, dark, reduce, bad, width });
+    bounds.checked = prior.bounds;
+    if (saved?.config?.id === meta.id) {
+      if (meta.controls.some((p) => p.key === saved.selected)) select.value = saved.selected;
+      settings.open = saved.settings === true;
+      inspector.open = saved.inspector === true;
+      placeTray(saved.front === true && front.clientWidth ? front : tune, saved.tuning === true);
+    }
+  }
   start();
+  api.stage.toggleAttribute("data-bounds", bounds.checked);
+  if (prior && saved?.config?.id === meta.id && Number.isFinite(saved.x))
+    board.scrollLeft = saved.x;
+  // A browser can restore native form values after a traversal. Reflect the
+  // validated configuration once more, not a stale browser form snapshot.
+  on(window, "pageshow", () => {
+    if (prior) notice("change", "start");
+  });
   for (const b of all("[data-bad]"))
     on(b, "click", () => {
       api.conditions({ bad: b.dataset.bad === "true" });
+      checkpoint();
       record(cfg.bad ? "問題例に切り替え" : "改善例に切り替え");
     });
   function showResult(event) {
@@ -384,11 +483,13 @@ export function mount(page, url, { meta, setup }) {
     $("[data-bounds]").checked = false;
     board.scrollLeft = 0;
     start();
+    checkpoint();
     record("初期化");
   });
-  on("[data-bounds]", "change", (e) =>
-    api.stage.toggleAttribute("data-bounds", e.target.checked),
-  );
+  on("[data-bounds]", "change", (e) => {
+    api.stage.toggleAttribute("data-bounds", e.target.checked);
+    checkpoint();
+  });
   on("[data-inspect]", "click", (event) => {
     inspector.open = !inspector.open;
     if (inspector.open && !event.detail)
@@ -402,13 +503,16 @@ export function mount(page, url, { meta, setup }) {
   on(width, "change", () => {
     board.scrollLeft = 0;
     api.conditions({ width: Number(width.value) });
+    checkpoint();
   });
-  on("[data-dark]", "change", (e) =>
-    api.conditions({ dark: e.target.checked }),
-  );
+  on("[data-dark]", "change", (e) => {
+    api.conditions({ dark: e.target.checked });
+    checkpoint();
+  });
   on("[data-reduce]", "change", (e) => {
     simulatedReduction = false;
     api.conditions({ reduce: e.target.checked });
+    checkpoint();
   });
   on("[data-take]", "click", () => {
     const panel = $(".ui-output");

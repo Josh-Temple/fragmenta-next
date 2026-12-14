@@ -1,0 +1,844 @@
+{
+  "baseline": "ede13f8aac0fb05319366000e479a7507ef4c8b0",
+  "dateJst": "2026-12-14",
+  "batch": "R5",
+  "scope": "Linux Playwright emulation. Deduplicate by browser, edition, CSS width, scenario; select the latest run for each. The numbers identify test cases, not AI quality scores.",
+  "changedSources": {
+    "R3→R4": [
+      "atlas/plans.js",
+      "atlas/test-coverage-07f.py"
+    ],
+    "R4→R5": [
+      "atlas/plans-panel.js",
+      "atlas/studio/render.mjs",
+      "atlas/test-plans.py"
+    ]
+  },
+  "unchangedVs07E": [
+    "docs/requirements/CONTENT_CATALOG.json",
+    "docs/requirements/DISCOVERY.json",
+    "atlas/test.py",
+    "atlas/test-ui.py",
+    "atlas/test-poses.py",
+    "atlas/test-gallery.py",
+    "atlas/test-styles.py",
+    "atlas/test-prompts.mjs"
+  ],
+  "sha256": {
+    "docs/requirements/CONTENT_CATALOG.json": "d04cb1e52be4d75e7621a8d2daa353821ba12a441d232993696fc17fdf2a4027",
+    "docs/requirements/DISCOVERY.json": "1f7637b6fec46f701ef29b946310ee14b46fecba8a9c18980d7a1d5fa455fffe",
+    "atlas/test.py": "1a84becd6713467633c0c618e50be53e72fa7ba04c4f335c356f46932b383d39",
+    "atlas/test-ui.py": "02c6610e0058088537b8ccf38883db2af2ac3ad1db75d1dcdb7accfffc8449a6",
+    "atlas/test-poses.py": "df520c4aa431f18e56f5d4afbe0a68cc98803d2a250a0f35a20fa555fd338652",
+    "atlas/test-gallery.py": "67b4bb5209f4006eb205d7142af16eb46a47eba64de22989a4bd8400f9177cc0",
+    "atlas/test-styles.py": "8e3de44b5665da9f31e01aa4a129a1a32f13d1a800b99c4fdeb001b376b0da90",
+    "atlas/test-prompts.mjs": "501a182b740615974290f28b2c174184ad3f02de21403c3e127411d08a26d835",
+    "dist/atlas-07f.js": "482f0933dfb6ad1590b09d7d41d6d07e68f8a9aae42833a10372a2b60f8e6649",
+    "dist/atlas.js": "def28e3ab88c2ed7c9b7ee3fa8cbb84e636cb990d317ef750715efe56426e935",
+    "dist/atlas.css": "989103d7fc7e1a3ec97995fdd421797c086db5351a02682101c7ae91c1fc7c00",
+    "preview/Fragmenta-07F-Studio.html": "707153d2d4962f51a39c4edde05ee56398775a47ccc3d0fef4c7ab1ebd32a3be",
+    "preview/Fragmenta-07F-Tools.html": "5e3016d12c466e9b43d031936af23cc64d8a550d0426fb8e9540234daae450e8"
+  },
+  "directions": {
+    "cases": 83280,
+    "matrix": 2160,
+    "byScene": {
+      "harbor": {
+        "L": 23,
+        "A": 79,
+        "G": 6
+      },
+      "city": {
+        "L": 23,
+        "A": 79,
+        "G": 6
+      },
+      "camera": {
+        "L": 21,
+        "A": 52,
+        "G": 6,
+        "T": 4,
+        "X": 25
+      },
+      "cape": {
+        "L": 21,
+        "A": 46,
+        "G": 6,
+        "T": 10,
+        "X": 25
+      }
+    },
+    "fallback": [
+      "swiss",
+      "editorial",
+      "scandinavian",
+      "neo-brutalism",
+      "memphis",
+      "maximalism",
+      "postmodern",
+      "flat",
+      "glass",
+      "neumorphism",
+      "skeuomorphism",
+      "claymorphism",
+      "art-deco",
+      "y2k",
+      "vaporwave",
+      "organic"
+    ],
+    "warnings": 6
+  },
+  "visualDeltaByScene": {
+    "harbor": 108,
+    "city": 108,
+    "camera": 79,
+    "cape": 73
+  },
+  "testStudioIds": [
+    "01-direction",
+    "02-prompts",
+    "03-warning",
+    "04-reset",
+    "05-pair",
+    "06-reject",
+    "07-palette",
+    "08-type",
+    "09-share",
+    "10-transfer",
+    "11-protect",
+    "12-ui",
+    "13-contrast",
+    "14-atlases",
+    "15-history",
+    "16-disabled",
+    "17-display",
+    "18-keyboard",
+    "19-preview",
+    "20-settings",
+    "21-gestures",
+    "22-named-crop"
+  ],
+  "matrix": [
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "file",
+      "viewport": [
+        360,
+        740
+      ],
+      "passedByBatch": {
+        "R4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "R5": [
+          14,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "file",
+      "viewport": [
+        390,
+        844
+      ],
+      "passedByBatch": {
+        "R4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "R5": [
+          14,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "file",
+      "viewport": [
+        430,
+        932
+      ],
+      "passedByBatch": {
+        "R4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "R5": [
+          14,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "file",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passedByBatch": {
+        "R4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "R5": [
+          14,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "file",
+      "viewport": [
+        1440,
+        960
+      ],
+      "passedByBatch": {
+        "R4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "R5": [
+          14,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        320,
+        740
+      ],
+      "passedByBatch": {
+        "R4": [
+          17,
+          18
+        ]
+      },
+      "failed": [],
+      "httpRequests": 71
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        360,
+        740
+      ],
+      "passedByBatch": {
+        "R3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21
+        ],
+        "R5": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 688
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        390,
+        844
+      ],
+      "passedByBatch": {
+        "R3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21
+        ],
+        "R5": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 688
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        430,
+        932
+      ],
+      "passedByBatch": {
+        "R3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21
+        ],
+        "R5": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 688
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passedByBatch": {
+        "R3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21
+        ],
+        "R5": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 688
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        844,
+        390
+      ],
+      "passedByBatch": {
+        "R4": [
+          17,
+          18
+        ]
+      },
+      "failed": [],
+      "httpRequests": 71
+    },
+    {
+      "browser": "chromium 158.0.8127.0",
+      "edition": "site",
+      "viewport": [
+        1440,
+        960
+      ],
+      "passedByBatch": {
+        "R3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21
+        ],
+        "R5": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          22
+        ]
+      },
+      "failed": [],
+      "httpRequests": 689
+    },
+    {
+      "browser": "firefox 153.0",
+      "edition": "site",
+      "viewport": [
+        390,
+        844
+      ],
+      "passedByBatch": {
+        "R5": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "failed": [],
+      "httpRequests": 297
+    },
+    {
+      "browser": "webkit 26.5",
+      "edition": "file",
+      "viewport": [
+        390,
+        844
+      ],
+      "passedByBatch": {
+        "R5": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "failed": [],
+      "httpRequests": 0
+    }
+  ],
+  "UI07E": {
+    "supersededErrors": [
+      [
+        "chromium",
+        "gallery",
+        "ui",
+        390
+      ],
+      [
+        "chromium",
+        "gallery",
+        "ui",
+        360
+      ],
+      [
+        "chromium",
+        "gallery-offline",
+        "ui",
+        1440
+      ]
+    ],
+    "latestBySuite": {
+      "gallery": {
+        "passed": 5,
+        "R5": 5
+      },
+      "actions": {
+        "passed": 30,
+        "R3": 30
+      },
+      "states": {
+        "passed": 30,
+        "R3": 30
+      },
+      "comparisons": {
+        "passed": 30,
+        "R3": 30
+      },
+      "journey": {
+        "passed": 1,
+        "R3": 1
+      },
+      "export": {
+        "passed": 30,
+        "R3": 30
+      },
+      "standalone": {
+        "passed": 30,
+        "R3": 30
+      },
+      "split": {
+        "passed": 30,
+        "R3": 30
+      },
+      "changed": {
+        "passed": 30,
+        "R3": 30
+      },
+      "offline": {
+        "passed": 30,
+        "R3": 30
+      },
+      "keyboard": {
+        "passed": 30,
+        "R3": 30
+      },
+      "preferences": {
+        "passed": 30,
+        "R3": 30
+      },
+      "settings": {
+        "passed": 30,
+        "R3": 30
+      },
+      "forced": {
+        "passed": 30,
+        "R3": 30
+      },
+      "enlarged": {
+        "passed": 30,
+        "R3": 30
+      },
+      "axe": {
+        "passed": 30,
+        "R3": 30
+      },
+      "axe-dark": {
+        "passed": 30,
+        "R3": 30
+      },
+      "axe-gallery": {
+        "passed": 1,
+        "R3": 1
+      },
+      "gallery-offline": {
+        "passed": 5,
+        "R5": 5
+      },
+      "faq-static": {
+        "passed": 4,
+        "R3": 4
+      },
+      "table-static": {
+        "passed": 4,
+        "R3": 4
+      },
+      "touch": {
+        "passed": 5,
+        "R3": 4,
+        "R5": 1
+      },
+      "canvas-fallback": {
+        "passed": 1,
+        "R5": 1
+      },
+      "activation": {
+        "passed": 30,
+        "R5": 30
+      }
+    }
+  },
+  "legacyRuns": {
+    "r3-legacy": {
+      "gallery": "pass",
+      "poses": "pass",
+      "baseline": "fail",
+      "styles": "pass"
+    },
+    "r4-legacy": {
+      "pin": "pass",
+      "baseline": "pass"
+    },
+    "r3-ui": {
+      "default": "fail",
+      "export": "pass",
+      "access": "pass",
+      "dimensions": "fail"
+    },
+    "r5-extra": {
+      "extended": "pass",
+      "final-pin": "pass"
+    }
+  },
+  "legacyNote": "R3 baseline, gallery and gallery-offline errors are retained in this run log. R4 baseline, R4 and R5 pin reruns supersede them; R3 cases unrelated to the two fixes were not repeated.",
+  "fieldSample": {
+    "01-direction": {
+      "fromSearch": {
+        "c": "C-005",
+        "a": "A-015",
+        "p": "P-014",
+        "finish": "retro-futurism"
+      },
+      "reason": "走る姿を横から捉え、体の傾きに背景の斜線を合わせる。",
+      "restored": {
+        "c": "C-002",
+        "a": "A-015",
+        "p": "P-014",
+        "finish": "retro-futurism"
+      },
+      "pixelFingerprintBeforeAfter": [
+        "c5370ef",
+        "e9eee38e"
+      ]
+    },
+    "08-type": {
+      "letters": 2503,
+      "presets": [
+        "phone",
+        "book",
+        "spread",
+        "web",
+        "poster",
+        "label",
+        "sign",
+        "poem"
+      ],
+      "reapplied": [
+        "22px",
+        "42.9px",
+        "1.76px",
+        "horizontal-tb",
+        "400",
+        "FArchi, \"Yu Mincho\", \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", serif",
+        "rgb(23, 38, 35)",
+        "rgb(246, 244, 235)"
+      ]
+    },
+    "09-share": {
+      "urlLength": 1021,
+      "defaultExcludesPrivate": true,
+      "restored": [
+        "bauhaus",
+        "tokens",
+        "静かな 海"
+      ],
+      "protectedUntilAdopt": true
+    },
+    "11-protect": {
+      "preserved": [
+        "C-001",
+        "A-008",
+        "P-001"
+      ],
+      "badInputs": 12,
+      "sameIdConflict": 1
+    },
+    "12-ui": {
+      "cueBottom": 323,
+      "backForwardReload": {
+        "lift": "5",
+        "bad": "true",
+        "width": "600",
+        "dark": true,
+        "reduced": true,
+        "bounds": true
+      },
+      "query": "文字",
+      "ime": "composition events (not a physical IME)"
+    },
+    "17-display": {
+      "/make/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      },
+      "/compare/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      },
+      "/entry/tool-color-contrast/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      },
+      "/entry/tool-japanese-typography/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      },
+      "/saved/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      },
+      "/tools/": {
+        "document": 390,
+        "forcedColorsSupported": true,
+        "rootFont200Width": 390
+      }
+    },
+    "18-keyboard": {
+      "/make/": {
+        "Tab": 79,
+        "Shift+Tab": 87
+      },
+      "/compare/": {
+        "Tab": 29,
+        "Shift+Tab": 37
+      },
+      "/entry/tool-color-contrast/": {
+        "Tab": 32,
+        "Shift+Tab": 40
+      },
+      "/entry/tool-japanese-typography/": {
+        "Tab": 28,
+        "Shift+Tab": 36
+      }
+    },
+    "21-gestures": {
+      "wipe": 68,
+      "pan": [
+        "444×259 CSS px（原寸の231.1%） ／ 枠の中心から 右9%・下8% ／ 枠外 左3%・右17%・下11%",
+        "228×296 CSS px（原寸の126.6%） ／ 枠の中心から 右5%・下9% ／ 枠外 上3%・下17%"
+      ],
+      "paletteOnly": [
+        "#d74321",
+        "#f6e9cf",
+        "#1c2439"
+      ],
+      "imagesAfterBack": 0,
+      "touchWipe": 66,
+      "browserScaleAfterPinch": 1.5114234685897827
+    },
+    "22-named-crop": {
+      "aspect": "9:16",
+      "subject": "explicit",
+      "privateSetting": "excluded",
+      "reopenedInk": "#354465"
+    }
+  },
+  "recordedBy": "（八咫丸｜ChatGPT Dot）"
+}

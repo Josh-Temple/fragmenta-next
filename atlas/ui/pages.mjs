@@ -165,7 +165,7 @@ export function uiPages(ids, discovery) {
     <div class="ui-folio">
       <a href="/ui/">${grid} UI一覧</a>
       <div><a href="${path(prev.id)}" aria-label="前の作品　${title(prev.id)}">${left}</a><span>${num(i + 1)} / 30</span><a href="${path(next.id)}" aria-label="次の作品　${title(next.id)}">${right}</a></div>
-      <button id="pin" data-id="${id}">保存する ＋</button>
+      <button id="pin" data-id="${id}">項目保存 ＋</button>
     </div><p role="status" id="notice"></p>
     <div class="ui-exhibit">
       <div class="ui-title"><div class="ui-eyebrow" lang="en">${g.name}</div><h1>${title(id)}</h1></div>
@@ -173,7 +173,8 @@ export function uiPages(ids, discovery) {
       <div class="ui-preview">
         <div class="ui-bar"><div role="group" aria-label="同じ条件で比較">
         <button data-bad="false" aria-pressed="true">改善例</button><button data-bad="true" aria-pressed="false">問題例</button></div>
-        <button data-reset>${clear} 初期化</button></div>
+        <button data-reset>${clear} 初期化</button>
+        <button data-tune-access aria-expanded="false" aria-controls="tuner">${sliders} 調整</button></div>
         <div class="ui-viewport">${excerpt(x)}</div>
         <div class="ui-summary"><span data-state-name></span><span data-dim></span>
           <button data-inspect aria-expanded="false" aria-controls="inspect">${ruler} 仕組み</button>
@@ -199,6 +200,11 @@ export function uiPages(ids, discovery) {
           ${ranges(extra, true)}
           ${extra.length ? "<p>「実験」はこの作品で加えた調整値です。</p>" : ""}
         </div></details>
+        <div class="ui-transfer">
+          <button data-send-ui>この設定を制作室へ ${arrow}</button>
+          <p>数値・表示条件は制作室で名前を付けて保存できます。上の「項目保存」は図鑑の目印だけです。</p>
+          <p data-send-result role="status"></p>
+        </div>
         <button class="ui-take" data-take>${code} コード・AI指示文を取得 ${arrow}</button>
         <p role="status" data-stale hidden></p>
       </div>

@@ -1,0 +1,16 @@
+{
+  "type": "fragmenta.plan",
+  "version": 1,
+  "settings": {
+    "studio": {
+      "public": {
+        "c": "C-001",
+        "a": "A-008",
+        "p": "P-001",
+        "finish": "bauhaus",
+        "mode": "tokens"
+      },
+      "personal": { "subject": "静かな 海" }
+    }
+  }
+}

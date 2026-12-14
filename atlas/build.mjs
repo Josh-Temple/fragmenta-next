@@ -1,3 +1,5 @@
+import { studioPage, buildRecipes } from "./studio/pages.mjs";
+import { planScript } from "./plan-schema.mjs";
 import { uiPages, uiAssets } from "./ui/pages.mjs";
 import { stylePages } from "./styles/pages.mjs";
 import { assets } from "./styles/assets.mjs";
@@ -106,23 +108,18 @@ specs["P-001"].templates.jaGuide =
   "片足に重心を移し、肩と腰を反対方向に傾ける。";
 specs["P-013"].templates.jaGuide =
   "前足のかかとが地面に触れる瞬間を捉え、反対側の腕を前に振る。";
-put(
-  "/make/",
-  "制作指示を組み立てる",
-  `<section class="reader"><div class="kicker">制作室　／　構図・視点・姿勢</div><h1>一枚の絵を設計する</h1>
-<p>３つの条件から、使いたいものだけ選びます。元の図鑑は草稿です。指示文は制作のたたき台として使い、生成結果と利用条件を確認してください。</p>
-<div class="maker" id="maker">
-<label>主題<input id="subject" maxlength="200" placeholder="例　渡し船を待つ旅人"></label>
-<label>場所<input id="setting" maxlength="200" placeholder="例　雨上がりの港"></label>
-${axes.map(([k, title, s]) => `<label>${title}<select id="${k}"><option value="">指定しない</option>${options(catalog.filter((x) => x.section === s).map((x) => [x.id, x.titleJa]))}</select></label>`).join("")}
-<label>仕上げ<select id="finish"><option value="">指定しない</option>${options(Object.entries(discovery.finishes).map(([k, v]) => [k, v[0]]))}</select></label>
-<label>出力形式<select id="mode"><option value="ja">日本語の制作メモ</option><option value="stillEn">静止画</option><option value="videoEn">動画</option><option value="tokens">語彙一覧</option></select></label>
-<button id="resetAll">全解除</button></div>
-<div id="sketch"></div><p id="advice" role="status">指示の資料を読み込んでいます。</p>
-<label>制作指示<textarea id="prompt" readonly rows="9"></textarea></label>
-<button id="selectText">全文を選択</button><p id="avoid"></p>
-<small>入力文は外部に送信しません。静止画・動画の英文には主題と場所を入力した言語のまま挿入します。</small></section>`,
-);
+put("/make/", "制作室", studioPage(catalog, discovery));
+put("/compare/", "画像を比べる", '<section id="imageCompare"><h1>画像を比べる</h1><p>ブラウザで2枚の画像を比較します。画像は外部に送信しません。</p></section>');
+put("/tools/", "制作の道具", `<section class="reader"><div class="kicker">FRAGMENTA / WORKBENCH</div>
+<h1>制作の道具</h1><p>手元で比べ、調整し、使った条件を持ち帰る。</p>
+<div class="sections tools-index">
+<a href="/make/"><small>01 制作室</small>画面を組み立てる <em>→</em></a>
+<a href="/compare/"><small>02 画像比較</small>違いを見つける <em>→</em></a>
+<a href="/entry/tool-color-contrast/"><small>03 配色</small>読み取れる色を探す <em>→</em></a>
+<a href="/entry/tool-japanese-typography/"><small>04 組版</small>言葉の見え方を整える <em>→</em></a>
+<a href="/saved/"><small>05 保存</small>制作案を続ける <em>→</em></a>
+</div></section>`);
+
 
 const find = (q) => "/find/?q=" + encodeURIComponent(q);
 const label = (x) => esc(x.titleJa);
@@ -216,7 +213,7 @@ put(
 put(
   "/saved/",
   "保存した項目",
-  '<section class="reader"><h1>保存した項目</h1><p>このブラウザに保存されます。撮影条件は「渡し場」の「保存版」から確認できます。</p><div id="list"></div></section>',
+  '<section class="reader"><h1>保存した項目</h1><p>このブラウザに保存されます。撮影条件は「渡し場」の「保存版」から確認できます。</p><section id="planLibrary"></section><h2>図鑑のお気に入り</h2><div id="list"></div></section>',
 );
 const specimen = `<section id="tone"><div id="sample">海の向こうに、灯りがともる。</div><div class="filters"><label>文字 <input type="color" id="fg" value="#172623"></label><label>背景 <input type="color" id="bg" value="#f6f4eb"></label><button id="swap">色を交換 ⇄</button></div><output id="ratio"></output><p>通常の文字は AA 4.5、AAA 7 以上。大きな文字は AA 3、AAA 4.5 以上。判定には丸める前の比率を使います。</p><input id="css" aria-label="配色CSS" readonly></section>`;
 const typeTool = `<section id="typeTool"><h2>自分の文章で試す</h2><label>本文<textarea id="copyText" rows="4" maxlength="10000">最終便は19:40。Gate Bにはまだ灯りがある。岸壁にひとり残った切符売りが、風にめくれる時刻表を手で押さえた。</textarea></label>
@@ -310,7 +307,7 @@ put(
   "見つかりません",
   '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
 );
-const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/styles/">様式</a><a href="/ui/">UI</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/find/">全項目 ↗</a></footer>`;
+const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/styles/">様式</a><a href="/ui/">UI</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/tools/">制作の道具 ↗</a><a href="/find/">全項目 ↗</a></footer>`;
 const galleryCSS = '<link rel="stylesheet" href="/styles/gallery.css">';
 const uiCSS = '<link rel="stylesheet" href="/ui/gallery.css">';
 const html = (title, body, gallery = false, studies = false) =>
@@ -321,10 +318,21 @@ const save = (path, body) => {
 };
 const styleAssets = assets(save, process.argv.includes("--offline"));
 const uiFiles = uiAssets(save, ids, process.argv.includes("--offline"));
+const studioJS = (() => {
+  const files = ["schema", "render", "prompt", "client"];
+  return "(()=>{\n" + files.map((name) => load("studio/"+name+".mjs")
+    .replace(/^import [^;]+;[ \t]*$/gm, "")
+    .replace(/^export (?=(?:async )?(?:function|const|let|class)\b)/gm, ""))
+    .join("\n;\n") + "\nwindow.FragmentaStudio={clean,thumb,mount,options:STUDIO_OPTIONS};\n})();";
+})();
+const extraJS = [studioJS, load("image/compare.js"), load("tools/tools.js"), planScript(catalog)].join("\n;\n");
+const extraCSS = ["studio/studio.css", "image/compare.css", "tools/tools.css", "plans.css"].map(load).join("\n");
+save("atlas-07f.js", extraJS);
+
 for (const [path, { title, body }] of Object.entries(entries))
   save(
     path === "/404/" ? "404.html" : path + "index.html",
-    html(title, body, path === "/" || body.includes("data-ferry="), body.includes("data-ui=")),
+    html(title, body, path === "/" || body.includes("data-ferry=") || path === "/entry/tool-color-contrast/" || path === "/entry/tool-japanese-typography/", body.includes("data-ui=")),
   );
 const previews = Object.fromEntries(
   works.map((x) => [
@@ -334,13 +342,14 @@ const previews = Object.fromEntries(
 );
 for (const [id, svg] of Object.entries(previews))
   save("plates/" + id + ".svg", svg);
-const recipes = { specs, finishes: discovery.finishes };
+const recipes = buildRecipes(specs, catalog, discovery);
 save("recipes.json", JSON.stringify(recipes));
 copy("camera.mjs", out + "camera.mjs");
 copy("compose.mjs", out + "compose.mjs");
 const pack = { cards, ...discovery };
 save("catalog.json", JSON.stringify(pack));
-for (const name of ["atlas.js", "atlas.css"]) copy(name, out + name);
+copy("atlas.js", out + "atlas.js");
+save("atlas.css", load("atlas.css") + "\n" + extraCSS);
 mkdirSync(out + "study", { recursive: true });
 for (const f of [
   "app.js",
@@ -390,7 +399,7 @@ if (process.argv.includes("--offline")) {
   const lab = study(load(dest + "/Fragmenta-05.html"))
     .replace('href="/"', 'href="#/" target="_top"')
     .replace('href="/find/"', 'href="#/find/" target="_top"');
-  const css = load("atlas.css").replace(
+  const css = (load("atlas.css") + "\n" + extraCSS).replace(
     "/study/grain.png",
     "data:image/png;base64," + read(src + "grain.png").toString("base64"),
   );
@@ -411,8 +420,8 @@ if (process.argv.includes("--offline")) {
       .replace(/^import .+;\n/, "")
       .replaceAll("export ", "") +
     ";return {mount}})();\n" +
-    uiFiles.code + "\n" +
-    load("atlas.js").split("\n").slice(2).join("\n") +
+    uiFiles.code + "\n" + extraJS + "\n" +
+    load("atlas.js").split("\n").slice(3).join("\n") +
     "\n}";
   // A single embedded image per work serves both the wall and comparisons.
   const embedded = Object.fromEntries(
@@ -453,6 +462,8 @@ if (process.argv.includes("--offline")) {
         "</script>",
     );
   const preview = file + "\n<!-- " + styleAssets.notices.join("\n") + " -->";
+  write(dest + "/Fragmenta-07F-Studio.html", preview.replace("<body>", '<body data-landing="/make/">'));
+  write(dest + "/Fragmenta-07F-Tools.html", preview.replace("<body>", '<body data-landing="/tools/">'));
   write(dest + "/Fragmenta-07E.html", preview);
   write(dest + "/Fragmenta-07E-UI.html", preview.replace("<body>", '<body data-landing="/ui/">'));
   write(dest + "/Fragmenta-07D.html", preview);

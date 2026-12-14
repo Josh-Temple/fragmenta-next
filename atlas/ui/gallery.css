@@ -1072,3 +1072,59 @@ body:has(.ui) > header a[href="/ui/"] {
   overflow-wrap: anywhere;
   line-height: 1.8;
 }
+
+/* Keep the artwork at its full width. On short screens the tuning tray
+   can open beside either handle, without crossing the whole specimen. */
+.ui-bar [data-reset] {
+  margin-left: auto;
+}
+.ui-bar [data-tune-access] {
+  display: none;
+}
+.ui-transfer {
+  margin-block: 14px 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.ui-transfer button {
+  width: 100%;
+  justify-content: space-between;
+}
+.ui-transfer p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.ui-transfer [data-send-result]:empty {
+  display: none;
+}
+@media (max-width: 925px), (max-height: 760px) {
+  .ui-bar [data-tune-access] {
+    display: inline-flex;
+    color: var(--red);
+    border-color: currentColor;
+    margin-left: 10px;
+  }
+  .ui-bar [data-tune-access][aria-expanded="true"] {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+}
+@media (max-width: 380px) {
+  .ui .ui-bar [data-tune-access], .ui .ui-bar [data-bad] {
+    padding-inline: 9px;
+  }
+  .ui-bar [data-tune-access] {
+    margin-left: 3px;
+  }
+  .ui-bar [data-reset] svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ui-bar [data-tune-access][aria-expanded="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

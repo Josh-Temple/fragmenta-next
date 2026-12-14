@@ -1,0 +1,12 @@
+:root {
+  --fp-ink: #172623;
+  --fp-paper: #f6f4eb;
+  --fp-accent: #bc3c21;
+  --fp-sub: #496e73;
+  --fp-tint: #e6c15d;
+  --fp-text: #172623;
+}
+.fp-surface {
+  color: var(--fp-text);
+  background-color: var(--fp-paper);
+}
