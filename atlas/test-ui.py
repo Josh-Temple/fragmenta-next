@@ -84,6 +84,8 @@ def run(p, cfg, suite, slug):
     if suite in gallery.INDEX:
         return gallery.visit(p, cfg, suite, ITEMS)
     url = entry(cfg, slug, suite)
+    if suite == "activation":
+        return gallery.activation(p, url, slug)
     p.goto(url)
     if suite in ("standalone", "split", "changed"):
         p.wait_for_selector("ui-work[data-state]")
@@ -134,9 +136,13 @@ def check(browser, cfg, suite, width, rows):
         java_script_enabled=suite not in ("faq-static", "table-static"),
         locale="ja-JP",
         color_scheme="dark" if suite in ("axe-dark", "preferences") else "light",
-        reduced_motion="reduce" if suite == "preferences" else "no-preference",
+        reduced_motion=(
+            "reduce" if suite in ("preferences", "activation") else "no-preference"
+        ),
         forced_colors="active" if suite == "forced" else "none",
     )
+    if suite == "activation":
+        p.route("**/ui/client.mjs", gallery.delay_activation)
     p.set_default_timeout(6500)
     issue = []
 

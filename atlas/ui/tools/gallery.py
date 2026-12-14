@@ -120,3 +120,46 @@ def visit(p, cfg, suite, items):
     p.locator("ui-work .key").press("Enter")
     expect(p.locator("ui-work .count b")).to_have_text("001")
     return {"routes": counts, "modules": loaded}
+
+
+def delay_activation(route):
+    """Hold only the local UI module. Fonts and static HTML can paint normally."""
+    module = route.fetch()
+    gate = "await new Promise(resolve => { window.startUI = resolve; });\n"
+    route.fulfill(response=module, body=gate + module.text())
+
+
+def activation(p, url, slug):
+    """Compare the same work before and after JS, without relying on network speed."""
+    p.goto(url)
+    p.wait_for_function("typeof window.startUI === 'function'")
+    p.evaluate("document.fonts.ready")
+    host = p.locator("ui-work")
+    expect(host).to_be_visible()
+    assert not p.locator(".ui[data-ready]").count()
+    if slug == "metric-summary":
+        expect(host.locator("dd b").first).to_have_text("16,353")
+        expect(host.locator(".chart rect")).to_have_count(30)
+    if slug == "breadcrumb-trail":
+        expect(host.locator("ol [aria-current]")).to_have_text("二枚貝")
+        expect(host.locator(".card p")).not_to_be_empty()
+    if slug == "responsive-data-table":
+        expect(host.locator("tbody tr")).to_have_count(7)
+    if slug == "filter-chips":
+        expect(host.locator(".list button:visible")).to_have_count(3)
+        expect(host.locator(".info span")).to_contain_text("3 / 6")
+    before = host.bounding_box()
+    p.evaluate("window.startUI()")
+    p.wait_for_selector(".ui-detail[data-ready]")
+    p.evaluate("""async()=>{
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    }""")
+    after = host.bounding_box()
+    changes = {k: after[k] - v for k, v in before.items()}
+    assert abs(changes["height"]) <= 1, (slug, before, after)
+    return {
+        "startHeight": before["height"],
+        "endHeight": after["height"],
+        "change": changes,
+    }
