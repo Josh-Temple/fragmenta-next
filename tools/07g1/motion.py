@@ -177,7 +177,15 @@ def clips():
             feet=((0.1, 0, 0, 0), (0.19, -0.125, 0, 0)),
         ),
         Stride=gait(0.01),
-        Sprint=gait(0.84, True),
+        Sprint=pose(
+            h=0.97,
+            lean=30,
+            nod=7,
+            hip=11,
+            twist=-18,
+            arms=((42, 88, 19), (-87, 74, 18)),
+            feet=((0.126, 0.637, 0.398, 61), (0.134, -0.316, 0.414, 18)),
+        ),
         LookBack=turn(24),
         Squat=pose(
             h=0.53,
