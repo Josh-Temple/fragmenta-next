@@ -12,3 +12,4 @@ export {WebGLRenderer,AnimationMixer,LoopOnce,Vector3,PerspectiveCamera,Scene,Sh
 JS
 cp node_modules/three/LICENSE "$dest/THREE-LICENSE.txt"
 node_modules/.bin/esbuild entry.js --bundle --minify --format=esm --outfile="$dest/three.js"
+sed -i 's/[[:blank:]]*$//' "$dest/three.js"
