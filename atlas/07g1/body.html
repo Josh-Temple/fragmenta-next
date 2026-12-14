@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>軸と歩幅 ｜ Fragmenta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f3ec;
+      color: #162a31;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      accent-color: #bd3c24;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr minmax(320px, 27vw);
+      min-height: 100svh;
+    }
+    aside {
+      padding: clamp(16px, 2.5vw, 56px);
+      align-self: center;
+    }
+    section {
+      height: 100svh;
+      position: sticky;
+      top: 0;
+      background: #e6e2d8;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    a {
+      color: inherit;
+    }
+    small {
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    h1 {
+      margin: 0.4em 0 0.65em;
+      font: 600 32px serif;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      min-height: 43px;
+    }
+    select,
+    button {
+      min-width: 0;
+      min-height: 44px;
+      padding: 4px 8px;
+      flex: 1;
+      border: 1px solid #a09f98;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      border-radius: 4px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ddd9cf;
+    }
+    button#play {
+      background: #152832;
+      color: white;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      margin: 7px 0;
+    }
+    .row label {
+      flex: 1;
+    }
+    input[type="range"] {
+      min-width: 30px;
+      flex: 1;
+    }
+    input[type="checkbox"] {
+      margin: 0;
+      width: 17px;
+      height: 17px;
+    }
+    p {
+      font-size: 13px;
+      margin: 0.6em 0;
+      color: #47565a;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #bab9b0;
+      margin: 15px 0;
+    }
+    #status {
+      z-index: 1;
+      position: absolute;
+      top: 8%;
+      width: 100%;
+      text-align: center;
+    }
+    @media (max-width: 800px) {
+      main {
+        display: block;
+      }
+      section {
+        height: 49svh;
+        z-index: 1;
+      }
+      aside {
+        padding: 12px 18px;
+      }
+      h1 {
+        display: inline;
+        font-size: 21px;
+        margin-left: 1em;
+      }
+      .row {
+        margin: 5px 0;
+      }
+      hr {
+        margin: 8px 0;
+      }
+    }
+    .capture main {
+      display: block;
+    }
+    .capture aside {
+      display: none;
+    }
+    .capture section {
+      height: 100vh;
+    }
+  </style>
+  <main>
+    <section>
+      <canvas
+        id="stage"
+        aria-label="着衣の人体モデル。ドラッグで視点を変更できます"
+      ></canvas>
+      <div id="status" role="status">モデルを読み込んでいます</div>
+    </section>
+    <aside>
+      <small><a href="./index.html">← FRAGMENTA</a>　07G.1</small>
+      <h1>軸と歩幅</h1>
+      <div class="row">
+        <label>姿勢<select id="pose"></select></label>
+      </div>
+      <div class="row">
+        <label>視点<select id="view"></select></label>
+        <label>表現<select id="style"></select></label>
+      </div>
+      <div class="row">
+        <button id="play">再生</button><button id="prev">−1 コマ</button
+        ><button id="next">+1 コマ</button>
+      </div>
+      <div class="row">
+        <input
+          aria-label="時間"
+          type="range"
+          id="time"
+          min="0"
+          step="0.001"
+          value="0"
+        />
+        <select id="speed" aria-label="再生速度">
+          <option value=".25">¼ ×</option>
+          <option value=".5">½ ×</option>
+          <option value="1" selected>1 ×</option>
+          <option value="1.5">1.5 ×</option>
+        </select>
+      </div>
+      <p id="note"></p>
+      <hr />
+      <label>回転<input type="range" id="yaw" min="-180" max="180" /></label>
+      <label>仰角<input type="range" id="pitch" min="-65" max="55" /></label>
+      <label
+        >倍率<input
+          type="range"
+          id="zoom"
+          min=".65"
+          max="2"
+          step=".01"
+          value="1"
+      /></label>
+      <div class="row">
+        <label><input id="bones" type="checkbox" />骨格</label>
+        <label><input id="guide" type="checkbox" />補助線</label>
+        <button id="reset">視点リセット</button>
+      </div>
+      <p>
+        ドラッグで回転。骨格の赤は肩と骨盤の傾き、青は動勢線。点線は骨盤からの鉛直線で、重心の目安です。足元の黄線は接地の推定範囲です。
+      </p>
+      <a href="../../docs/phase-07g1/poses.webp">静止画で見る ↗</a>
+    </aside>
+  </main>
+  <script type="module" src="body.js"></script>
+</html>

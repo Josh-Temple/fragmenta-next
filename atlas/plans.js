@@ -216,7 +216,7 @@ function restoreUI(id, url) {
 function fromAtlas(url, work) {
   // 07E deep links provide one or several axes. Never clear unmentioned
   // axes. The legacy studio never wrote a private input to these links.
-  const names = ["c", "a", "p", "finish", "mode", "scene"];
+  const names = ["c", "a", "p", "finish", "mode", "scene", "light"];
   const patch = {};
   for (const name of names) {
     const v = url.searchParams.getAll(name);
