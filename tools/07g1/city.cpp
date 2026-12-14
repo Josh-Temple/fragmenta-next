@@ -325,6 +325,11 @@ int main(int argc, char **argv) {
     return 1;
   W = atoi(argv[1]);
   H = atoi(argv[2]);
+  if (W < 8 || H < 8 || W > 8192 || H > 8192 ||
+      !(abs(atof(argv[3])) <= 2 && atof(argv[4]) >= .7 &&
+        atof(argv[4]) <= 1.31 && abs(atof(argv[5])) <= 2 &&
+        abs(atof(argv[6])) <= 2 && abs(atof(argv[7])) <= 30))
+    return 1;
   cam = atof(argv[3]) * (H > W ? 64 : 110);
   t = atof(argv[7]);
   cam += 54 * sin(t * .83);

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光と重さ ｜ Fragmenta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1480px);background:#f6f3ec;color:#162a31;font:15px/1.6 system-ui,sans-serif;accent-color:#b83821}
+header,nav,footer,.bar,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding:16px 0}strong{font:700 24px Georgia}
+small{letter-spacing:.15em;font-size:11px;font-weight:700}a{color:inherit;text-underline-offset:5px}
+button,nav a{background:none;color:inherit;border:1px solid #bebbb2;padding:10px 14px;min-height:44px;border-radius:3px;font:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,nav a:hover{background:#162a31;color:white}
+main{display:grid;grid-template-columns:1fr 300px;gap:3vw;margin:26px 0}
+figure{margin:0;position:relative;background:#162a31}
+canvas,img{display:block;width:100%;aspect-ratio:16/9}
+canvas{position:absolute;inset:0;height:100%}
+[hidden]{display:none!important}
+.grid:after{content:'';position:absolute;inset:33.333%;box-shadow:0 0 0 1px #fff9}
+.grid:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 33.2%,#fff9 33.2% 33.4%,transparent 33.4% 66.6%,#fff9 66.6% 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,#fff9 33.2% 33.4%,transparent 33.4% 66.6%,#fff9 66.6% 66.8%,transparent 66.8%)}
+.bar,footer{padding:16px 0}footer{border-top:1px solid #aaa}
+h1{font:600 clamp(25px,2.3vw,38px) serif;margin:6px 0}
+aside small,output{color:#ad341f}output{float:right;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:14px}input{display:block;width:100%;height:32px;margin:0 0 5px}
+.actions{gap:5px}.actions button{flex:auto;padding:8px}
+p{margin:10px 0 16px}.bar,footer{font-size:14px}
+@media(max-width:920px){main{display:block;margin-top:12px}section{position:sticky;top:0;z-index:2;background:#f6f3ec}header{padding:10px 0}nav{width:100%;gap:4px}nav>*{flex:auto;text-align:center;padding:9px 3px}#fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.bar{padding:8px 0}footer{justify-content:start;gap:18px}}
+</style>
+<header><strong>Fragmenta</strong><small>07G.1　光と重さ</small>
+<nav><button data-work="city">01　都市</button><button data-work="landscape">02　峡谷</button><a href="body.html">03　人体 ↗</a></nav></header>
+<main>
+<section>
+<figure><img id="poster" alt=""><canvas hidden></canvas></figure>
+<div class="bar"><span id="status" role="status"></span><a id="save" download="print.png" hidden>この構図を保存 ↓</a></div>
+</section>
+<aside><small id="number"></small><h1></h1><p id="lesson"></p>
+<div id="fields"></div>
+<div class="actions">
+<button id="grid" aria-pressed="false">三分割線</button>
+<button id="compare" aria-pressed="false">初期と比較</button>
+<button id="reset">戻す</button>
+</div>
+<p><a id="studio">制作室へ光の向きを送る ↗</a><br><span id="transfer"></span></p>
+</aside>
+</main>
+<footer>
+<a id="high">原画 ↗</a><a id="phone">縦の構図 ↗</a><a id="movie">短編 ↗</a><a id="studies">制作過程 ↗</a>
+<a href="../../docs/phase-07g1/poses.webp">12姿勢 ↗</a>
+<a href="../../docs/phase-07g/downloads/Fragmenta.html">07G 軽量版 ↗</a>
+</footer>
+<script src="gallery.js"></script>
+</html>

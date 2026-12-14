@@ -1,8 +1,8 @@
 // Run the same argv-based renderer as the print shop. No filesystem or clock.
 const modules = new Map();
-async function printFrame({name, width, height, values, bytes}) {
+async function printFrame({name, width, height, values, binaryURL}) {
   if (!modules.has(name)) {
-    const binary = bytes || await (await fetch(name + '.wasm')).arrayBuffer();
+    const binary = binaryURL ? Uint8Array.from(atob(binaryURL.split(',')[1]), c => c.charCodeAt(0)) : await (await fetch(name + '.wasm')).arrayBuffer();
     modules.set(name, await WebAssembly.compile(binary));
   }
   const args = [name, width, height, ...values, 0, 0].map(
