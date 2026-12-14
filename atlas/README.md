@@ -1,6 +1,8 @@
-# Fragmenta Next　Phase 07D
+# Fragmenta Next　Phase 07E
 
-PR #14（`feature/07c-poses` の `8249827721d723871c4e0089066d101e8174581a`）からデザインスタイル図鑑を追加。ヘッダーの「様式」で24作を見渡せる。トップで撮影距離を動かし、そのまま撮影実験に入れる。「索引」で疾走感を選び、提案を制作室に送ると、構図・視点・姿勢・仕上げを個別に変更できる。選択した項目の概要は「保存」で2件ずつ比較する。撮影実験の変更版Bは実験内に別枠で保存する。
+[UIパターン図鑑](../docs/phase-07e/README.md)を追加した。PR #15（`feature/07d-design-styles` の `d4156aa07ad0919adb555a20cf3966ef3ecea8d5`）が起点。ヘッダーの「UI」で赤いキーを押すか、目的から作例を探せる。30作で比較、状態の観察、初期化、設定を反映したコードとAI指示文の取得を試せる。
+
+前フェーズではPR #14（`feature/07c-poses` の `8249827721d723871c4e0089066d101e8174581a`）からデザインスタイル図鑑を追加。ヘッダーの「様式」で24作を見渡せる。トップで撮影距離を動かし、そのまま撮影実験に入れる。「索引」で疾走感を選び、提案を制作室に送ると、構図・視点・姿勢・仕上げを個別に変更できる。選択した項目の概要は「保存」で2件ずつ比較する。撮影実験の変更版Bは実験内に別枠で保存する。
 
 ## 再現手順
 
@@ -11,27 +13,28 @@ node atlas/build.mjs
 node atlas/test-prompts.mjs
 node atlas/test-camera.mjs
 node atlas/test-style-effects.mjs
+node atlas/ui/tools/coverage.mjs
 python3 -m http.server 3000 --directory dist --bind 127.0.0.1
 ```
 
-図鑑本体は http://127.0.0.1:3000/ 、デザインスタイル図鑑は http://127.0.0.1:3000/styles/ 。単体版の生成には Python 3 が必要。テストは Playwright Python、Chromium、Pillow を利用し、自動的にローカルサーバーを起動する。既設の Chromium を使う場合は CHROME_BIN に絶対パスを指定する。
+図鑑本体は http://127.0.0.1:3000/ 、UIパターン図鑑は http://127.0.0.1:3000/ui/ 、デザインスタイル図鑑は http://127.0.0.1:3000/styles/ 。単体版の生成には Python 3 が必要。テストは Playwright Python、Chromium、Pillow を利用し、自動的にローカルサーバーを起動する。既設の Chromium を使う場合は CHROME_BIN に絶対パスを指定する。
 
 ```sh
 node atlas/build.mjs --offline
-OFFLINE=preview/Fragmenta-07D.html python3 atlas/test.py
-OFFLINE=preview/Fragmenta-07D.html python3 atlas/test-gallery.py
-OFFLINE=preview/Fragmenta-07D.html python3 atlas/test-poses.py
+OFFLINE=preview/Fragmenta-07E.html python3 atlas/test.py
+OFFLINE=preview/Fragmenta-07E.html python3 atlas/test-gallery.py
+OFFLINE=preview/Fragmenta-07E.html python3 atlas/test-poses.py
 python3 atlas/test-styles.py --file preview/Fragmenta-07D-Styles.html
 ```
 
-`preview/Fragmenta-07D-Styles.html` は様式一覧から、`preview/Fragmenta-07D.html` はトップから始まる。どちらも334件、画像、書体、撮影実験を1ファイルにまとめた確認用HTML。ダウンロード後、JavaScriptの動くブラウザで開く。ローカルでの保存機能や立体表示は端末と閲覧アプリに依存する。静的サイトはルート配信を想定し、立体描画は希望時のみ読み込む。単体版のサイズをオンラインの初期通信量と混同しない。
+`preview/Fragmenta-07E-UI.html` はUI一覧から、`preview/Fragmenta-07E.html` はトップから始まる。既存検査用に様式一覧から始まる `preview/Fragmenta-07D-Styles.html` と、トップから始まる `preview/Fragmenta-07D.html` も同じ内容で生成する。いずれも334件、画像、書体、撮影実験を1ファイルにまとめた確認用HTML。ダウンロード後、JavaScriptの動くブラウザで開く。ローカルでの保存機能や立体表示は端末と閲覧アプリに依存する。静的サイトはルート配信を想定し、立体描画は希望時のみ読み込む。単体版のサイズをオンラインの初期通信量と混同しない。
 
 ## データと境界
 
 - docs/requirements の CONTENT_CATALOG.json・DISCOVERY.json と docs/phase-03/catalog.md を結合。334件の詳細HTML、検索データ、制作指示、旧構図84件の転送定義を生成する。除外指定の関係、参照先の欠落、分類違い、重複などを検査する。
 - prototypes/integrated の描画、版画、実験を利用する。Three.js の許諾文を同梱。撮影実験は別のページ。模型と版画は同条件を示す別作例。配信物の生成時にヘッダーの遷移先を本体に変更する。
 - 検索、項目の保存と概要比較、日本語組版、配色、制作指示の合成はブラウザ内で処理する。制作室から外部AIへの送信機能はない。入力中の文章を共有URLに加えない。
-- 334件は解説と索引の件数。草稿264件と企画10件を区別。資料本文の精査・許諾確認、全件の専用作例、30種のUI実演、画像比較、保存データの移行と取込、汎用の共有機能は未完。制作指示の組合せ検査は単軸と3軸の文字列検査であり、視覚的効果を保証しない。
+- 334件は解説と索引の件数。草稿264件と企画10件を区別。資料本文の精査・許諾確認、全件の専用作例、任意の手元の画像2枚を比べるツール、保存データの移行と取込、汎用の共有機能は未完。制作指示の組合せ検査は単軸と3軸の文字列検査であり、視覚的効果を保証しない。
 - 公開前に実機Android、TalkBack、GPU負荷、配信環境の転送動作、旧版との互換性を確認する。現状は検索エンジンの登録対象外。デプロイ設定は変更しない。
 
 ## 初めて訪れる人のための入口
@@ -77,3 +80,17 @@ test-poses.py は単体版の24作について5画面幅で横幅を検査する
 - `/styles/compare/` で任意の2作を並べる。「交互に見る」では同じ位置に1作ずつ大きく表示し、タップまたは左右キーで切り替える。スイス・スタイルとネオ・ブルータリズムの組み合わせでは同内容の告知と時刻表に切り替えられる。副の割合は制作の指示文に反映する。
 - 保存一覧には従来どおり項目IDを保存する。作品別の「制作メモ」で配色、操作値、再現用のリンクを取得できる。印刷では現在の絵と解説をA4にまとめる。正本のパラメーターは値未登録のまま。個別の配色は作例を元にした参考値。
 - WebGLを使わずに全24作を動かせる。図版はSVGとローカル素材から静的生成し、操作時に該当部分の属性だけを更新する。原版の生成ツールやBlenderは通常のビルドには不要。
+
+## 07E　UIパターン図鑑
+
+[全30作品・120状態](../docs/phase-07e/coverage.md) ・ [画面と動画](../docs/phase-07e/media.md) ・ [設計](../docs/phase-07e/design.md) ・ [検査結果と再実行](../docs/phase-07e/verification.md) ・ [利用条件](../docs/phase-07e/licenses.md)
+
+- 静的版は `/ui/` と正本の `/entry/<id>/` に直接アクセスできる。一覧は静止画と実演1件。各詳細では該当する1作品を起動する。`atlas/ui/works/` の各モジュールに表示、操作、観察用の値をまとめた。`guide.mjs` に説明を置いた。
+- 一覧の「入力を助ける」「待ち時間を伝える」などから実演を選ぶ。改善例と問題例は同じ作品で切り替える。「仕組み」は実測値と操作の履歴、「調整」は表示のそばで使える数値操作。「コード・AI指示文を取得」では単体HTMLと分割版を同じ描画処理から生成する。
+- チャットの応答、予約、画像の選択はローカルな実演。外部送信はない。作品の初期設定と実験用の設定は区別している。書体と利用条件のファイルは自サイトに置く。
+- `test-ui.py` は使用中の静的サーバーを指定して実行する。最初の端末で上記の生成と配信を済ませ、別端末で次を実行する。`--suite export` はブラウザのダウンロードを `preview/examples/` に保存する。検査用ブラウザの導入については[検証手順](../docs/phase-07e/verification.md)を参照。
+
+```sh
+python3 atlas/test-ui.py --base http://127.0.0.1:3000 --suite gallery,actions,states,comparisons
+python3 atlas/test-ui.py --base http://127.0.0.1:3000 --suite journey,export,standalone,split,changed,offline
+```

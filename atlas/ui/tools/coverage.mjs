@@ -26,7 +26,15 @@ const legends = [
   "",
 ];
 let count = 0,
-  params = 0;
+  params = 0,
+  extra = 0;
+const settings = (controls) =>
+  controls
+    .map(
+      (p) =>
+        `${p.label} \`${p.key}\` ${p.default}${p.unit || ""}（${p.min}〜${p.max}、刻み${p.step}）`,
+    )
+    .join("、");
 const clean = (s) =>
   s.replaceAll("|", "&#124;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 for (const [index, x] of items.entries()) {
@@ -45,6 +53,10 @@ for (const [index, x] of items.entries()) {
     assert.ok(p.min < p.default && p.default < p.max);
     ++params;
   }
+  const experiments = work.extra ?? [];
+  extra += experiments.length;
+  for (const p of experiments)
+    assert.ok(p.min < p.default && p.default < p.max);
   legends.push(
     "## " +
       String(index + 1).padStart(2, "0") +
@@ -57,29 +69,17 @@ for (const [index, x] of items.entries()) {
     "**" + g.question + "**　" + g.subject + "。" + g.action,
     "",
     "- " + x.description + " " + x.use,
+    "- 比較する要素　" + clean(x.comparison.changedElement),
     "- 改善例　" + clean(x.comparison.goodReason),
     "- 問題例　" + clean(x.comparison.badReason),
     "- 画面で比べる点　" + clean(comparisons[x.id]),
     "- 操作上の配慮　" + clean(work.access),
     "- 観察　" + g.observation + "。" + g.technique + " を使う。",
-    "- 調整と出力　" +
-      x.parameters
-        .map(
-          (p) =>
-            "`" +
-            p.key +
-            "` " +
-            p.default +
-            (p.unit || "") +
-            "（" +
-            p.min +
-            "〜" +
-            p.max +
-            "、刻み" +
-            p.step +
-            "）",
-        )
-        .join("、"),
+    "- 正本の調整値　" + settings(x.parameters),
+    ...(experiments.length
+      ? ["- 追加した実験値　" + settings(experiments)]
+      : []),
+    `- [実装](../../atlas/ui/works/${x.id}.mjs) ・ [改善例と問題例を並べた画像](media/compare/${x.id}.webp)`,
     "- 確認　" + g.check + "。" + x.checks,
     "- 適用上の限界　" + x.avoid,
     "- 関連　" + x.related.map((r) => "`" + r.to + "` " + r.reason).join(" "),
@@ -110,6 +110,7 @@ for (const [index, x] of items.entries()) {
   legends.push("");
 }
 assert.equal(count, 120);
+assert.equal(params, 63);
 if (process.argv.includes("--write")) writeFileSync(out, legends.join("\n"));
 assert.equal(readFileSync(out, "utf8"), legends.join("\n"));
 console.log(
@@ -118,5 +119,7 @@ console.log(
   count,
   "states,",
   params,
-  "published controls",
+  "published controls,",
+  extra,
+  "additional controls",
 );
