@@ -979,3 +979,21 @@ figcaption b {
     font-size: clamp(21px, 6.1vw, 24px);
   }
 }
+.ui-home img {
+  display:block;
+  width:100%;
+  height:auto;
+  margin-bottom:10px;
+}
+@media(max-width:730px){
+  header > nav {gap:clamp(10px,2.4vw,18px)}
+}
+@media(max-width:450px){
+  header {height:auto; min-height:68px; flex-wrap:wrap; gap:0 8px}
+  header > nav {font-size:13px; gap:clamp(7px,2vw,10px)}
+  header > .logo {font-size:clamp(21px,5.8vw,24px)}
+}
+@media(max-width:375px){
+  header {padding-top:11px}
+  header > nav {width:100%;font-size:14px}
+}
