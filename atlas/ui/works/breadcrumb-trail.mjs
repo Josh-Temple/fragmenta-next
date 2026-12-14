@@ -239,7 +239,7 @@ export default {
       state(
         list.contains(api.root.activeElement)
           ? "focus"
-          : slim && index > 2 && !api.bad
+          : collapsed()
             ? "compact"
             : index > 2
               ? "deep"
@@ -318,7 +318,8 @@ export default {
     on(".descend", "click", () => go(index === 4 ? 2 : index + 1));
     on(".deep", "click", () => go(index === 4 ? 2 : 4));
     resize(api.stage, () => {
-      if (slim !== api.stage.clientWidth <= 500) paint();
+      const narrow = api.stage.clientWidth <= 500;
+      if (slim !== narrow) paint();
     });
     return {
       update(key) {

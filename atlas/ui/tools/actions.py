@@ -313,6 +313,10 @@ def breadcrumb_trail(p):
     if a(".ellipsis").count():
         a(".ellipsis").click()
         active(a("ol a").nth(1))
+        state(p, "focus")
+        a(".descend").focus()
+        state(p, "deep")
+        expect(a(".ellipsis")).to_have_count(0)
     expect(a("li")).to_have_count(5)
     assert min(a("ol a").evaluate_all("els=>els.map(e=>e.offsetHeight)")) >= 44
     a("ol a").last.press("Enter")
