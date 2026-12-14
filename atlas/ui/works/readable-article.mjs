@@ -62,6 +62,7 @@ export default {
     }
     .page {
       height: clamp(421px, 69cqi, 565px);
+      max-height: max(216px, 100svh - 108px);
       overflow: auto;
       scrollbar-color: var(--blue) var(--sheet);
       padding: clamp(16px, 4.5cqi, 42px);
@@ -236,6 +237,10 @@ export default {
           page.getBoundingClientRect().top -
           35;
       state(id);
+      // Keep the passage and the mode controls together on a short screen.
+      const spread = $(".press");
+      if (spread.offsetHeight <= window.innerHeight)
+        spread.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
     for (const b of all("button[data-mode]"))
       on(b, "click", () => pick(b.dataset.mode));

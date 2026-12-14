@@ -23,6 +23,10 @@ export function runStudy(host, setup, config, notify = () => {}) {
     disposal.push(() => observer.disconnect());
   }
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  // A frame may run while a media change is pending. Reading .matches on
+  // that same MediaQueryList in a ticking study can consume the transition
+  // in Chromium before the "change" event reaches the controls.
+  let reduceMotion = motion.matches;
   const v = config.values;
   const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
   let current = "",
@@ -119,7 +123,7 @@ export function runStudy(host, setup, config, notify = () => {}) {
       return config.dark;
     },
     get reduced() {
-      return config.reduce || motion.matches;
+      return config.reduce || reduceMotion;
     },
     get visible() {
       return visible;
@@ -167,7 +171,10 @@ export function runStudy(host, setup, config, notify = () => {}) {
       study.dispose?.();
     },
   };
-  on(motion, "change", () => render("motion"));
+  on(motion, "change", (event) => {
+    reduceMotion = event.matches;
+    render("motion");
+  });
   render("start");
   study = setup(api);
   study.update?.("start");
