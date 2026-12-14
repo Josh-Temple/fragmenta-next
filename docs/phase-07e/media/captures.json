@@ -1,0 +1,712 @@
+{
+  "inline-validation": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 527,
+      "state": "error",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 523,
+      "state": "error",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "article-table-of-contents": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 513,
+      "state": "active",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 416,
+      "state": "active",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "readable-article": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 482,
+      "state": "large-text",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 482,
+      "state": "large-text",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "native-faq": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 554,
+      "state": "default",
+      "values": [
+        "12",
+        "16"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 460,
+      "state": "default",
+      "values": [
+        "12",
+        "16"
+      ]
+    }
+  ],
+  "pricing-comparison": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 623,
+      "state": "annual",
+      "values": [
+        "12",
+        "16"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 516,
+      "state": "annual",
+      "values": [
+        "12",
+        "16"
+      ]
+    }
+  ],
+  "release-timeline": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 818,
+      "state": "expanded",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 652,
+      "state": "expanded",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "metric-summary": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 808,
+      "state": "positive",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 808,
+      "state": "positive",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "breadcrumb-trail": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 696,
+      "state": "compact",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 586,
+      "state": "deep",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "empty-state": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 499,
+      "state": "default",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 462,
+      "state": "default",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "responsive-data-table": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 583,
+      "state": "compact",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 583,
+      "state": "compact",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "command-palette": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 443,
+      "state": "filtered",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 443,
+      "state": "filtered",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "modal-dialog-drawer": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 599,
+      "state": "mobile-sheet",
+      "values": [
+        "12",
+        "16"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 599,
+      "state": "mobile-sheet",
+      "values": [
+        "12",
+        "16"
+      ]
+    }
+  ],
+  "toast-notifications": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 597,
+      "state": "error",
+      "values": [
+        "16",
+        "12",
+        "8"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 575,
+      "state": "error",
+      "values": [
+        "16",
+        "12",
+        "8"
+      ]
+    }
+  ],
+  "ai-chat-interface": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 608,
+      "state": "error",
+      "values": [
+        "16",
+        "12",
+        "45"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 608,
+      "state": "error",
+      "values": [
+        "16",
+        "12",
+        "45"
+      ]
+    }
+  ],
+  "tabs-segmented-control": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 565,
+      "state": "segmented",
+      "values": [
+        "12",
+        "16"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 565,
+      "state": "segmented",
+      "values": [
+        "12",
+        "16"
+      ]
+    }
+  ],
+  "filter-chips": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 657,
+      "state": "multi",
+      "values": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 657,
+      "state": "multi",
+      "values": [
+        "16",
+        "12"
+      ]
+    }
+  ],
+  "before-after-slider": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 419,
+      "state": "before",
+      "values": [
+        "80",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 419,
+      "state": "before",
+      "values": [
+        "80",
+        "12"
+      ]
+    }
+  ],
+  "scroll-progress-reveal": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 501,
+      "state": "end",
+      "values": [
+        "4",
+        "16"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 501,
+      "state": "end",
+      "values": [
+        "4",
+        "16"
+      ]
+    }
+  ],
+  "aurora-gradient": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 430,
+      "state": "paused",
+      "values": [
+        "85",
+        "14",
+        "56",
+        "3",
+        "40",
+        "60",
+        "3",
+        "65"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 430,
+      "state": "paused",
+      "values": [
+        "85",
+        "14",
+        "56",
+        "3",
+        "40",
+        "60",
+        "3",
+        "65"
+      ]
+    }
+  ],
+  "kinetic-typography": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 395,
+      "state": "long-text",
+      "values": [
+        "100",
+        "700",
+        "810",
+        "96",
+        "-0.03",
+        "1.45",
+        "65"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 395,
+      "state": "long-text",
+      "values": [
+        "100",
+        "700",
+        "810",
+        "96",
+        "-0.03",
+        "1.45",
+        "65"
+      ]
+    }
+  ],
+  "responsive-bento-grid": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 820,
+      "state": "long-copy",
+      "values": [
+        "14",
+        "14"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 489,
+      "state": "long-copy",
+      "values": [
+        "14",
+        "14"
+      ]
+    }
+  ],
+  "file-upload-dropzone": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 558,
+      "state": "idle",
+      "values": [
+        "10",
+        "14"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 534,
+      "state": "idle",
+      "values": [
+        "10",
+        "14"
+      ]
+    }
+  ],
+  "elastic-button": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 337,
+      "state": "active",
+      "values": [
+        "4",
+        "0.2",
+        "0.95",
+        "12",
+        "460",
+        "17"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 337,
+      "state": "active",
+      "values": [
+        "4",
+        "0.2",
+        "0.95",
+        "12",
+        "460",
+        "17"
+      ]
+    }
+  ],
+  "smart-skeleton": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 661,
+      "state": "paused",
+      "values": [
+        "1.5",
+        "0.5",
+        "4000"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 546,
+      "state": "paused",
+      "values": [
+        "1.5",
+        "0.5",
+        "4000"
+      ]
+    }
+  ],
+  "glass-tilt": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 387,
+      "state": "tilted",
+      "values": [
+        "20",
+        "12",
+        "42",
+        "45",
+        "12"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 387,
+      "state": "tilted",
+      "values": [
+        "20",
+        "12",
+        "42",
+        "45",
+        "12"
+      ]
+    }
+  ],
+  "fluid-toggle": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 390,
+      "state": "on",
+      "values": [
+        "0.3",
+        "28"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 390,
+      "state": "on",
+      "values": [
+        "0.3",
+        "28"
+      ]
+    }
+  ],
+  "glitch-text": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 396,
+      "state": "paused",
+      "values": [
+        "2",
+        "5",
+        "11"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 459,
+      "state": "paused",
+      "values": [
+        "2",
+        "5",
+        "11"
+      ]
+    }
+  ],
+  "morph-fab": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 472,
+      "state": "open",
+      "values": [
+        "12",
+        "340"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 472,
+      "state": "open",
+      "values": [
+        "12",
+        "340"
+      ]
+    }
+  ],
+  "warm-neo-brutalist-editorial": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 523,
+      "state": "compact",
+      "values": [
+        "8",
+        "22",
+        "3",
+        "18"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 654,
+      "state": "compact",
+      "values": [
+        "8",
+        "22",
+        "3",
+        "18"
+      ]
+    }
+  ],
+  "editorial-split-layout": [
+    {
+      "mode": "good",
+      "width": 359,
+      "height": 903,
+      "state": "long-text",
+      "values": [
+        "34",
+        "16",
+        "2"
+      ]
+    },
+    {
+      "mode": "problem",
+      "width": 359,
+      "height": 790,
+      "state": "long-text",
+      "values": [
+        "34",
+        "16",
+        "2"
+      ]
+    }
+  ]
+}
