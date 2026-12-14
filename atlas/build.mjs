@@ -108,7 +108,8 @@ specs["P-001"].templates.jaGuide =
   "片足に重心を移し、肩と腰を反対方向に傾ける。";
 specs["P-013"].templates.jaGuide =
   "前足のかかとが地面に触れる瞬間を捉え、反対側の腕を前に振る。";
-put("/make/", "制作室", studioPage(catalog, discovery));
+const exhibitionLink = '<p><a class="cta" href="/exhibition/">光の距離　四つの作品を動かす ↗</a></p>';
+put("/make/", "制作室", studioPage(catalog, discovery) + exhibitionLink);
 put("/compare/", "画像を比べる", '<section id="imageCompare"><h1>画像を比べる</h1><p>ブラウザで2枚の画像を比較します。画像は外部に送信しません。</p></section>');
 put("/tools/", "制作の道具", `<section class="reader"><div class="kicker">FRAGMENTA / WORKBENCH</div>
 <h1>制作の道具</h1><p>手元で比べ、調整し、使った条件を持ち帰る。</p>
@@ -190,6 +191,7 @@ put(
  ${labLink("harbor", "撮影を試す")}</div>
 </section>
 <section class="start"><h2>構図36作から、まず３作</h2><div class="studies">${introWorks.map(([id, t, q]) => thumb(ids.get(id), t + "　／　草稿", q)).join("")}</div><a href="/composition/">構図36作を一覧で見る →</a></section>
+${exhibitionLink}
 ${cameras}
 ${poses.home}
 ${styles.home}
@@ -316,6 +318,14 @@ const save = (path, body) => {
   mkdirSync(dirname(out + path), { recursive: true });
   write(out + path, body);
 };
+const subjects = ["city", "sea", "camera", "pose"];
+const exhibition = load("plates/index.html").replace("/* ART */", () =>
+  subjects.map(id => load("plates/" + id + ".js")).join("\n;\n")
+);
+const gallery = exhibition.replace("START_INDEX", "0");
+save("exhibition/index.html", gallery);
+subjects.forEach((id, i) => save("exhibition/" + id + "/index.html",
+  exhibition.replace("START_INDEX", String(i))));
 const styleAssets = assets(save, process.argv.includes("--offline"));
 const uiFiles = uiAssets(save, ids, process.argv.includes("--offline"));
 const studioJS = (() => {
@@ -441,6 +451,7 @@ if (process.argv.includes("--offline")) {
     pack,
     recipes,
     study: lab,
+    gallery,
     previews,
     media: { ...styleAssets.media, ...uiFiles.media },
     uiFonts: uiFiles.fonts,
@@ -462,6 +473,7 @@ if (process.argv.includes("--offline")) {
         "</script>",
     );
   const preview = file + "\n<!-- " + styleAssets.notices.join("\n") + " -->";
+  write(dest + "/Fragmenta-07G.html", preview.replace("<body>", '<body data-landing="/exhibition/">'));
   write(dest + "/Fragmenta-07F-Studio.html", preview.replace("<body>", '<body data-landing="/make/">'));
   write(dest + "/Fragmenta-07F-Tools.html", preview.replace("<body>", '<body data-landing="/tools/">'));
   write(dest + "/Fragmenta-07E.html", preview);

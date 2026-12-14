@@ -234,7 +234,7 @@ export function studioWarnings(s) {
  return messages;
 }
 
-const studioLabels={c:"構図",a:"視点",p:"姿勢",finish:"様式",mode:"形式",scene:"題材",purpose:"用途",aspect:"比率",art:"画風",palette:"配色",light:"光",movement:"カメラ移動",end:"終了構図",tempo:"速度",space:"余白",lens:"焦点距離",duration:"秒数",view:"媒体",...STUDIO_PRIVATE};
+const studioLabels={impression:"印象",c:"構図",a:"視点",p:"姿勢",finish:"様式",mode:"形式",scene:"題材",purpose:"用途",aspect:"比率",art:"画風",palette:"配色",light:"光",movement:"カメラ移動",end:"終了構図",tempo:"速度",space:"余白",lens:"焦点距離",duration:"秒数",view:"媒体",...STUDIO_PRIVATE};
 function studioLabel(recipes,key,value){
  if(Object.hasOwn(STUDIO_PRIVATE,key))return String(value||"指定なし");
  if(key==="lens" && value) return value+" mm";
@@ -261,8 +261,11 @@ function imageDirective(s,id) {
 export function composeStudio(recipes,choice,ref) {
  const mode=choice.mode||"ja",s={...choice};
  const video=mode==="videoEn"||mode==="story"||(mode!=="stillEn"&&s.view==="video");
- const motionKeys=["movement","end","tempo","duration","continuity"];
- if(!video)for(const key of motionKeys)delete s[key];
+ const motionKeys=["movement","end","tempo","duration","continuity","action","lock","change"];
+ if(!video){
+  for(const key of motionKeys)delete s[key];
+  if(s.view==="video")s.view="image";
+ }
  if(!studioIsPerson(s))delete s.gaze;
  const pair=s.a&&!studioIsPerson(s)&&(subjectView(s,Number(s.a.slice(2)))||viewNotes[Number(s.a.slice(2))-1].slice(1));
  const adapted=id=>id===s.a&&pair?pair:!studioIsPerson(s)&&id.startsWith("C-")&&id!=="C-088"?[id==="C-040"&&s.scene==="camera"?coverage(id,s)[1]:directionJa(id),imageDirective(s,id)]:null;
@@ -272,7 +275,7 @@ export function composeStudio(recipes,choice,ref) {
  const warnings=studioWarnings(s);
  const omitted=ids.filter(id=>!active.includes(id)).map(id=>id+"　"+coverage(id,s)[1]);
  if(s.end&&coverage(s.end,s)[0]==="X")omitted.push("終了構図 "+s.end+"："+coverage(s.end,s)[1]);
- const meaningful=active.length||s.space!==undefined||["scene","subject","setting","action","material","gaze","mood","time","avoid","purpose","light","art","palette","movement","end","duration","lens","aspect","lock","change","continuity"].some(k=>s[k]);
+ const meaningful=active.length||s.space!==undefined||["impression","moment","scene","subject","setting","action","material","gaze","mood","time","avoid","purpose","light","art","palette","movement","end","duration","lens","aspect","lock","change","continuity"].some(k=>s[k]);
  if(!meaningful)return {text:"",advice:"構図か視点を選ぶと、指示文がここに現れます。",warnings,avoid:"",omitted};
  const scene=studioSubjects[s.scene||"harbor"];
  const subject=s.subject?.trim()||scene[0], place=s.setting?.trim()||scene[2];
@@ -304,6 +307,7 @@ export function composeStudio(recipes,choice,ref) {
   s.lens&&"Use a "+s.lens+" mm focal length as a reference.",
   s.space!==undefined&&(s.space>63?"Keep a broad margin around the subject.":s.space<30?"Let the subject fill more of the frame.":""),
   s.gaze&&"Direct the expression and gaze as follows: "+q(s.gaze)+".",
+  s.moment&&"Capture this gesture: "+q(s.moment)+".",
   s.action&&"Subject action: "+q(s.action)+".",
   lightEn, colors&&"Use these key colours: "+colors+".",
   s.material&&"Surface treatment: "+q(s.material)+".",
@@ -331,18 +335,21 @@ export function composeStudio(recipes,choice,ref) {
  const intent=studioJoin([
   s.purpose&&label("purpose")+"のための"+(video?"動画":"静止画")+"。",place+"で、"+subject+"を主役にする。",
   ...jpDirectives,
-  studioJoin([...values(["lens","space","gaze","action","light","material","art","mood","time","aspect"]),colors&&"配色："+colors],"。"),
+  studioJoin([...values(["lens","space","gaze","moment","action","light","material","art","mood","time","aspect"]),colors&&"配色："+colors],"。"),
   video?shot.join("\n"):values(["lock","change"]).join("。")
  ],"\n");
+ const preset=recipes.directions?.find(row=>row[0]===label("impression"));
+ const adjusted=preset&&preset[2]!==[s.c,s.a,s.p,s.finish].join(" ");
+ const direction=studioJoin([s.impression&&label("impression")+(adjusted?"（個別設定）":""),s.mood,s.purpose&&label("purpose")]," ／ ");
  let text;
  switch(mode){
   case "ja":text=intent;break;
   case "stillEn":text=studioJoin(cues);break;
   case "videoEn":text=studioJoin([...cues.filter(v=>!s.action||!String(v).startsWith("Subject action:")),...videoEn]);break;
-  case "tokens":text=studioJoin([subject,place,...fields.map(([k,v])=>k+"　"+studioJoin(v,", ")),...values(["gaze","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
+  case "tokens":text=studioJoin([subject,place,...fields.map(([k,v])=>k+"　"+studioJoin(v,", ")),...values(["gaze","moment","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
   case "short":text=studioJoin([subject,place,...fields.map(([,v])=>v[0]),s.art&&label("art"),s.light&&label("light"),s.aspect],", ");break;
   case "story":text=shot.join("\n")+ (source.length?"\n\n参照　"+source.join(" / "):"");break;
-  case "brief":text=studioJoin(["方向｜"+(s.mood||s.purpose&&label("purpose")||"未指定"),intent,"再確認｜意図した主役が、縮小しても見分けられるか。",s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
+  case "brief":text=studioJoin(["方向｜"+(direction||"未指定"),intent,"再確認｜意図した主役が、縮小しても見分けられるか。",s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
   case "changes":
    text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&(video||!motionKeys.includes(k))&&(studioIsPerson(s)||!["p","gaze"].includes(k))&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
    if(reference&&["customInk","customPaper","customAccent"].some(k=>s[k]!==reference[k]))text+="\n配色："+(colors||"標準");

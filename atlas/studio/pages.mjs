@@ -64,7 +64,7 @@ export function studioPage(catalog,discovery){
      <input id="space" type="range" min="0" max="100" value="42" data-press-field>
     </label><div class="press-ends"><span>近くに、大きく</span><span>遠くに、小さく</span></div>
     <div class="press-axes">${Object.keys(studioAxes).map(axis).join("")}</div>
-    <div class="press-2">${field("purpose","用途")}${field("view","媒体",STUDIO_OPTIONS.view,null)}</div>
+    <div class="press-2">${field("impression","意図する印象（構図などは維持）")}${field("purpose","用途")}${field("view","媒体",STUDIO_OPTIONS.view,null)}</div>
     ${input("subject","例　連絡船を待つ旅人")}${input("setting","例　雨上がりの港")}
     <p class="press-hint">文章は指示文に使います。絵の題材はプレビュー上部で変更できます。</p>
    </section>
@@ -75,7 +75,7 @@ export function studioPage(catalog,discovery){
     <div class="press-2">${field("guide","補助線",STUDIO_OPTIONS.guide,"なし")}<label class="press-field"><span>焦点距離（mm）</span><input type="number" min="16" max="200" step="1" id="lens" inputmode="numeric" data-press-field placeholder="視点に従う"></label></div>
     <p class="press-hint" id="guideNote"></p><p class="press-hint" id="pressLens"></p>
     <details class="press-more"><summary>表情・雰囲気・避けたいこと</summary>
-     ${input("gaze","例　水面に目線を落とす")}${input("material","例　濡れた金属")}${input("mood","例　穏やかで少し寂しい")}${input("time","例　薄明の夏の朝")}${input("avoid","例　顔を横切る看板")}
+     ${input("moment","例　片足を上げた瞬間")}${input("gaze","例　水面に目線を落とす")}${input("material","例　濡れた金属")}${input("mood","例　穏やかで少し寂しい")}${input("time","例　薄明の夏の朝")}${input("avoid","例　顔を横切る看板")}
     </details>
    </section>
    ${start("03","pressMotion","一つのショットを作る")}
@@ -87,7 +87,7 @@ export function studioPage(catalog,discovery){
     <p class="press-hint" id="pressMotionHint"></p><button id="pressSample" hidden>例：5秒かけてゆっくり寄る</button>
     <div class="press-transport"><button id="pressPlay">▶ 再生</button><input type="range" id="pressTime" min="0" max="100" value="0" aria-label="ショットの進行位置"><output for="pressTime" id="pressClock">0.0 秒</output></div>
     <p class="press-hint">画面内の位置・大きさ・傾きと移動を試す略図です。自由記述の演技や終了時の装飾は再生しません。再生中は網点・ぼかしなどを簡略化します。</p>
-    <details class="press-more"><summary>固定条件とカットのつなぎ</summary>${input("lock")}${input("change")}${input("continuity")}</details>
+    <details class="press-more"><summary>動画の固定条件とカットのつなぎ</summary>${input("lock")}${input("change")}${input("continuity")}</details>
    </section>
    ${start("04","pressOutput","指示文を持ち帰る")}
     ${field("mode","出力形式",STUDIO_OPTIONS.mode,null)}
