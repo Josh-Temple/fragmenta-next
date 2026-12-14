@@ -68,8 +68,8 @@ export function studioException(id,s) {
  if(s.scene==="cape"&&["C-020","C-021","C-022","C-068"].includes(id))return ["T","灯台と岬にはこの構成を重ねず、指示文で指定"];
  if(s.scene==="camera"&&["C-065","C-067"].includes(id))return ["T","商品模型に局所的な明度分布は適用しない"];
  if(id==="C-025"&&s.a==="A-018"&&person)return ["T","一人称では全身の輪郭は省略"];
- if(!person&&id==="A-018")return ["T","手元は人物の作例だけで描画"];
- if(s.scene==="cape"&&["A-013","A-014","A-015","A-016","A-023"].includes(id))return ["T","岬の周回撮影・全域の焦点は指示文で指定"];
+ if(!person&&id==="A-018")return ["T","観察者の位置からの眺めは指示文のみ"];
+ if(s.scene==="cape"&&["A-013","A-014","A-015","A-016","A-023"].includes(id))return ["T","この岬の模型では指示文のみ"];
  if(s.scene==="camera"&&id==="A-023")return ["T","商品模型は元から輪郭を明瞭に描画"];
  return null;
 }

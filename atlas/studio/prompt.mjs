@@ -68,7 +68,17 @@ const orbitViews={
  ["岬を横から捉え、断崖の稜線を見せる","Show the headland in profile to reveal the cliff edge."],
  ["陸から塔の背面越しに海を見せる","Look past the back of the tower towards the sea from inland."]]
 };
+const productViews={
+ 1:["卓上の広がりを主にして機体を小さく置く","Step back and let the tabletop dominate the frame."],
+ 5:["上のレンズと金属枠に寄る","Move in on the upper lens and its metal rim."],
+ 6:["ファインダーの細部を切り取る","Isolate a detail of the viewfinder."],
+ 8:["卓上近くから機体を見上げて高さを強調する","Look up from near the tabletop to emphasise the height of the camera body."],
+ 9:["底面のすぐ下から急角度で見上げる","Look steeply upwards from just below the base."],
+ 12:["卓上すれすれに光軸を水平に置く","Align the optical axis parallel to the tabletop just above its surface."],
+ 24:["卓上の縁が斜めになるよう画面を傾ける","Roll the frame so the table edge runs diagonally."]
+};
 function subjectView(s,n){
+ if(s.scene==="camera"&&productViews[n])return productViews[n];
  return studioIsPerson(s)?null:orbitViews[s.scene]?.[n-13]||objectViews[n];
 }
 const viewNotes=[
@@ -167,9 +177,13 @@ const styleActions={
 export const studioScopes={L:"描画",A:"近似",G:"補助図",T:"指示文のみ",X:"適用外"};
 export function coverage(id,s={}) {
  const exception=studioException(id,s);
- if(exception)return exception;
+ if(exception){
+  const pair=id?.startsWith("A-")&&subjectView(s,Number(id.slice(2)));
+  return pair?[exception[0],pair[0]+"。"+exception[1]]:exception;
+ }
  const n=Number(id.slice(2)),person=studioIsPerson(s);
  if(id.startsWith("C-")){
+  if(n===40&&s.scene==="camera")return ["L","卓上の縁を動かし、背景と天板の比を調整する"];
   if(n===25&&!person)return ["A","明るい背景に暗い主役を置く。完全な二値化ではない"];
   return compositionNotes[id.slice(2)];
  }
@@ -233,6 +247,7 @@ function studioLabel(recipes,key,value){
 function studioJoin(parts,sep=" "){return [...new Set(parts.filter(Boolean))].join(sep)}
 function imageDirective(s,id) {
  const n=Number(id.slice(2));
+ if(id==="C-040"&&s.scene==="camera")return "Set the table edge to balance the work surface against the backdrop.";
  if(id.startsWith("C-"))return compositionNotes[id.slice(2)][2];
  if(id.startsWith("P-")) return poseActions[n-1];
  if(id.startsWith("A-")){
@@ -250,7 +265,7 @@ export function composeStudio(recipes,choice,ref) {
  if(!video)for(const key of motionKeys)delete s[key];
  if(!studioIsPerson(s))delete s.gaze;
  const pair=s.a&&!studioIsPerson(s)&&(subjectView(s,Number(s.a.slice(2)))||viewNotes[Number(s.a.slice(2))-1].slice(1));
- const adapted=id=>id===s.a&&pair?pair:!studioIsPerson(s)&&id.startsWith("C-")&&id!=="C-088"?[compositionNotes[id.slice(2)][1].split("。")[0],imageDirective(s,id)]:null;
+ const adapted=id=>id===s.a&&pair?pair:!studioIsPerson(s)&&id.startsWith("C-")&&id!=="C-088"?[id==="C-040"&&s.scene==="camera"?coverage(id,s)[1]:directionJa(id),imageDirective(s,id)]:null;
  const label=(k)=>studioLabel(recipes,k,s[k]);
  const ids=[s.c,s.a,s.p,s.finish].filter(Boolean);
  const active=ids.filter(id=>coverage(id,s)[0]!=="X");
