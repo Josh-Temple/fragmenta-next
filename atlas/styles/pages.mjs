@@ -122,7 +122,7 @@ export function stylePages(ids, finishes) {
         <h2>${esc(description)}</h2>
         <div class="inks" role="group" aria-label="この作例の主な色">${n.palette.map((c) => `<span><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join("")}</div>
         <a href="/styles/compare/?a=${id}&amp;b=${pair}">${split}<span>${name(pair)}と比べる</span></a>
-        ${finishes[id] ? `<a href="/make/?finish=${id}">制作室で仕上げに使う ↗</a>` : ""}
+        <a href="/make/?finish=${id}">制作室でこの様式を試す ↗</a>
         <button class="print-sheet" hidden>${icon("M6 9V2H18V9M5 17H2V9H22V17H19M6 14H18V22H6ZM18 12H19")}この状態を印刷・PDF保存</button>
         <details class="output" hidden><summary>制作メモを取り出す</summary>
          <p>作例から読み取った色と、今の操作条件を記録します。正本のパラメーターは値未登録です。図版や書体の再配布許諾は含みません。</p>

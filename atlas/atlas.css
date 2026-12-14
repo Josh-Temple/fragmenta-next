@@ -997,3 +997,11 @@ figcaption b {
   header {padding-top:11px}
   header > nav {width:100%;font-size:14px}
 }
+
+
+/* The workbench does not inherit its paper styling in high-contrast modes. */
+@media (forced-colors: active) {
+  body, header, footer { color: CanvasText; background: Canvas; }
+  header a, footer a, .tools-index a { color: LinkText; }
+  .palette-offer { border: 1px solid CanvasText; }
+}

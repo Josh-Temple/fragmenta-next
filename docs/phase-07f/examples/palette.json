@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "color": {
+    "ink": "#172623",
+    "paper": "#f6f4eb",
+    "accent": "#bc3c21",
+    "opacity": 100,
+    "locked": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "palette": [
+      "#172623",
+      "#f6f4eb",
+      "#bc3c21",
+      "#496e73",
+      "#e6c15d"
+    ],
+    "sample": "ticket"
+  },
+  "contrast": 14.244565646962421
+}

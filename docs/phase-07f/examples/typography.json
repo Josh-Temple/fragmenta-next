@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "type": {
+    "preset": "web",
+    "writing": "horizontal-tb",
+    "align": "start",
+    "latin": "archivo",
+    "font": "serif",
+    "size": 22,
+    "line": 1.95,
+    "space": 0.08,
+    "width": 28,
+    "weight": 400,
+    "numeric": "tabular-nums",
+    "heading": 31,
+    "headWeight": 700,
+    "caption": 12,
+    "capWeight": 500,
+    "gap": 0.9,
+    "wdth": 100
+  },
+  "color": {
+    "ink": "#172623",
+    "paper": "#f6f4eb",
+    "accent": "#bc3c21",
+    "opacity": 100,
+    "locked": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "palette": [
+      "#172623",
+      "#f6f4eb",
+      "#bc3c21",
+      "#496e73",
+      "#e6c15d"
+    ],
+    "sample": "ticket"
+  }
+}

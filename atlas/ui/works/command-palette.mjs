@@ -519,11 +519,21 @@ export default {
       if (
         (e.metaKey || e.ctrlKey) &&
         !e.altKey &&
-        e.key.toLowerCase() === "k" &&
-        !e.target.closest("input,textarea,select,[contenteditable]")
+        !e.shiftKey &&
+        e.key.toLowerCase() === "k"
       ) {
+        // At document level an event inside the open ShadowRoot is retargeted
+        // to <ui-work>. Do not treat an editor's keystroke as a fresh search.
+        const path = e.composedPath();
+        if (path.includes(field) || api.root.activeElement === field) {
+          e.preventDefault();
+          return;
+        }
+        if (path.some((node) => node.isContentEditable ||
+          node.matches?.("input,textarea,select,[role=textbox]"))) return;
         e.preventDefault();
-        open();
+        if (panel.hidden) open();
+        else field.focus();
       }
     });
     open("", false);

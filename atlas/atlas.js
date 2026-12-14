@@ -1,3 +1,4 @@
+import "./atlas-07f.js";
 import { composeText } from "./compose.mjs";
 import { base, art, lock } from "/study/art.js";
 const $ = (id) => document.getElementById(id);
@@ -7,47 +8,8 @@ const normalize = (s) =>
     .normalize("NFKC")
     .trim()
     .toLowerCase();
-const key = "fragmenta.atlas.v1";
-function pins() {
-  const list = JSON.parse(localStorage.getItem(key) || "[]");
-  if (!Array.isArray(list) || list.some((id) => typeof id !== "string"))
-    throw Error();
-  return list;
-}
-function saved() {
-  const pin = $("pin");
-  const state = () => {
-    const on = pins().includes(pin.dataset.id);
-    pin.textContent = on ? "保存を解除 −" : "保存する ＋";
-    pin.setAttribute("aria-pressed", String(on));
-  };
-  try {
-    state();
-  } catch {
-    $("notice").textContent = "保存された項目を読み込めません。";
-  }
-  pin.onclick = () => {
-    try {
-      const ids = new Set(pins()),
-        id = pin.dataset.id;
-      if (ids.has(id)) ids.delete(id);
-      else if (ids.size >= 100) {
-        $("notice").textContent = "100件まで保存できます。";
-        return;
-      } else ids.add(id);
-      localStorage.setItem(key, JSON.stringify([...ids]));
-      state();
-      $("notice").textContent = ids.has(id)
-        ? pin.closest(".ferry-entry")
-          ? "作品を保存しました。操作した値は「制作メモ」に残せます。"
-          : "この端末に保存しました。"
-        : "保存を解除しました。";
-    } catch {
-      $("notice").textContent =
-        "保存できません。ブラウザの保存設定を確認してください。";
-    }
-  };
-}
+function pins() { return window.FragmentaPlans.pins(); }
+function saved() { window.FragmentaPlans.pin(); }
 function typography() {
   const units = { size: "px", line: "", space: "em", width: "em" };
   const paper = $("galley");
@@ -371,6 +333,8 @@ async function index(url) {
 }
 async function make(url) {
   const container = $("maker");
+  const marker = Symbol("studio render");
+  container.renderMarker = marker;
   let recipes;
   try {
     recipes =
@@ -385,47 +349,11 @@ async function make(url) {
         "資料を読み込めません。再読み込みしてください。";
     return;
   }
-  if (!container.isConnected) return;
-  const axes = ["c", "a", "p"];
-  for (const k of [...axes, "finish"])
-    $(k).value = url.searchParams.get(k) || "";
-  function compose() {
-    const choice = Object.fromEntries(
-      [...container.querySelectorAll("input,select")].map((el) => [
-        el.id,
-        el.value,
-      ]),
-    );
-    const { text, advice, avoid } = composeText(recipes, choice);
-    const sketch = $("sketch");
-    sketch.replaceChildren();
-    if (choice.c)
-      sketch.append(
-        preview(choice.c),
-        create(
-          "small",
-          "構図の参考図　" +
-            $("c").selectedOptions[0].textContent +
-            "（視点・姿勢・仕上げは反映しません）",
-        ),
-      );
-    $("prompt").value = text;
-    $("advice").textContent = advice;
-    $("avoid").textContent = avoid;
-    $("selectText").disabled = !text;
-  }
-  container.oninput = compose;
-  $("resetAll").onclick = () => {
-    for (const el of container.querySelectorAll("input,select"))
-      el.value = el.id === "mode" ? "ja" : "";
-    compose();
-  };
-  $("selectText").onclick = () => {
-    $("prompt").focus();
-    $("prompt").select();
-  };
-  compose();
+  if (!container.isConnected || container.renderMarker !== marker) return;
+  container.studio?.dispose();
+  window.FragmentaStudio.mount(container, {url, recipes});
 }
+
 function bindPair(root) {
   const frame = root.querySelector(".pair"),
     range = root.querySelector(".wipe input"),
@@ -451,7 +379,23 @@ function bindPair(root) {
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
 let disposeUI;
+let disposeImage;
 function init(url) {
+  window.FragmentaPlans.openPage(url);
+  const imageCompare = $("imageCompare");
+  if (imageCompare) {
+    const image = window.FragmentaImage.mount(imageCompare, {
+      onPalette: (colors) => {
+        if (!Array.isArray(colors) || colors.length<1 || colors.length>5 ||
+            !colors.every(v=>typeof v==="string" && /^#[0-9a-f]{6}$/i.test(v))) return;
+        const target = "/entry/tool-color-contrast/";
+        const transfer = new URLSearchParams({palette: colors.join(",")});
+        if (off) location.hash = target + "?" + transfer;
+        else location.assign(target + "#" + transfer);
+      }
+    });
+    disposeImage = () => image.destroy();
+  }
   const example = document.querySelector("[data-ui]");
   if (example) {
     function failed() {
@@ -525,9 +469,36 @@ function init(url) {
   }
   if ($("list")) index(url);
   if ($("pin")) saved();
-  if ($("tone")) color();
-  if ($("typeTool")) typography();
+  if ($("tone")) {
+    const encoded = (off ? url.searchParams : new URLSearchParams(url.hash.slice(1))).get("palette") || "";
+    window.FragmentaTools.mount($("tone"), {tab:"color"});
+    if (/^#[0-9a-f]{6}(,#[0-9a-f]{6}){0,4}$/i.test(encoded)) {
+      const imported = encoded.split(",");
+      const offer = document.createElement("aside");
+      offer.className = "reader palette-offer";
+      offer.setAttribute("aria-label", "画像比較からの配色");
+      const label = document.createElement("p");
+      label.textContent = "画像比較から届いた色：" + imported.join(" / ");
+      const apply = document.createElement("button");
+      apply.type = "button";
+      apply.className = "cta";
+      apply.textContent = "この配色を適用";
+      apply.onclick = () => {
+        const count = window.FragmentaTools.importPalette(imported);
+        label.textContent = count ? count + "色を適用しました。固定色はそのままです。" : "全色が固定されているため、配色は変更していません。";
+        label.tabIndex = -1;
+        label.focus();
+        apply.remove();
+      };
+      offer.append(label, apply);
+      $("tone").before(offer);
+    }
+  }
+  if ($("typeTool")) window.FragmentaTools.mount($("typeTool"), {tab:"type"});
 }
+document.addEventListener("fragmenta:pins-change", () => {
+  if ($("list") && !$("total")) index(new URL(location.href));
+});
 function draw(target, d) {
   art({ ...base, d, v: lock(d) }, "cover", false, false, 0, false, target);
 }
@@ -577,6 +548,8 @@ if (off) {
   });
   let last = "";
   function show() {
+    disposeImage?.();
+    disposeImage = undefined;
     disposeUI?.();
     disposeUI = undefined;
     document.documentElement.classList.remove("ferry-open");
@@ -644,7 +617,22 @@ if (off) {
   show();
 } else {
   init(new URL(location.href));
+  window.addEventListener("hashchange", (e) => {
+    const url = new URL(e.newURL), old = new URL(e.oldURL);
+    const studioHash = h => /^#(?:f07|fui|draft)=/.test(h);
+    if (url.pathname === "/make/" && $("maker") &&
+        (studioHash(url.hash) || studioHash(old.hash))) {
+      init(url);
+    }
+  });
   window.addEventListener("pageshow", (e) => {
+    // A cold history traversal can restore the pre-projection layout's offset.
+    // Only correct the top-page study, not regular loads, fragments or BFCache.
+    const y = history.state?.top;
+    if (!e.persisted && $("dist") && !location.hash && Number.isFinite(y) &&
+        performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
     if (e.persisted) {
       if ($("pin")) saved();
       if ($("list") && !$("total")) index(new URL(location.href));
