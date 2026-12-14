@@ -186,3 +186,108 @@ def changed(p, slug, directory):
     )
     for k, v in settings["values"].items():
         assert properties[k] == str(v) + settings["units"][k], (k, properties[k], v)
+
+
+def journey(p, cfg):
+    """R06 and R07 in a single session, including a real lost dependency."""
+    slug = "elastic-button"
+    root = (
+        cfg.exports
+        / "journey"
+        / (p.context.browser.browser_type.name + "-" + str(p.viewport_size["width"]))
+    )
+    root.mkdir(parents=True, exist_ok=True)
+    p.goto(cfg.base + "/entry/" + slug + "/")
+    p.wait_for_selector(".ui-detail[data-ready]")
+    p.evaluate("document.fonts.ready")
+    host = p.locator("ui-work")
+    key = host.locator(".key")
+    tally = host.locator(".count b")
+    lift = get(p, "param=lift")
+    expect(lift).to_have_value("4")
+    lift.press("ArrowRight")
+    expect(lift).to_have_value("5")
+    expect(host.locator(".lift")).to_have_text("5 px")
+    get(p, "take").click()
+    info = json.loads(text(p, "json"))
+    assert info["changes"] == {"lift": {"from": 4, "to": 5}}
+    copied(p)
+    for kind in ("ai", "notes", "json", "full"):
+        value = save(p, root, slug, kind)
+        if kind != "json":
+            assert "4px → 5px" in value
+    expect(get(p, "stale")).to_be_hidden()
+    key.hover()
+    p.wait_for_function("""()=>{
+        const r=document.querySelector("ui-work").shadowRoot;
+        return Math.abs(new DOMMatrix(getComputedStyle(r.querySelector(".cap")).transform).m42+5)<0.2
+    }""")
+    p.mouse.down()
+    expect(host).to_have_attribute("data-state", "active")
+    p.wait_for_function(
+        """()=>parseFloat(document.querySelector("ui-work").shadowRoot.querySelector(".display strong").textContent)>2"""
+    )
+    p.mouse.up()
+    expect(tally).to_have_text("001")
+    host.locator(".lock").check()
+    expect(key).to_be_disabled()
+    expect(host).to_have_attribute("data-state", "disabled")
+    # Same disabled control and count. The problem design has a smaller target.
+    height = key.bounding_box()["height"]
+    p.locator('[data-bad="true"]').click()
+    expect(key).to_be_disabled()
+    expect(get(p, "stale")).to_be_visible()
+    expect(tally).to_have_text("001")
+    small = key.bounding_box()["height"]
+    assert small < 44 <= height
+    assert "比較用の問題例" in text(p, "ai")
+    host.locator(".lock").uncheck()
+    key.press("Space")
+    expect(tally).to_have_text("002")
+    expect(lift).to_have_value("5")
+    get(p, "reset").click()
+    expect(lift).to_have_value("4")
+    expect(tally).to_have_text("000")
+    reset = json.loads(text(p, "json"))
+    assert reset["settings"]["values"]["lift"] == 4 and not reset["changes"]
+    expect(get(p, "stale")).to_be_visible()
+    key.press("Enter")
+    expect(tally).to_have_text("001")
+    # This is a new document opened from disk. No package server is available.
+    network = []
+
+    def capture(req):
+        if req.url.startswith(("http:", "https:")):
+            network.append(req.url)
+
+    p.on("request", capture)
+    p.goto((root / (slug + SUFFIX["full"])).resolve().as_uri())
+    expect(host.locator(".lift")).to_have_text("5 px")
+    expect(tally).to_have_text("000")
+    key.press("Space")
+    expect(tally).to_have_text("001")
+    assert not network, network
+    p.remove_listener("request", capture)
+    # Never embed a font if its required notice could not be downloaded.
+    pattern = "**/styles/fonts/*-LICENSE.txt"
+    p.route(pattern, lambda r: r.abort("failed"))
+    p.goto(cfg.base + "/entry/" + slug + "/")
+    p.wait_for_selector(".ui-detail[data-ready]")
+    get(p, "take").click()
+    expect(get(p, "font-warning")).to_contain_text("端末の書体")
+    fallback = text(p, "full")
+    assert "data:font/woff2;base64" not in fallback
+    p.unroute(pattern)
+    text(p, "ai")
+    recovered = text(p, "full")
+    expect(get(p, "font-warning")).to_be_empty()
+    assert "data:font/woff2;base64" in recovered and "OPEN FONT LICENSE" in recovered
+    return {
+        "start": 4,
+        "export": 5,
+        "normalHeight": height,
+        "problemHeight": small,
+        "afterReset": 4,
+        "recovered": True,
+        "connectionsFromFile": network,
+    }

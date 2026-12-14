@@ -77,6 +77,8 @@ def bounds(p):
 def run(p, cfg, suite, slug):
     if suite == "touch":
         return touch.exercise(p, cfg)
+    if suite == "journey":
+        return exports.journey(p, cfg)
     if suite in gallery.INDEX:
         return gallery.visit(p, cfg, suite, ITEMS)
     url = entry(cfg, slug, suite)
@@ -147,7 +149,13 @@ def check(browser, cfg, suite, width, rows):
 
     p.on("request", network)
     p.on("pageerror", lambda err: issue.append(str(err)))
-    for slug in (["ui"] if suite in (*gallery.INDEX, "touch") else cfg.ids):
+    if suite == "journey":
+        selected = ["elastic-button"]
+    elif suite in (*gallery.INDEX, "touch"):
+        selected = ["ui"]
+    else:
+        selected = cfg.ids
+    for slug in selected:
         if suite == "preferences":
             p.emulate_media(reduced_motion="reduce")
         start = time.monotonic()

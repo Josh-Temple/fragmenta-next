@@ -254,6 +254,31 @@ export function mount(page, url, { meta, setup }) {
     }
   });
   dimensions.observe(host);
+  // When the width experiment overflows, keep horizontal navigation on the
+  // focused region. Some browsers otherwise send End to the entire document.
+  on(board, "keydown", (event) => {
+    if (
+      event.target !== board ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    const limit = board.scrollWidth - board.clientWidth;
+    if (limit <= 1) return;
+    const step = Math.max(44, Math.round(board.clientWidth / 6));
+    const targets = {
+      Home: 0,
+      End: limit,
+      ArrowLeft: board.scrollLeft - step,
+      ArrowRight: board.scrollLeft + step,
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    board.scrollLeft = targets[event.key];
+  });
   scope.signal.addEventListener("abort", () => {
     clearInterval(timer);
     observer.disconnect();

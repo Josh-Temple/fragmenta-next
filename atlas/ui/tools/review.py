@@ -8,7 +8,7 @@ from argparse import ArgumentParser
 from html import escape
 from pathlib import Path
 from shutil import copyfile
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import json
 import subprocess
 
@@ -136,20 +136,47 @@ def size(path):
     return f"{path.stat().st_size/(1024*1024):.1f} MiB"
 
 
+def store(archive, name, data):
+    # Fixed ZIP metadata makes successive builds with the same inputs comparable.
+    info = ZipInfo(name)
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+
+
+def lift_example(out):
+    source = ROOT / "preview/examples/journey/chromium-390"
+    if not source.is_dir():
+        return ""
+    path = out / "lift-5"
+    path.mkdir(exist_ok=True)
+    stem = "elastic-button"
+    settings = json.loads((source / (stem + ".json")).read_text())
+    assert settings["changes"] == {"lift": {"from": 4, "to": 5}}
+    with ZipFile(out / "lift-5.zip", "w") as archive:
+        for suffix in (".standalone.html", ".json", "-instructions.txt", "-notes.txt"):
+            name = stem + suffix
+            copyfile(source / name, path / name)
+            store(archive, name, (path / name).read_bytes())
+    return """<h3>例　キーの浮き上がりだけを4pxから5pxへ</h3>
+<p>マウスを重ねるか、図鑑の「ホバー」で浮き上がりを確認できます。初期値の4pxを使った作品は下の23番です。</p>
+<div class="row"><a href="lift-5/elastic-button.standalone.html">5pxの作例を開く</a><a href="lift-5/elastic-button.json">変更点と設定</a><a href="lift-5/elastic-button-instructions.txt">指示文</a><a href="lift-5/elastic-button-notes.txt">使い方</a><a download href="lift-5.zip">例をまとめて保存</a></div>"""
+
+
 def bundle(out):
     file = "Fragmenta-07E-UI.html"
     copyfile(ROOT / "preview" / file, out / file)
     with ZipFile(out / "Fragmenta-07E-UI.zip", "w", ZIP_DEFLATED) as archive:
-        archive.write(out / file, file)
+        store(archive, file, (out / file).read_bytes())
     source = ROOT / "preview/examples"
     target = out / "examples"
     target.mkdir(exist_ok=True)
     with ZipFile(out / "Fragmenta-30.zip", "w", ZIP_DEFLATED) as archive:
-        archive.writestr("README.txt", NOTE)
+        store(archive, "README.txt", NOTE)
         for item in ITEMS:
             id = item["id"]
             with ZipFile(target / f"{id}.zip", "w", ZIP_DEFLATED) as pack:
-                pack.writestr("README.txt", NOTE)
+                store(pack, "README.txt", NOTE)
                 for suffix in [
                     ".standalone.html",
                     ".html",
@@ -165,8 +192,9 @@ def bundle(out):
                     if suffix == ".json":
                         data = json.loads(path.read_text())
                         assert data["id"] == id and not data["changes"]
-                    pack.write(path, name)
-                    archive.write(path, id + "/" + name)
+                    data = path.read_bytes()
+                    store(pack, name, data)
+                    store(archive, id + "/" + name, data)
     with ZipFile(out / "Fragmenta-30.zip") as archive:
         assert len(archive.namelist()) == 211 and archive.testzip() is None
 
@@ -244,7 +272,7 @@ def index(out):
 <a href="/ui/" class="cta">30作品を操作する <strong>→</strong></a>
 <div class="row">{link(full,"一覧から開く単体版")}{link(full,"HTMLを保存　"+size(out/full),True)}</div>
 <p>スマートフォンでは「30作品を操作する」から始められます。保存したHTMLはJavaScriptが動くブラウザで開いてください。</p></div>
-<a class="hero-image" href="media/overview.webp"><img width="2260" height="2400" src="media/overview.webp" alt="全30作品の実画面を正本順に並べた一覧"><span>一覧画像を拡大　↗</span></a>
+<a class="hero-image" href="media/overview.webp"><img width="2260" height="2420" src="media/overview.webp" alt="全30作品の実画面を正本順に並べた一覧"><span>一覧画像を拡大　↗</span></a>
 </div>
 <nav aria-label="制作記録"><a href="#motion">操作動画</a><a href="#prints">代表6作</a><a href="#take">比較とコード</a><a href="#changes">初稿と改稿</a></nav>
 <section id="motion"><b class="kicker">01　/　動き</b><h2>指を離す瞬間を見る</h2>
@@ -258,7 +286,8 @@ def index(out):
 <p>作品名を開くと、左に改善例、右に問題例が並びます。例の幅と数値は左右で同じです。単独で開けるHTMLとコード一式には、図鑑の初期設定を使いました。</p>
 <div class="row">{link(examples,"30作のコードをまとめて保存　"+size(out/examples),True)}{link(archive,"単体版のZIP　"+size(out/archive),True)}</div>
 <p>コード一式には、分割したHTML・CSS・JavaScript、設定、指示文、制作メモが入っています。自分の調整値を使うには図鑑で「コード・AI指示文を取得」を選びます。</p>
-<div class="browse">{''.join(samples())}</div></section>
+<div class="browse">{''.join(samples())}</div>
+<div style="margin-top:2em">{lift_example(out)}</div></section>
 <section id="changes"><b class="kicker">04　/　再制作</b><h2>初稿と改稿</h2><p>左が初稿、右が改稿です。どちらも390px幅で開き、作例の部分を切り出しました。</p>
 <div class="collection steps">{''.join(revisions())}</div></section>
 </main>

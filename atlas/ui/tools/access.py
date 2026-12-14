@@ -147,9 +147,20 @@ def settings(p, item):
     if p.viewport_size["width"] <= 768:
         content = p.locator(".ui-viewport")
         expect(content).to_have_attribute("tabindex", "0")
+        content.focus()
+        expect(content).to_be_focused()
         content.press("End")
+        limit = content.evaluate("e=>e.scrollWidth-e.clientWidth")
+        assert limit > 1
+        assert abs(content.evaluate("e=>e.scrollLeft") - limit) <= 1
+        content.press("ArrowLeft")
+        assert content.evaluate("e=>e.scrollLeft") < limit
+        content.press("Home")
+        assert content.evaluate("e=>e.scrollLeft") == 0
         content.press("ArrowRight")
         p.wait_for_function("document.querySelector('.ui-viewport').scrollLeft>0")
+        expect(content).to_be_focused()
+        expect(content).to_be_in_viewport()
     width.select_option("360")
     assert host.bounding_box()["width"] <= 360.5
     p.locator("[data-dark]").check()
