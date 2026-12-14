@@ -76,3 +76,24 @@ for(const personal of [{subject:"x".repeat(201)},{file:"photo.jpg"},{gaze:17},nu
 assert.deepEqual(STUDIO_DEFAULT,original.public);
 console.log(cases+" prompt checks; "+coverageCases+" subject/plate scopes; "+
   (finish.length*Object.keys(mode).length)+" style/format cases; warnings, data guards, omissions passed");
+
+// A stored shot survives a switch to still output, including comparisons.
+const shotFields={action:"5秒後に回転を止める",continuity:"次カット",lock:"動画固定",change:"動画変更"};
+const shotState={scene:"camera",moment:"片脚を浮かせる",...shotFields};
+for(const mode of Object.keys(STUDIO_OPTIONS.mode)){
+ const {text}=make({...shotState,mode,view:"image"},{public:{scene:"camera"},personal:{}});
+ for(const literal of Object.values(shotFields))
+  assert.equal(text.includes(literal),["videoEn","story"].includes(mode),mode);
+ if(["ja","stillEn","json","tokens","brief"].includes(mode))assert(text.includes(shotState.moment));
+}
+for(const mode of ["ja","json","videoEn","story"]){
+ const {text}=make({...shotState,mode,view:"video"});
+ for(const literal of Object.values(shotFields))assert(text.includes(literal));
+}
+for(const [impression,name] of Object.entries(STUDIO_OPTIONS.impression)){
+ const [c,a,p,finish]=recipes.directions.find(row=>row[0]===name)[2].split(" ");
+ const start={impression,c,a,p,finish,mode:"brief"};
+ assert(make(start).text.includes("方向｜"+name+"\n"));
+ const adjusted=make({...start,c:"",mood:"透明感",purpose:"poster"}).text;
+ assert(adjusted.includes(name+"（個別設定） ／ 透明感 ／ ポスター"));
+}

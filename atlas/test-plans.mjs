@@ -130,3 +130,8 @@ const long = {studio:{public:{},personal:Object.fromEntries(
 reject(()=>d.encode(long));
 assert.deepEqual(d.preview(undefined,stringify(d.packet(long))).single,long);
 console.log(JSON.stringify({catalog:334, retired:84, works:30, controlKeys, rejected, utf8Boundary:d.maxBytes}));
+
+const shotPlan={studio:{public:{scene:"camera",impression:"speed",mode:"stillEn"},personal:{moment:"跳躍",action:"5秒後に回転を止める",continuity:"次",lock:"固定",change:"変更"}}};
+assert.deepEqual(d.decode(d.encode(d.filtered(shotPlan))),{studio:{public:shotPlan.studio.public}});
+assert.deepEqual(d.decode(d.encode(d.filtered(shotPlan,{text:true}))),shotPlan);
+assert.deepEqual(d.preview(undefined,stringify(d.packet(shotPlan))).single,shotPlan);

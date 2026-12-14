@@ -1,5 +1,6 @@
 // Stable IDs only. A description typed by the reader must never enter the public section.
 export const STUDIO_OPTIONS = {
+  impression: { calm:"静けさ",alone:"孤独",power:"迫力",unease:"不安",speed:"疾走感",backlight:"逆光" },
   scene: { harbor:"埠頭の旅人", city:"高架の街", camera:"二眼のカメラ", cape:"岬の灯台" },
   purpose: { poster:"ポスター", book:"書籍の装画", frame:"映画の一場面", product:"商品の紹介", study:"制作の習作" },
   view: { image:"静止画", video:"動画" },
@@ -18,7 +19,7 @@ export const STUDIO_OPTIONS = {
 };
 STUDIO_OPTIONS.end=STUDIO_OPTIONS.c;
 export const STUDIO_PRIVATE = {
-  subject:"主題",setting:"場所・環境",gaze:"表情・視線",action:"被写体の動き",
+  subject:"主題",setting:"場所・環境",gaze:"表情・視線",moment:"瞬間の姿・しぐさ",action:"被写体の動き（動画）",
   material:"材質",mood:"雰囲気",time:"時刻・季節",avoid:"避けたい表現",
   lock:"変えない条件",change:"変えてよい条件",continuity:"カットのつなぎ",
 };

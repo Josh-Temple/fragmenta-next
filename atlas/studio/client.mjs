@@ -27,11 +27,18 @@ export function mount(root,{url,recipes}) {
  const feedback=text=>{$("pressFeedback").textContent=text||note};
  const pasteFrom=()=>{
   const init={};
-  for(const k of ["c","a","p","finish","mode"])if(url.searchParams.has(k))init[k]=url.searchParams.get(k);
+  for(const k of ["c","a","p","finish","mode","scene"])if(url.searchParams.has(k))init[k]=url.searchParams.get(k);
   try{return Object.keys(init).length?clean({public:init}):null}catch{return null}
  };
  const current=plans?.start(url)??pasteFrom()??{public:STUDIO_DEFAULT};
  let state=clean(current),fixed=null,frame=0,play=0,playing=false,drag=null,changed=null;
+ // Search suggestions carry the four axes in a legacy deep link.
+ const impressionFor=name=>Object.keys(STUDIO_OPTIONS.impression).find(key=>STUDIO_OPTIONS.impression[key]===name);
+ const linked=["c","a","p","finish"].map(k=>url.searchParams.get(k));
+ if(!url.hash&&linked.every(Boolean)&&linked.join(" ")===[state.public.c,state.public.a,state.public.p,state.public.finish].join(" ")){
+  const idea=recipes.directions.find(row=>row[2]===linked.join(" "));
+  if(idea)state.public.impression=impressionFor(idea[0]);
+ }
  let alive=true,lastPaint="",failed=false,resizeJob=0;
  const undo=[];
  const snapshot=()=>({public:{...state.public},personal:{...state.personal}});
@@ -133,6 +140,7 @@ export function mount(root,{url,recipes}) {
   const axes=["c","a","p","finish"], selection=axes.map(k=>s[k]||"");
   const idea=recipes.directions.find(row=>row[2]===selection.join(" "));
   $("pressReason").textContent=idea?(studioIsPerson(s)?idea[3]:sceneLessons[s.scene][recipes.directions.indexOf(idea)])+" 固定して構図だけ調整してみましょう。":"印象を選ぶと構図・視点・様式が変わります。旅人は姿勢も変わります。";
+  if(s.impression&&STUDIO_OPTIONS.impression[s.impression]!==idea?.[0])$("pressReason").textContent="印象は「"+STUDIO_OPTIONS.impression[s.impression]+"」。構図・視点などは個別の設定を使います。";
   for(const button of root.querySelectorAll("[data-direction]"))button.setAttribute("aria-pressed",String(recipes.directions[+button.dataset.direction]===idea));
   let explain="";
   for(const k of axes){
@@ -237,7 +245,8 @@ export function mount(root,{url,recipes}) {
  }
  for(const button of root.querySelectorAll("[data-direction]"))button.onclick=()=>{
   const [c,a,p,finish]=recipes.directions[Number(button.dataset.direction)][2].split(" ");
-  changed="c";change({c,a,p,finish,...(!state.public.scene?{scene:"harbor"}:{})});feedback();
+  const impression=impressionFor(recipes.directions[Number(button.dataset.direction)][0]);
+  changed="c";change({c,a,p,finish,impression,...(!state.public.scene?{scene:"harbor"}:{})});feedback();
  };
  for(const button of root.querySelectorAll("[data-jump]")){
   button.setAttribute("aria-controls",button.dataset.jump);
