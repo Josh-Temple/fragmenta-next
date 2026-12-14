@@ -541,7 +541,8 @@
           8,
           9,
           10,
-          11
+          11,
+          12
         ]
       },
       "failed": [],
@@ -572,7 +573,7 @@
     "latestBySuite": {
       "gallery": {
         "passed": 5,
-        "R4": 5
+        "R5": 5
       },
       "actions": {
         "passed": 30,
@@ -644,7 +645,7 @@
       },
       "gallery-offline": {
         "passed": 5,
-        "R4": 5
+        "R5": 5
       },
       "faq-static": {
         "passed": 4,
@@ -655,8 +656,8 @@
         "R3": 4
       },
       "touch": {
-        "passed": 2,
-        "R3": 1,
+        "passed": 5,
+        "R3": 4,
         "R5": 1
       },
       "canvas-fallback": {
@@ -673,7 +674,8 @@
     "r3-legacy": {
       "gallery": "pass",
       "poses": "pass",
-      "baseline": "fail"
+      "baseline": "fail",
+      "styles": "pass"
     },
     "r4-legacy": {
       "pin": "pass",
@@ -682,13 +684,15 @@
     "r3-ui": {
       "default": "fail",
       "export": "pass",
-      "access": "pass"
+      "access": "pass",
+      "dimensions": "fail"
     },
     "r5-extra": {
-      "extended": "pass"
+      "extended": "pass",
+      "final-pin": "pass"
     }
   },
-  "legacyNote": "R3 baseline and gallery errors are retained in this run log. R4 baseline and pin reruns supersede them; R3 cases unrelated to the two fixes were not repeated.",
+  "legacyNote": "R3 baseline, gallery and gallery-offline errors are retained in this run log. R4 baseline, R4 and R5 pin reruns supersede them; R3 cases unrelated to the two fixes were not repeated.",
   "fieldSample": {
     "01-direction": {
       "fromSearch": {
