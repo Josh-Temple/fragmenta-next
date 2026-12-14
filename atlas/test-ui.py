@@ -75,6 +75,8 @@ def bounds(p):
 
 
 def run(p, cfg, suite, slug):
+    if suite == "canvas-fallback":
+        return access.canvas_fallback(p, cfg)
     if suite == "touch":
         return touch.exercise(p, cfg)
     if suite == "journey":
@@ -129,7 +131,7 @@ def check(browser, cfg, suite, width, rows):
         has_touch=suite == "touch" or w <= 768,
         is_mobile=True if suite == "touch" else None,
         device_scale_factor=2 if suite == "touch" else 1,
-        java_script_enabled=suite != "faq-static",
+        java_script_enabled=suite not in ("faq-static", "table-static"),
         locale="ja-JP",
         color_scheme="dark" if suite in ("axe-dark", "preferences") else "light",
         reduced_motion="reduce" if suite == "preferences" else "no-preference",
@@ -149,7 +151,9 @@ def check(browser, cfg, suite, width, rows):
 
     p.on("request", network)
     p.on("pageerror", lambda err: issue.append(str(err)))
-    if suite == "journey":
+    if suite == "canvas-fallback":
+        selected = ["aurora-gradient"]
+    elif suite == "journey":
         selected = ["elastic-button"]
     elif suite in (*gallery.INDEX, "touch"):
         selected = ["ui"]

@@ -3,6 +3,44 @@ const ferry = svg(
   "0 0 60 60",
   `<path fill="currentColor" d="M24 4h12v7h10v12l-5-2v-5H19v5l-5 2V11h10ZM4 31l26-10 26 10-6 15c-8-1-11-7-11-7-3 4-6 6-9 6s-6-2-9-6c0 0-5 6-11 7zM4 50q9 1 17-5 10 9 18 0 6 5 17 5v5q-10 0-17-4-9 7-18 0-5 4-17 4Z"/>`,
 );
+// Build from the fixed timetable once. The first paint already contains
+// the entire table and can be read while the interactive module loads.
+const schedule = [
+  ["01", "07:15", "灯島", "B", 1280, 35, 24, "あかり"],
+  ["02", "08:30", "遠浅島・海洋自然観察センター前", "C", 2460, 85, 6, "うしお"],
+  ["03", "10:05", "青岬", "A", 870, 20, 0, "ひより"],
+  ["04", "11:50", "潮待港", "D", 1530, 55, 18, "みなも"],
+  ["05", "14:25", "白帆島", "A", 980, 30, 12, "ひより"],
+  ["06", "17:10", "青岬", "A", 870, 20, 0, "ひより"],
+  ["07", "19:40", "灯島", "B", 1280, 35, 8, "あかり"],
+].map(([id, time, dest, gate, fare, minutes, seats, ship]) => {
+  const [h, m] = time.split(":").map(Number);
+  const end = h * 60 + m + minutes;
+  const arrival = [Math.floor(end / 60), end % 60]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+  const code = "F-" + id;
+  const price = "¥" + fare.toLocaleString("ja-JP");
+  const departure = `<span class="clock">${time}</span><span class="code">${code}</span>`;
+  const boarding = `<span class="gate">${gate}</span>`;
+  const vacancy = seats
+    ? `<span>${seats} 席</span>`
+    : '<span class="empty">満席</span>';
+  return {
+    row: `<tr data-id="${code}" data-fare="${fare}" data-minutes="${minutes}" data-seats="${seats}">
+          <th scope="row">${departure}</th><td class="destination">${dest}</td><td>${boarding}</td>
+          <td class="num">${price}</td><td class="num">${minutes} 分</td><td>${arrival}</td>
+          <td class="num">${vacancy}</td><td class="ship">${ship}</td>
+        </tr>`,
+    card: `<li data-id="${code}">
+          <div>${departure}<b class="card-title">${dest}</b></div>
+          <div><span>${boarding} 乗り場　${ship}</span></div>
+          <div>${minutes}分　${arrival} 着</div>
+          <div><span class="fee">${price}</span>${vacancy}</div>
+        </li>`,
+  };
+});
+
 export default {
   fonts: ["FArchi", "FInter", "FMono"],
   lead: "spacing",
@@ -23,7 +61,7 @@ export default {
       <button class="switch" aria-pressed="false">${icon("M4 3h16v7H4zM4 14h16v7H4z", 18)}一便ずつ</button>
     </div>
     <div class="info">
-      <span class="total" role="status"></span>
+      <span class="total" role="status">${schedule.length} / ${schedule.length} 便</span>
       <label>並び順<select class="sort">
         <option value="time">出発が早い順</option>
         <option value="-time">出発が遅い順</option>
@@ -39,7 +77,7 @@ export default {
       <table>
         <caption>汐見港発・大人1人の片道料金（税込）</caption>
         <thead><tr>
-          <th scope="col" class="first"><button data-sort="time">出発</button></th>
+          <th scope="col" class="first" aria-sort="ascending"><button data-sort="time">出発</button></th>
           <th scope="col">行き先</th><th scope="col">乗り場</th>
           <th scope="col" class="num"><button data-sort="fare">料金</button></th>
           <th scope="col" class="num"><button data-sort="minutes">所要</button></th>
@@ -47,9 +85,9 @@ export default {
           <th scope="col" class="num"><button data-sort="seats">空席</button></th>
           <th scope="col">船名</th>
         </tr></thead>
-        <tbody></tbody>
+        <tbody>${schedule.map((r) => r.row).join("")}</tbody>
       </table>
-      <ul class="cards" hidden></ul>
+      <ul class="cards" hidden>${schedule.map((r) => r.card).join("")}</ul>
       <div class="none" hidden><p>該当する便がありません。</p><button>条件を解除</button></div>
     </div>
     <div class="end">
@@ -501,39 +539,25 @@ export default {
     const field = $(".search input"),
       available = $(".vacant input"),
       order = $(".sort");
-    const records = [
-      ["01", "07:15", "灯島", "B", 1280, 35, 24, "あかり"],
-      [
-        "02",
-        "08:30",
-        "遠浅島・海洋自然観察センター前",
-        "C",
-        2460,
-        85,
-        6,
-        "うしお",
-      ],
-      ["03", "10:05", "青岬", "A", 870, 20, 0, "ひより"],
-      ["04", "11:50", "潮待港", "D", 1530, 55, 18, "みなも"],
-      ["05", "14:25", "白帆島", "A", 980, 30, 12, "ひより"],
-      ["06", "17:10", "青岬", "A", 870, 20, 0, "ひより"],
-      ["07", "19:40", "灯島", "B", 1280, 35, 8, "あかり"],
-    ].map(([id, time, dest, gate, fare, minutes, seats, ship]) => {
-      const [h, m] = time.split(":").map(Number);
-      const end = h * 60 + m + minutes;
-      const arrival = [Math.floor(end / 60), end % 60]
-        .map((n) => String(n).padStart(2, "0"))
-        .join(":");
+    // Index the two views by departure. Reuse the original nodes even
+    // after filtering to zero, without turning user input into markup.
+    const cardsById = new Map(
+      all(".cards li").map((li) => [li.dataset.id, li]),
+    );
+    const records = all("tbody tr").map((row) => {
+      const { id, fare, minutes, seats } = row.dataset;
       return {
-        id: "F-" + id,
-        time,
-        dest,
-        gate,
-        fare,
-        minutes,
-        seats,
-        ship,
-        arrival,
+        row,
+        card: cardsById.get(id),
+        time: row.querySelector(".clock").textContent,
+        fare: Number(fare),
+        minutes: Number(minutes),
+        seats: Number(seats),
+        search: [
+          id,
+          row.querySelector(".destination").textContent,
+          row.querySelector(".ship").textContent,
+        ].join(" "),
       };
     });
     const normalize = (s) => s.normalize("NFKC").toLowerCase().trim();
@@ -569,7 +593,7 @@ export default {
         .filter(
           (r) =>
             (!available.checked || r.seats > 0) &&
-            normalize(r.id + " " + r.dest + " " + r.ship).includes(q),
+            normalize(r.search).includes(q),
         )
         .sort(
           (a, b) =>
@@ -583,63 +607,12 @@ export default {
           th.setAttribute("aria-sort", reverse ? "descending" : "ascending");
         else th.removeAttribute("aria-sort");
       }
-      const html = rows.map((r) => {
-        const price = "¥" + r.fare.toLocaleString("ja-JP"),
-          seats = r.seats ? r.seats + " 席" : "満席";
-        const clock =
-          '<span class="clock">' +
-          r.time +
-          '</span><span class="code">' +
-          r.id +
-          "</span>";
-        const gate = '<span class="gate">' + r.gate + "</span>";
-        const vacancy =
-          '<span class="' + (r.seats ? "" : "empty") + '">' + seats + "</span>";
-        if (cards)
-          return (
-            "<li><div>" +
-            clock +
-            '<b class="card-title">' +
-            r.dest +
-            "</b></div><div><span>" +
-            gate +
-            " 乗り場　" +
-            r.ship +
-            "</span></div><div>" +
-            r.minutes +
-            "分　" +
-            r.arrival +
-            ' 着</div><div><span class="fee">' +
-            price +
-            "</span>" +
-            vacancy +
-            "</div></li>"
-          );
-        return (
-          '<tr><th scope="row">' +
-          clock +
-          "</th><td>" +
-          r.dest +
-          "</td><td>" +
-          gate +
-          '</td><td class="num">' +
-          price +
-          '</td><td class="num">' +
-          r.minutes +
-          " 分</td><td>" +
-          r.arrival +
-          '</td><td class="num">' +
-          vacancy +
-          "</td><td>" +
-          r.ship +
-          "</td></tr>"
-        );
-      });
       $(".none").hidden = !!rows.length;
       table.hidden = cards || !rows.length;
       $(".cards").hidden = !cards || !rows.length;
-      // Only the fixed schedule supplies HTML. Never interpolate the search text.
-      $(cards ? ".cards" : "tbody").innerHTML = html.join("");
+      $(cards ? ".cards" : "tbody").replaceChildren(
+        ...rows.map((r) => (cards ? r.card : r.row)),
+      );
       mode.setAttribute("aria-pressed", String(cards));
       region.setAttribute(
         "aria-label",

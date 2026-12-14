@@ -3,10 +3,22 @@
 from playwright.sync_api import expect
 from . import actions, access
 
-INDEX = ("gallery", "gallery-offline", "axe-gallery", "faq-static")
+INDEX = ("gallery", "gallery-offline", "axe-gallery", "faq-static", "table-static")
 
 
 def visit(p, cfg, suite, items):
+    if suite == "table-static":
+        # No deferred module required for reading rows on first paint.
+        p.goto(cfg.base + "/entry/responsive-data-table/")
+        assert not p.locator("[data-ready]").count()
+        rows = p.locator("ui-work tbody tr")
+        expect(rows).to_have_count(7)
+        expect(rows.first).to_be_visible()
+        expect(rows.last).to_contain_text("19:40")
+        expect(rows.nth(1)).to_contain_text("遠浅島・海洋自然観察センター前")
+        expect(rows.nth(1)).to_contain_text("¥2,460")
+        expect(rows.nth(1)).to_contain_text("09:55")
+        return {"withoutScript": True, "departures": rows.count()}
     if suite == "faq-static":
         p.goto(cfg.base + "/entry/native-faq/")
         assert not p.locator("[data-ready]").count()

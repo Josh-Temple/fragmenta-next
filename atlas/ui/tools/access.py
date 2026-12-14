@@ -270,3 +270,34 @@ def enlarged(p):
        const work=document.querySelector('ui-work').shadowRoot.querySelector('.work');
        return {page:doc.clientWidth,document:doc.scrollWidth,work:work.clientWidth,content:work.scrollWidth};
     }""")
+
+
+def canvas_fallback(p, cfg):
+    """The fallback keeps a legible still and never fabricates a ratio."""
+    p.add_init_script("""{
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(kind,...args) {
+        if(kind==='2d' && this.getRootNode().host?.matches('ui-work')) return null;
+        return original.call(this,kind,...args);
+      };
+      window.restoreCanvas=()=>{HTMLCanvasElement.prototype.getContext=original};
+    }""")
+    p.goto(cfg.base + "/entry/aurora-gradient/")
+    p.wait_for_selector(".ui-detail[data-ready]")
+    host = p.locator("ui-work")
+    expect(host.locator(".fallback h2")).to_be_visible()
+    expect(host.locator(".contrast")).to_be_disabled()
+    expect(host.locator(".pause")).to_be_disabled()
+    expect(host.locator(".ratio b")).to_have_text("—")
+    expect(p.locator("[data-state-name]")).to_contain_text("静止画")
+    p.locator("[data-inspect]").click()
+    meter = p.locator("[data-measure]")
+    for value in ["未測定", "代替背景", "停止"]:
+        expect(meter).to_contain_text(value)
+    p.evaluate("restoreCanvas()")
+    p.locator("[data-reset]").click()
+    expect(host.locator(".fallback")).to_have_count(0)
+    expect(host.locator(".pause")).to_be_enabled()
+    host.locator(".pause").check()
+    expect(host.locator(".ratio b")).not_to_have_text("—")
+    return {"fallback": True, "recovered": True}

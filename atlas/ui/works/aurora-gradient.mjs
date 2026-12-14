@@ -183,6 +183,7 @@ export default {
       mask,
       snow,
       patch,
+      geometry = "",
       phase = 0.07,
       paused = false,
       wait = 0,
@@ -194,6 +195,18 @@ export default {
       const r = sky.getBoundingClientRect(),
         a = copy.getBoundingClientRect();
       if (!r.width || !r.height) return;
+      // ResizeObserver sends an initial notification for both targets.
+      // Avoid allocating and painting identical buffers for the same geometry.
+      const next = [
+        r.width,
+        r.height,
+        a.left - r.left,
+        a.top - r.top,
+        a.width,
+        a.height,
+      ].join(",");
+      if (next === geometry) return;
+      geometry = next;
       const scale = min(1, 480 / r.width, 386 / r.height);
       w = canvas.width = round(r.width * scale);
       h = canvas.height = round(r.height * scale);
@@ -208,14 +221,21 @@ export default {
       let seed = 1553;
       const random = () =>
         (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-      for (let y = 0; y < h; y++)
+      // Squared distance to the label can be factored by axis.
+      const xs = Float64Array.from(
+        { length: w },
+        (_, x) => max(0, x1 - x, x - x2) ** 2,
+      );
+      for (let y = 0; y < h; y++) {
+        const dy = max(0, y1 - y, y - y2);
         for (let x = 0; x < w; x++) {
           const i = y * w + x;
-          const d = Math.hypot(max(0, x1 - x, x - x2), max(0, y1 - y, y - y2));
+          const d = Math.sqrt(xs[x] + dy * dy);
           mask[i] = falloff(d / (0.097 * w));
           snow[i] = random() * 8 - 4;
           if (y < h * 0.74 && random() < 0.0018) snow[i] += random() * 126;
         }
+      }
       draw();
     }
     function draw() {
@@ -376,7 +396,7 @@ export default {
       }
       return true;
     }
-    function sync() {
+    function sync(key) {
       sky.classList.toggle("fallback", !ctx);
       guard.disabled = api.bad || !ctx;
       pause.disabled = api.reduced || !ctx;
@@ -394,17 +414,17 @@ export default {
               ? "paused"
               : "active",
       );
-      draw();
+      if (key === "start") size();
+      else if (key !== "pause") draw();
       if (!api.reduced && !pause.checked) frame(advance);
     }
     on(pause, "change", () => {
       paused = pause.checked;
-      sync();
+      sync("pause");
     });
     on(guard, "change", sync);
     resize(copy, size);
     resize(sky, size);
-    size();
     return {
       update: sync,
       pick(id) {
@@ -419,7 +439,10 @@ export default {
         位相: Math.round(100 * phase) + "%",
         描画: ctx ? w + " × " + h + " px" : "代替背景",
         更新回数: draws,
-        再生: pause.checked || api.reduced || !api.visible ? "停止" : "再生中",
+        再生:
+          !ctx || pause.checked || api.reduced || !api.visible
+            ? "停止"
+            : "再生中",
       }),
     };
   },
