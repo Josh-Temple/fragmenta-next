@@ -560,7 +560,14 @@ if (off) {
     );
     const main = $("main");
     const { title, body } = off.entries[u.pathname] || off.entries["/404/"];
-    if (u.pathname === "/study/") {
+    if (u.pathname === "/exhibition/") {
+      const frame = document.createElement("iframe");
+      frame.title = "光の距離";
+      main.replaceChildren(frame);
+      document.body.classList.add("inside");
+      frame.srcdoc = off.gallery;
+      document.title = "光の距離 ｜ Fragmenta";
+    } else if (u.pathname === "/study/") {
       const frame = document.createElement("iframe");
       frame.title = "撮影と組版の実験";
       main.replaceChildren(frame);
