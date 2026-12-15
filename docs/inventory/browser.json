@@ -1,0 +1,3751 @@
+{
+  "/": {
+    "status": 200,
+    "heading": "デザインの展示室",
+    "canonical": "https://fragmenta-6ke.pages.dev/",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/search",
+      "/prompt-builder",
+      "/composition",
+      "/angles",
+      "/poses",
+      "/styles",
+      "/browse",
+      "/collections",
+      "/collections/practical-page-patterns",
+      "/collections/motion-essentials",
+      "/collections/interactive-controls",
+      "/collections/editorial-design",
+      "/tools",
+      "/knowledge",
+      "/guide"
+    ]
+  },
+  "/404": {
+    "status": 200,
+    "heading": "ページが見つかりません",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/search"
+    ]
+  },
+  "/angles": {
+    "status": 200,
+    "heading": "カメラ・アングル図鑑",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/angles",
+      "/angles/A-001",
+      "/angles/A-002",
+      "/angles/A-003",
+      "/angles/A-004",
+      "/angles/A-005",
+      "/angles/A-006",
+      "/angles/A-007",
+      "/angles/A-008",
+      "/angles/A-009",
+      "/angles/A-010",
+      "/angles/A-011",
+      "/angles/A-012",
+      "/angles/A-013",
+      "/angles/A-014",
+      "/angles/A-015",
+      "/angles/A-016",
+      "/angles/A-017",
+      "/angles/A-018",
+      "/angles/A-019",
+      "/angles/A-020",
+      "/angles/A-021",
+      "/angles/A-022",
+      "/angles/A-023",
+      "/angles/A-024",
+      "/prompt-builder",
+      "/composition",
+      "/poses"
+    ]
+  },
+  "/angles/A-001": {
+    "status": 200,
+    "heading": "エクストリームワイド",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-001",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-002": {
+    "status": 200,
+    "heading": "フルショット（全身）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-002",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-003": {
+    "status": 200,
+    "heading": "カウボーイショット（膝上）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-003",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-004": {
+    "status": 200,
+    "heading": "ミディアムショット（腰上）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-004",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-005": {
+    "status": 200,
+    "heading": "クローズアップ（顔・肩）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-005",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-006": {
+    "status": 200,
+    "heading": "エクストリームクローズアップ",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-006",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-007": {
+    "status": 200,
+    "heading": "アイレベル",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-007",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-008": {
+    "status": 200,
+    "heading": "ローアングル（あおり）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-008",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-009": {
+    "status": 200,
+    "heading": "ワームズアイ（真下見上げ）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-009",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-010": {
+    "status": 200,
+    "heading": "ハイアングル（見下ろし）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-010",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-011": {
+    "status": 200,
+    "heading": "バードアイ（真俯瞰）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-011",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-012": {
+    "status": 200,
+    "heading": "グラウンドレベル（地表水平）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-012",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-013": {
+    "status": 200,
+    "heading": "正面（フロントビュー）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-013",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-014": {
+    "status": 200,
+    "heading": "スリークォーター（斜め45度）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-014",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-015": {
+    "status": 200,
+    "heading": "サイドプロファイル（真横）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-015",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-016": {
+    "status": 200,
+    "heading": "バックビュー（後ろ姿）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-016",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-017": {
+    "status": 200,
+    "heading": "オーバーザショルダー（肩越し）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-017",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-018": {
+    "status": 200,
+    "heading": "一人称視点（POV）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-018",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-019": {
+    "status": 200,
+    "heading": "広角パース誇張（18–24mm）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-019",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-020": {
+    "status": 200,
+    "heading": "標準レンズ自然視点（35–50mm）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-020",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-021": {
+    "status": 200,
+    "heading": "望遠圧縮効果（85–200mm）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-021",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-022": {
+    "status": 200,
+    "heading": "浅い被写界深度（ボケ分離）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-022",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-023": {
+    "status": 200,
+    "heading": "パンフォーカス（全域合焦）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-023",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/angles/A-024": {
+    "status": 200,
+    "heading": "ダッチアングル（斜め傾き）",
+    "canonical": "https://fragmenta-6ke.pages.dev/angles/A-024",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/browse": {
+    "status": 200,
+    "heading": "UIパターン",
+    "canonical": "https://fragmenta-6ke.pages.dev/browse",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/browse",
+      "/p/inline-validation",
+      "/p/article-table-of-contents",
+      "/p/readable-article",
+      "/p/native-faq",
+      "/p/pricing-comparison",
+      "/p/release-timeline",
+      "/p/metric-summary",
+      "/p/breadcrumb-trail",
+      "/p/empty-state",
+      "/p/responsive-data-table",
+      "/p/command-palette",
+      "/p/modal-dialog-drawer",
+      "/p/toast-notifications",
+      "/p/ai-chat-interface",
+      "/p/tabs-segmented-control",
+      "/p/filter-chips",
+      "/p/before-after-slider",
+      "/p/scroll-progress-reveal",
+      "/p/aurora-gradient",
+      "/p/kinetic-typography",
+      "/p/responsive-bento-grid",
+      "/p/file-upload-dropzone",
+      "/p/elastic-button",
+      "/p/smart-skeleton",
+      "/p/glass-tilt",
+      "/p/fluid-toggle",
+      "/p/glitch-text",
+      "/p/morph-fab",
+      "/p/warm-neo-brutalist-editorial",
+      "/p/editorial-split-layout",
+      "/collections"
+    ]
+  },
+  "/collections": {
+    "status": 200,
+    "heading": "コレクション",
+    "canonical": "https://fragmenta-6ke.pages.dev/collections",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/collections/practical-page-patterns",
+      "/collections/motion-essentials",
+      "/collections/interactive-controls",
+      "/collections/editorial-design"
+    ]
+  },
+  "/collections/editorial-design": {
+    "status": 200,
+    "heading": "記事と読み物",
+    "canonical": "https://fragmenta-6ke.pages.dev/collections/editorial-design",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/collections/interactive-controls": {
+    "status": 200,
+    "heading": "操作部品",
+    "canonical": "https://fragmenta-6ke.pages.dev/collections/interactive-controls",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/collections/motion-essentials": {
+    "status": 200,
+    "heading": "動きの基本",
+    "canonical": "https://fragmenta-6ke.pages.dev/collections/motion-essentials",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/collections/practical-page-patterns": {
+    "status": 200,
+    "heading": "ページづくりの基本",
+    "canonical": "https://fragmenta-6ke.pages.dev/collections/practical-page-patterns",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition": {
+    "status": 200,
+    "heading": "構図図鑑",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/composition",
+      "/composition/C-001",
+      "/composition/C-002",
+      "/composition/C-003",
+      "/composition/C-004",
+      "/composition/C-006",
+      "/composition/C-011",
+      "/composition/C-010",
+      "/composition/C-005",
+      "/composition/C-008",
+      "/composition/C-007",
+      "/composition/C-009",
+      "/composition/C-012",
+      "/composition/C-014",
+      "/composition/C-017",
+      "/composition/C-021",
+      "/composition/C-022",
+      "/composition/C-020",
+      "/composition/C-023",
+      "/composition/C-025",
+      "/composition/C-027",
+      "/composition/C-028",
+      "/composition/C-029",
+      "/composition/C-013",
+      "/composition/C-088",
+      "/composition/C-037",
+      "/composition/C-041",
+      "/composition/C-040",
+      "/composition/C-049",
+      "/composition/C-054",
+      "/composition/C-056",
+      "/composition/C-061",
+      "/composition/C-067",
+      "/composition/C-065",
+      "/composition/C-068",
+      "/composition/C-070",
+      "/composition/C-072",
+      "/prompt-builder",
+      "/angles",
+      "/poses"
+    ]
+  },
+  "/composition/C-001": {
+    "status": 200,
+    "heading": "三分割法",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-001",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-002": {
+    "status": 200,
+    "heading": "中央構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-002",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-003": {
+    "status": 200,
+    "heading": "左右対称",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-003",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-004": {
+    "status": 200,
+    "heading": "非対称バランス",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-004",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-005": {
+    "status": 200,
+    "heading": "対角線構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-005",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-006": {
+    "status": 200,
+    "heading": "三角構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-006",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-007": {
+    "status": 200,
+    "heading": "放射状構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-007",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-008": {
+    "status": 200,
+    "heading": "S字・曲線構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-008",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-009": {
+    "status": 200,
+    "heading": "L字・アンカー構図",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-009",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-010": {
+    "status": 200,
+    "heading": "リーディングライン",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-010",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-011": {
+    "status": 200,
+    "heading": "フレーム内フレーム",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-011",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-012": {
+    "status": 200,
+    "heading": "黄金比・黄金螺旋",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-012",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-013": {
+    "status": 200,
+    "heading": "主題と副題の階層",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-013",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-014": {
+    "status": 200,
+    "heading": "ネガティブスペース",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-014",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-017": {
+    "status": 200,
+    "heading": "画面占有率とスケール差",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-017",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-020": {
+    "status": 200,
+    "heading": "密度の対比",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-020",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-021": {
+    "status": 200,
+    "heading": "反復とリズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-021",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-022": {
+    "status": 200,
+    "heading": "破調と孤立",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-022",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-023": {
+    "status": 200,
+    "heading": "画面端の緊張と視線の余白",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-023",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-025": {
+    "status": 200,
+    "heading": "図と地・シルエット分離",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-025",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-027": {
+    "status": 200,
+    "heading": "近接と共通領域",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-027",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-028": {
+    "status": 200,
+    "heading": "類同と整列",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-028",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-029": {
+    "status": 200,
+    "heading": "閉合と補完",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-029",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-037": {
+    "status": 200,
+    "heading": "一点・二点透視",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-037",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-040": {
+    "status": 200,
+    "heading": "地平線の高さ",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-040",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-041": {
+    "status": 200,
+    "heading": "前景・中景・背景の層",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-041",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-049": {
+    "status": 200,
+    "heading": "ショットサイズ（引きと寄り）",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-049",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-054": {
+    "status": 200,
+    "heading": "アングル（見上げ・俯瞰）",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-054",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-056": {
+    "status": 200,
+    "heading": "ダッチアングルと遠近誇張",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-056",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-061": {
+    "status": 200,
+    "heading": "二値の明暗設計（ノタン）",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-061",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-065": {
+    "status": 200,
+    "heading": "ローキーとハイキー",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-065",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-067": {
+    "status": 200,
+    "heading": "局所コントラスト",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-067",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-068": {
+    "status": 200,
+    "heading": "光源と逆光リムライト",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-068",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-070": {
+    "status": 200,
+    "heading": "色面配分と一点アクセント",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-070",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-072": {
+    "status": 200,
+    "heading": "エッジの硬さと大気遠近",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-072",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/composition/C-088": {
+    "status": 200,
+    "heading": "視線リレーと関係性",
+    "canonical": "https://fragmenta-6ke.pages.dev/composition/C-088",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/guide": {
+    "status": 200,
+    "heading": "UIパターンの使い方",
+    "canonical": "https://fragmenta-6ke.pages.dev/guide",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/browse",
+      "/licenses",
+      "/p/editorial-split-layout",
+      "/p/glass-tilt",
+      "/p/before-after-slider",
+      "/p/article-table-of-contents",
+      "/p/readable-article",
+      "/p/scroll-progress-reveal",
+      "/p/warm-neo-brutalist-editorial",
+      "/p/aurora-gradient",
+      "/p/glitch-text",
+      "/p/kinetic-typography",
+      "/p/metric-summary",
+      "/p/responsive-data-table",
+      "/p/responsive-bento-grid",
+      "/p/inline-validation",
+      "/p/empty-state",
+      "/p/file-upload-dropzone",
+      "/p/modal-dialog-drawer",
+      "/p/filter-chips",
+      "/p/command-palette",
+      "/p/toast-notifications",
+      "/p/smart-skeleton",
+      "/p/ai-chat-interface",
+      "/p/native-faq",
+      "/p/tabs-segmented-control",
+      "/p/fluid-toggle",
+      "/p/breadcrumb-trail",
+      "/p/pricing-comparison",
+      "/p/release-timeline",
+      "/p/elastic-button",
+      "/p/morph-fab",
+      "/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "/WAI/ARIA/apg/patterns/switch/",
+      "/articles/animations-guide",
+      "/en-US/docs/Web/CSS/will-change"
+    ]
+  },
+  "/knowledge": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-visual-history-01",
+      "/knowledge/idea-visual-history-02",
+      "/knowledge/idea-visual-history-03",
+      "/knowledge/idea-visual-history-04",
+      "/knowledge/idea-visual-history-05",
+      "/knowledge/idea-visual-history-06",
+      "/knowledge/idea-visual-history-07",
+      "/knowledge/idea-visual-history-08",
+      "/knowledge/idea-visual-history-09",
+      "/knowledge/idea-visual-history-10",
+      "/knowledge/idea-visual-history-11",
+      "/knowledge/idea-visual-history-12",
+      "/knowledge/idea-layout-01",
+      "/knowledge/idea-layout-02",
+      "/knowledge/idea-layout-03",
+      "/knowledge/idea-layout-04",
+      "/knowledge/idea-layout-05",
+      "/knowledge/idea-layout-06",
+      "/knowledge/idea-layout-07",
+      "/knowledge/idea-layout-08",
+      "/knowledge/idea-layout-09",
+      "/knowledge/idea-layout-10",
+      "/knowledge/idea-layout-11",
+      "/knowledge/idea-layout-12",
+      "/knowledge/page/2",
+      "/composition"
+    ]
+  },
+  "/knowledge/idea-accessibility-01": {
+    "status": 200,
+    "heading": "キーボード操作とフォーカス",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-02": {
+    "status": 200,
+    "heading": "スキップリンク",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-03": {
+    "status": 200,
+    "heading": "高コントラスト表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-04": {
+    "status": 200,
+    "heading": "文字拡大・200%ズーム",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-05": {
+    "status": 200,
+    "heading": "タッチ操作領域の確保",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-06": {
+    "status": 200,
+    "heading": "スクリーンリーダー向けの見出し構造",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-07": {
+    "status": 200,
+    "heading": "アイコンと文字の併用",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-08": {
+    "status": 200,
+    "heading": "エラー通知のアクセシビリティ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-09": {
+    "status": 200,
+    "heading": "動きを減らす設定への対応",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-10": {
+    "status": 200,
+    "heading": "OSの強制配色モードへの対応",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-11": {
+    "status": 200,
+    "heading": "認知負荷を抑えた画面構成",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-accessibility-12": {
+    "status": 200,
+    "heading": "右から左に読む言語への対応",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-accessibility-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-01": {
+    "status": 200,
+    "heading": "スタイル定義のJSON",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-02": {
+    "status": 200,
+    "heading": "スタイルごとのMarkdown参照資料",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-03": {
+    "status": 200,
+    "heading": "日本語・英語の別名・同義語辞書",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-04": {
+    "status": 200,
+    "heading": "色・文字・余白などのデザイントークン",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-05": {
+    "status": 200,
+    "heading": "用途と制約に基づく適合性の一覧",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-06": {
+    "status": 200,
+    "heading": "非推奨の表現・条件",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-07": {
+    "status": 200,
+    "heading": "関連・対照スタイルの参照情報",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-08": {
+    "status": 200,
+    "heading": "A/Bデザイン組み合わせのレシピ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-09": {
+    "status": 200,
+    "heading": "画面用途別のAIプロンプト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-10": {
+    "status": 200,
+    "heading": "サンプル実装と検証条件",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-11": {
+    "status": 200,
+    "heading": "出典・ライセンス・更新履歴",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-reference-12": {
+    "status": 200,
+    "heading": "AI向けの検索・取得用インデックス",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-reference-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-01": {
+    "status": 200,
+    "heading": "AIの操作に対する人間の承認画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-02": {
+    "status": 200,
+    "heading": "ツール実行状況の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-03": {
+    "status": 200,
+    "heading": "AI回答の出典表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-04": {
+    "status": 200,
+    "heading": "JSONなどの構造化出力の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-05": {
+    "status": 200,
+    "heading": "使用量・制限の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-06": {
+    "status": 200,
+    "heading": "AIモデルの選択画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-07": {
+    "status": 200,
+    "heading": "不確実性の伝え方",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-08": {
+    "status": 200,
+    "heading": "AIが提案したコードの差分表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-09": {
+    "status": 200,
+    "heading": "AIの操作履歴",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-10": {
+    "status": 200,
+    "heading": "失敗時の再試行・修正",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-11": {
+    "status": 200,
+    "heading": "AIメモリの確認・制御",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-ai-ui-12": {
+    "status": 200,
+    "heading": "AIに渡す資料・権限の管理",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-ai-ui-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-01": {
+    "status": 200,
+    "heading": "モノクローム配色",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-02": {
+    "status": 200,
+    "heading": "類似色配色",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-03": {
+    "status": 200,
+    "heading": "補色配色",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-04": {
+    "status": 200,
+    "heading": "分割補色配色",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-05": {
+    "status": 200,
+    "heading": "デュオトーン",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-06": {
+    "status": 200,
+    "heading": "ライトモードとダークモード",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-07": {
+    "status": 200,
+    "heading": "状態を伝える色の使い分け",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-08": {
+    "status": 200,
+    "heading": "色覚多様性を考慮した配色",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-09": {
+    "status": 200,
+    "heading": "ハーフトーン表現",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-10": {
+    "status": 200,
+    "heading": "ノイズ・紙の質感",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-11": {
+    "status": 200,
+    "heading": "グラデーションの設計",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-color-12": {
+    "status": 200,
+    "heading": "影・輪郭線・透明度の組み合わせ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-color-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-01": {
+    "status": 200,
+    "heading": "メガメニュー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-02": {
+    "status": 200,
+    "heading": "コンボボックス",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-03": {
+    "status": 200,
+    "heading": "日付・時刻ピッカー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-04": {
+    "status": 200,
+    "heading": "ツリービュー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-05": {
+    "status": 200,
+    "heading": "ステッパー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-06": {
+    "status": 200,
+    "heading": "ページネーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-07": {
+    "status": 200,
+    "heading": "インライン編集",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-08": {
+    "status": 200,
+    "heading": "スプリットボタン",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-09": {
+    "status": 200,
+    "heading": "カルーセル",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-10": {
+    "status": 200,
+    "heading": "階層型サイドナビゲーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-11": {
+    "status": 200,
+    "heading": "ステータスバナー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-components-12": {
+    "status": 200,
+    "heading": "権限に応じたアクションメニュー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-components-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-01": {
+    "status": 200,
+    "heading": "棒グラフ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-02": {
+    "status": 200,
+    "heading": "積み上げ棒グラフ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-03": {
+    "status": 200,
+    "heading": "折れ線グラフ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-04": {
+    "status": 200,
+    "heading": "スパークライン",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-05": {
+    "status": 200,
+    "heading": "散布図",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-06": {
+    "status": 200,
+    "heading": "ヒストグラム",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-07": {
+    "status": 200,
+    "heading": "箱ひげ図",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-08": {
+    "status": 200,
+    "heading": "ヒートマップ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-09": {
+    "status": 200,
+    "heading": "ツリーマップ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-10": {
+    "status": 200,
+    "heading": "ウォーターフォールチャート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-11": {
+    "status": 200,
+    "heading": "ファネルチャート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-data-viz-12": {
+    "status": 200,
+    "heading": "信頼区間・不確実性の可視化",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-data-viz-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-01": {
+    "status": 200,
+    "heading": "Material Design",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-02": {
+    "status": 200,
+    "heading": "Carbon Design System",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-03": {
+    "status": 200,
+    "heading": "Fluent",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-04": {
+    "status": 200,
+    "heading": "Apple Human Interface Guidelines",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-05": {
+    "status": 200,
+    "heading": "GOV.UK Design System",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-06": {
+    "status": 200,
+    "heading": "U.S. Web Design System",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-07": {
+    "status": 200,
+    "heading": "Shopify Polaris",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-08": {
+    "status": 200,
+    "heading": "GitHub Primer",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-09": {
+    "status": 200,
+    "heading": "Salesforce Lightning Design System",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-10": {
+    "status": 200,
+    "heading": "Atlassian Design System",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-11": {
+    "status": 200,
+    "heading": "SAP Fiori",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-design-systems-12": {
+    "status": 200,
+    "heading": "Ant Design",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-design-systems-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-01": {
+    "status": 200,
+    "heading": "複数ステップの申請フォーム",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-02": {
+    "status": 200,
+    "heading": "日本の住所入力",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-03": {
+    "status": 200,
+    "heading": "入力内容の確認・修正画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-04": {
+    "status": 200,
+    "heading": "入力途中の保存と再開",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-05": {
+    "status": 200,
+    "heading": "条件分岐する質問フォーム",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-06": {
+    "status": 200,
+    "heading": "入力エラーからの復帰",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-07": {
+    "status": 200,
+    "heading": "必須・任意項目の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-08": {
+    "status": 200,
+    "heading": "同意・確認の取得",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-09": {
+    "status": 200,
+    "heading": "削除操作の確認",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-10": {
+    "status": 200,
+    "heading": "重要な操作の再確認",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-11": {
+    "status": 200,
+    "heading": "セッション期限切れの案内",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-forms-12": {
+    "status": 200,
+    "heading": "完了後の次の行動の提示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-forms-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-01": {
+    "status": 200,
+    "heading": "用語集・定義の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-02": {
+    "status": 200,
+    "heading": "出典・引用の表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-03": {
+    "status": 200,
+    "heading": "文書の改訂履歴",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-04": {
+    "status": 200,
+    "heading": "関連情報の推薦",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-05": {
+    "status": 200,
+    "heading": "判断フローチャート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-06": {
+    "status": 200,
+    "heading": "ステップ別の操作ガイド",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-07": {
+    "status": 200,
+    "heading": "インラインヘルプ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-08": {
+    "status": 200,
+    "heading": "根拠・証拠の比較表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-09": {
+    "status": 200,
+    "heading": "作業別ナビゲーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-10": {
+    "status": 200,
+    "heading": "段階的な情報開示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-11": {
+    "status": 200,
+    "heading": "検索結果のグルーピング",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-information-12": {
+    "status": 200,
+    "heading": "複雑な規則の条件・例外表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-information-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-01": {
+    "status": 200,
+    "heading": "マスター・ディテール型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-02": {
+    "status": 200,
+    "heading": "メーソンリー型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-03": {
+    "status": 200,
+    "heading": "固定サイドバー型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-04": {
+    "status": 200,
+    "heading": "3カラムのドキュメント型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-05": {
+    "status": 200,
+    "heading": "タイル型ポータル",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-06": {
+    "status": 200,
+    "heading": "全画面セクション型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-07": {
+    "status": 200,
+    "heading": "ヒーロー＋特徴紹介型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-08": {
+    "status": 200,
+    "heading": "フィード＋詳細パネル型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-09": {
+    "status": 200,
+    "heading": "横スクロールギャラリー型",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-10": {
+    "status": 200,
+    "heading": "複数パネルの編集画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-11": {
+    "status": 200,
+    "heading": "画面分割型ワークスペース",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-layout-12": {
+    "status": 200,
+    "heading": "高密度・低密度ダッシュボード比較",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-layout-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-01": {
+    "status": 200,
+    "heading": "ページ遷移アニメーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-02": {
+    "status": 200,
+    "heading": "ナビゲーションの状態変化",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-03": {
+    "status": 200,
+    "heading": "コンテンツの出現・退出",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-04": {
+    "status": 200,
+    "heading": "スクロール連動の視覚効果",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-05": {
+    "status": 200,
+    "heading": "形状のモーフィング",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-06": {
+    "status": 200,
+    "heading": "アニメーションの速度と緩急",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-07": {
+    "status": 200,
+    "heading": "数値のカウントアップ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-08": {
+    "status": 200,
+    "heading": "グラフのアニメーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-09": {
+    "status": 200,
+    "heading": "読み込み進捗の表現",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-10": {
+    "status": 200,
+    "heading": "ドラッグによる並べ替え",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-11": {
+    "status": 200,
+    "heading": "動きを減らした代替表現",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-motion-12": {
+    "status": 200,
+    "heading": "操作フィードバックの微細な動き",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-motion-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-01": {
+    "status": 200,
+    "heading": "ミニマリズムと情報不足の違い",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-02": {
+    "status": 200,
+    "heading": "美しい画面と使いやすい画面の違い",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-03": {
+    "status": 200,
+    "heading": "コントラスト不足の改善例",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-04": {
+    "status": 200,
+    "heading": "アニメーション過多の改善例",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-05": {
+    "status": 200,
+    "heading": "スマホで崩れるレイアウトの修正",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-06": {
+    "status": 200,
+    "heading": "視覚的な情報階層の改善前後",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-07": {
+    "status": 200,
+    "heading": "情報密度の調整",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-08": {
+    "status": 200,
+    "heading": "似た書体・スタイルの見分け方",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-09": {
+    "status": 200,
+    "heading": "ダークパターンと適切なUI",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-10": {
+    "status": 200,
+    "heading": "エラー表示の悪い例・良い例",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-11": {
+    "status": 200,
+    "heading": "配色の失敗と修正",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-review-12": {
+    "status": 200,
+    "heading": "異なるスタイルの組み合わせ失敗例",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-review-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-01": {
+    "status": 200,
+    "heading": "日本語と欧文の混植",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-02": {
+    "status": 200,
+    "heading": "縦書きレイアウト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-03": {
+    "status": 200,
+    "heading": "見出しの文字サイズ設計",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-04": {
+    "status": 200,
+    "heading": "可変フォント",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-05": {
+    "status": 200,
+    "heading": "長文の行長と行間",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-06": {
+    "status": 200,
+    "heading": "ルビ・ふりがな",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-07": {
+    "status": 200,
+    "heading": "日本語の禁則処理",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-08": {
+    "status": 200,
+    "heading": "数字の等幅表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-09": {
+    "status": 200,
+    "heading": "明朝体とゴシック体の使い分け",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-10": {
+    "status": 200,
+    "heading": "ウェイトによる情報の階層化",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-11": {
+    "status": 200,
+    "heading": "日本語・英語併記の組版",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-typography-12": {
+    "status": 200,
+    "heading": "小画面での長い見出しの処理",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-typography-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-01": {
+    "status": 200,
+    "heading": "自治体の電子申請サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-02": {
+    "status": 200,
+    "heading": "法令・制度の情報サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-03": {
+    "status": 200,
+    "heading": "オンライン学習サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-04": {
+    "status": 200,
+    "heading": "博物館・美術館サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-05": {
+    "status": 200,
+    "heading": "学術論文の検索サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-06": {
+    "status": 200,
+    "heading": "EC・商品販売サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-07": {
+    "status": 200,
+    "heading": "SaaS管理画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-08": {
+    "status": 200,
+    "heading": "金融情報ダッシュボード",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-09": {
+    "status": 200,
+    "heading": "コミュニティサイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-10": {
+    "status": 200,
+    "heading": "メディア・記事サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-11": {
+    "status": 200,
+    "heading": "医療・健康情報サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-use-cases-12": {
+    "status": 200,
+    "heading": "旅行計画サイト",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-use-cases-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-01": {
+    "status": 200,
+    "heading": "アール・ヌーヴォー",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-01",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-02": {
+    "status": 200,
+    "heading": "デ・ステイル",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-02",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-03": {
+    "status": 200,
+    "heading": "ミッドセンチュリー・モダン",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-03",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-04": {
+    "status": 200,
+    "heading": "アーツ・アンド・クラフツ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-04",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-05": {
+    "status": 200,
+    "heading": "ポップアート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-05",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-06": {
+    "status": 200,
+    "heading": "オプ・アート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-06",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-07": {
+    "status": 200,
+    "heading": "サイケデリック・アート",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-07",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-08": {
+    "status": 200,
+    "heading": "グランジ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-08",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-09": {
+    "status": 200,
+    "heading": "コラージュ",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-09",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-10": {
+    "status": 200,
+    "heading": "ソーラーパンク",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-10",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-11": {
+    "status": 200,
+    "heading": "ダークアカデミア",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-11",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/idea-visual-history-12": {
+    "status": 200,
+    "heading": "コテージコア",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/idea-visual-history-12",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/knowledge/page/2": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/2",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-typography-01",
+      "/knowledge/idea-typography-02",
+      "/knowledge/idea-typography-03",
+      "/knowledge/idea-typography-04",
+      "/knowledge/idea-typography-05",
+      "/knowledge/idea-typography-06",
+      "/knowledge/idea-typography-07",
+      "/knowledge/idea-typography-08",
+      "/knowledge/idea-typography-09",
+      "/knowledge/idea-typography-10",
+      "/knowledge/idea-typography-11",
+      "/knowledge/idea-typography-12",
+      "/knowledge/idea-color-01",
+      "/knowledge/idea-color-02",
+      "/knowledge/idea-color-03",
+      "/knowledge/idea-color-04",
+      "/knowledge/idea-color-05",
+      "/knowledge/idea-color-06",
+      "/knowledge/idea-color-07",
+      "/knowledge/idea-color-08",
+      "/knowledge/idea-color-09",
+      "/knowledge/idea-color-10",
+      "/knowledge/idea-color-11",
+      "/knowledge/idea-color-12",
+      "/knowledge/page/3",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/3": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/3",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-components-01",
+      "/knowledge/idea-components-02",
+      "/knowledge/idea-components-03",
+      "/knowledge/idea-components-04",
+      "/knowledge/idea-components-05",
+      "/knowledge/idea-components-06",
+      "/knowledge/idea-components-07",
+      "/knowledge/idea-components-08",
+      "/knowledge/idea-components-09",
+      "/knowledge/idea-components-10",
+      "/knowledge/idea-components-11",
+      "/knowledge/idea-components-12",
+      "/knowledge/idea-forms-01",
+      "/knowledge/idea-forms-02",
+      "/knowledge/idea-forms-03",
+      "/knowledge/idea-forms-04",
+      "/knowledge/idea-forms-05",
+      "/knowledge/idea-forms-06",
+      "/knowledge/idea-forms-07",
+      "/knowledge/idea-forms-08",
+      "/knowledge/idea-forms-09",
+      "/knowledge/idea-forms-10",
+      "/knowledge/idea-forms-11",
+      "/knowledge/idea-forms-12",
+      "/knowledge/page/2",
+      "/knowledge/page/4",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/4": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/4",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-motion-01",
+      "/knowledge/idea-motion-02",
+      "/knowledge/idea-motion-03",
+      "/knowledge/idea-motion-04",
+      "/knowledge/idea-motion-05",
+      "/knowledge/idea-motion-06",
+      "/knowledge/idea-motion-07",
+      "/knowledge/idea-motion-08",
+      "/knowledge/idea-motion-09",
+      "/knowledge/idea-motion-10",
+      "/knowledge/idea-motion-11",
+      "/knowledge/idea-motion-12",
+      "/knowledge/idea-data-viz-01",
+      "/knowledge/idea-data-viz-02",
+      "/knowledge/idea-data-viz-03",
+      "/knowledge/idea-data-viz-04",
+      "/knowledge/idea-data-viz-05",
+      "/knowledge/idea-data-viz-06",
+      "/knowledge/idea-data-viz-07",
+      "/knowledge/idea-data-viz-08",
+      "/knowledge/idea-data-viz-09",
+      "/knowledge/idea-data-viz-10",
+      "/knowledge/idea-data-viz-11",
+      "/knowledge/idea-data-viz-12",
+      "/knowledge/page/3",
+      "/knowledge/page/5",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/5": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/5",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-information-01",
+      "/knowledge/idea-information-02",
+      "/knowledge/idea-information-03",
+      "/knowledge/idea-information-04",
+      "/knowledge/idea-information-05",
+      "/knowledge/idea-information-06",
+      "/knowledge/idea-information-07",
+      "/knowledge/idea-information-08",
+      "/knowledge/idea-information-09",
+      "/knowledge/idea-information-10",
+      "/knowledge/idea-information-11",
+      "/knowledge/idea-information-12",
+      "/knowledge/idea-accessibility-01",
+      "/knowledge/idea-accessibility-02",
+      "/knowledge/idea-accessibility-03",
+      "/knowledge/idea-accessibility-04",
+      "/knowledge/idea-accessibility-05",
+      "/knowledge/idea-accessibility-06",
+      "/knowledge/idea-accessibility-07",
+      "/knowledge/idea-accessibility-08",
+      "/knowledge/idea-accessibility-09",
+      "/knowledge/idea-accessibility-10",
+      "/knowledge/idea-accessibility-11",
+      "/knowledge/idea-accessibility-12",
+      "/knowledge/page/4",
+      "/knowledge/page/6",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/6": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/6",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-ai-ui-01",
+      "/knowledge/idea-ai-ui-02",
+      "/knowledge/idea-ai-ui-03",
+      "/knowledge/idea-ai-ui-04",
+      "/knowledge/idea-ai-ui-05",
+      "/knowledge/idea-ai-ui-06",
+      "/knowledge/idea-ai-ui-07",
+      "/knowledge/idea-ai-ui-08",
+      "/knowledge/idea-ai-ui-09",
+      "/knowledge/idea-ai-ui-10",
+      "/knowledge/idea-ai-ui-11",
+      "/knowledge/idea-ai-ui-12",
+      "/knowledge/idea-use-cases-01",
+      "/knowledge/idea-use-cases-02",
+      "/knowledge/idea-use-cases-03",
+      "/knowledge/idea-use-cases-04",
+      "/knowledge/idea-use-cases-05",
+      "/knowledge/idea-use-cases-06",
+      "/knowledge/idea-use-cases-07",
+      "/knowledge/idea-use-cases-08",
+      "/knowledge/idea-use-cases-09",
+      "/knowledge/idea-use-cases-10",
+      "/knowledge/idea-use-cases-11",
+      "/knowledge/idea-use-cases-12",
+      "/knowledge/page/5",
+      "/knowledge/page/7",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/7": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/7",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-design-systems-01",
+      "/knowledge/idea-design-systems-02",
+      "/knowledge/idea-design-systems-03",
+      "/knowledge/idea-design-systems-04",
+      "/knowledge/idea-design-systems-05",
+      "/knowledge/idea-design-systems-06",
+      "/knowledge/idea-design-systems-07",
+      "/knowledge/idea-design-systems-08",
+      "/knowledge/idea-design-systems-09",
+      "/knowledge/idea-design-systems-10",
+      "/knowledge/idea-design-systems-11",
+      "/knowledge/idea-design-systems-12",
+      "/knowledge/idea-review-01",
+      "/knowledge/idea-review-02",
+      "/knowledge/idea-review-03",
+      "/knowledge/idea-review-04",
+      "/knowledge/idea-review-05",
+      "/knowledge/idea-review-06",
+      "/knowledge/idea-review-07",
+      "/knowledge/idea-review-08",
+      "/knowledge/idea-review-09",
+      "/knowledge/idea-review-10",
+      "/knowledge/idea-review-11",
+      "/knowledge/idea-review-12",
+      "/knowledge/page/6",
+      "/knowledge/page/8",
+      "/composition"
+    ]
+  },
+  "/knowledge/page/8": {
+    "status": 200,
+    "heading": "知識台帳",
+    "canonical": "https://fragmenta-6ke.pages.dev/knowledge/page/8",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/knowledge",
+      "/knowledge/idea-ai-reference-01",
+      "/knowledge/idea-ai-reference-02",
+      "/knowledge/idea-ai-reference-03",
+      "/knowledge/idea-ai-reference-04",
+      "/knowledge/idea-ai-reference-05",
+      "/knowledge/idea-ai-reference-06",
+      "/knowledge/idea-ai-reference-07",
+      "/knowledge/idea-ai-reference-08",
+      "/knowledge/idea-ai-reference-09",
+      "/knowledge/idea-ai-reference-10",
+      "/knowledge/idea-ai-reference-11",
+      "/knowledge/idea-ai-reference-12",
+      "/knowledge/page/7",
+      "/composition"
+    ]
+  },
+  "/licenses": {
+    "status": 200,
+    "heading": "権利・利用条件",
+    "canonical": "https://fragmenta-6ke.pages.dev/licenses",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/p/inline-validation",
+      "/p/article-table-of-contents",
+      "/p/readable-article",
+      "/p/native-faq",
+      "/p/pricing-comparison",
+      "/p/release-timeline",
+      "/p/metric-summary",
+      "/p/breadcrumb-trail",
+      "/p/empty-state",
+      "/p/responsive-data-table",
+      "/p/command-palette",
+      "/p/modal-dialog-drawer",
+      "/p/toast-notifications",
+      "/p/ai-chat-interface",
+      "/p/tabs-segmented-control",
+      "/p/filter-chips",
+      "/p/before-after-slider",
+      "/p/scroll-progress-reveal",
+      "/p/aurora-gradient",
+      "/p/kinetic-typography",
+      "/p/responsive-bento-grid",
+      "/p/file-upload-dropzone",
+      "/p/elastic-button",
+      "/p/smart-skeleton",
+      "/p/glass-tilt",
+      "/p/fluid-toggle",
+      "/p/glitch-text",
+      "/p/morph-fab",
+      "/p/warm-neo-brutalist-editorial",
+      "/p/editorial-split-layout"
+    ]
+  },
+  "/p/ai-chat-interface": {
+    "status": 200,
+    "heading": "AIチャットの操作画面",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/ai-chat-interface",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/article-table-of-contents": {
+    "status": 200,
+    "heading": "記事の目次",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/article-table-of-contents",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/aurora-gradient": {
+    "status": 200,
+    "heading": "オーロラ風グラデーション",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/aurora-gradient",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/before-after-slider": {
+    "status": 200,
+    "heading": "変更前後の比較スライダー",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/before-after-slider",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/breadcrumb-trail": {
+    "status": 200,
+    "heading": "パンくずリスト",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/breadcrumb-trail",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/command-palette": {
+    "status": 200,
+    "heading": "コマンドパレット",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/command-palette",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/editorial-split-layout": {
+    "status": 200,
+    "heading": "本文と補足を分ける段組み",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/editorial-split-layout",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/elastic-button": {
+    "status": 200,
+    "heading": "押すと沈むボタン",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/elastic-button",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/empty-state": {
+    "status": 200,
+    "heading": "検索結果が0件のときの案内",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/empty-state",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/file-upload-dropzone": {
+    "status": 200,
+    "heading": "ドラッグでファイルを選ぶ領域",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/file-upload-dropzone",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/filter-chips": {
+    "status": 200,
+    "heading": "絞り込みチップ",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/filter-chips",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/fluid-toggle": {
+    "status": 200,
+    "heading": "伸び縮みするスイッチ",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/fluid-toggle",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/glass-tilt": {
+    "status": 200,
+    "heading": "傾くガラスカード",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/glass-tilt",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/glitch-text": {
+    "status": 200,
+    "heading": "グリッチ文字",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/glitch-text",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/inline-validation": {
+    "status": 200,
+    "heading": "入力欄のエラー表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/inline-validation",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/kinetic-typography": {
+    "status": 200,
+    "heading": "動きのある文字組み",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/kinetic-typography",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/metric-summary": {
+    "status": 200,
+    "heading": "指標の要約",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/metric-summary",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/modal-dialog-drawer": {
+    "status": 200,
+    "heading": "ダイアログとドロワー",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/modal-dialog-drawer",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/morph-fab": {
+    "status": 200,
+    "heading": "展開式のフローティングボタン",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/morph-fab",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/native-faq": {
+    "status": 200,
+    "heading": "開閉できるFAQ",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/native-faq",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/pricing-comparison": {
+    "status": 200,
+    "heading": "料金プランの比較",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/pricing-comparison",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/readable-article": {
+    "status": 200,
+    "heading": "読みやすい記事の組版",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/readable-article",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/release-timeline": {
+    "status": 200,
+    "heading": "更新履歴",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/release-timeline",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/responsive-bento-grid": {
+    "status": 200,
+    "heading": "画面幅に応じたカードのグリッド",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/responsive-bento-grid",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/responsive-data-table": {
+    "status": 200,
+    "heading": "横にスクロールできる比較表",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/responsive-data-table",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/scroll-progress-reveal": {
+    "status": 200,
+    "heading": "スクロールの進み具合と表示効果",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/scroll-progress-reveal",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/smart-skeleton": {
+    "status": 200,
+    "heading": "読み込み中の仮表示",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/smart-skeleton",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/tabs-segmented-control": {
+    "status": 200,
+    "heading": "タブと区分選択",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/tabs-segmented-control",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/toast-notifications": {
+    "status": 200,
+    "heading": "トースト通知",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/toast-notifications",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/p/warm-neo-brutalist-editorial": {
+    "status": 200,
+    "heading": "太い枠と影で見せる記事",
+    "canonical": "https://fragmenta-6ke.pages.dev/p/warm-neo-brutalist-editorial",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses": {
+    "status": 200,
+    "heading": "ポーズ・所作図鑑",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/poses",
+      "/poses/P-001",
+      "/poses/P-002",
+      "/poses/P-003",
+      "/poses/P-004",
+      "/poses/P-005",
+      "/poses/P-006",
+      "/poses/P-007",
+      "/poses/P-008",
+      "/poses/P-009",
+      "/poses/P-010",
+      "/poses/P-011",
+      "/poses/P-012",
+      "/poses/P-013",
+      "/poses/P-014",
+      "/poses/P-015",
+      "/poses/P-016",
+      "/poses/P-017",
+      "/poses/P-018",
+      "/poses/P-019",
+      "/poses/P-020",
+      "/poses/P-021",
+      "/poses/P-022",
+      "/poses/P-023",
+      "/poses/P-024",
+      "/prompt-builder",
+      "/composition",
+      "/angles"
+    ]
+  },
+  "/poses/P-001": {
+    "status": 200,
+    "heading": "コントラポスト（片足重心）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-001",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-002": {
+    "status": 200,
+    "heading": "C字・S字アクションライン",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-002",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-003": {
+    "status": 200,
+    "heading": "パワースタンス（仁王立ち）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-003",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-004": {
+    "status": 200,
+    "heading": "壁・手すりへのもたれかかり",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-004",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-005": {
+    "status": 200,
+    "heading": "片膝立て座り",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-005",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-006": {
+    "status": 200,
+    "heading": "椅子への深いもたれ・脚組み",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-006",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-007": {
+    "status": 200,
+    "heading": "振り返り（肩越し視線）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-007",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-008": {
+    "status": 200,
+    "heading": "体と顔の角度差（逆捻り）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-008",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-009": {
+    "status": 200,
+    "heading": "開いたシルエット（抜け確保）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-009",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-010": {
+    "status": 200,
+    "heading": "閉じたシルエット（腕組み・抱え）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-010",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-011": {
+    "status": 200,
+    "heading": "見上げ・胸を開く仰け反り",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-011",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-012": {
+    "status": 200,
+    "heading": "前傾・身を乗り出す",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-012",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-013": {
+    "status": 200,
+    "heading": "歩行の瞬間（ミッドストライド）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-013",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-014": {
+    "status": 200,
+    "heading": "疾走・急前傾ダッシュ",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-014",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-015": {
+    "status": 200,
+    "heading": "跳躍・滞空ピーク",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-015",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-016": {
+    "status": 200,
+    "heading": "遠近強調リーチ（手前突き出し）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-016",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-017": {
+    "status": 200,
+    "heading": "構えと予備動作（溜め）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-017",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-018": {
+    "status": 200,
+    "heading": "回転振り向き・フォロースルー",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-018",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-019": {
+    "status": 200,
+    "heading": "カメラ目線 vs 外し視線",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-019",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-020": {
+    "status": 200,
+    "heading": "頬杖・顎に添える指先",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-020",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-021": {
+    "status": 200,
+    "heading": "後ろ手（バッククラップ）",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-021",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-022": {
+    "status": 200,
+    "heading": "ポケットイン・腰に手",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-022",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-023": {
+    "status": 200,
+    "heading": "髪・襟・眼鏡を整える所作",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-023",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/poses/P-024": {
+    "status": 200,
+    "heading": "腕上げ・伸び",
+    "canonical": "https://fragmenta-6ke.pages.dev/poses/P-024",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/prompt-builder": {
+    "status": 200,
+    "heading": "3軸プロンプトビルダー",
+    "canonical": "https://fragmenta-6ke.pages.dev/prompt-builder",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/prompt-builder",
+      "/composition/C-001",
+      "/angles/A-008",
+      "/poses/P-001",
+      "/composition",
+      "/angles",
+      "/poses",
+      "/tools"
+    ]
+  },
+  "/search": {
+    "status": 200,
+    "heading": "横断検索",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/search",
+      "/prompt-builder",
+      "/composition/C-001",
+      "/composition/C-002",
+      "/composition/C-003",
+      "/composition/C-004",
+      "/composition/C-006",
+      "/composition/C-011",
+      "/composition/C-010",
+      "/composition/C-005",
+      "/composition/C-008",
+      "/composition/C-007",
+      "/composition/C-009",
+      "/composition/C-012",
+      "/composition/C-014",
+      "/composition/C-017",
+      "/composition/C-021",
+      "/composition/C-022",
+      "/composition/C-020",
+      "/composition/C-023",
+      "/composition/C-025",
+      "/composition/C-027",
+      "/composition/C-028",
+      "/composition/C-029",
+      "/composition/C-013",
+      "/composition/C-088"
+    ]
+  },
+  "/styles": {
+    "status": 200,
+    "heading": "デザインスタイル",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/styles",
+      "/styles/minimalism",
+      "/styles/swiss",
+      "/styles/bauhaus",
+      "/styles/editorial",
+      "/styles/scandinavian",
+      "/styles/constructivism",
+      "/styles/brutalism",
+      "/styles/neo-brutalism",
+      "/styles/memphis",
+      "/styles/maximalism",
+      "/styles/postmodern",
+      "/styles/flat",
+      "/styles/glass",
+      "/styles/neumorphism",
+      "/styles/skeuomorphism",
+      "/styles/claymorphism",
+      "/styles/art-deco",
+      "/styles/y2k",
+      "/styles/vaporwave",
+      "/styles/retro-futurism",
+      "/styles/pixel-art",
+      "/styles/cyberpunk",
+      "/styles/organic",
+      "/styles/wabi-sabi"
+    ]
+  },
+  "/styles/art-deco": {
+    "status": 200,
+    "heading": "アール・デコ",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/art-deco",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/bauhaus": {
+    "status": 200,
+    "heading": "バウハウス",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/bauhaus",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/brutalism": {
+    "status": 200,
+    "heading": "ブルータリズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/brutalism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/claymorphism": {
+    "status": 200,
+    "heading": "クレイモーフィズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/claymorphism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/constructivism": {
+    "status": 200,
+    "heading": "構成主義",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/constructivism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/cyberpunk": {
+    "status": 200,
+    "heading": "サイバーパンク",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/cyberpunk",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/editorial": {
+    "status": 200,
+    "heading": "エディトリアル",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/editorial",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/flat": {
+    "status": 200,
+    "heading": "フラットデザイン",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/flat",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/glass": {
+    "status": 200,
+    "heading": "グラスモーフィズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/glass",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/maximalism": {
+    "status": 200,
+    "heading": "マキシマリズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/maximalism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/memphis": {
+    "status": 200,
+    "heading": "メンフィス",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/memphis",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/minimalism": {
+    "status": 200,
+    "heading": "ミニマリズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/minimalism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/neo-brutalism": {
+    "status": 200,
+    "heading": "ネオ・ブルータリズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/neo-brutalism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/neumorphism": {
+    "status": 200,
+    "heading": "ニューモーフィズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/neumorphism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/organic": {
+    "status": 200,
+    "heading": "オーガニック・バイオフィリック",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/organic",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/pixel-art": {
+    "status": 200,
+    "heading": "ピクセルアート",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/pixel-art",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/postmodern": {
+    "status": 200,
+    "heading": "ポストモダン",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/postmodern",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/retro-futurism": {
+    "status": 200,
+    "heading": "レトロフューチャー",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/retro-futurism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/scandinavian": {
+    "status": 200,
+    "heading": "北欧モダン",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/scandinavian",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/skeuomorphism": {
+    "status": 200,
+    "heading": "スキューモーフィズム",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/skeuomorphism",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/swiss": {
+    "status": 200,
+    "heading": "スイス・スタイル",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/swiss",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/vaporwave": {
+    "status": 200,
+    "heading": "ヴェイパーウェイヴ",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/vaporwave",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/wabi-sabi": {
+    "status": 200,
+    "heading": "侘び寂び",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/wabi-sabi",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/styles/y2k": {
+    "status": 200,
+    "heading": "Y2K",
+    "canonical": "https://fragmenta-6ke.pages.dev/styles/y2k",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools": {
+    "status": 200,
+    "heading": "実用ツール",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/tools/contrast",
+      "/tools/typography",
+      "/tools/upcoming",
+      "/tools/upcoming/tool-markdown-editor",
+      "/tools/upcoming/tool-text-diff",
+      "/tools/upcoming/tool-responsive-preview",
+      "/tools/upcoming/tool-prompt-templates",
+      "/tools/upcoming/tool-json-csv",
+      "/tools/upcoming/tool-regex-tester",
+      "/tools/upcoming/tool-css-style-generator",
+      "/tools/upcoming/tool-svg-editor",
+      "/tools/upcoming/tool-article-outline",
+      "/tools/upcoming/tool-comparison-table",
+      "/prompt-builder"
+    ]
+  },
+  "/tools/contrast": {
+    "status": 200,
+    "heading": "配色・コントラスト",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/contrast",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/typography": {
+    "status": 200,
+    "heading": "日本語の文字を調整",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/typography",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming": {
+    "status": 200,
+    "heading": "ツールの企画",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "links": [
+      "/",
+      "/tools/upcoming/tool-markdown-editor",
+      "/tools/upcoming/tool-text-diff",
+      "/tools/upcoming/tool-responsive-preview",
+      "/tools/upcoming/tool-prompt-templates",
+      "/tools/upcoming/tool-json-csv",
+      "/tools/upcoming/tool-regex-tester",
+      "/tools/upcoming/tool-css-style-generator",
+      "/tools/upcoming/tool-svg-editor",
+      "/tools/upcoming/tool-article-outline",
+      "/tools/upcoming/tool-comparison-table"
+    ]
+  },
+  "/tools/upcoming/tool-article-outline": {
+    "status": 200,
+    "heading": "記事構成エディター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-article-outline",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-comparison-table": {
+    "status": 200,
+    "heading": "比較表ジェネレーター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-comparison-table",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-css-style-generator": {
+    "status": 200,
+    "heading": "CSSスタイルジェネレーター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-css-style-generator",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-json-csv": {
+    "status": 200,
+    "heading": "JSON・CSV整形・変換",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-json-csv",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-markdown-editor": {
+    "status": 200,
+    "heading": "Markdownエディター・プレビュー",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-markdown-editor",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-prompt-templates": {
+    "status": 200,
+    "heading": "プロンプトテンプレート作成",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-prompt-templates",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-regex-tester": {
+    "status": 200,
+    "heading": "正規表現テスター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-regex-tester",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-responsive-preview": {
+    "status": 200,
+    "heading": "レスポンシブ表示テスター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-responsive-preview",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-svg-editor": {
+    "status": 200,
+    "heading": "SVGエディター",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-svg-editor",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  },
+  "/tools/upcoming/tool-text-diff": {
+    "status": 200,
+    "heading": "テキスト差分比較",
+    "canonical": "https://fragmenta-6ke.pages.dev/tools/upcoming/tool-text-diff",
+    "errors": [],
+    "overflow": [],
+    "broken": [],
+    "statusVisible": true
+  }
+}

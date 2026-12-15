@@ -1,0 +1,730 @@
+[
+  {
+    "number": 1,
+    "title": "Broaden Fragmenta into a reusable web UI pattern gallery",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/1",
+    "state": "closed",
+    "merged": "2026-10-06T15:09:15Z"
+  },
+  {
+    "number": 2,
+    "title": "Establish Vercel production deployment workflow",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/2",
+    "state": "closed",
+    "merged": "2026-10-07T13:05:56Z"
+  },
+  {
+    "number": 3,
+    "title": "Restore Vite React startup and block empty production builds",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/3",
+    "state": "closed",
+    "merged": "2026-10-08T09:13:07Z"
+  },
+  {
+    "number": 4,
+    "title": "Verify the public Production app in Chromium after each main push",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/4",
+    "state": "closed",
+    "merged": "2026-10-08T09:15:58Z"
+  },
+  {
+    "number": 5,
+    "title": "Harden Chromium startup in runtime smoke CI",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/5",
+    "state": "closed",
+    "merged": "2026-10-08T09:18:59Z"
+  },
+  {
+    "number": 6,
+    "title": "Phase 1 D: replace placeholder collections and unsupported UI claims",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/6",
+    "state": "closed",
+    "merged": "2026-10-08T23:14:03Z"
+  },
+  {
+    "number": 7,
+    "title": "Phase 1 C: repair generated artifacts for existing eight patterns",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/7",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 8,
+    "title": "Phase 1 B: migrate Tailwind to build-time CSS (lockfile gate pending)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/8",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 9,
+    "title": "Integration candidate: phase 1 build, pattern, and product reliability",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/9",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 10,
+    "title": "Triage npm audit findings in locked build candidate before production release",
+    "url": "https://github.com/Josh-Temple/Fragmenta/issues/10",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 11,
+    "title": "Reconcile phase 1 B/C reliability fixes onto current main",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/11",
+    "state": "closed",
+    "merged": "2026-10-18T21:57:37Z"
+  },
+  {
+    "number": 12,
+    "title": "B: validate generated Glass Tilt React in standalone Chromium",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/12",
+    "state": "closed",
+    "merged": "2026-10-09T23:41:02Z"
+  },
+  {
+    "number": 13,
+    "title": "B: patch locked PostCSS advisories and collect exact npm audit evidence",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/13",
+    "state": "closed",
+    "merged": "2026-10-09T23:41:54Z"
+  },
+  {
+    "number": 14,
+    "title": "Expand practical content and pause controls for existing UI patterns",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/14",
+    "state": "closed",
+    "merged": "2026-10-11T11:17:35Z"
+  },
+  {
+    "number": 15,
+    "title": "Draft MIT-scoped generated-code licensing — Josh Temple attribution, rights checks pending",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/15",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 16,
+    "title": "Harden PR audit coverage and least-privilege CI workflows",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/16",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 17,
+    "title": "Remove vulnerable Tailwind 3 dependency paths with a tested Tailwind 4 migration",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/17",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 18,
+    "title": "Unified Fragmenta candidate: patterns, audited Tailwind 4 and scoped reuse notice",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/18",
+    "state": "closed",
+    "merged": "2026-10-18T21:57:37Z"
+  },
+  {
+    "number": 19,
+    "title": "Worker B: disclose per-pattern pending rights in license and copy UX",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/19",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 20,
+    "title": "Release eighteen patterns with integrated rights disclosures",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/20",
+    "state": "closed",
+    "merged": "2026-10-18T21:57:35Z"
+  },
+  {
+    "number": 21,
+    "title": "Worker B: align 18-pattern reuse claims with pending rights and record provenance",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/21",
+    "state": "closed",
+    "merged": "2026-10-23T21:50:42Z"
+  },
+  {
+    "number": 22,
+    "title": "test: 18-pattern manifest and full detail route browser smoke",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/22",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 23,
+    "title": "Draft integration: 18-pattern rights notices and postrelease acceptance checks",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/23",
+    "state": "closed",
+    "merged": "2026-10-23T21:50:40Z"
+  },
+  {
+    "number": 24,
+    "title": "Superseded by merged #30: original 12 upcoming UI pattern slots",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/24",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 25,
+    "title": "Draft: Morph interactive visual content scaffold",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/25",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 26,
+    "title": "docs: align content plan with merged 18-pattern catalog",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/26",
+    "state": "closed",
+    "merged": "2026-10-25T02:21:50Z"
+  },
+  {
+    "number": 27,
+    "title": "Draft: isolated interactive Morph Canvas experiment (no catalog release)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/27",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 28,
+    "title": "Superseded by merged #30: rebased 12 upcoming UI patterns",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/28",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 29,
+    "title": "Superseded by merged #30: 12 practical utility tool slots",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/29",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 30,
+    "title": "Integrate 24 planned UI patterns and practical tools",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/30",
+    "state": "closed",
+    "merged": "2026-10-26T14:47:24Z"
+  },
+  {
+    "number": 31,
+    "title": "Add 24-style interactive Design Styles Atlas and AI prompt builder",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/31",
+    "state": "closed",
+    "merged": "2026-10-26T23:31:08Z"
+  },
+  {
+    "number": 32,
+    "title": "Design Styles: mix two visual languages and export blended prompts",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/32",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 33,
+    "title": "Enhance Design Styles: 8 compositions and weighted AI style mixing",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/33",
+    "state": "closed",
+    "merged": "2026-10-27T02:24:03Z"
+  },
+  {
+    "number": 34,
+    "title": "Design Styles: make A/B prompt priorities and accents consistent (Worker B)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/34",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 35,
+    "title": "Design Styles: individual visual recipes across 24 styles (Worker A)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/35",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 36,
+    "title": "ops: stop automatic Vercel Git deployments and document explicit releases",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/36",
+    "state": "closed",
+    "merged": "2026-11-01T05:11:52Z"
+  },
+  {
+    "number": 37,
+    "title": "Integrate 24 individual design recipes and priority-based A/B prompts (E acceptance)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/37",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 38,
+    "title": "PR #37: authenticated browser acceptance and Preview/alias release gate",
+    "url": "https://github.com/Josh-Temple/Fragmenta/issues/38",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 39,
+    "title": "Draft: introduce English/Japanese locale and bilingual design-atlas prompts",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/39",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 40,
+    "title": "実用デザインツール2種と日本語の横断検索を追加し、ホームを整理",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/40",
+    "state": "closed",
+    "merged": "2026-10-29T03:13:45Z"
+  },
+  {
+    "number": 41,
+    "title": "Integrate 24 style recipes with current tools, search and responsive acceptance",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/41",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 42,
+    "title": "Explain when to choose each pattern and link relevant alternatives",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/42",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 43,
+    "title": "Draft: integrate JA/EN style atlas and prompt locales on top of 24-style and pattern guides",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/43",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 44,
+    "title": "feat: subtle site interactions, page entrances and 24 style-specific motion",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/44",
+    "state": "closed",
+    "merged": "2026-11-29T07:46:33Z"
+  },
+  {
+    "number": 45,
+    "title": "Fragmenta知識ベース：180案の相互リンク・AI参照データ・画面受入",
+    "url": "https://github.com/Josh-Temple/Fragmenta/issues/45",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 46,
+    "title": "feat: integrate 180-entry design knowledge base as unreviewed draft",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/46",
+    "state": "closed",
+    "merged": "2026-11-01T05:29:36Z"
+  },
+  {
+    "number": 47,
+    "title": "test: separate release verification from CI and exercise knowledge base in Chromium",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/47",
+    "state": "closed",
+    "merged": "2026-11-02T12:42:59Z"
+  },
+  {
+    "number": 48,
+    "title": "構図知識ベース：収録候補120件（10分野）／独立バックログ",
+    "url": "https://github.com/Josh-Temple/Fragmenta/issues/48",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 49,
+    "title": "構図知識ベース：120項目・比較模式図240点・図解一覧（Draft）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/49",
+    "state": "closed",
+    "merged": "2026-11-29T07:46:32Z"
+  },
+  {
+    "number": 50,
+    "title": "fix: update Vite 6.4.5 to 6.4.6 (GHSA-p4f5-76q4-ffq7)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/50",
+    "state": "closed",
+    "merged": "2026-11-12T22:16:09Z"
+  },
+  {
+    "number": 51,
+    "title": "docs: align deployment docs with manual approval policy",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/51",
+    "state": "closed",
+    "merged": "2026-11-12T22:16:47Z"
+  },
+  {
+    "number": 52,
+    "title": "experiment: measure tsconfig strict errors (do not merge)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/52",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 53,
+    "title": "fix: bind Vite dev server to 127.0.0.1",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/53",
+    "state": "closed",
+    "merged": "2026-11-12T22:16:34Z"
+  },
+  {
+    "number": 54,
+    "title": "chore: pin Node 22 (engines + .nvmrc) and add Dependabot config",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/54",
+    "state": "closed",
+    "merged": "2026-11-12T22:16:22Z"
+  },
+  {
+    "number": 55,
+    "title": "build(deps): bump actions/checkout from 4 to 7",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/55",
+    "state": "closed",
+    "merged": "2026-11-12T22:26:58Z"
+  },
+  {
+    "number": 56,
+    "title": "build(deps): bump the npm-minor-patch group with 6 updates",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/56",
+    "state": "closed",
+    "merged": "2026-11-12T22:23:51Z"
+  },
+  {
+    "number": 57,
+    "title": "build(deps): bump actions/setup-node from 4 to 7",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/57",
+    "state": "closed",
+    "merged": "2026-11-12T22:33:57Z"
+  },
+  {
+    "number": 58,
+    "title": "build(deps-dev): bump vite from 6.4.6 to 8.3.7",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/58",
+    "state": "closed",
+    "merged": "2026-11-12T22:27:23Z"
+  },
+  {
+    "number": 59,
+    "title": "build(deps-dev): bump @types/node from 22.20.5 to 26.6.6",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/59",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 60,
+    "title": "build(deps-dev): bump typescript from 5.8.3 to 7.0.2",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/60",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 61,
+    "title": "build(deps-dev): bump @vitejs/plugin-react from 5.2.0 to 6.3.0",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/61",
+    "state": "closed",
+    "merged": "2026-11-12T22:34:36Z"
+  },
+  {
+    "number": 62,
+    "title": "chore(deps): patch-refresh postcss 8.5.32 and react-router 7.18.5",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/62",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 63,
+    "title": "fix: support TypeScript 7 and retain compiler API checks",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/63",
+    "state": "closed",
+    "merged": "2026-11-12T23:20:53Z"
+  },
+  {
+    "number": 64,
+    "title": "Enable strict TypeScript checks and set Japanese page language",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/64",
+    "state": "closed",
+    "merged": "2026-11-13T05:32:45Z"
+  },
+  {
+    "number": 65,
+    "title": "構図・画面演出・18パターンの選択ガイドを統合（Draft）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/65",
+    "state": "closed",
+    "merged": "2026-11-29T07:46:30Z"
+  },
+  {
+    "number": 66,
+    "title": "アクセシビリティ3項目の説明と出典を補う",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/66",
+    "state": "closed",
+    "merged": "2026-11-13T21:29:41Z"
+  },
+  {
+    "number": 67,
+    "title": "デザインシステム4項目の説明と公式資料を補う",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/67",
+    "state": "closed",
+    "merged": "2026-11-13T21:35:38Z"
+  },
+  {
+    "number": 68,
+    "title": "デザイン史4項目に美術館資料と説明を追加",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/68",
+    "state": "closed",
+    "merged": "2026-11-13T21:50:28Z"
+  },
+  {
+    "number": 69,
+    "title": "出典・手順・補足表示の4項目に資料と条件を追加",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/69",
+    "state": "closed",
+    "merged": "2026-11-13T21:57:04Z"
+  },
+  {
+    "number": 70,
+    "title": "build(deps-dev): bump vite from 8.3.7 to 8.3.8 in the npm-minor-patch group",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/70",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 71,
+    "title": "サイト内検索と読み上げ領域を改善し、知識ベース180企画に参考資料を接続",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/71",
+    "state": "closed",
+    "merged": "2026-11-22T07:50:36Z"
+  },
+  {
+    "number": 72,
+    "title": "build(deps): bump the npm-minor-patch group across 1 directory with 3 updates",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/72",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 73,
+    "title": "構図を試せるホームと、作例を生かした図鑑・パターン一覧",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/73",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 74,
+    "title": "公開サイトの日本語表示・共通ナビ・企画の導線・検索用メタ情報を改善",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/74",
+    "state": "closed",
+    "merged": "2026-11-26T03:44:27Z"
+  },
+  {
+    "number": 75,
+    "title": "視覚を中心に図鑑を再設計し、各項目を静的HTMLで公開可能にする",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/75",
+    "state": "closed",
+    "merged": "2026-11-27T03:35:40Z"
+  },
+  {
+    "number": 76,
+    "title": "feat(ui): Fragmenta UIアーキテクチャ v4改修（Scope A〜D）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/76",
+    "state": "closed",
+    "merged": "2026-11-28T02:10:33Z"
+  },
+  {
+    "number": 77,
+    "title": "docs(agents): Fragmenta AGENTS.md 案（Antigravity Remote Agents 実証試験）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/77",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 78,
+    "title": "build(deps): bump the npm-minor-patch group across 1 directory with 3 updates",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/78",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 79,
+    "title": "feat(composition): Phase 1 構図図鑑刷新（純抽象標本・版画調作例・比較/検査UI・意図マップ廃止）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/79",
+    "state": "closed",
+    "merged": "2026-11-29T14:16:47Z"
+  },
+  {
+    "number": 80,
+    "title": "feat(composition): Phase 2A 構図図鑑拡充（線と視線誘導5件＋余白とリズム5件・計18/36達成）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/80",
+    "state": "closed",
+    "merged": "2026-11-29T14:23:59Z"
+  },
+  {
+    "number": 81,
+    "title": "feat(composition): Phase 2B 構図図鑑拡充（まとまりと知覚6件＋奥行きと視点6件・計30/36達成）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/81",
+    "state": "closed",
+    "merged": "2026-11-29T14:50:37Z"
+  },
+  {
+    "number": 82,
+    "title": "feat(composition): Phase 2C 明暗とコントラスト 6構図（36/36完了）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/82",
+    "state": "closed",
+    "merged": "2026-11-29T15:14:49Z"
+  },
+  {
+    "number": 83,
+    "title": "feat(composition): Phase 3 厳選36構図（6分類×6）への本番切り替え＆84件知見統合・301リダイレクト",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/83",
+    "state": "closed",
+    "merged": "2026-11-29T21:17:08Z"
+  },
+  {
+    "number": 84,
+    "title": "build(deps): bump the npm-minor-patch group across 1 directory with 4 updates",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/84",
+    "state": "closed",
+    "merged": null
+  },
+  {
+    "number": 85,
+    "title": "fix(composition): _redirects順序修正・一覧36件1ページ化・X-RAY3段階切替・残存整理",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/85",
+    "state": "closed",
+    "merged": "2026-11-30T13:14:35Z"
+  },
+  {
+    "number": 86,
+    "title": "fix(composition): テーマ誤切替バグ修正・人物/比較SVG刷新・1タップコピー/直接ドラッグ/og:image追加",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/86",
+    "state": "closed",
+    "merged": "2026-11-30T21:40:46Z"
+  },
+  {
+    "number": 87,
+    "title": "feat(styles,composition): スタイル比較の初期非表示・C-025サムネイル刷新・シンプル人型SVG",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/87",
+    "state": "closed",
+    "merged": "2026-11-30T23:19:05Z"
+  },
+  {
+    "number": 88,
+    "title": "UIパターンのコード・例文にMITライセンスを適用",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/88",
+    "state": "closed",
+    "merged": "2026-12-02T03:27:45Z"
+  },
+  {
+    "number": 89,
+    "title": "feat(ui-patterns): Phase 0 基準プロトタイプ（inline-validation・検証ステージUI・スコープ付きMIT）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/89",
+    "state": "closed",
+    "merged": "2026-12-04T13:45:29Z"
+  },
+  {
+    "number": 90,
+    "title": "build(deps): bump the npm-minor-patch group across 1 directory with 5 updates",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/90",
+    "state": "closed",
+    "merged": "2026-12-10T13:05:07Z"
+  },
+  {
+    "number": 91,
+    "title": "feat(composition): Phase 0 AI prompt vocabulary schema & copy UI (36 guides)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/91",
+    "state": "closed",
+    "merged": "2026-12-08T00:31:16Z"
+  },
+  {
+    "number": 92,
+    "title": "feat(angles): Phase 1 Camera & Angle Atlas (24 entries, /angles)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/92",
+    "state": "closed",
+    "merged": "2026-12-08T03:28:54Z"
+  },
+  {
+    "number": 93,
+    "title": "feat(poses): Phase 2 Pose & Gesture Atlas (24 entries, /poses)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/93",
+    "state": "closed",
+    "merged": "2026-12-10T12:37:19Z"
+  },
+  {
+    "number": 94,
+    "title": "企画メモ：音響反応型アニメーション（Google Flow Music × Web Audio API × Three.js）",
+    "url": "https://github.com/Josh-Temple/Fragmenta/issues/94",
+    "state": "open",
+    "merged": null
+  },
+  {
+    "number": 95,
+    "title": "feat(atlas,docs): Route C visual polish, Cloudflare deploy guide & repo hygiene audit",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/95",
+    "state": "closed",
+    "merged": "2026-12-10T13:04:46Z"
+  },
+  {
+    "number": 96,
+    "title": "feat(prompt-builder): Phase 3 3-Axis AI Prompt Combo Builder",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/96",
+    "state": "closed",
+    "merged": "2026-12-10T13:04:51Z"
+  },
+  {
+    "number": 97,
+    "title": "feat(patterns): upgrade 8 interactive & editorial UI patterns to v2 standard",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/97",
+    "state": "closed",
+    "merged": "2026-12-10T13:04:57Z"
+  },
+  {
+    "number": 98,
+    "title": "feat(patterns): upgrade 9 practical UI patterns to v2 standard",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/98",
+    "state": "closed",
+    "merged": "2026-12-10T13:05:02Z"
+  },
+  {
+    "number": 99,
+    "title": "feat(styles): Design Styles v2 — 3-format MIT tokens & structured AI prompt vocabulary (all 24 styles)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/99",
+    "state": "closed",
+    "merged": "2026-12-11T03:31:15Z"
+  },
+  {
+    "number": 100,
+    "title": "feat(patterns): add standalone UI Patterns v2 modules for planned Batch B (6 patterns)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/100",
+    "state": "closed",
+    "merged": "2026-12-11T03:31:19Z"
+  },
+  {
+    "number": 101,
+    "title": "feat(patterns): release 6 planned UI patterns (batch A) to v2 standard (18 → 24)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/101",
+    "state": "closed",
+    "merged": "2026-12-11T03:31:24Z"
+  },
+  {
+    "number": 102,
+    "title": "feat(patterns): wire Batch B 6 UI patterns into registry (24 → 30 live)",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/102",
+    "state": "closed",
+    "merged": "2026-12-11T04:45:28Z"
+  },
+  {
+    "number": 103,
+    "title": "表現から探し、図で比べ、制作に使えるFragmentaへ — 保存・比較・作例・公開手順の改善",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/103",
+    "state": "closed",
+    "merged": "2026-12-11T23:34:06Z"
+  },
+  {
+    "number": 104,
+    "title": "シルエット分離の作例を刷新し、24ポーズを3D人体図で比較",
+    "url": "https://github.com/Josh-Temple/Fragmenta/pull/104",
+    "state": "closed",
+    "merged": "2026-12-12T00:34:03Z"
+  }
+]

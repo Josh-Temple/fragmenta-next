@@ -1,0 +1,116 @@
+'use strict';
+const $ = s => document.querySelector(s);
+const canvas=$('canvas'), poster=$('#poster'), statusLine=$('#status');
+const defaults=[0,1,0,1];
+const settings={city:[...defaults],landscape:[...defaults]};
+const labels=['カメラ移動','画角倍率','太陽の位置','霞の濃さ'];
+const inputs=labels.map((text,i)=>{
+  const label=document.createElement('label');
+  label.innerHTML=text+'<output></output><input type="range" step=".01">';
+  const range=label.lastElementChild;
+  range.min=i%2?.7:-1;
+  range.max=i%2?1.3:1;
+  range.oninput=()=>{
+    settings[name][i]=+range.value;
+    compare=false;
+    sync();
+    request(true);
+  };
+  $('#fields').append(label);
+  return range;
+});
+let name,worker,timer,busy=false,pending,serial=0,compare=false;
+function sync(){
+  const current=compare?defaults:settings[name];
+  inputs.forEach((input,i)=>{
+    input.value=current[i];
+    input.previousElementSibling.value=current[i].toFixed(2);
+  });
+  const button=$('#compare');
+  button.setAttribute('aria-pressed',compare);
+  button.textContent=compare?'編集案へ':'初期と比較';
+  const light=current[2]<-.25?'side':current[2]>.25?'reverse':'back';
+  $('#studio').href='/make/?scene='+(name==='city'?'city':'cape')+'&light='+light;
+  $('#transfer').textContent=(name==='city'?'高架の街':'岬の灯台')+' ／ '+({side:'左光',reverse:'右光',back:'逆光'})[light];
+  history.replaceState(null,'','#'+[name,...settings[name]].join(','));
+}
+function fail(error){
+  console.warn(error);
+  worker?.terminate();
+  worker=null;
+  busy=false;
+  canvas.hidden=true;
+  statusLine.textContent='静止画のみ。操作には対応ブラウザと HTTP 配信が必要です。';
+}
+function dispatch(){
+  if (busy||!pending||document.hidden)return;
+  const job=pending;
+  pending=null;
+  try{
+    if(!worker){
+      worker=new Worker(window.workerURL || 'print.js');
+      worker.onerror=fail;
+    }
+    busy=true;
+    worker.onmessage=({data})=>{
+      busy=false;
+      if(typeof data==='string')return fail(data);
+      if(job.id===serial || (job.fast && pending?.fast && job.name===name)){
+        canvas.width=data.width;
+        canvas.height=data.height;
+        canvas.getContext('2d').putImageData(data,0,0);
+        canvas.hidden=false;
+        statusLine.textContent=(compare?'初期構図　':'')+data.width+' × '+data.height;
+        $('#save').hidden=job.fast;
+        canvas.dataset.frame=job.id;
+      }
+      dispatch();
+    };
+    worker.postMessage({...job, binaryURL: window.files?.[job.name+'.wasm']});
+  }catch(e){fail(e)}
+}
+function request(fast=false){
+  clearTimeout(timer);
+  const width=fast?(name==="city"?224:192):innerWidth<700?640:1024;
+  pending={name,width,height:width*9/16,values:[...(compare?defaults:settings[name])],id:++serial,fast};
+  $('#save').hidden=true;
+  statusLine.textContent='描画中…';
+  dispatch();
+  if(fast)timer=setTimeout(()=>request(),250);
+}
+function select(key){
+  name=key;
+  const city=name==='city';
+  compare=false;
+  document.querySelectorAll('[data-work]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.work===name));
+  $('#number').textContent=city?'01　／　PARALLAX':'02　／　ATMOSPHERE';
+  $('h1').textContent=city?'空の渡し場':'朝凪の峡谷';
+  $('#lesson').textContent=city?'旅人と遠い塔の間に注目。カメラを右へ動かすと、先に画面を横切るのはどちらでしょう。':'帆の赤を残したまま霞を濃くしてみましょう。どの稜線から空に溶けますか。';
+  canvas.hidden=true;
+  poster.src=window.files?.[name+'.webp'] || name+'.webp';
+  poster.alt=city?'架線の下、階段の手前に立つ赤い服の旅人':'朝日に照らされた峡谷を小さな赤い帆が進む';
+  const base='../../docs/phase-07g1/'+name;
+  for(const [id,ext] of Object.entries({high:'.webp',phone:'-phone.webp',movie:'.mp4',studies:'-studies.webp'}))
+    $('#'+id).href=base+ext;
+  sync();
+  if(settings[name].every((n,i)=>n===defaults[i])){
+    clearTimeout(timer);
+    pending=null;
+    serial++;
+    $('#save').hidden=true;
+    statusLine.textContent='初期構図　／　静止画';
+  }else request();
+}
+document.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>select(b.dataset.work));
+$('#compare').onclick=()=>{compare=!compare;sync();request()};
+$('#grid').onclick=e=>e.target.setAttribute('aria-pressed',$('figure').classList.toggle('grid'));
+$('#reset').onclick=()=>{settings[name]=[...defaults];select(name)};
+$('#save').onclick=e=>e.target.href=canvas.toDataURL();
+document.addEventListener('visibilitychange',dispatch);
+addEventListener('pagehide',()=>{worker?.terminate();worker=null;busy=false});
+addEventListener('pageshow',e=>{if(e.persisted)request()});
+const [key,...args]=location.hash.slice(1).split(',');
+const initial=key==='landscape'?key:'city';
+if(args.length===4 && args.every((n,i)=>+n>=+inputs[i].min&&+n<=+inputs[i].max))
+  settings[initial]=args.map(Number);
+select(initial);

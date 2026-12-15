@@ -1,0 +1,52 @@
+origin/chore/lockfile-patch-refresh-20261113	3a7d1119ee3ca7a2bc282756d10a5657f774a25d	chore(deps): patch-refresh postcss 8.5.32 and react-router 7.18.5
+origin/chore/vercel-production-deployment	9a918d4323700f8360ae7aa81d1893e63c678a08	docs: record Fragmenta deployment policy
+origin/ci/production-browser-smoke	d8fe043ac616dce4ef945754ef22c7a92121574c	ci: verify production React rendering after main deploy
+origin/content/20261031-linked-ideas-catalog	87c517d241aadafc627985d1a3c8749641dd4bc8	fix: make catalog checker robust to markdown line breaks
+origin/dependabot/npm_and_yarn/types/node-26.6.6	bd7f8c5c5ded662ce92e5f46261fe74b3ea622c4	build(deps-dev): bump @types/node from 22.20.5 to 26.6.6
+origin/design/20261125-site-examples	bba93c101faf09d5abd059f4924aca499f37a49f	構図を試せるホームと、サイトの作例を生かした一覧の紙面を実装
+origin/docs/research-mesh-content-plan-20261024	d68239f0150270cdaed53e0eb87600a5c3999b93	docs: reconcile content plan with 18 registered patterns
+origin/docs/scoped-pattern-reuse-policy-proposal-20261013	9ad44d90dda2262d9dc85589fbda4c021e6986fa	ui(license): truthfully show selected MIT intent without claiming an active grant
+origin/experiment/morph-canvas-isolated-20261025	2ae22ff895356a7304f3b1141fa3628445e3cb1e	experiment: route Morph without catalog registration
+origin/experiment/tsconfig-strict-measure-20261113	a7e2e892fe27debaff99bcc7c3c810791bce1360	experiment: enable tsconfig strict for error measurement (do not merge)
+origin/feat/design-atlas-layouts-and-mix-20261027	5cfe8c4e41e960186f4c15d97b10dcb46d370cd1	docs: clarify structural presets and weighted design mix behavior
+origin/feat/design-atlas-mixing-20261027	0818b5afa07f99faf755598bc0dfe66be576dc9f	test: cover style blending ratios and combined AI briefs
+origin/feat/design-styles-atlas-22-20261027	4f65acc1eaa1188f03aa3539c0d1e1e10aece318	test: permit digits in canonical style slug identifiers
+origin/feat/planned-patterns-12-catalog-20261021	7694e671cd1dad3407b2c110c2a4a488723449e7	fix: use recognized icon for dialog placeholder [skip ci]
+origin/feat/planned-utility-tools-12-20261026	28b457adef840c04ae2d579e6d033bb8dab4f7da	refactor: derive planned tool counts from registry
+origin/feature/20261028-locale-draft	b3770cbf25cc9c47d0832ca51f418b6e10f1ca91	Start Japanese-English locale support for design atlas
+origin/feature/20261031-knowledge-base-ui	1990a975607e4c42c7fc41ddcc3c7313f9499176	chore: retain default Vite host policy for knowledge-base integration
+origin/feature/20261104-composition-a-actual-svg-editorial	b04a99e8605d4f3750492fd5731de7a0d9894a8a	docs(composition): align A editorial explanations with diagram tuples and scoped sources
+origin/feature/20261104-composition-a-editorial	d23f50cbc5847f9bf1cc17c7d7fa733b7592931d	docs(composition): correct A evidence-source tally
+origin/feature/20261104-composition-b-actual-svg-sample-v3	cf8e50dc3a838502d680db84be72ff0dd0b8748b	docs(composition): record partial Chromium SVG visual audit and 120-row evidence status (B)
+origin/feature/20261104-composition-b-visual	1ddbb42292ec9f25649a290a1ae2d150539c31f3	test(composition): prevent C-037 false one-point counterexample
+origin/feature/20261104-composition-b-visual-v2	9477dd62f574f9b3c931f2d1bff15c2b52603bea	fix(composition): B raster audit 120 pairs and three diagram corrections
+origin/feature/20261104-composition-c-browser-acceptance	fdf393ab2e99b5bc608cfdc3ccaa4000a175e87e	docs(composition): record C browser acceptance scope and reproducible commands
+origin/feature/20261104-composition-c-discovery-audit	54daa42c8a6947542f6513b3491e0a2bb3e74ce0	docs(composition-c): add in-memory validator positive/negative evidence [skip ci]
+origin/feature/20261105-composition-a-svg-editorial	7474366d906c097902d9fd34206955971b478b0c	docs(composition): clarify four P2 diagram limits and record source scopes
+origin/feature/20261105-composition-c-fullpage-react-evidence	ddfda6e5c1c32c9332925d97f5f6e52228435a1a	docs(composition): record React capture evidence limits and C handoff
+origin/feature/20261105-composition-c-react-evidence	94caa13212a3c759a297fc74b0fda19c840beccc	docs(composition): record C source checks, browser blockers and E handoff
+origin/feature/20261106-composition-c-real-input-acceptance	875f0a417c2ecc397ae5ed55edb8e14decbc2299	docs(composition): record C browser limits, new UI event test, and E handoff
+origin/feature/20261106-composition-c-wave7-offline-capture	6c59a271bd1641e84ba31c9e2e78697250b37fed	test(composition): bind captured PNG evidence to renderer and data blobs
+origin/feature/20261106-composition-wave7-b-diagrams	162292ac8cca17193a738003570aa9a17dcf8d15	fix(composition): clarify four P2 comparison diagrams without new shape types
+origin/feature/generalize-pattern-gallery	13dec475f7657026b50c415db4299b690badb8b5	ci: add typecheck and build validation
+origin/feature/morph-scaffold-20261023	258dd7e4f45b3689b0a0f8afbe13b1e4621c5ab9	feat: route Morph scaffold without changing gallery catalog
+origin/fix/20261102-knowledge-browser-ci	d13b440553bd59e3803307433bec65c331a5719c	test: verify knowledge routes and static exports without assuming production deploy
+origin/fix/chromium-smoke-startup-retry	fb3db994a5cb5e21d33def02b92b29565131072e	ci: retry transient Chrome launch failures without masking persistent smoke failures
+origin/fix/phase1-build-reproducibility-20261009	2032188ca437bee900645da92365fc3c9bb3ddad	test: verify compiled Tailwind theme is applied in Chromium without CDN
+origin/fix/phase1-pattern-artifact-reliability-20261009	d73fc3991d64de5a849a7c61d7e2ae888b0c0623	test(pattern): materialize independently generated HTML fixtures for browser verification
+origin/fix/runtime-entry-browser-smoke	370a41859ed717962d3bdb0ff3c85f6bc6258a76	test: compare rendered headings without CSS text-transform casing
+origin/fix/strict-typescript-japanese-lang-20261113	dcba0fae22d6ed65155f10ba0b43f9cd1b593c13	Enable strict TypeScript checking and declare Japanese document language
+origin/fix/typescript7-react-types-20261113	45fb0c394fa0606f7bdf0326de3011d7d63666cb	Fix TypeScript 7 checks and preserve compiler API tooling
+origin/improve/20261029-styles24-postrelease	3e2e51caa2600f189bb3bfddaa7e8b310e6ea3d4	Merge Browse usability fixes with concurrent palette contrast improvements
+origin/improve/20261030-pattern-selection-guides	38c816d2f8ceca0998ef2eb8b575991138d52129	Make gallery keyboard focus visible and darken small card labels
+origin/integrate/20261027-styles24-art-mix-e	cb3ab42a41beb4f07bb90d2613e65946d1393683	Add browser atlas matrix, narrow-width, URL and clipboard readback acceptance checks
+origin/integrate/20261030-styles-guides-locale	5dab03757453dea7c299b677c5d336c68938e950	Fix browser locale matrix setup: force dashboard and await blended controls
+origin/integration/phase1-reliability-20261009	f0af15add2bb46affb7afff6e01f450ad1a9792b	test(integration): exercise all sixteen standalone pattern fixtures in Chromium
+origin/integration/upcoming12-post-pr26-e-20261025	45e2b684d4a2c68e75de9719091bb7f125f1af6b	test: require typecheck and lint before Preview production build
+origin/integration/upcoming24-patterns-tools-20261026	644294bc2fb581f885f35656ea98b331bfb37a29	feat: link tools without adding them to live pattern registry
+origin/ops/20261027-controlled-deployments	1e306ebc7e97828467d2772dafeeff16498d1ddd	docs(ops): document explicit preview and approved production deployments
+origin/test/antigravity-remote-verification-20261128	571f6c9fdb9942cb78b8de7952a509d6f39e482e	docs(agents): add concise Codex/Antigravity-compatible AGENTS.md draft (verification)
+origin/test/glass-tilt-hydrated-20261009	26751ff42aaa2c1e11522c3e745ef308b31e2463	ci(glass-tilt): run independent hydrated React Chromium tests plus existing fixtures
+origin/test/postrelease-18-pattern-acceptance-20261019	93d65d7d1543ce8a3f47634253f741d55145f795	test: cover all 18 patterns with 36-output manifest and detail smoke
+origin/wave-20261027-design-styles-b-ai-mix	acd989eaf8269764c98504ab5cb0d4b5fdbcec3a	Cover mix priorities, tie-break, fallback, output and copy wiring
+origin/worker-a/20261027-design-styles-art-direction-24	19682a86c4fa4596287a798d62b67668dc11f9aa	docs(styles): record 48 source-level variants and eight comparative art directions

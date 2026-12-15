@@ -1,0 +1,376 @@
+@font-face {
+  font-family: Fraunces;
+  font-weight: 100 900;
+  src: url("fraunces.woff2") format("woff2");
+}
+@font-face {
+  font-family: Bodoni;
+  font-weight: 100 900;
+  font-style: italic;
+  src: url("bodoni-moda-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: Mono;
+  src: url("space-mono.woff2") format("woff2");
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #142823;
+  --red: #ad3017;
+  --soft: #475951;
+  --rule: #b3bbb1;
+  --mono: Mono, monospace;
+  font:
+    100%/1.8 "Noto Sans CJK JP",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  color: var(--ink);
+  background: #e0e5df;
+  font-feature-settings: "palt";
+  line-break: strict;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+main {
+  max-width: 62rem;
+  margin: auto;
+}
+.preface {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem max(5%, 1rem);
+  font-size: 0.94rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible {
+  outline: solid 3px var(--red);
+  outline-offset: 4px;
+}
+.preface a,
+.compare {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+section {
+  background: #fffef9;
+  margin-bottom: 2rem;
+  padding: 1.6rem max(5%, 1rem) 1.3rem;
+}
+header,
+footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: var(--soft);
+  font-size: 0.81rem;
+  letter-spacing: 0.03em;
+}
+header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.7rem;
+}
+header b {
+  font:
+    580 1.4rem/1.1 Fraunces,
+    serif;
+  color: var(--ink);
+  letter-spacing: -0.05em;
+}
+header span:last-child,
+footer i {
+  margin-left: auto;
+}
+i {
+  color: var(--red);
+  font: 400 1em/1 var(--mono);
+  letter-spacing: 0;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  gap: 0.6rem 1.2rem;
+  padding: 2rem 0;
+}
+.lead p {
+  grid-column: 1/-1;
+  color: var(--soft);
+}
+.lead em {
+  color: var(--red);
+  font:
+    italic 500 1.7rem/1.25 Bodoni,
+    serif;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font:
+    700 clamp(1.5rem, 4.1vw, 2.3rem)/1.36 "Noto Serif CJK JP",
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    serif;
+}
+article {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  grid-template-areas: "title title" "examples brief" "compare question";
+  column-gap: 4%;
+  row-gap: 1rem;
+  align-content: center;
+  padding: 1.8rem 0 2.2rem;
+  border-top: 1px solid var(--ink);
+}
+h2 {
+  grid-area: title;
+  display: flex;
+  align-items: baseline;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+h2 i {
+  width: 2.3em;
+  font-size: 0.88em;
+}
+.examples {
+  grid-area: examples;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+}
+.example {
+  text-decoration: none;
+}
+.example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.example span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding-top: 0.45em;
+}
+.example b {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.example:hover b {
+  color: var(--red);
+  text-decoration: underline;
+}
+.brief {
+  grid-area: brief;
+  display: grid;
+  align-content: start;
+  gap: 0.7em;
+}
+.brief p {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+}
+.brief strong {
+  color: var(--red);
+}
+.compare {
+  grid-area: compare;
+  justify-self: start;
+  padding: 0.4rem 1.6rem;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+.compare:hover {
+  background: var(--red);
+}
+.write {
+  grid-area: question;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  color: var(--soft);
+  font-size: 0.91rem;
+}
+.write::before {
+  content: "観察";
+  color: var(--ink);
+  font-weight: 700;
+}
+.write::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--rule);
+}
+footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+@media screen and (max-width: 48rem) {
+  .preface {
+    display: block;
+    padding-block: 0.8rem 0.2rem;
+  }
+  section {
+    padding-top: 1.1rem;
+  }
+  .preface a {
+    display: flex;
+    justify-content: flex-start;
+    width: fit-content;
+  }
+  header span:first-of-type {
+    display: none;
+  }
+  .lead {
+    padding: 1.1rem 0;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .lead p {
+    text-wrap: balance;
+  }
+  .lead em {
+    display: none;
+  }
+  article {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "examples" "brief" "question" "compare";
+    row-gap: 0.8rem;
+    padding: 1.2rem 0 1.75rem;
+  }
+  h2 {
+    font-size: 1.14rem;
+  }
+  .examples {
+    gap: 4%;
+  }
+  .brief {
+    font-size: 0.97rem;
+  }
+  .compare {
+    justify-self: stretch;
+  }
+  .write {
+    font-size: 0.9rem;
+  }
+  .write::before {
+    width: 2.4em;
+  }
+  footer {
+    font-size: 0.78rem;
+  }
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  :root {
+    background: white;
+    font-size: 10pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  main {
+    max-width: none;
+  }
+  section {
+    background: white;
+    width: 210mm;
+    height: 296mm;
+    padding: 10mm 13mm;
+    display: grid;
+    grid-template-rows: 11mm 29mm repeat(3, minmax(0, 1fr)) 10mm;
+    margin: 0;
+    break-after: page;
+  }
+  section:last-child {
+    break-after: auto;
+  }
+  header,
+  footer {
+    font-size: 8.3pt;
+    gap: 4mm;
+  }
+  header {
+    padding-bottom: 2mm;
+  }
+  header b {
+    font-size: 16pt;
+  }
+  footer {
+    padding-top: 2mm;
+  }
+  .lead {
+    padding: 0;
+    gap: 1.2mm 3mm;
+  }
+  .lead em {
+    font-size: 20pt;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  article {
+    padding: 0;
+    column-gap: 7mm;
+    row-gap: 3.3mm;
+    grid-template-columns: 79mm 1fr;
+    grid-template-areas: "title title" "examples brief" "question question";
+  }
+  h2 {
+    font-size: 13.5pt;
+  }
+  .examples {
+    gap: 3mm;
+  }
+  .example span {
+    font-size: 8pt;
+  }
+  .brief {
+    line-height: 1.63;
+    gap: 0.7em;
+    font-size: 9.6pt;
+  }
+  .brief p {
+    grid-template-columns: 2.9em 1fr;
+  }
+  .write {
+    font-size: 9pt;
+    gap: 3mm;
+    height: 10mm;
+    align-items: end;
+  }
+  .write::before {
+    display: none;
+  }
+  .write::after {
+    margin-bottom: 0.35em;
+    border-color: #89998f;
+  }
+  .preface,
+  .ask,
+  .compare {
+    display: none;
+  }
+}

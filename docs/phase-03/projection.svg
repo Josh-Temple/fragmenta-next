@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 1320" font-family="sans-serif" font-size="19"><title>距離と垂直画角を変えた投影比較</title><rect width="950" height="1320" fill="#faf8f0"/><text x="36" y="55" font-size="26" fill="#183030">渡し場　／　距離と垂直画角</text><g transform="translate(36 92)">
+<rect width="540" height="360" fill="#e0e8e1"/><rect y="180" width="540" height="180" fill="#abbdb9"/>
+<g transform="translate(0 0)"><rect x="215.05045161090754" y="108.56558709417982" width="109.8990967781849" height="96.16170968091178" fill="#476262"/>
+<path d="M215.05045161090754 108.56558709417982h109.8990967781849" stroke="#f7f4e9" stroke-width="4"/>
+<g transform="translate(270 105.81810967472519) scale(1.483637806505496)" fill="#17252c"><circle cy="6" r="6"/><path d="M-9 14L8 13 12 57 7 61 6 100 1 100 0 68 -4 100 -10 100 -7 60 -14 56Z"/><rect x="7" y="37" width="11" height="16" fill="#ef542e"/></g>
+<path stroke="#28393b" fill="none" d="M48 105.81810967472519h12m-6 0v148.36378065054961m-6 0h12"/></g>
+<g transform="translate(576 0)" fill="#1a3233"><text y="27" font-size="22">A　6 m　40.00°</text><text y="69">人物高　41.2 %</text><text y="101">背景幅　×1.00</text>
+<g transform="translate(12 193) scale(.60) translate(0 -60)"><path d="M0 60H240" stroke="#94a5a0"/><path d="M60 60L240 -38.27196325187464V158.27196325187464Z" fill="#84a89d" opacity=".42"/><rect x="236" y="40" width="8" height="40" fill="#476262"/><circle cx="120" cy="60" r="5" fill="#ef542e"/><circle cx="60" cy="60" r="7" fill="#17252c"/></g></g></g><g transform="translate(36 481)">
+<rect width="540" height="360" fill="#e0e8e1"/><rect y="180" width="540" height="180" fill="#abbdb9"/>
+<g transform="translate(0 0)"><rect x="228.78783870818066" y="126.42419032063486" width="82.42432258363867" height="72.12128226068384" fill="#476262"/>
+<path d="M228.78783870818066 126.42419032063486h82.42432258363867" stroke="#f7f4e9" stroke-width="4"/>
+<g transform="translate(270 142.9090548373626) scale(0.741818903252748)" fill="#17252c"><circle cy="6" r="6"/><path d="M-9 14L8 13 12 57 7 61 6 100 1 100 0 68 -4 100 -10 100 -7 60 -14 56Z"/><rect x="7" y="37" width="11" height="16" fill="#ef542e"/></g>
+<path stroke="#28393b" fill="none" d="M48 142.9090548373626h12m-6 0v74.18189032527481m-6 0h12"/></g>
+<g transform="translate(576 0)" fill="#1a3233"><text y="27" font-size="22">B　12 m　40.00°</text><text y="69">人物高　20.6 %</text><text y="101">背景幅　×0.75</text>
+<g transform="translate(12 193) scale(.60) translate(0 -60)"><path d="M0 60H240" stroke="#94a5a0"/><path d="M0 60L240 -71.02928433583284V191.02928433583284Z" fill="#84a89d" opacity=".42"/><rect x="236" y="40" width="8" height="40" fill="#476262"/><circle cx="120" cy="60" r="5" fill="#ef542e"/><circle cx="0" cy="60" r="7" fill="#17252c"/></g></g></g><g transform="translate(36 870)">
+<rect width="540" height="360" fill="#e0e8e1"/><rect y="180" width="540" height="180" fill="#abbdb9"/>
+<g transform="translate(0 0)"><rect x="187.57567741636132" y="72.84838064126973" width="164.84864516727734" height="144.24256452136768" fill="#476262"/>
+<path d="M187.57567741636132 72.84838064126973h164.84864516727734" stroke="#f7f4e9" stroke-width="4"/>
+<g transform="translate(270 105.81810967472519) scale(1.483637806505496)" fill="#17252c"><circle cy="6" r="6"/><path d="M-9 14L8 13 12 57 7 61 6 100 1 100 0 68 -4 100 -10 100 -7 60 -14 56Z"/><rect x="7" y="37" width="11" height="16" fill="#ef542e"/></g>
+<path stroke="#28393b" fill="none" d="M48 105.81810967472519h12m-6 0v148.36378065054961m-6 0h12"/></g>
+<g transform="translate(576 0)" fill="#1a3233"><text y="27" font-size="22">C　12 m　20.63°</text><text y="69">人物高　41.2 %</text><text y="101">背景幅　×1.50</text>
+<g transform="translate(12 193) scale(.60) translate(0 -60)"><path d="M0 60H240" stroke="#94a5a0"/><path d="M0 60L240 -5.514642167916421V125.51464216791642Z" fill="#84a89d" opacity=".42"/><rect x="236" y="40" width="8" height="40" fill="#476262"/><circle cx="120" cy="60" r="5" fill="#ef542e"/><circle cx="0" cy="60" r="7" fill="#17252c"/></g></g></g><text x="36" y="1280" fill="#183030">俯瞰図　黒丸＝カメラ　朱丸＝人物　縦棒＝倉庫正面（幅4 m）</text></svg>

@@ -1,0 +1,290 @@
+/* Independent typography and colour inside a single work. */
+:host {
+  display: block;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+.work {
+  --bg: #f9faf8;
+  --panel: #fff;
+  --ink: #132530;
+  --soft: #455965;
+  --edge: #c7d0d4;
+  --ui: #184b63;
+  --on: #fff;
+  --pale: #e1edf1;
+  --accent: #b3391b;
+  --sans:
+    FInter, "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic",
+    sans-serif;
+  --book:
+    Georgia, "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --mono: FMono, ui-monospace, "Liberation Mono", monospace;
+  color-scheme: light;
+  font: 400 1rem/1.6 var(--sans);
+  font-kerning: normal;
+  letter-spacing: normal;
+  container: work / inline-size;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.work[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131d23;
+  --panel: #1e2a31;
+  --ink: #f2f7f8;
+  --soft: #bbc9d1;
+  --edge: #51616a;
+  --ui: #b1e5f6;
+  --on: #102530;
+  --pale: #2d4753;
+  --accent: #ffb195;
+}
+:where(h2, h3, h4, p, figure, blockquote, dl, dt, dd, ul, ol, fieldset) {
+  margin: 0;
+}
+:where(button, input, select, textarea) {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(button, input, select, textarea, summary, a) {
+  touch-action: manipulation;
+}
+:where(
+  button,
+  summary,
+  select,
+  label:has(input[type="checkbox"], input[type="radio"]),
+  a
+) {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+:where(button, summary) {
+  min-height: 44px;
+}
+:where(input, textarea, select) {
+  border: 1px solid var(--soft);
+  background: var(--panel);
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+:where(input[type="checkbox"], input[type="radio"]) {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--ui);
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ui);
+  padding: 0;
+  cursor: ew-resize;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+svg,
+canvas,
+img {
+  display: block;
+  max-width: 100%;
+}
+:disabled {
+  cursor: not-allowed;
+}
+.sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.spread {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.pile {
+  display: grid;
+  gap: var(--spacing, 16px);
+}
+.action,
+.minor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius, 8px);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.45;
+  gap: 8px;
+}
+.action {
+  background: var(--ui);
+  color: var(--on);
+}
+.minor {
+  background: var(--panel);
+  border: 1px solid var(--soft);
+  color: var(--ink);
+}
+.minor[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--ui);
+  border-color: transparent;
+}
+.minor[aria-pressed="true"]::before {
+  content: "✓";
+}
+.action:disabled,
+.minor:disabled {
+  background: var(--edge);
+  color: var(--soft);
+}
+.muted {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.note {
+  font: 700 0.75rem/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px clamp(12px, 4cqi, 36px);
+  font-size: 0.875rem;
+  background: var(--panel);
+  color: var(--ink);
+  border-top: 1px solid var(--edge);
+}
+.strip :is(label, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.strip button {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.strip label:has(input[type="range"]) {
+  flex: 1;
+  min-width: min(100%, 190px);
+}
+.strip label input[type="range"] {
+  width: 0;
+  flex: 1;
+}
+.work :focus-visible,
+.work[data-guide-focus] :focus {
+  outline: 3px solid #0864ff !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 6px white !important;
+}
+.work[data-bounds]
+  :is(button, a, input, textarea, summary, select, [tabindex], [data-box]) {
+  outline: 2px dashed #e74800;
+  outline-offset: -2px;
+}
+.work[data-bounds] [data-box] {
+  outline-color: #0080c9;
+}
+.work[data-reduced] *,
+.work[data-reduced] *::before,
+.work[data-reduced] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+.work:not([data-live]) *,
+.work:not([data-live]) *::before,
+.work:not([data-live]) *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (hover: hover) {
+  :where(.action, .minor, .strip button):enabled:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .work :focus-visible,
+  .work[data-guide-focus] :focus {
+    outline: 3px solid Highlight !important;
+    box-shadow: none !important;
+  }
+  button,
+  [role="switch"],
+  summary {
+    border: 1px solid ButtonText !important;
+  }
+  .work
+    :is(
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [aria-current]
+    ) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+    text-decoration: underline;
+  }
+  .work button:disabled {
+    color: GrayText;
+  }
+  .work :is(button, summary, input, select, a, textarea) {
+    opacity: 1 !important;
+  }
+}

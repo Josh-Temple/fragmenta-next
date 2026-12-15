@@ -1,0 +1,64 @@
+.fp-article {
+  --fp-ink: #172623;
+  --fp-paper: #f6f4eb;
+  --fp-accent: #bc3c21;
+  --fp-sub: #496e73;
+  --fp-tint: #e6c15d;
+  --fp-text: #172623;
+  --fp-family: FArchi, "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --fp-size: 22px;
+  --fp-weight: 400;
+  --fp-leading: 1.95;
+  --fp-tracking: 0.08em;
+  --fp-measure: 28em;
+  --fp-gap: 0.9em;
+  --fp-title: 31px;
+  --fp-title-weight: 700;
+  --fp-caption: 12px;
+  --fp-caption-weight: 500;
+  --fp-direction: horizontal-tb;
+  --fp-align: start;
+  --fp-numerals: tabular-nums;
+  --fp-stretch: 100%;
+  box-sizing: border-box;
+  color: var(--fp-text);
+  background-color: var(--fp-paper);
+  font-family: var(--fp-family);
+  font-size: var(--fp-size);
+  font-weight: var(--fp-weight);
+  font-stretch: var(--fp-stretch);
+  line-height: var(--fp-leading);
+  font-optical-sizing: auto;
+  letter-spacing: var(--fp-tracking);
+  max-inline-size: var(--fp-measure);
+  writing-mode: var(--fp-direction);
+  text-align: var(--fp-align);
+  font-variant-numeric: var(--fp-numerals);
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-orientation: mixed;
+  border-block-start: 5px solid var(--fp-accent); padding-block-start: .65em;
+}
+.fp-article > * {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.fp-article > * + * { margin-block-start: var(--fp-gap); }
+.fp-article > h3 {
+  font-size: var(--fp-title);
+  font-weight: var(--fp-title-weight);
+  line-height: 1.32;
+  letter-spacing: .025em;
+  text-wrap: balance;
+  
+}
+.fp-article > small {
+  display: block;
+  color: inherit;
+  font-size: var(--fp-caption);
+  font-weight: var(--fp-caption-weight);
+  letter-spacing: .04em;
+  line-height: 1.55;
+}
+.fp-article > p { min-block-size: 1em; }
