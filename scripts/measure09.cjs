@@ -45,7 +45,7 @@ async function task(name,...actions){
  await l.evaluate(el=>{
   const r=el.getBoundingClientRect(), old=scrollY
   if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:'instant'})
- 
+
  })
  if(film)await p.waitForTimeout(900)
  const dl=s==='#pressPNG'&&p.waitForEvent('download')

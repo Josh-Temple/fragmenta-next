@@ -9,17 +9,17 @@
 
 |課題|画像|操作数|縦移動 px|画面外|面積 %|応答 ms|
 |---|---|---:|---:|---:|---:|---:|
-|11手順通し|[旧](before/flow.png) [新](after/flow.png)|17→23|10403→1496|0→0|13→26|238→228|
-|光を送る|[旧](before/transfer.png) [新](after/transfer.png)|1→1|0→0|0→0|26→26|476→899|
-|疾走感→中央|[旧](before/speed.png) [新](after/speed.png)|2→3|445→145|0→0|26→26|104→115|
-|街の姿勢|[旧](before/pose.png) [新](after/pose.png)|2→2|0→0|0→0|26→26|115→72|
-|二眼の色と光|[旧](before/camera.png) [新](after/camera.png)|3→4|852→0|0→0|26→26|94→46|
-|灯台の視点と余白|[旧](before/cape.png) [新](after/cape.png)|3→4|765→54|0→0|26→26|62→70|
-|固定→余白→解除|[旧](before/compare.png) [新](after/compare.png)|3→3|108→147|0→0|26→26|269→90|
-|英文コピー|[旧](before/english.png) [新](after/english.png)|2→3|2517→292|0→0|26→26|144→77|
-|PNG|[旧](before/png.png) [新](after/png.png)|1→1|0→62|0→0|26→26|620→215|
-|保存→開く→余白|[旧](before/save.png) [新](after/save.png)|4→6|5663→644|0→0|13→26|84→70|
-|動画→寄り→静止画|[旧](before/video.png) [新](after/video.png)|3→4|2574→0|0→0|26→26|57→40|
+|11手順通し|[旧](before/flow.png) [新](after/flow.png)|17→23|10403→1496|0→0|13→26|238→83|
+|光を送る|[旧](before/transfer.png) [新](after/transfer.png)|1→1|0→0|0→0|26→26|476→299|
+|疾走感→中央|[旧](before/speed.png) [新](after/speed.png)|2→3|445→145|0→0|26→26|104→74|
+|街の姿勢|[旧](before/pose.png) [新](after/pose.png)|2→2|0→0|0→0|26→26|115→36|
+|二眼の色と光|[旧](before/camera.png) [新](after/camera.png)|3→4|852→0|0→0|26→26|94→62|
+|灯台の視点と余白|[旧](before/cape.png) [新](after/cape.png)|3→4|765→54|0→0|26→26|62→46|
+|固定→余白→解除|[旧](before/compare.png) [新](after/compare.png)|3→3|108→108|0→0|26→26|269→89|
+|英文コピー|[旧](before/english.png) [新](after/english.png)|2→3|2517→253|0→0|26→26|144→101|
+|PNG|[旧](before/png.png) [新](after/png.png)|1→1|0→62|0→0|26→26|620→379|
+|保存→開く→余白|[旧](before/save.png) [新](after/save.png)|4→6|5663→644|0→0|13→26|84→87|
+|動画→寄り→静止画|[旧](before/video.png) [新](after/video.png)|3→4|2574→0|0→0|26→26|57→52|
 
 ## 条件と限界
 
