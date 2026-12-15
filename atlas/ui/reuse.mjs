@@ -84,7 +84,7 @@ function describe(meta, config, original) {
       ...p,
       value: values[p.key],
       unit,
-      source: i < meta.count ? "CONTENT_CATALOG" : "07E",
+      source: i < meta.count ? "standard" : "additional",
     };
   });
   const variant = (v) => (v ? "問題例" : "改善例");
@@ -102,7 +102,7 @@ function describe(meta, config, original) {
   const settings = controls
     .map(
       (p) =>
-        `・${p.label}（${p.key}） ${p.value}${p.unit}　初期 ${p.default}${p.unit}　範囲 ${p.min}〜${p.max}　刻み ${p.step}${p.source === "07E" ? "　追加実験" : ""}`,
+        `・${p.label}（${p.key}） ${p.value}${p.unit}　初期 ${p.default}${p.unit}　範囲 ${p.min}〜${p.max}　刻み ${p.step}${p.source === "additional" ? "　追加設定" : ""}`,
     )
     .join("\n");
   const transitions = meta.states
@@ -114,7 +114,7 @@ function describe(meta, config, original) {
     "現在のChromium、Firefox、Safari相当のブラウザを想定します。標準のHTML、CSS、JavaScriptを使い、Shadow DOMの中に表示します。外部ライブラリ、APIキー、サーバーは不要です。";
   const rights =
     meta.rightsText +
-    "\n新作のコードと図版はレビュー用です。再配布前に権利者へ範囲を確認してください。";
+    "\n新作のコードと図版は内容の確認用です。利用・再配布前に権利者へ範囲を確認してください。";
   const checks = Array.from(
     new Set([meta.access, meta.check, meta.checks].filter(Boolean)),
   )

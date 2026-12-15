@@ -649,7 +649,7 @@ function buildShelf(root) {
   }, {signal:a.controller.signal});
   window.addEventListener("storage", (event) => {
     if (event.key===recentKey || event.key===null) safe(refreshRecent)();
-    if ([oldPins, savedKey,null].includes(event.key)) {
+    if ([oldPins, previousKey, savedKey,null].includes(event.key)) {
       forgetStaged();
       safe(render)();
       say("別の画面で保存内容が変わったため一覧を更新しました。");

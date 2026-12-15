@@ -70,11 +70,11 @@ function exportNote(root, id, range, layer, lens) {
     }
     area.value =
       format.value === "css"
-        ? `/* Fragmenta 07D · ${id} · 作例の配色 */\n.${id} {\n${palette.map((c, i) => `  --ink-${i + 1}: ${c};`).join("\n")}\n}`
+        ? `/* Fragmenta · ${id} · 作例の配色 */\n.${id} {\n${palette.map((c, i) => `  --ink-${i + 1}: ${c};`).join("\n")}\n}`
         : format.value === "json"
           ? JSON.stringify(
               {
-                edition: "07D",
+                edition: "Last Ferry",
                 example: id,
                 palette,
                 axis,

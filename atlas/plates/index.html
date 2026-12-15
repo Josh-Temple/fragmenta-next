@@ -32,6 +32,8 @@
       justify-content: space-between;
       padding: 16px 0;
     }
+    #home {text-decoration:none}
+    footer a {padding:10px 0}
     header b {
       font: 700 21px Georgia;
     }
@@ -163,7 +165,7 @@
       }
     }
   </style>
-  <header><b>Fragmenta</b><small>光の距離　／　四つの習作</small></header>
+  <header><a href="/" id="home"><b>Fragmenta</b></a><small>光の距離　／　四つの習作</small></header>
   <nav aria-label="作品">
     <button>街</button><button>岬</button><button>二眼カメラ</button
     ><button>走者</button>
@@ -188,8 +190,9 @@
   </main>
   <footer>
     <button id="png">PNG ↓</button><a id="entry">図鑑へ ↗</a
-    ><a id="make">制作室へ ↗</a>
+    ><a id="make">この題材で制作を始める ↗</a>
   </footer>
+  <small>制作室では同じ題材を模式図で試せます。展示の細かな調整値は引き継ぎません。</small>
   <script>
     /* ART */
   </script>
@@ -296,9 +299,10 @@
         if (lastLink !== index + "/" + (compare ? 3 : states[index][2])) {
           lastLink = index + "/" + (compare ? 3 : states[index][2]);
           const [, , , , , , defaultEntry, scene] = plates[index];
-          const entry =
-            index === 3
-              ? ["P-009", "P-001", "P-013", "P-014", "P-007", "P-012"][
+          const value = compare ? initial(index)[2] : states[index][2];
+          const entry = index === 2 ? (value < 34 ? "A-019" : value > 66 ? "A-021" : "A-020")
+            : index === 3
+              ? ["P-009", "P-001", "P-013", "P-014", "P-007", "P-017"][
                   compare ? 3 : states[index][2]
                 ]
               : defaultEntry;
@@ -306,16 +310,17 @@
             location.href === "about:srcdoc"
               ? parent.location.href.split("#")[0] + "#"
               : "";
-          $("#entry").textContent = entry + " 図鑑 ↗";
+          $("#home").href = prefix + "/";
+          $("#entry").textContent = "関連する表現を学ぶ ↗";
           $("#entry").href = prefix + "/entry/" + entry + "/";
           $("#make").href =
             prefix +
             "/make/?scene=" +
-            scene +
+            scene + (index === 3 && [0,5].includes(value) ? "" :
             "&" +
             entry[0].toLowerCase() +
             "=" +
-            entry;
+            entry);
         }
         $("#guide").setAttribute("aria-pressed", guide);
         $("#undo").disabled = !history[index].length;

@@ -15,7 +15,7 @@ export function planDirectory(catalog) {
   const retired = JSON.parse(readFileSync(
     new URL("../docs/requirements/DISCOVERY.json", import.meta.url), "utf8",
   )).retired;
-  return { titles, ui, retired };
+  return { titles, ui, retired:Object.fromEntries(Object.entries(retired).filter(([,id])=>Object.hasOwn(titles,id))) };
 }
 export function planScript(catalog) {
   const read = file => readFileSync(new URL(file, import.meta.url), "utf8");

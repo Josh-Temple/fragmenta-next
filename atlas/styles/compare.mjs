@@ -183,7 +183,7 @@ export function comparison(items, back) {
       <h3>配合の指示文</h3>
       <p id="direction" role="status"></p>
       <button id="choose-direction">全文を選択</button>
-      <p class="fine">単独のCSS・JSONは各作品の制作メモから取り出せます。正本のパラメーターは値未登録です。</p>
+      <p class="fine">単独のCSS・JSONは各作品の制作メモから取り出せます。</p>
      </div>
     </section>
     <dialog class="pair-focus" aria-label="同じ位置で交互に見る">

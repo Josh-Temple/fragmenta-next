@@ -109,7 +109,7 @@ export function createPlanData({ titles, ui, retired }, adapters) {
     return { ...empty(), pins, plans };
   }
   // Read-only rescue of the known rows of an already damaged local store.
-  // Never used for imported documents or as the input of a write.
+  // An older storage key is retained verbatim when migrating readable rows.
   function salvage(value, legacyOnly = false) {
     const out = empty();
     if (legacyOnly ? !Array.isArray(value) :

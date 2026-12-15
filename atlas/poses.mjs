@@ -550,11 +550,11 @@ export function posePages(ids) {
   const items = questions.map((_, i) =>
     ids.get("P-" + String(i + 1).padStart(3, "0")),
   );
+  const active = items.filter(Boolean);
   const card = (x) =>
-    `<a href="/entry/${x.id}/"><div class="print">${drawing(number(x))}</div><div><small>${x.id}　${x.titleJa}　／　草稿</small>${questions[number(x) - 1]}</div></a>`;
+    `<a href="/entry/${x.id}/"><div class="print">${drawing(number(x))}</div><div><small>${x.id}　${x.titleJa}</small>${questions[number(x) - 1]}</div></a>`;
   return {
-    home: `<section class="start poses"><div class="kicker">日暮れの埠頭　／　ポーズと所作</div><h2>体の動きを、一枚の絵で伝える</h2><div class="studies">${[14, 1, 19].map((i) => card(items[i - 1])).join("")}</div><a href="/poses/">24のポーズを絵で選ぶ →</a></section>`,
-    index: `<section class="cinema poses"><div class="kicker">日暮れの埠頭　／　全24作</div><h1>ポーズと所作</h1><p>気になる絵を選び、二つの姿勢を見比べてください。輪郭だけにすると、腕と胴の隙間や足の位置が見えてきます。図と解説は検証前の草稿です。</p>${[
+    index: `<section class="cinema poses"><div class="kicker">日暮れの埠頭　／　全${active.length}作</div><h1>ポーズと所作</h1><p>気になる絵を選び、二つの姿勢を見比べてください。輪郭だけにすると、腕と胴の隙間や足の位置が見えてきます。</p>${[
       "立つ、座る",
       "向きと輪郭",
       "動きの一瞬",
@@ -564,20 +564,20 @@ export function posePages(ids) {
         (name, i) =>
           `<h2>${name}</h2><div class="gallery">${items
             .slice(i * 6, i * 6 + 6)
-            .map(card)
+            .filter(Boolean).map(card)
             .join("")}</div>`,
       )
       .join("")}<a href="/find/?section=poses">用語から探す →</a></section>`,
     detail(x) {
       const n = number(x),
-        next = items[n % 24];
+        next = active[(active.indexOf(x)+1) % active.length];
       return `<figure data-plate="${x.id}" class="poses"><h2>${questions[n - 1]}</h2>
  <div class="print pair">${drawing(n, false)}${drawing(n)}<div class="cut" hidden></div></div>
  <div class="switch"><button aria-pressed="true">A　作例</button><button aria-pressed="false">B　比較</button><button aria-pressed="false">並べる</button></div>
  <div class="layers"><label><input type="checkbox" name="silhouette">輪郭だけ</label><label><input type="checkbox" name="guide">補助線${n === 19 ? "（視線）" : ""}</label></div>
  <label class="wipe">境界を動かす<input type="range" min="0" max="100" value="100" aria-label="左に作例A、右に比較B"></label>
  <figcaption><div><b>A</b> ${x.example}</div><div><b>B</b> ${x.contrast}</div><small>見比べるところ　${x.changed}</small></figcaption>
- <div class="next"><a href="/poses/">24作の一覧</a><a href="/entry/${next.id}/">次は「${next.titleJa}」→</a></div></figure>`;
+ <div class="next"><a href="/poses/">${active.length}作の一覧</a><a href="/entry/${next.id}/">次は「${next.titleJa}」→</a></div></figure>`;
     },
   };
 }

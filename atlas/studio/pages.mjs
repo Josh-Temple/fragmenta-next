@@ -12,21 +12,24 @@ export function buildRecipes(specs,catalog,discovery){
  const layers=catalog.filter(x=>["composition","angles","poses","styles"].includes(x.section));
  const names=Object.fromEntries(layers.map(x=>[x.id,[x.titleJa,x.titleEn]]));
  const finishes=Object.fromEntries(layers.filter(x=>x.section==="styles").map(x=>[x.id,discovery.finishes[x.id]||[x.titleJa,x.titleEn,coverage(x.id)[1]]]));
- for(const k of Object.keys(studioAxes)){
-  if(STUDIO_OPTIONS[k].some(id=>!names[id]||!coverage(id)))throw Error("Missing plate: "+k);
+ for(const layer of layers){
+  if (!coverage(layer.id)) throw Error("Missing plate: "+layer.id);
  }
- if(layers.length!==108||Object.keys(finishes).length!==24)throw Error("Invalid plate count");
+ for(const row of discovery.directions){
+  if(row[2].split(" ").some(id=>!names[id]))throw Error("Unavailable impression: "+row[0]);
+ }
+ specs=Object.fromEntries(Object.entries(specs).filter(([id])=>Object.hasOwn(names,id)));
  return {specs,finishes,names,directions:discovery.directions};
 }
 export function studioPage(catalog,discovery){
  const byId=Object.fromEntries(catalog.map(x=>[x.id,x]));
- const opts=k=>Object.fromEntries(STUDIO_OPTIONS[k].map(id=>[id,byId[id].titleJa]));
+ const opts=k=>Object.fromEntries(STUDIO_OPTIONS[k].filter(id=>byId[id]).map(id=>[id,byId[id].titleJa]));
  const axis=k=>`<div class="press-axis">${field(k,studioAxes[k],opts(k))}<a href="${arrows[k]}" data-lookup="${k}" aria-label="${studioAxes[k]}図鑑を開く">${icon("M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 7v14")}</a></div>`;
  const control=(key,label,svg)=>`<button type="button" id="${key}">${icon(svg)}<span>${label}</span></button>`;
  const step=(name,txt)=>`<button type="button" data-jump="${name}">${txt}</button>`;
  return `<section id="maker" class="press" aria-label="制作室">
  <div id="studioNotice" role="status"></div>
- <div class="press-title"><h1>制作室</h1><p>図鑑の技法で、一枚を組む。</p><button id="resetAll">${icon("M4 10a8 8 0 1 1 1 7M4 3v7h7")}全解除</button></div>
+ <div class="press-title"><h1>制作室</h1><p>図鑑の技法で、一枚を組む。展示作品とは異なる模式図で試せます。</p><button id="resetAll">${icon("M4 10a8 8 0 1 1 1 7M4 3v7h7")}全解除</button></div>
  <div class="press-grid">
   <div class="press-left">
    <div class="press-stage">
@@ -97,7 +100,7 @@ export function studioPage(catalog,discovery){
     <div class="press-tools"><button id="pressCopy">コピー</button><button id="selectText">全文を選択</button><button id="pressText">ファイルに保存</button></div>
     <p id="pressCopyStatus" role="status"></p>
     <details class="press-more"><summary>省いた条件・避けたい表現</summary><p id="pressOmit"></p><p id="pressAvoid"></p></details>
-    <p class="press-hint">未入力の主題と場所には作例を使います。自由入力は翻訳せず、そのまま出力します。送信はありません。草稿の語彙を使った制作例で、生成結果や利用許諾を保証しません。</p>
+    <p class="press-hint">未入力の主題と場所には作例を使います。自由入力は翻訳せず、そのまま出力します。送信はありません。制作指示は一例です。生成結果や利用許諾を保証しません。</p>
    </section>
   </div>
  </div>
@@ -105,8 +108,25 @@ export function studioPage(catalog,discovery){
  <section class="press-library">
   <h2>図鑑と道具</h2>
   <div>${Object.entries(arrows).map(([k,path])=>`<a href="${path}">${studioAxes[k]}図鑑 ↗</a>`).join("")}<a href="/ui/">UI図鑑 ↗</a><a href="/find/">印象検索 ↗</a><a href="/compare/">画像を見比べる ↗</a><a href="/entry/tool-color-contrast/">配色を作る ↗</a><a href="/entry/tool-japanese-typography/">文章を組む ↗</a></div>
-  <details class="press-more"><summary>プレビュー対応表　全108項目</summary><p>［描画］は指定に応じて図そのものが変わります。［近似］は一部の特徴だけを使う模式図。［補助図］はガイドとして重ね、［指示文のみ］は文章だけ、［適用外］は絵にも文章にも使いません。題材と視点によって切り替わります。</p><div id="pressMatrix"></div></details>
+  <details class="press-more"><summary>プレビュー対応表　</summary><p>［描画］は指定に応じて図そのものが変わります。［近似］は一部の特徴だけを使う模式図。［補助図］はガイドとして重ね、［指示文のみ］は文章だけ、［適用外］は絵にも文章にも使いません。題材と視点によって切り替わります。</p><div id="pressMatrix"></div></details>
  </section>
  <dialog id="pressDialog" aria-label="大きく見る"><button id="pressClose">閉じる ×</button><canvas id="pressLarge" role="img" aria-label="拡大した制作案"></canvas></dialog>
  </section>`;
+}
+
+// Keep the numeric positions used by the renderer while removing text for
+// unpublished lessons from the static JavaScript bundle.
+export function publicStudioSource(source,catalog){
+ const ids=new Set(catalog.map(x=>x.id));
+ return source.replace(/const (compositionNotes|viewNotes|poseJa|poseActions)=([\s\S]*?\n[}\]]);/g,
+  (_,name,raw)=>{
+   const data=JSON.parse(raw.replace(/,(\s*[}\]])$/,"$1"));
+   if(name==="compositionNotes"){
+    for(const key of Object.keys(data))if(!ids.has("C-"+key))delete data[key];
+   }else{
+    const prefix=name==="viewNotes"?"A-":"P-";
+    data.forEach((_,i)=>{if(!ids.has(prefix+String(i+1).padStart(3,"0")))data[i]=null});
+   }
+   return "const "+name+"="+JSON.stringify(data)+";";
+  });
 }

@@ -5,9 +5,12 @@ const data = createPlanData(directory, {
   cleanStudio: value => window.FragmentaStudio.clean(value),
   cleanTools: value => window.FragmentaTools.cleanSettings(value),
 });
+// Migrate only readable public entries, leaving the original records intact.
+// A missing public key falls back to older data until the first explicit save.
 const oldPins = "fragmenta.atlas.v1";
-const savedKey = "fragmenta.atlas.v2";
-const workKey = "fragmenta.studio.current.v1";
+const previousKey = "fragmenta.atlas.v2";
+const savedKey = "fragmenta.atlas.public.v1";
+const workKey = "fragmenta.studio.public.v1";
 const recentKey = "fragmenta.atlas.recent.v1";
 const title = id => directory.titles[data.known(id)];
 const get = key => {
@@ -26,11 +29,17 @@ function put(key, value) {
 }
 function library() {
   const current = get(savedKey);
-  const raw = current ?? get(oldPins);
+  const previous = current ?? get(previousKey);
+  const raw = previous ?? get(oldPins);
   if (raw === null) return data.empty();
   try {
     const value = data.parse(raw);
-    return current === null ? data.legacy(value) : data.library(value);
+    if (current !== null) return data.library(value);
+    if (previous === null ? Array.isArray(value) :
+        value?.type === "fragmenta.library" && value?.version === 1 &&
+        Array.isArray(value.pins) && Array.isArray(value.plans))
+      return data.salvage(value, previous === null);
+    throw Error();
   }
   catch {
     throw Error("保存済みの一覧を読めないため、上書きせずに保持しています。");
@@ -41,7 +50,7 @@ function readable() {
   catch (error) {
     // Never feed a partial rescue back to commit(). In particular, an old
     // pin retained as a recovery copy is not a new favorite in v2.
-    for (const key of [savedKey, oldPins]) {
+    for (const key of [savedKey, previousKey, oldPins]) {
       try {
         const raw = get(key);
         if (raw === null) continue;
@@ -59,11 +68,7 @@ const pins = () => readable().saved.pins;
 function writeChecked(before, next) {
   if (!data.same(before, library()))
     throw Error("別の画面で保存内容が変わりました。再読み込みして確認してください。");
-  // Keep a pins-only library in the original key and format. Once a named
-  // plan exists, v2 owns a full snapshot, preserving the old key untouched.
-  // An import always changes one key; a quota error cannot split the batch.
-  if (!next.plans.length && get(savedKey) === null) put(oldPins, next.pins);
-  else put(savedKey, next);
+  put(savedKey, next);
 }
 async function commit(before, value) {
   const next = data.library(value);
@@ -92,7 +97,7 @@ function recent() {
   const rows = data.parse(raw);
   if (!Array.isArray(rows) || rows.length > 12)
     throw Error("履歴の内容を読めません。解除すると履歴だけが消えます。");
-  return rows.map(data.known);
+  return rows.filter(id => typeof id === "string" && Object.hasOwn(directory.titles,id));
 }
 function pin() {
   const button = document.getElementById("pin");
@@ -129,13 +134,15 @@ function pin() {
 }
 
 function readCurrent() {
-  const raw = get(workKey);
+  const current = get(workKey);
+  const raw = current ?? get("fragmenta.studio.current.v1");
   if (raw === null) return {};
   try {
     const r = data.parse(raw);
     if (r?.version !== 1 || Object.keys(r).length !== 2) throw Error();
     return data.settings(r.settings, false);
   } catch {
+    if (current === null) return {};
     throw Error("前回の作業を読めません。自動記録を止め、残ったデータを保護しています。");
   }
 }

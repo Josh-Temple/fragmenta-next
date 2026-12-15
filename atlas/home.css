@@ -1,0 +1,33 @@
+.front .crossing{position:relative;display:block;color:white;background:#111b24}
+.crossing img{display:block;width:100%;height:min(64vh,53vw);object-fit:cover;object-position:50% 58%}
+.crossing div{position:absolute;left:4%;bottom:8%;text-shadow:0 1px 5px #091522}
+.front h1,.front h2{font:600 clamp(27px,3vw,50px)/1.4 var(--serif);margin:0;letter-spacing:.05em}
+.front h1{font-size:clamp(30px,3.6vw,62px);margin:6px 0 20px}
+.crossing span{display:inline-block;padding:11px 18px;background:var(--paper);color:var(--ink);font-weight:bold;font-size:14px;text-shadow:none}
+.crossing:hover span{background:var(--red);color:white}
+.front small{letter-spacing:.09em;font-size:13px}
+.overture{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:54px 0 34px}
+.overture p{margin:0}
+.sceneList,.directory{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 2%}
+.sceneList a{grid-column:span 2}
+.sceneList a:nth-child(-n+2){grid-column:span 3}
+.sceneList img{display:block;object-fit:cover;aspect-ratio:16/9;width:100%}
+.sceneList b{display:block;font:600 23px var(--serif);margin-top:12px}
+.directory{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.directory a{border-top:1px solid;padding:16px 0;font-weight:bold}
+.directory small{display:block;font-weight:400;color:var(--muted)}
+.front .workbench{display:block;margin:42px 0 24px;padding:5%;background:var(--ink);color:var(--paper)}
+.workbench h2{margin-bottom:14px}
+@media(max-width:600px){
+.crossing img{height:clamp(360px,62svh,145vw);object-position:50% 48%}
+.crossing div{left:6%;bottom:5%}
+.front h1{margin:0 0 10px}
+.overture{margin:30px 0 20px}
+.sceneList{display:block}
+.sceneList a{display:block;margin-bottom:24px}
+.directory{gap:0}
+}
+.front .crossing small{color:#fff}
+.crossing:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 55% at 10% 89%,#07131ef5,transparent)}
+@media(max-width:600px){.crossing:before{background:radial-gradient(ellipse 90% 34% at 16% 92%,#06121d 15%,#07131ebe 53%,transparent)}}
+.reader a[href$=".txt"]{text-decoration:underline}

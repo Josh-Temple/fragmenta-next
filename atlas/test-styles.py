@@ -29,7 +29,7 @@ for name, item in WORKS.items():
     assert item["parameters"] == []
     page = (DIST / "entry" / name / "index.html").read_text()
     assert item["titleJa"] in page and 'data-ferry="' + name + '"' in page
-    assert 'class="ferry-print"' in page and "値未登録" in page
+    assert 'class="ferry-print"' in page and "値未登録" not in page and "未検証の草稿" not in page
     assert (DIST / "styles/images" / (name + ".webp")).is_file()
 
 

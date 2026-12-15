@@ -31,18 +31,12 @@ function png(id, t) {
   );
 }
 const posters = lessons.map(([id]) => png(id, 1));
-export const cameras = `<section class="start angles"><div class="kicker">港の撮影実験　／　3D</div><h2>同じ旅人を、どこから撮る？</h2><div class="studies">${lessons
-  .slice(0, 3)
-  .map(
-    ([id, name, q], i) =>
-      `<a href="/entry/${id}/"><div class="print"><img width="540" height="360" alt="" src="${posters[i]}"></div><div><small>0${i + 1}　${name}　／　草稿</small>${q}</div></a>`,
-  )
-  .join("")}</div><a href="/angles/">24の撮影実験を絵で選ぶ →</a></section>`;
-export function studio(id) {
+export function studio(id, ids) {
+  const active = lessons.filter(([key])=>ids.has(key));
   const i = lessons.findIndex((l) => l[0] === id);
   if (i < 0) return "";
   const [, name, q, label, a, b, conditions] = lessons[i],
-    next = lessons[(i + 1) % lessons.length];
+    next = active[(active.indexOf(lessons[i])+1) % active.length];
   return `<div data-camera="${id}">
  <h2>${q}</h2>
  <div class="print"><canvas width="540" height="360" role="img" style="background-image:url(${posters[i]})">赤い鞄を持った旅人と灯台</canvas></div>
@@ -54,7 +48,7 @@ export function studio(id) {
  ${i === 2 ? '<label class="fixed"><input type="checkbox">その場でレンズだけ変える</label>' : ""}
  ${i === 0 ? '<label class="fixed"><input type="checkbox" id="horizon">水平線の位置を示す</label>' : ""}
  <p class="observation"></p><p class="conditions">${conditions}</p>
- <div class="next"><a href="/angles/">24作の一覧</a><a href="/entry/${next[0]}/">次は「${next[1]}」 →</a></div></div>
+ <div class="next"><a href="/angles/">視点の一覧</a><a href="/entry/${next[0]}/">次は「${next[1]}」 →</a></div></div>
  </div>`;
 }
 
@@ -65,14 +59,15 @@ export function cameraIndex(ids) {
     ["旅人との位置関係", 13, 18],
     ["レンズと傾き", 19, 24],
   ];
-  return `<section class="cinema"><div class="kicker">港の撮影実験　／　全24作</div><h1>視点を変える</h1><p>一人の旅人を、違う位置から撮ってみましょう。絵を選んだら、指で左右に動かせます。各作の図と解説は検証前の草稿です。</p>
+  return `<section class="cinema"><div class="kicker">港の撮影実験　／　全${lessons.filter(([id])=>ids.has(id)).length}作</div><h1>視点を変える</h1><p>一人の旅人を、違う位置から撮ってみましょう。絵を選んだら、指で左右に動かせます。</p>
  ${groups
    .map(
      ([label, start, end], i) =>
-       `<h2><small>0${i + 1}　／　06作</small>${label}</h2><div class="gallery">${Array.from(
+       `<h2><small>0${i + 1}</small>${label}</h2><div class="gallery">${Array.from(
          { length: end - start + 1 },
          (_, j) => {
            const id = "A-" + String(start + j).padStart(3, "0");
+           if(!ids.has(id)) return "";
            const k = lessons.findIndex((l) => l[0] === id);
            return `<a href="/entry/${id}/"><div class="print"><img width="540" height="360" alt="" loading="lazy" src="${posters[k]}"></div><small>${ids.get(id).titleJa}</small>${lessons[k][2]}</a>`;
          },

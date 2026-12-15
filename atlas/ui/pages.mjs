@@ -52,7 +52,7 @@ const ranges = (parameters, extra = false) =>
     )
     .join("");
 const rightsText =
-  "旧版のMIT許諾は、対象の出力実装コードと例文に限られます。再配布時には元の著作権表示と許諾全文を残してください。今回の新作・図版・解説・指示文・ブランドへの一括許諾ではありません。書体は各OFLに従います。";
+  "旧版のMIT許諾は、対象の出力実装コードと例文に限られます。再配布時には元の著作権表示と許諾全文を残してください。本図鑑の新作・図版・解説・指示文・ブランドへの一括許諾ではありません。書体は各OFLに従います。";
 function exportsPanel(x, work) {
   return `<details class="ui-output">
   <summary>${code} コード・設定・AI指示文</summary>
@@ -62,7 +62,7 @@ function exportsPanel(x, work) {
     <p>単体HTMLは保存してブラウザで開けます。分けて使う場合は同じフォルダーにHTML、CSS、JavaScriptの順に保存してください。外部ライブラリは不要です。最新のブラウザで実行してください。</p>
     <p>${esc(work.access || x.checks)}</p>
     <p>作例内の入力、ファイル、途中の操作は含めません。設定を反映した初期画面で始まります。</p>
-    <details class="ui-license"><summary>利用条件と必要な表示</summary><p>${rightsText}</p><p>新規の実装はレビュー用です。配布の際は権利者に適用範囲を確認してください。</p><pre>${esc(license)}</pre></details>
+    <details class="ui-license"><summary>利用条件と必要な表示</summary><p>${rightsText}</p><p>新しい作例のコードは内容の確認用です。利用・再配布の前に権利者へ適用範囲を確認してください。</p><pre>${esc(license)}</pre></details>
     </div>
     <div class="ui-copy"><label>形式<select data-format>
       <option value="full">単体HTML（そのまま実行）</option>
@@ -225,10 +225,8 @@ export function uiPages(ids, discovery) {
     <div class="ui-follow"><div><h2>あわせて試す</h2><ul class="related">${rel}</ul></div>
     <a href="${path(next.id)}">${pic(next.id)}<div><span>次の作品　${num(((i + 1) % items.length) + 1)}</span><h3>${title(next.id)}</h3></div>${right}</a></div>
     <details class="ui-refs"><summary>出典と利用条件</summary>
-    <p>${id}　／　${esc(x.operations)}　／　${esc(x.publication)}</p>
-    ${refs || "<p>個別の参照資料は未登録です。</p>"}
-    <p>正本の旧版の記録　${x.rights.status}・grantActive=${x.rights.grantActive}</p><p>${rightsText}</p>
-    ${id === "inline-validation" ? '<p><a href="/study/#inline-validation">便名の訂正を試す ↗</a></p>' : ""}
+    ${refs || ""}
+    <p>${rightsText}</p>
     </details>
     </article>`;
   }

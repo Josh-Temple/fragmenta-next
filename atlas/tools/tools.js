@@ -157,7 +157,7 @@
 
   const samples = {
     ticket:"乗船券", poster:"港のポスター", article:"見出し・本文", ui:"入力とリンク",
-    dash:"運航ダッシュボード", bauhaus:"07D バウハウス", pulse:"07E 押しボタン", gray:"同じ灰色の見え方"
+    dash:"運航ダッシュボード", bauhaus:"バウハウス", pulse:"押しボタン", gray:"同じ灰色の見え方"
   };
   const presets = {
     phone:"スマホの記事", book:"読書画面", spread:"雑誌の見開き", web:"Web サイト",
@@ -290,7 +290,7 @@
       <text x="126" y="629" font-size="68" fill="var(--fp-paper)" text-anchor="middle" font-weight="800">B</text>
       <path d="M236 575h253m-253 27h253m-253 27h253" stroke="currentColor" stroke-width="13"/>
       <text x="938" y="642" font-size="109" font-weight="800" text-anchor="end">19:40</text>`,
-      1000,660,"07D バウハウスの船を5色で刷り直した配色見本"),
+      1000,660,"バウハウスの船を5色で刷り直した配色見本"),
     pulse:`<div class="ft-article ft-pulse"><b>PULSE / 01</b><strong>押下　<output>000</output></strong><button type="button" data-demo="pulse">↓　押す</button><div>PUSH &amp; RELEASE</div></div>`,
     gray:`<div class="ft-gray"><div><b>背景</b></div><div><b>文字色</b></div><button type="button" data-demo="gray" aria-pressed="false">周囲を隠す</button></div>`,
   };
@@ -537,7 +537,7 @@ ${selector} > p { min-block-size: 1em; }`;
         <div id="ft-reading" class="ft-note"></div>
         <div class="ft-note">青は本文範囲、朱線は行高と文字サイズによる推定位置です。実際の字面の基準線とは異なります。本文先頭行の字数は空白・約物を含みます。読みやすさの点数ではありません。</div>`)}
       ${exportPanel("type")}
-      <div class="ft-rail">${button("ft-reset","組版を初期化")}<a href="/study/#tool-japanese-typography">最終便の行間を比べる ↗</a></div>
+      <div class="ft-rail">${button("ft-reset","組版を初期化")}<a href="/styles/compare/">最終便のデザインを比べる ↗</a></div>
     </div>`;
   }
   const presetDefaults = {
@@ -558,8 +558,8 @@ ${selector} > p { min-block-size: 1em; }`;
     ticket:"", poster:"時刻と題字は背景色を不透明な文字色に載せた反転見本です。", article:"本文と背景を判定。リンクは差し色です。",
     ui:"入力とボタンは端末内の見本です。実際の検索や送信はありません。",
     dash:"人数は架空の値。棒と数字の差を比べられます。",
-    bauhaus:"07Dの船の幾何形状を5色で再構成。元作品の全設定は変えません。",
-    pulse:"07Eのキーを配色確認用に簡略化。ばねの実験と原作は変更しません。",
+    bauhaus:"バウハウスの船の幾何形状を5色で再構成。元作品の全設定は変えません。",
+    pulse:"赤いキーを配色確認用に簡略化。ばねの実験と原作は変更しません。",
     gray:"中央はどちらも #808080。背景の影響を確かめる実験で、比率は選んだ文字と背景の値です。"
   };
   function setRange(root,id,value,unit) {
@@ -816,7 +816,7 @@ ${selector} > p { min-block-size: 1em; }`;
     $("ft-sample").onchange=e=>{c().sample=e.target.value; draw(true); notify();};
     $("ft-apply-type").onclick=()=>render("type","現在の文字色・背景・差し色を組版に反映しました。");
     $("ft-apply-ui").onclick=()=>{
-      c().sample="pulse"; draw(); notify(); status("07Eの押しボタン見本に適用しました。押して見え方を確認できます。");
+      c().sample="pulse"; draw(); notify(); status("押しボタン見本に適用しました。押して見え方を確認できます。");
       $("ft-sample").focus({preventScroll:true});
     };
     swatches.forEach((b,i)=>b.onclick=()=>select(i));

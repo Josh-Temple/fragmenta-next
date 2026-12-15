@@ -1,77 +1,15 @@
 import "./atlas-07f.js";
-import { composeText } from "./compose.mjs";
-import { base, art, lock } from "/study/art.js";
 const $ = (id) => document.getElementById(id);
-const off = window.bundle;
 const normalize = (s) =>
   String(s || "")
     .normalize("NFKC")
     .trim()
     .toLowerCase();
-function pins() { return window.FragmentaPlans.pins(); }
-function saved() { window.FragmentaPlans.pin(); }
-function typography() {
-  const units = { size: "px", line: "", space: "em", width: "em" };
-  const paper = $("galley");
-  function render() {
-    const { size, line, space, width } = Object.fromEntries(
-      Object.entries(units).map(([id, unit]) => {
-        const value = $(id).value + unit;
-        $(id + "Val").textContent = value;
-        return [id, value];
-      }),
-    );
-    paper.querySelector("p").textContent = $("copyText").value;
-    const rules = [
-      "font-family: " + $("font").value,
-      "font-size: " + size,
-      "line-height: " + line,
-      "letter-spacing: " + space,
-      "max-width: " + width,
-      "overflow-wrap: anywhere",
-    ];
-    paper.style.cssText = rules.join(";");
-    $("typeCSS").value = ".article {\n  " + rules.join(";\n  ") + ";\n}";
-  }
-  $("typeTool").oninput = render;
-  $("typeCSS").onclick = () => $("typeCSS").select();
-  render();
+function pins() {
+  return window.FragmentaPlans.pins();
 }
-function color() {
-  const fg = $("fg"),
-    bg = $("bg"),
-    lum = (c) =>
-      c
-        .slice(1)
-        .match(/../g)
-        .reduce((a, x, i) => {
-          const v = parseInt(x, 16) / 255;
-          return (
-            a +
-            [0.2126, 0.7152, 0.0722][i] *
-              (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
-          );
-        }, 0);
-  function change() {
-    const [a, b] = [lum(fg.value), lum(bg.value)].sort((x, y) => x - y);
-    const r = (b + 0.05) / (a + 0.05);
-    $("css").value =
-      "color: " + fg.value + "; background-color: " + bg.value + ";";
-    $("sample").style.cssText = $("css").value;
-    $("ratio").textContent =
-      r.toFixed(2) +
-      " : 1　通常文字 " +
-      (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "AA未満") +
-      " ／ 大きな文字 " +
-      (r >= 4.5 ? "AAA" : r >= 3 ? "AA" : "AA未満");
-  }
-  fg.oninput = bg.oninput = change;
-  $("swap").onclick = () => {
-    [fg.value, bg.value] = [bg.value, fg.value];
-    change();
-  };
-  $("css").onclick = () => $("css").select();
-  change();
+function saved() {
+  window.FragmentaPlans.pin();
 }
 const create = (tag, t) => {
   const el = document.createElement(tag);
@@ -83,27 +21,26 @@ function preview(id) {
   img.alt = "";
   img.width = 108;
   img.height = 72;
-  img.src = off
-    ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(off.previews[id])
-    : "/plates/" + id + ".svg";
+  img.loading = "lazy";
+  img.src = "/plates/" + id + ".svg";
   return img;
 }
 function link(x) {
   const el = create("a", x.t);
   el.href = "/entry/" + x.id + "/";
-  el.prepend(create("small", x.label + " ／ " + x.status));
+  el.prepend(create("small", x.label));
   if (x.s === "composition") el.prepend(preview(x.id));
-  if (x.s === "styles") {
+  if (x.s === "styles" || x.s === "browse") {
     const image = document.createElement("img");
-    const path = "/styles/images/" + x.id + ".webp";
+    const ui = x.s === "browse";
     image.width = 125;
-    image.height = 100;
+    image.height = ui ? 88 : 100;
     image.alt = "";
     image.loading = "lazy";
-    image.src = off ? off.media[path] : "/styles/thumbs/" + x.id + ".webp";
+    image.src = (ui ? "/ui/thumbs/" : "/styles/thumbs/") + x.id + ".webp";
     el.prepend(image);
   }
-  el.append(create("em", x.id + " ↗"));
+
   return el;
 }
 let packed;
@@ -112,14 +49,11 @@ async function index(url) {
     total = $("total");
   try {
     if (!packed) {
-      const json = off
-        ? off.pack
-        : await fetch("/catalog.json").then((r) => {
-            if (!r.ok) throw Error();
-            return r.json();
-          });
-      if (!Array.isArray(json.cards) || json.cards.length !== 334)
-        throw Error();
+      const json = await fetch("/catalog.json").then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      });
+      if (!Array.isArray(json.cards) || !json.cards.length) throw Error();
       packed = json;
     }
   } catch {
@@ -135,9 +69,8 @@ async function index(url) {
   const byId = new Map(cards.map((x) => [x.id, x]));
   if (!total) {
     try {
-      const items = pins()
-        .map((id) => byId.get(id))
-        .filter(Boolean);
+      const ids = pins();
+      const items = ids.map((id) => byId.get(id)).filter(Boolean);
       list.replaceChildren();
       const chosen = new Set();
       const view = create("div", "");
@@ -179,7 +112,23 @@ async function index(url) {
         row.append(link(item), toggle);
         list.append(row);
       }
-      if (!items.length) list.textContent = "まだ保存していません。";
+      if (!items.length)
+        list.replaceChildren(
+          create(
+            "p",
+            ids.length
+              ? "現在表示できる項目はありません。"
+              : "まだ保存していません。",
+          ),
+          Object.assign(create("a", "図鑑を探す →"), { href: "/find/" }),
+        );
+      if (ids.length > items.length)
+        list.append(
+          create(
+            "p",
+            "公開を見合わせている項目も、このブラウザに保存されています。",
+          ),
+        );
     } catch {
       list.textContent = "保存した一覧を読み込めません。";
     }
@@ -189,12 +138,11 @@ async function index(url) {
     q: document.querySelector("input[name=q]"),
     section: $("section"),
     topic: $("topic"),
-    state: $("state"),
   };
   for (const [k, el] of Object.entries(fields))
     el.value = url.searchParams.get(k) || "";
   let limit = Number(url.searchParams.get("n")) || 20;
-  limit = Math.max(20, Math.min(limit, 334));
+  limit = Math.max(20, Math.min(limit, cards.length));
   const grouped = synonyms.map((g) => g.map(normalize));
   const sorted = grouped
     .flat()
@@ -225,28 +173,30 @@ async function index(url) {
     const theme = directions.find(([t, n]) =>
       [t, ...n.split(" ")].map(normalize).includes(q),
     );
-    const matches = theme ? theme[2].split(" ") : [];
+    const matches = theme
+      ? theme[2].split(" ").filter((id) => byId.has(id))
+      : [];
     const hint = $("suggest");
     hint.replaceChildren();
-    if (theme) {
+    if (matches.length) {
       hint.append(
-        create("strong", theme[0] + "を作る４つの候補"),
+        create("strong", theme[0] + "を表すヒント"),
         create("p", theme[3]),
       );
       if (matches[0]?.startsWith("C-")) hint.append(preview(matches[0]));
       for (const id of matches) {
-        const a = create("a", byId.get(id).t + "・" + byId.get(id).status);
+        const a = create("a", byId.get(id).t);
         a.href = "/entry/" + id + "/";
         hint.append(a);
       }
     }
-    if (theme) {
+    if (matches.length === 4) {
       const jump = create("a", "この組み合わせを制作室で開く →");
       const [c, a, p, finish] = matches;
       jump.href = "/make/?" + new URLSearchParams({ c, a, p, finish });
       hint.append(jump);
     }
-    if (q === "文字の余白") {
+    if (q === "文字の余白" && byId.has("tool-japanese-typography")) {
       const jump = link(byId.get("tool-japanese-typography"));
       hint.append(jump);
     }
@@ -254,8 +204,7 @@ async function index(url) {
     for (const [x, parts] of indexed) {
       if (
         (fields.section.value && fields.section.value !== x.s) ||
-        (fields.topic.value && fields.topic.value !== x.topic) ||
-        (fields.state.value && fields.state.value !== x.p)
+        (fields.topic.value && fields.topic.value !== x.topic)
       )
         continue;
       if (retired[q.toUpperCase()] === x.id || q === parts[0])
@@ -283,7 +232,7 @@ async function index(url) {
       if (el.value) params.set(k, el.value);
     if (limit > 20) params.set("n", limit);
     const path = "/find/?" + params;
-    history.replaceState(null, "", off ? "#" + path : path);
+    history.replaceState(null, "", path);
     render();
   }
   for (const el of Object.values(fields))
@@ -337,12 +286,10 @@ async function make(url) {
   container.renderMarker = marker;
   let recipes;
   try {
-    recipes =
-      off?.recipes ||
-      (await fetch("/recipes.json").then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      }));
+    recipes = await fetch("/recipes.json").then((r) => {
+      if (!r.ok) throw Error();
+      return r.json();
+    });
   } catch {
     if (container.isConnected)
       $("advice").textContent =
@@ -351,7 +298,7 @@ async function make(url) {
   }
   if (!container.isConnected || container.renderMarker !== marker) return;
   container.studio?.dispose();
-  window.FragmentaStudio.mount(container, {url, recipes});
+  window.FragmentaStudio.mount(container, { url, recipes });
 }
 
 function bindPair(root) {
@@ -378,23 +325,26 @@ function bindPair(root) {
     box.checked = !!history.state?.[box.name];
   render(history.state?.side ? null : (history.state?.split ?? 100));
 }
-let disposeUI;
-let disposeImage;
 function init(url) {
   window.FragmentaPlans.openPage(url);
   const imageCompare = $("imageCompare");
   if (imageCompare) {
-    const image = window.FragmentaImage.mount(imageCompare, {
+    window.FragmentaImage.mount(imageCompare, {
       onPalette: (colors) => {
-        if (!Array.isArray(colors) || colors.length<1 || colors.length>5 ||
-            !colors.every(v=>typeof v==="string" && /^#[0-9a-f]{6}$/i.test(v))) return;
+        if (
+          !Array.isArray(colors) ||
+          colors.length < 1 ||
+          colors.length > 5 ||
+          !colors.every(
+            (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v),
+          )
+        )
+          return;
         const target = "/entry/tool-color-contrast/";
-        const transfer = new URLSearchParams({palette: colors.join(",")});
-        if (off) location.hash = target + "?" + transfer;
-        else location.assign(target + "#" + transfer);
-      }
+        const transfer = new URLSearchParams({ palette: colors.join(",") });
+        location.assign(target + "#" + transfer);
+      },
     });
-    disposeImage = () => image.destroy();
   }
   const example = document.querySelector("[data-ui]");
   if (example) {
@@ -402,76 +352,39 @@ function init(url) {
       example.querySelector(".ui-error").textContent =
         "操作の読み込みに失敗しました。接続を確認し、ページを再読み込みしてください。";
     }
-    if (off) disposeUI = uiDemo.mount(example, url);
-    else
-      Promise.all([
-        import("./ui/client.mjs"),
-        import("./ui/works/" + example.dataset.ui + ".mjs"),
-      ]).then(([ui,work]) => {
-        if (example.isConnected) disposeUI = ui.mount(example, url, work.default);
-      }).catch(error=>{failed(); console.error(error);});
+    Promise.all([
+      import("./ui/client.mjs"),
+      import("./ui/works/" + example.dataset.ui + ".mjs"),
+    ])
+      .then(([ui, work]) => {
+        if (example.isConnected) ui.mount(example, url, work.default);
+      })
+      .catch(failed);
   }
   const workshop = document.querySelector("[data-ferry]");
   if (workshop) {
-    if (off) styleDemo.mount(workshop, url);
-    else
-      import("./styles/controls.mjs").then(
-        (m) => m.mount(workshop, url),
-        () => {
-          const alert = workshop.querySelector(".ferry-alert");
-          if (alert)
-            alert.textContent =
-              "操作を読み込めません。再読み込みしてお試しください。";
-        },
-      );
+    import("./styles/controls.mjs").then(
+      (m) => m.mount(workshop, url),
+      () => {
+        const alert = workshop.querySelector(".ferry-alert");
+        if (alert)
+          alert.textContent =
+            "操作を読み込めません。再読み込みしてお試しください。";
+      },
+    );
   }
   const demo = document.querySelector("[data-camera]");
   if (demo) {
-    if (off) cameraDemo.mount(demo);
-    else import("./camera.mjs").then((m) => m.mount(demo));
+    import("./camera.mjs").then((m) => m.mount(demo));
   }
   const pair = document.querySelector("[data-plate]");
   if (pair) bindPair(pair);
   if ($("maker")) make(url);
-  if ($("dist")) {
-    const range = $("dist");
-    const project = () => {
-      const distance = +range.value;
-      $("metre").textContent = distance.toFixed(1) + " m";
-      $("first").textContent =
-        distance === 12 ? "元の距離に戻す" : "向こう岸を近づける";
-      $("hint").textContent =
-        distance === 6
-          ? "赤い鞄の旅人と、対岸の建物に注目。"
-          : "後ろに下がって画角を狭めると、旅人の背丈は同じでも、対岸の建物は大きく写ります。";
-      draw(document.querySelector("#print"), distance);
-      document.querySelector(".intro a").href =
-        "/study/#harbor/" +
-        encodeURIComponent(
-          JSON.stringify({
-            schema: 1,
-            scene: "harbor-1",
-            distanceM: distance,
-            verticalDeg: lock(distance),
-            heightM: 0.9,
-            offsetM: 0,
-            pitchDeg: 0,
-          }),
-        );
-    };
-    $("first").onclick = () => {
-      range.value = +range.value === 12 ? 6 : 12;
-      project();
-    };
-    range.oninput = project;
-    range.value = history.state?.distance ?? 6;
-    project();
-  }
   if ($("list")) index(url);
   if ($("pin")) saved();
   if ($("tone")) {
-    const encoded = (off ? url.searchParams : new URLSearchParams(url.hash.slice(1))).get("palette") || "";
-    window.FragmentaTools.mount($("tone"), {tab:"color"});
+    const encoded = new URLSearchParams(url.hash.slice(1)).get("palette") || "";
+    window.FragmentaTools.mount($("tone"), { tab: "color" });
     if (/^#[0-9a-f]{6}(,#[0-9a-f]{6}){0,4}$/i.test(encoded)) {
       const imported = encoded.split(",");
       const offer = document.createElement("aside");
@@ -485,7 +398,9 @@ function init(url) {
       apply.textContent = "この配色を適用";
       apply.onclick = () => {
         const count = window.FragmentaTools.importPalette(imported);
-        label.textContent = count ? count + "色を適用しました。固定色はそのままです。" : "全色が固定されているため、配色は変更していません。";
+        label.textContent = count
+          ? count + "色を適用しました。固定色はそのままです。"
+          : "全色が固定されているため、配色は変更していません。";
         label.tabIndex = -1;
         label.focus();
         apply.remove();
@@ -494,14 +409,12 @@ function init(url) {
       $("tone").before(offer);
     }
   }
-  if ($("typeTool")) window.FragmentaTools.mount($("typeTool"), {tab:"type"});
+  if ($("typeTool"))
+    window.FragmentaTools.mount($("typeTool"), { tab: "type" });
 }
 document.addEventListener("fragmenta:pins-change", () => {
   if ($("list") && !$("total")) index(new URL(location.href));
 });
-function draw(target, d) {
-  art({ ...base, d, v: lock(d) }, "cover", false, false, 0, false, target);
-}
 document.addEventListener(
   "click",
   (e) => {
@@ -510,14 +423,7 @@ document.addEventListener(
     const pair = document.querySelector(".pair");
     const demo = document.querySelector("[data-camera]");
     const book = document.querySelector("[data-ferry]");
-    if (
-      !book &&
-      !demo &&
-      !$("dist") &&
-      !pair &&
-      !document.querySelector(".gallery")
-    )
-      return;
+    if (!book && !demo && !pair && !document.querySelector(".gallery")) return;
     history.replaceState(
       {
         ...history.state,
@@ -530,7 +436,6 @@ document.addEventListener(
         guide: document.querySelector(".layers [name=guide]")?.checked,
         silhouette: document.querySelector(".layers [name=silhouette]")
           ?.checked,
-        distance: $("dist")?.value,
         side: pair?.classList.contains("side"),
         split: pair ? +document.querySelector(".wipe input").value : undefined,
       },
@@ -539,110 +444,22 @@ document.addEventListener(
   },
   true,
 );
-if (off) {
-  window.addEventListener("message", (e) => {
-    if (e.source !== document.querySelector("iframe")?.contentWindow) return;
-    if (e.data === "#/" || e.data === "#/find/") location.hash = e.data;
-    else if (typeof e.data === "string" && /^#[a-zA-Z0-9-]+$/.test(e.data))
-      location.hash = "/study/" + e.data;
-  });
-  let last = "";
-  function show() {
-    disposeImage?.();
-    disposeImage = undefined;
-    disposeUI?.();
-    disposeUI = undefined;
-    document.documentElement.classList.remove("ferry-open");
-    const path = location.hash.slice(1) || document.body.dataset.landing || "/";
-    const u = new URL(
-      path.startsWith("/") ? path : "/404/",
-      "https://example.org",
-    );
-    const main = $("main");
-    const { title, body } = off.entries[u.pathname] || off.entries["/404/"];
-    if (u.pathname === "/exhibition/") {
-      const frame = document.createElement("iframe");
-      frame.title = "光の距離";
-      main.replaceChildren(frame);
-      document.body.classList.add("inside");
-      frame.srcdoc = off.gallery;
-      document.title = "光の距離 ｜ Fragmenta";
-    } else if (u.pathname === "/study/") {
-      const frame = document.createElement("iframe");
-      frame.title = "撮影と組版の実験";
-      main.replaceChildren(frame);
-      document.body.classList.add("inside");
-      const data = off.study
-        .replace(
-          'href="#/" target="_top"',
-          'href="' + location.href.split("#")[0] + '#/" target="_top"',
-        )
-        .replace(
-          'href="#/find/" target="_top"',
-          'href="' + location.href.split("#")[0] + '#/find/" target="_top"',
-        );
-      const local = URL.createObjectURL(
-        new Blob([data], { type: "text/html" }),
-      );
-      frame.src = local + u.hash;
-      window.addEventListener("hashchange", () => URL.revokeObjectURL(local), {
-        once: true,
-      });
-      document.title = "実験 ｜ Fragmenta";
-    } else {
-      document.body.classList.remove("inside");
-      main.innerHTML = body.replace(
-        /((?:src|href)=")(\/(?:styles\/images|ui\/thumbs)\/[a-z0-9.-]+)"/g,
-        (_, attribute, path) => attribute + off.media[path] + '"',
-      );
-      document.title = title + " ｜ Fragmenta";
-      init(u);
-    }
-    window.scrollTo(0, history.state?.top ?? 0);
-    if (last) main.focus({ preventScroll: true });
-    last = path;
+init(new URL(location.href));
+window.addEventListener("hashchange", (e) => {
+  const url = new URL(e.newURL),
+    old = new URL(e.oldURL);
+  const studioHash = (h) => /^#(?:f07|fui|draft)=/.test(h);
+  if (
+    url.pathname === "/make/" &&
+    $("maker") &&
+    (studioHash(url.hash) || studioHash(old.hash))
+  ) {
+    init(url);
   }
-  window.addEventListener("hashchange", show);
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a"),
-      href = a?.getAttribute("href");
-    if (href === "#main") {
-      e.preventDefault();
-      $("main").focus();
-    } else if (href?.startsWith("/")) {
-      e.preventDefault();
-      if (location.hash === "#" + href) show();
-      else location.hash = href;
-    }
-  });
-  document.addEventListener("submit", (e) => {
-    if (!e.defaultPrevented) {
-      e.preventDefault();
-      location.hash = "/find/?" + new URLSearchParams(new FormData(e.target));
-    }
-  });
-  show();
-} else {
-  init(new URL(location.href));
-  window.addEventListener("hashchange", (e) => {
-    const url = new URL(e.newURL), old = new URL(e.oldURL);
-    const studioHash = h => /^#(?:f07|fui|draft)=/.test(h);
-    if (url.pathname === "/make/" && $("maker") &&
-        (studioHash(url.hash) || studioHash(old.hash))) {
-      init(url);
-    }
-  });
-  window.addEventListener("pageshow", (e) => {
-    // A cold history traversal can restore the pre-projection layout's offset.
-    // Only correct the top-page study, not regular loads, fragments or BFCache.
-    const y = history.state?.top;
-    if (!e.persisted && $("dist") && !location.hash && Number.isFinite(y) &&
-        performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
-      requestAnimationFrame(() => window.scrollTo(0, y));
-    }
-    if (e.persisted) {
-      if ($("pin")) saved();
-      if ($("list") && !$("total")) index(new URL(location.href));
-    }
-  });
-}
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) {
+    if ($("pin")) saved();
+    if ($("list") && !$("total")) index(new URL(location.href));
+  }
+});

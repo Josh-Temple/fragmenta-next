@@ -17,6 +17,11 @@ export const STUDIO_OPTIONS = {
   p: Array.from({length:24},(_,i)=>"P-"+String(i+1).padStart(3,"0")),
   finish: "minimalism swiss bauhaus editorial scandinavian constructivism brutalism neo-brutalism memphis maximalism postmodern flat glass neumorphism skeuomorphism claymorphism art-deco y2k vaporwave retro-futurism pixel-art cyberpunk organic wabi-sabi".split(" "),
 };
+const availableIds = /*PUBLIC_IDS*/null;
+if (availableIds) {
+  for(const axis of ["c","a","p","finish"])
+    STUDIO_OPTIONS[axis]=STUDIO_OPTIONS[axis].filter(id=>availableIds.includes(id));
+}
 STUDIO_OPTIONS.end=STUDIO_OPTIONS.c;
 export const STUDIO_PRIVATE = {
   subject:"主題",setting:"場所・環境",gaze:"表情・視線",moment:"瞬間の姿・しぐさ",action:"被写体の動き（動画）",
