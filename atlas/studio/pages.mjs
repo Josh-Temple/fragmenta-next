@@ -53,7 +53,7 @@ export function studioPage(catalog,discovery){
      ${control("pressGrid","補助線","M8 2v20M16 2v20M2 8h20M2 16h20")}
      ${control("pressPNG","PNG","M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5")}
     </div>
-    <div class="press-jump" role="group" aria-label="編集項目と出力">${step("pressCompose","印象")}${step("pressFrame","構図")}${step("pressLight","光と色")}${step("pressMotion","動画")}${step("pressOutput","指示文")}${step("studioPlans","保存")}</div>
+    <div class="press-jump" role="group" aria-label="編集項目と出力">${step("pressCompose","印象")}${step("pressFrame","構図・姿勢")}${step("pressLight","光と色")}${step("pressMotion","動画")}${step("pressOutput","指示文")}${step("studioPlans","保存・共有")}</div>
    </div>
   </div>
   <div class="press-right">
@@ -81,7 +81,7 @@ export function studioPage(catalog,discovery){
     </details>
    </section>
    ${start("04","pressMotion","動画と静止画")}
-    ${field("view","媒体",STUDIO_OPTIONS.view,null)}
+    ${field("view","静止画と動画の切り替え",STUDIO_OPTIONS.view,null)}
     <p class="press-hint" id="pressStart"></p>
     ${field("end","終了時の構図",opts("c"),"開始と同じ")}
     ${input("action","例　右から左へ歩き、足を止める")}

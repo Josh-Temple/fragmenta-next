@@ -215,6 +215,7 @@
     <a id="make">この作品から制作する ↗</a>
     <a id="merge"></a>
   </div>
+  <div id="study-links" class="carry" data-work-state></div>
   <script>
     /* ART */
   </script>
@@ -313,6 +314,7 @@
       function sync() {
         $("#compare").setAttribute("aria-pressed", compare);
         $("#compare").textContent = compare ? "編集案へ" : "初期と比較";
+        $("#study-links").dataset.workState = "/exhibition/"+plates[index][0]+"/#"+states[index].join(",");
         const displayed = compare ? initial(index) : states[index];
         const mode = compare ? "初期を表示中。操作するとその項目を編集案に反映します。" : "編集案を表示中";
         if ($("#mode").textContent !== mode) $("#mode").textContent = mode;
@@ -364,6 +366,13 @@
         drag = null;
         const [id, title, lesson, x, y, z] = plates[i];
         buttons.forEach((b, k) => b.setAttribute("aria-pressed", i === k));
+        const [idRef, cue, next, question] = [
+          ["C-037", "道の線が集まる先を探す｜一点・二点透視", "/prints/", "空の渡し場で、遠くの塔と手前の旅人の動きを比べる"],
+          ["C-014", "空の広さで灯台を際立たせる｜余白", "/prints/#landscape", "朝凪の峡谷で、霞がつくる奥行きを見る"],
+          ["C-025", "光で輪郭を浮かび上がらせる｜図と地", "/prints/", "空の渡し場で、逆光の人影を見る"],
+          ["P-009", "手足の間に隙間をつくる｜シルエット", "/exhibition/city/", "終電のあとで、立ち止まった人の輪郭を見る"],
+        ][i];
+        $("#study-links").innerHTML = '<a href="/entry/'+idRef+'/">'+cue+' ↗</a> <a href="'+next+'">'+question+' →</a>';
         $("h1").textContent = title;
         $("#lesson").textContent = lesson;
         canvas.setAttribute("aria-label", title + "。" + lesson);
@@ -478,6 +487,10 @@
         if (!document.hidden) draw();
       });
       window.addEventListener("resize", schedule);
+      const fragment = location.hash.slice(1).split(",");
+      if (fragment.length === 3 && fragment.every((n,k) =>
+        /^[0-9]{1,3}$/.test(n) && +n <= (index===3 && k===2 ? names.length-1 : 100)))
+        states[index] = fragment.map(Number);
       open(index);
     })();
   </script>

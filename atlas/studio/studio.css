@@ -275,3 +275,9 @@ body:has(#maker.press) > header a[href="/make/"] { text-decoration: underline 2p
 @media(max-width:350px){
  .press .press-title #resetAll svg{display:none}
 }
+@media (min-width: 341px) {
+ .press .press-jump {grid-template-columns:minmax(44px,1fr) 1.7fr 1.15fr minmax(44px,1fr) 1.15fr 1.7fr}
+}
+@media (min-width: 341px) and (max-width: 410px) {
+ .press .press-jump button {font-size:.79rem}
+}

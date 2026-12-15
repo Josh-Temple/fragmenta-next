@@ -2,7 +2,8 @@
 // node scripts/state09.cjs http://localhost:8010 http://localhost:8020
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const [oldSite,site]=process.argv.slice(2);
+const [oldSite,site,baseline]=process.argv.slice(2);
+// Pass 09B as the third argument when checking the next release against 09B.
 const work='fragmenta.studio.public.v1',saved='fragmenta.atlas.public.v1';
 async function test(browser){
  const errors=[],requests=[];
@@ -29,6 +30,7 @@ async function test(browser){
  await old.open();
  await old.run('[data-direction="4"]');
  await old.edit('subject','紙の旅人');
+ if(baseline==='09B')await old.click('[data-jump=studioPlans]');
  await old.run('[data-plan-subject]');
  await old.run('[data-plan-save]');
  await old.waitForSelector('[data-plan-open]');
@@ -45,9 +47,9 @@ async function test(browser){
  fixture.origins[0].origin=site;
  await old.goto(oldSite+'/prints/');
  await old.click('#studio');await old.ready();
- assert.equal((await old.state()).public.p,previous.p);
+ assert.equal((await old.state()).public.p,baseline==='09B'?'P-001':previous.p);
  assert.notEqual(previous.p,'P-001');
- console.log('08 reproduced: speed pose',previous.p,'survives gallery link');
+ if(baseline!=='09B')console.log('08 reproduced: speed pose',previous.p,'survives gallery link');
  const p=await page(site,fixture);
  await p.open();
  assert.deepEqual((await p.state()).public,previous);

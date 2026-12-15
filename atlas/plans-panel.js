@@ -127,8 +127,8 @@ function buildShelf(root) {
   root.innerHTML = `
     <div class="fp-heading"><h2>${studio ? "制作案を残す" : "制作案"}</h2><span data-plan-count></span></div>
     <p class="fp-note">${studio
-      ? "通常の編集はこのブラウザに自動記録。試用中は記録を停止します。主題と入力文を残すには、下で選んで名前を付けて保存してください。"
-      : "名前を付けた案は、制作室で開いて続きを作れます。お気に入りは下の別の一覧です。"}画像や試作中の入力欄は対象外です。</p>
+      ? "このブラウザに自動記録（試用中を除く）。主題と入力文は選んで保存。共有前にURLの内容を確認できます。"
+      : "名前を付けた案は制作室で再編集できます。図鑑のお気に入りには項目だけが残ります。UIの数値を残すには、設定を制作室へ送り、案に保存します。"}画像や試作中の入力欄は対象外です。</p>
     <p role="status" data-plan-blocked></p>
     <div data-plan-context></div>
     ${studio ? `
@@ -151,7 +151,7 @@ function buildShelf(root) {
         <div class="fp-tools"><button type="button" data-plan-copy>URLをコピー</button><button type="button" data-plan-single>この条件をJSONで取得</button></div>
         <details><summary>送るデータの全文</summary><textarea aria-label="共有する設定の全文" data-plan-raw readonly rows="8" spellcheck="false"></textarea></details>
         <p role="status" data-plan-copy-result></p>
-      </div>` : '<a href="/make/" class="fp-jump">作業中の条件で制作室を開く →</a>'}
+      </div>` : '<a href="/make/" class="fp-jump">' + (a.work.studio?.public ? "作業中の条件で制作室を開く →" : "制作室で案をつくる →") + '</a>'}
     <p role="status" data-plan-status class="fp-status"></p>
     <details data-plan-saved open>
       <summary>名前を付けた案 <span data-plan-number></span></summary>
@@ -300,12 +300,12 @@ function buildShelf(root) {
     const plans = saved.plans;
     const counter = saved.pins.length + plans.length;
     $("number").textContent = plans.length + "案";
-    $("count").textContent = counter + " / 100";
+    $("count").textContent = "お気に入り＋案 " + counter + " / 100";
     $("count").title = "図鑑のお気に入りと制作案の合計";
     const list = $("list");
     list.replaceChildren();
     if (!plans.length) {
-      list.append(node("p", "まだ制作案はありません。", "fp-empty"));
+      list.append(node("p", "名前を付けて保存した案はありません。", "fp-empty"));
     }
     comparing = comparing.filter(id => plans.some(p => p.id === id));
     function refreshPair() {
