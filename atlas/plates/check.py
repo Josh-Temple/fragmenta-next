@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         t.select_option("select", "5")
         t.click("#make")
         t.wait_for_function(
-            'document.querySelector("#scene")?.value==="harbor" && document.querySelector("#p")?.value==="P-012"'
+            'document.querySelector("#scene")?.value==="harbor" && document.querySelector("#p")?.value==="P-001"'
         )
         if engine.name == "webkit":
             t.route("http*://**", lambda route: route.abort())

@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {composeStudio} from "./prompt.mjs";
 import {STUDIO_OPTIONS as options,clean} from "./schema.mjs";
-const recipes=JSON.parse(readFileSync("dist/recipes.json"));
+import {recipes,published} from "./test-recipes.mjs";
 const write=(s,mode)=>composeStudio(recipes,{...s,mode}).text;
 const examples=[];
 function check(s){

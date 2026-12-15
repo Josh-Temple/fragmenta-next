@@ -23,34 +23,50 @@ export function mount(root,{url,recipes}) {
  const controls=[...root.querySelectorAll("[data-press-field]")];
  const press=root.querySelector(".press-stage"), job=new AbortController(), signal=job.signal;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- const note="端末内で描く模式図です。生成AIの出力ではありません。";
+ const note="";
  const feedback=text=>{$("pressFeedback").textContent=text||note};
  const pasteFrom=()=>{
   const init={};
   for(const k of ["c","a","p","finish","mode","scene"])if(url.searchParams.has(k))init[k]=url.searchParams.get(k);
   try{return Object.keys(init).length?clean({public:init}):null}catch{return null}
  };
- const current=plans?.start(url)??pasteFrom()??{public:STUDIO_DEFAULT};
+ const current=(plans?plans.start(url,STUDIO_DEFAULT):pasteFrom())??{public:STUDIO_DEFAULT};
  let state=clean(current),fixed=null,frame=0,play=0,playing=false,drag=null,changed=null;
  // Search suggestions carry the four axes in a legacy deep link.
  const impressionFor=name=>Object.keys(STUDIO_OPTIONS.impression).find(key=>STUDIO_OPTIONS.impression[key]===name);
  const linked=["c","a","p","finish"].map(k=>url.searchParams.get(k));
- if(!url.hash&&linked.every(Boolean)&&linked.join(" ")===[state.public.c,state.public.a,state.public.p,state.public.finish].join(" ")){
+ if(!url.hash&&!url.searchParams.has("transfer")&&linked.every(Boolean)&&linked.join(" ")===[state.public.c,state.public.a,state.public.p,state.public.finish].join(" ")){
   const idea=recipes.directions.find(row=>row[2]===linked.join(" "));
   if(idea)state.public.impression=impressionFor(idea[0]);
  }
  let alive=true,lastPaint="",failed=false,resizeJob=0;
- const undo=[];
+ const undo=[],redo=[];
  const snapshot=()=>({public:{...state.public},personal:{...state.personal}});
  const flattened=()=>({...state.public,...state.personal});
+ let initial=snapshot(),pinned=null;
+ const previous=plans?.beforeTransfer();
+ if(previous&&!sameConditions(previous,state))undo.push(clean(previous));
+ function sameConditions(x,y){
+  return ["public","personal"].every(group=>{
+   const left=x[group]||{},right=y[group]||{};
+   return new Set([...Object.keys(left),...Object.keys(right)]).size===Object.keys(left).length
+    &&Object.keys(left).every(key=>left[key]===right[key]);
+  });
+ }
  function setControls(){
   const media={stillEn:"image",videoEn:"video",story:"video"}[state.public.mode];
   if(media)state.public.view=media;
   const vals=flattened();
   for(const field of controls)field.value=vals[field.id]??({scene:hasImage(vals)?"harbor":"",space:42,mode:"ja",view:"image"})[field.id]??"";
   $("pressUndo").disabled=!undo.length;
+  $("pressRedo").disabled=!redo.length;
  }
  function signalSave(){
+  // At full baseline the edited side would otherwise be invisible.
+  if(fixed && $("pressWipe").value==="100"){
+   $("pressWipe").value="50";
+   $("pressWipe").oninput();
+  }
   if(plans)plans.change(snapshot());
   else if(url.searchParams.size)try{
    history.replaceState(history.state,"",window.bundle?"#/make/":"/make/");
@@ -66,7 +82,8 @@ export function mount(root,{url,recipes}) {
  }
  function capture(){
   const before=snapshot();
-  if(JSON.stringify(undo.at(-1))===JSON.stringify(before))return;
+  redo.length=0;$("pressRedo").disabled=true;
+  if(undo.length&&sameConditions(undo.at(-1),before))return;
   undo.push(before);if(undo.length>20)undo.shift();
   $("pressUndo").disabled=false;
  }
@@ -78,7 +95,7 @@ export function mount(root,{url,recipes}) {
  }
  function restore(value){
   const next=clean(value);
-  state=next;undo.length=0;fixed=null;lastPaint="";drag=null;changed=null;resetClock();
+  state=next;initial=snapshot();undo.length=redo.length=0;fixed=pinned=null;lastPaint="";drag=null;changed=null;resetClock();
   setControls();refresh();feedback("制作条件を復元しました。"+note);
  }
  function paint(canvas,s,wide,{fast=false,t=0}={}){
@@ -112,7 +129,7 @@ export function mount(root,{url,recipes}) {
    }
    if(fixed&&!same&&!fast){
     paint(a,fixed.public,pixels,{t:fixed.frame});
-    a.setAttribute("aria-label","固定した案 "+describe(fixed.public));
+    a.setAttribute("aria-label",comparisonLabel()+" "+describe(fixed.public));
    }
    failed=false;
   }catch{
@@ -161,7 +178,8 @@ export function mount(root,{url,recipes}) {
   $("pressLens").textContent=(s.lens?"指定 ":"作例 ")+focal(s)+" mm 相当。"+label+"画角・高さは模式的な近似です。";
   $("pressGrid").setAttribute("aria-pressed",String(!!s.guide));
   $("pressGrid").title=s.guide?"補助線を消す":"三分割の補助線を表示";
-  $("pressFreeze").setAttribute("aria-pressed",String(!!fixed));
+  $("pressFreeze").setAttribute("aria-pressed",String(!!fixed&&fixed===pinned));
+  $("pressInitial").setAttribute("aria-pressed",String(!!fixed&&fixed!==pinned));
   const noBones=s.guide==="bones"&&(!studioIsPerson(s)||["A-011","A-018"].includes(s.a));
   $("guideNote").textContent=noBones?"この題材・視点では骨格を表示できません。旅人の全身なら、関節の位置を確かめられます。":s.guide==="horizon"&&s.a==="A-011"?"真上の視点では水平線は画面の外です。":"";
   $("pressCompareNote").textContent=fixed&&studioAspect(s)!==studioAspect(fixed.public)?"比率が違うため、左の案を枠内に収めています。":"";
@@ -169,7 +187,12 @@ export function mount(root,{url,recipes}) {
   $("pressMotionHint").textContent=s.end&&coverage(s.end,s)[0]==="X"?"選んだ終了構図はこの題材の対象外です。開始時の構図を保ちます。":
     s.end&&coverage(s.end,s)[0]==="T"?"この終了構図は指示文のみ。絵では開始時の構図を保ちます。":
     (!s.end||s.end===s.c)&&(!s.movement||s.movement==="still")?"カメラは固定です。移動を選ぶか、終了時の構図を変えてみてください。":"";
-  $("pressFreeze").querySelector("span").textContent=fixed?"比較終了":"今を固定";
+  $("pressFreeze").querySelector("span").textContent=pinned?(fixed===pinned?"比較終了":"固定比較"):"今を固定";
+  $("pressInitial").querySelector("span").textContent=fixed&&fixed!==pinned?"比較終了":"初期比較";
+  if(fixed){
+   root.querySelector(".press-labels b").textContent=fixed===pinned?"固定":"初期";
+   $("pressReturn").textContent=fixed===pinned?"固定に戻す":"初期に戻す";
+  }
   for(const n of root.querySelectorAll("#pressComparison,.press-compare,.press-labels"))n.hidden=!fixed;
   $("spaceVal").textContent=String(s.space??42);
   const swatches=studioInks(s),chips=$("pressChips");
@@ -248,13 +271,6 @@ export function mount(root,{url,recipes}) {
   const impression=impressionFor(recipes.directions[Number(button.dataset.direction)][0]);
   changed="c";change({c,a,p,finish,impression,...(!state.public.scene?{scene:"harbor"}:{})});feedback();
  };
- for(const button of root.querySelectorAll("[data-jump]")){
-  button.setAttribute("aria-controls",button.dataset.jump);
-  button.onclick=()=>{
-   const el=$(button.dataset.jump);
-   el.focus({preventScroll:true});el.scrollIntoView({block:"start"});
-  };
- }
  function importColors(){
   try{
    const c=window.FragmentaTools.getSettings().color;
@@ -265,26 +281,43 @@ export function mount(root,{url,recipes}) {
  }
  $("pressImport").onclick=importColors;
  $("pressGrid").onclick=()=>change({guide:state.public.guide?"":"thirds"},{},false);
- $("pressUndo").onclick=()=>{
-  if(!undo.length)return;
-  state=undo.pop();drag=null;resetClock();setControls();refresh();signalSave();feedback("一つ前の条件に戻しました。");
- };
- $("resetAll").onclick=()=>{
-  restore({public:{c:"",a:"",p:"",finish:"",mode:"ja"}});
-  signalSave();feedback("制作条件を解除しました。保存済みの案はそのままです。");
- };
+ function travel(from,to,message){
+  if(!from.length)return;
+  to.push(snapshot());state=from.pop();drag=null;changed=null;
+  resetClock();setControls();refresh();signalSave();feedback(message);
+ }
+ $("pressUndo").onclick=()=>travel(undo,redo,"一つ前の条件に戻しました。");
+ $("pressRedo").onclick=()=>travel(redo,undo,"変更をやり直しました。");
+ function useBaseline(base,message){
+  if(!sameConditions(state,base))capture();
+  state=clean({public:base.public,personal:base.personal});drag=null;changed=null;
+  stop();frame=base.frame||0;fixed=pinned=null;
+  clock();setControls();refresh();signalSave();feedback(message);
+ }
+ $("resetAll").onclick=()=>useBaseline(initial,"この案を開いた時の条件に戻しました。");
+ function comparisonLabel(){return fixed===pinned?"固定した案":"初期の案"}
+ function compareTo(base){
+  stop();fixed=base;lastPaint="";$("pressWipe").value="50";$("pressWipe").oninput();clock();refresh();
+  feedback(fixed?"左が"+comparisonLabel()+"、右が編集中です。":"比較を終了しました。");
+ }
  $("pressFreeze").onclick=()=>{
-  stop();fixed=fixed?null:{...snapshot(),frame};lastPaint="";$("pressWipe").value="50";$("pressWipe").oninput();clock();refresh();
-  feedback(fixed?"左が固定、右が編集中。設定を一つ動かして比べてください。":"比較を終了しました。");
+  if(pinned&&fixed===pinned)pinned=null;
+  else if(!pinned)pinned={...snapshot(),frame};
+  compareTo(pinned);
+ };
+ $("pressInitial").onclick=()=>{
+  compareTo(fixed&&fixed!==pinned?null:{...initial,frame:0});
  };
  $("pressReturn").onclick=()=>{
-  if(!fixed)return;
-  capture();state={public:{...fixed.public},personal:{...fixed.personal}};stop();frame=fixed.frame;fixed=null;
-  clock();setControls();refresh();signalSave();feedback("固定した案に戻しました。");
+  if(fixed)useBaseline(fixed,comparisonLabel()+"に戻しました。");
  };
  $("pressWipe").oninput=()=>{
   art.style.setProperty("--press-wipe",$("pressWipe").value+"%");
-  $("pressWipe").setAttribute("aria-valuetext","固定した案が左 "+$("pressWipe").value+"%");
+  const labels=root.querySelector(".press-labels");
+  labels.firstElementChild.hidden=$("pressWipe").value==="0";
+  labels.lastElementChild.hidden=$("pressWipe").value==="100";
+  $("pressWipe").setAttribute("aria-label",comparisonLabel()+"が左に占める割合");
+  $("pressWipe").setAttribute("aria-valuetext",comparisonLabel()+"が左 "+$("pressWipe").value+"%");
  };
  $("pressPNG").onclick=()=>{
   const out=document.createElement("canvas");
@@ -380,6 +413,7 @@ export function mount(root,{url,recipes}) {
  $("scene").options[0].disabled=true;
  resetClock();setControls();refresh();resize();
  plans?.mount(root.studio,url);
+ setupPanels(root,recipes);
  root.setAttribute("data-ready","true");
  return root.studio;
 }

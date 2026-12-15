@@ -164,6 +164,25 @@
         letter-spacing: 0.06em;
       }
     }
+
+    :focus-visible{outline:3px solid #1276bc;outline-offset:2px}
+    button, nav a{white-space:nowrap}
+    button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+    .carry,#lesson{text-wrap:pretty}
+    .carry{font-size:14px;line-height:1.65;border-top:1px solid #aaa99f;padding:12px 0}
+    .carry a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;font-weight:600}
+    #mode{font-size:14px;color:#85361f;min-height:1.6em}
+    @media(max-height:500px){main section{position:static}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+    nav button:nth-child(3){flex:1.6}
+    canvas{touch-action:pan-y pinch-zoom}
+    #controls .axis{display:grid;grid-template-columns:1fr auto;align-items:center;margin:8px 0}
+    .axis label{display:block;margin:0}
+    @media(max-width:860px) and (min-height:660px) and (max-width:540px){
+      figure{position:sticky;top:0;background:#f4f2eb;z-index:1;padding-bottom:4px}
+      html{scroll-padding-top:calc(62vw + 60px)}
+    }
   </style>
   <header><a href="/" id="home"><b>Fragmenta</b></a><small>光の距離　／　四つの習作</small></header>
   <nav aria-label="作品">
@@ -181,7 +200,7 @@
     <aside>
       <h1></h1>
       <p id="lesson"></p>
-      <div id="controls"></div>
+      <div id="mode" role="status"></div><div id="controls"></div>
       <div class="tools">
         <button id="compare" aria-pressed="false">初期と比較</button
         ><button id="undo">戻す</button><button id="reset">初期に戻す</button>
@@ -189,10 +208,13 @@
     </aside>
   </main>
   <footer>
-    <button id="png">PNG ↓</button><a id="entry">図鑑へ ↗</a
-    ><a id="make">この題材で制作を始める ↗</a>
+    <button id="png">PNG ↓</button><a id="entry"></a>
   </footer>
-  <small>制作室では同じ題材を模式図で試せます。展示の細かな調整値は引き継ぎません。</small>
+  <div class="carry" role="region" aria-label="制作室へ">
+    <div id="transfer"></div>
+    <a id="make">この作品から制作する ↗</a>
+    <a id="merge"></a>
+  </div>
   <script>
     /* ART */
   </script>
@@ -209,7 +231,6 @@
           "消失点",
           "人物の大きさ",
           "広角 → 望遠",
-          "C-037",
           "city",
         ],
         [
@@ -219,7 +240,6 @@
           "水平線を下げる",
           "風の強さ",
           "遠景の霧",
-          "C-040",
           "cape",
         ],
         [
@@ -229,7 +249,6 @@
           "光源の位置",
           "正面 → 斜め",
           "広角 → 望遠",
-          "A-019",
           "camera",
         ],
         [
@@ -239,7 +258,6 @@
           "正面 → 側面",
           "あおり → 俯瞰",
           "姿勢",
-          "P-014",
           "harbor",
         ],
       ];
@@ -259,8 +277,7 @@
         compare = false,
         drag,
         frame,
-        timer,
-        lastLink;
+        timer;
       function paint(target, values, lines, fast = false) {
         const c = target.getContext("2d");
         c.save();
@@ -296,38 +313,38 @@
       function sync() {
         $("#compare").setAttribute("aria-pressed", compare);
         $("#compare").textContent = compare ? "編集案へ" : "初期と比較";
-        if (lastLink !== index + "/" + (compare ? 3 : states[index][2])) {
-          lastLink = index + "/" + (compare ? 3 : states[index][2]);
-          const [, , , , , , defaultEntry, scene] = plates[index];
-          const value = compare ? initial(index)[2] : states[index][2];
-          const entry = index === 2 ? (value < 34 ? "A-019" : value > 66 ? "A-021" : "A-020")
-            : index === 3
-              ? ["P-009", "P-001", "P-013", "P-014", "P-007", "P-017"][
-                  compare ? 3 : states[index][2]
-                ]
-              : defaultEntry;
-          const prefix =
-            location.href === "about:srcdoc"
-              ? parent.location.href.split("#")[0] + "#"
-              : "";
-          $("#home").href = prefix + "/";
-          $("#entry").textContent = "関連する表現を学ぶ ↗";
-          $("#entry").href = prefix + "/entry/" + entry + "/";
-          $("#make").href =
-            prefix +
-            "/make/?scene=" +
-            scene + (index === 3 && [0,5].includes(value) ? "" :
-            "&" +
-            entry[0].toLowerCase() +
-            "=" +
-            entry);
-        }
+        const displayed = compare ? initial(index) : states[index];
+        const mode = compare ? "初期を表示中。操作するとその項目を編集案に反映します。" : "編集案を表示中";
+        if ($("#mode").textContent !== mode) $("#mode").textContent = mode;
+        const [x, y, value] = displayed;
+        const lens = value < 34 ? "A-019" : value > 66 ? "A-021" : "A-020";
+        const lensName = {"A-019":"広角","A-020":"標準","A-021":"望遠"}[lens];
+        const pose = ["P-001","P-001","P-013","P-014","P-007",null][value];
+        const poseName = value === 0 ? "立位を片足重心で近似" : names[value];
+        const light = x < 50 ? "side" : "reverse";
+        const view = y < 34 ? "A-008" : y > 66 ? "A-010" : "A-007";
+        const viewName = {"A-008":"あおり","A-010":"俯瞰","A-007":"目の高さ"}[view];
+        const [entry, study, extra, condition, item, description] = [
+          [lens, lensName, "c=C-037&light=low&p=P-001", "a="+lens, lensName, "高架の街・透視図法・夜の照明・片足重心"],
+          ["C-040", "地平線の高さ", "a=A-007", "c=C-040", "地平線の構図", "岬の灯台・目の高さ"],
+          [lens, lensName, x===50 ? "" : "light="+light, "a="+lens, lensName, "二眼のカメラ・"+(x===50?"初期照明":x<50?"左光":"右光")],
+          [pose || "P-017", pose ? poseName : "関連する構えと予備動作", pose ? "a="+view : "", pose ? "p="+pose : "a="+view, pose ? poseName : viewName, "埠頭の旅人・"+(pose ? viewName : "しゃがみ非対応のため片足重心")],
+        ][index];
+        const prefix = location.href === "about:srcdoc" ? parent.location.href.split("#")[0] + "#" : "";
+        $("#home").href = prefix + "/";
+        $("#entry").textContent = study+"を学ぶ ↗";
+        $("#entry").href = prefix + "/entry/" + entry + "/";
+        $("#make").href = prefix + "/make/?transfer=new&scene="+plates[index][6]+"&"+condition+(extra?"&"+extra:"");
+        $("#merge").href = prefix + "/make/?transfer=merge&"+condition;
+        $("#merge").textContent = "今の案に「"+item+"」だけ取り込む ↗";
+        $("#transfer").textContent = "制作室では「"+description+"・"+item+"」の模式図で始めます。細かな数値は引き継ぎません。";
+        $("#guide").textContent=guide?"線を隠す":"補助線";
         $("#guide").setAttribute("aria-pressed", guide);
         $("#undo").disabled = !history[index].length;
-        document.querySelectorAll("#controls label").forEach((l, k) => {
-          l.lastElementChild.value = states[index][k];
+        document.querySelectorAll("#controls .axis").forEach((l, k) => {
+          l.lastElementChild.value = displayed[k];
           if (l.querySelector("output"))
-            l.querySelector("output").value = states[index][k];
+            l.querySelector("output").value = displayed[k];
         });
       }
       function remember() {
@@ -360,18 +377,18 @@
         $("#controls").innerHTML = [x, y, z]
           .map(
             (label, k) =>
-              "<label>" +
-              label +
+              `<div class="axis"><label for="axis-${k}">` +
+              label + "</label>" +
               (i === 3 && k === 2
-                ? "<select>" +
+                ? `<select id="axis-${k}">` +
                   names
                     .map(
                       (n, j) => '<option value="' + j + '">' + n + "</option>",
                     )
                     .join("") +
                   "</select>"
-                : '<output></output><input type="range" min="0" max="100">') +
-              "</label>",
+                : `<output aria-hidden="true" for="axis-${k}"></output><input id="axis-${k}" type="range" min="0" max="100">`) +
+              "</div>",
           )
           .join("");
         document.querySelectorAll("input,select").forEach((el, k) => {
@@ -392,7 +409,7 @@
       canvas.onpointerdown = (e) => {
         if (!e.isPrimary) return;
         canvas.setPointerCapture(e.pointerId);
-        drag = { start: e.clientX, value: states[index][0] };
+        drag = { start: e.clientX, value: compare ? initial(index)[0] : states[index][0] };
       };
       canvas.onpointermove = (e) => {
         if (!drag || !e.isPrimary) return;

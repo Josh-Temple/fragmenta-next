@@ -1,9 +1,8 @@
 // Run after node atlas/build.mjs. These gates exercise the UI engine, not just the legacy composer.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { clean, STUDIO_OPTIONS, STUDIO_DEFAULT } from "./schema.mjs";
 import { composeStudio, coverage, studioWarnings, studioScopes } from "./prompt.mjs";
-const recipes = JSON.parse(readFileSync(new URL("../../dist/recipes.json", import.meta.url)));
+import {recipes,published} from "./test-recipes.mjs";
 const make = (s, ref) => composeStudio(recipes, s, ref);
 const { c, a, p, finish, mode, scene } = STUDIO_OPTIONS;
 assert.equal(new Set([...c,...a,...p,...finish]).size,108);
@@ -11,10 +10,11 @@ assert.deepEqual(Object.keys(recipes.names).sort(),[...c,...a,...p,...finish].so
 let cases=0;
 function check(axes) {
   for (const mode of ["ja","tokens","stillEn","videoEn"]) {
-    const {text}=make({...axes,mode,subject:"a paper crane",setting:"a port"});
+    const {text,omitted}=make({...axes,mode,subject:"a paper crane",setting:"a port"});
     assert(text.length>8&&!/(undefined|null|\{subject\}|\{setting\})/.test(text),JSON.stringify(axes));
     if(["ja","tokens"].includes(mode)) {
-      for(const id of Object.values(axes))assert(text.includes(id),text);
+      assert(!/[CAP]-\d{3}/.test(text),text);
+      for(const id of Object.values(axes))assert(omitted.some(line=>line.includes(id)),id);
     }
     cases++;
   }
@@ -33,6 +33,7 @@ for(const f of finish)for(const m of Object.keys(mode)){
   const out=make({...STUDIO_DEFAULT,mode:m,finish:f,subject:"静かな 海",avoid:"看板",movement:"push",duration:7});
   assert(out.text.length>3&&!/undefined|\[object Object\]/.test(out.text),m+"/"+f);
   if(m==="json")assert(JSON.parse(out.text).source.includes(f));
+  else assert(!/[CAP]-\d{3}/.test(out.text),out.text);
 }
 const warnings=[
   {a:"A-005",p:"P-001"},
@@ -47,7 +48,7 @@ for(const choice of warnings){
   assert(warning,JSON.stringify(choice));
   assert.equal(studioWarnings({...choice,...(warning.patch||{[warning.key]:warning.value})}).length,0);
 }
-assert(make(warnings[0]).advice.includes("A-002"));
+assert.equal(make(warnings[0]).warnings[0].value,"A-002");
 assert(make({...STUDIO_DEFAULT,mode:"stillEn"}).text.includes("rule of thirds"));
 for(const scene of ["camera","cape"]){
   const input={scene,p:"P-014",c:"C-088",end:"C-088",mode:"json",view:"video",a:"A-018"};
@@ -96,4 +97,16 @@ for(const [impression,name] of Object.entries(STUDIO_OPTIONS.impression)){
  assert(make(start).text.includes("方向｜"+name+"\n"));
  const adjusted=make({...start,c:"",mood:"透明感",purpose:"poster"}).text;
  assert(adjusted.includes(name+"（個別設定） ／ 透明感 ／ ポスター"));
+}
+
+for(const [, ,axes] of published.directions){
+ const [c,a,p,finish]=axes.split(" ");
+ for(const scene of Object.keys(STUDIO_OPTIONS.scene))
+ for(const mode of Object.keys(STUDIO_OPTIONS.mode)){
+  const {text,omitted}=composeStudio(published,{...STUDIO_DEFAULT,c,a,p,finish,mode,scene});
+  assert(text && !/undefined/.test(text));
+  assert(omitted.some(row=>row.includes(c)));
+  if(mode!=="json")assert(!/[CAP]-\d{3}/.test(text));
+  else assert(JSON.parse(text).source.includes(c));
+ }
 }

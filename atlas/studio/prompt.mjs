@@ -201,7 +201,7 @@ export function coverage(id,s={}) {
 const studioSubjects={
  harbor:["埠頭にいる旅人","a traveller","対岸の見える港","a harbour with the far shore in view"],
  city:["高架を渡る旅人","a lone traveller","高層街の歩道","an elevated walkway between city towers"],
- camera:["二眼レフカメラ","a twin-lens reflex camera","斜めの光が入る卓上","a table crossed by diagonal light"],
+ camera:["二眼レフカメラ","a twin-lens reflex camera","卓上","a tabletop"],
  cape:["岬の灯台","a lighthouse","岩礁の連なる岬","a rocky headland above the water"],
 };
 const natural={
@@ -216,11 +216,11 @@ export function studioWarnings(s) {
  const note=(text,key,value,patch)=>messages.push({text,key,value,patch});
  const words=[s.subject,s.action,s.gaze,s.mood,s.lock,s.change].filter(Boolean).join(" ");
  if(studioIsPerson(s)&&["A-005","A-006"].includes(s.a)&&s.p)
-  note("顔の寄りでは足元や全身の重心が見えません。全身を見せるなら A-002 が向きます。","a","A-002");
+  note("顔の寄りでは足元や全身の重心が見えません。全身を見せるなら、頭から足元まで収めましょう。","a","A-002");
  if(studioIsPerson(s)&&s.a==="A-011"&&(/正面|カメラ目線|front|look at (?:the )?camera/i.test(words)||s.p==="P-019"))
   note("真上からは正面の表情が隠れます。目の高さで試せます。","a","A-007");
  if((s.a==="A-021"&&s.lens&&s.lens<70)||(s.a==="A-019"&&s.lens>80)||((s.a==="A-021"||s.lens>80)&&/広角|wide.angle/i.test(words)))
-  note("望遠の圧縮と広角の誇張は同じ撮影条件では両立しません。両方を広角にそろえるなら A-019・24 mm に。","lens",24,{a:"A-019",lens:24});
+  note("望遠の圧縮と広角の誇張は同じ撮影条件では両立しません。両方を広角にそろえるなら 24 mm に。","lens",24,{a:"A-019",lens:24});
  if(studioIsPerson(s)&&(["A-003","A-004","A-005","A-006"].includes(s.a)||s.lens>=135)&&/全身|足元|head.to.toe|full.body/i.test(words))
   note("全身が必要なら、寄りをやめて足元まで収めるか、撮影距離を確保します。","a","A-002",s.lens>=135?{a:"A-002",lens:50}:undefined);
  if(studioIsPerson(s)&&s.p==="P-014"&&/完全に静止|直立不動|静止した|動かない|still figure|motionless/i.test(words))
@@ -294,9 +294,8 @@ export function composeStudio(recipes,choice,ref) {
  const prevent=studioJoin(active.filter(id=>!adapted(id)).flatMap(id=>recipes.specs[id]?.negativeHints||[])," / ");
  const avoid=studioJoin([s.avoid&&"指定："+s.avoid,avoidWords&&"曖昧な語　"+avoidWords,prevent&&"破綻を防ぐ観点　"+prevent],"\n");
  const jpDirectives=active.map(id=>{
-  if(s.lens&&["A-019","A-020","A-021"].includes(id))return id+"　焦点距離は個別の指定を優先し、主役の大きさを保つ。";
-  if(adapted(id))return id+"　"+adapted(id)[0]+"。";
-  return id+"　"+recipes.names[id][0]+"｜"+directionJa(id)+"。";
+  if(s.lens&&["A-019","A-020","A-021"].includes(id))return "焦点距離を変えても主役の大きさを保つ。";
+  return (adapted(id)?.[0]||directionJa(id))+"。";
  });
  const lightEn=natural.light[s.light],styleEn=natural.art[s.art];
  const cues=[
@@ -335,7 +334,9 @@ export function composeStudio(recipes,choice,ref) {
  const intent=studioJoin([
   s.purpose&&label("purpose")+"のための"+(video?"動画":"静止画")+"。",place+"で、"+subject+"を主役にする。",
   ...jpDirectives,
-  studioJoin([...values(["lens","space","gaze","moment","action","light","material","art","mood","time","aspect"]),colors&&"配色："+colors],"。"),
+  s.light&&({side:"左から光を当てる。",reverse:"右から光を当てる。",back:"逆光で輪郭を際立たせる。",flat:"曇天の柔らかい光で影を抑える。",low:"夜の照明で明るい部分を絞る。"})[s.light],
+  s.art&&label("art")+"を生かす。",
+  studioJoin([...values(["lens","space","gaze","moment","material","mood","time"]),s.aspect&&"画面比："+s.aspect,colors&&"配色："+colors],"、"),
   video?shot.join("\n"):values(["lock","change"]).join("。")
  ],"\n");
  const preset=recipes.directions?.find(row=>row[0]===label("impression"));
@@ -346,9 +347,9 @@ export function composeStudio(recipes,choice,ref) {
   case "ja":text=intent;break;
   case "stillEn":text=studioJoin(cues);break;
   case "videoEn":text=studioJoin([...cues.filter(v=>!s.action||!String(v).startsWith("Subject action:")),...videoEn]);break;
-  case "tokens":text=studioJoin([subject,place,...fields.map(([k,v])=>k+"　"+studioJoin(v,", ")),...values(["gaze","moment","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
+  case "tokens":text=studioJoin([subject,place,...fields.map(([,v])=>studioJoin(v,", ")),...values(["gaze","moment","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
   case "short":text=studioJoin([subject,place,...fields.map(([,v])=>v[0]),s.art&&label("art"),s.light&&label("light"),s.aspect],", ");break;
-  case "story":text=shot.join("\n")+ (source.length?"\n\n参照　"+source.join(" / "):"");break;
+  case "story":text=shot.join("\n");break;
   case "brief":text=studioJoin(["方向｜"+(direction||"未指定"),intent,"再確認｜意図した主役が、縮小しても見分けられるか。",s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
   case "changes":
    text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&(video||!motionKeys.includes(k))&&(studioIsPerson(s)||!["p","gaze"].includes(k))&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
@@ -363,5 +364,6 @@ export function composeStudio(recipes,choice,ref) {
  if(!s.avoid&&mode!=="negative")omitted.push("明示しない回避語は本文に混ぜません。");
  if(s.avoid&&!["negative","brief","json"].includes(mode))omitted.push("避けたい表現は下の別欄から取得できます。");
  if(!video&&motionKeys.some(k=>choice[k]))omitted.push("ショット設定は動画・ショット設計にのみ反映します。");
- return {text,advice:warnings.map(v=>v.text).join("　")||"参照　"+(source.join(" ／ ")||"入力した条件"),avoid,warnings,omitted};
+ if(source.length)omitted.unshift("図鑑の参照　"+source.join(" ／ "));
+ return {text,advice:warnings.map(v=>v.text).join("　"),avoid,warnings,omitted};
 }
