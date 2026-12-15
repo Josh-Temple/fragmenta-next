@@ -1,0 +1,407 @@
+[
+ {
+  "name": "flow",
+  "rows": [
+   {
+    "s": "[data-direction=\"4\"]",
+    "delta": 0,
+    "elapsed": 134,
+    "pct": 26
+   },
+   {
+    "s": "#scene",
+    "v": "city",
+    "delta": 0,
+    "elapsed": 44,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 145,
+    "elapsed": 96,
+    "pct": 26
+   },
+   {
+    "s": "#c",
+    "v": "C-002",
+    "delta": 0,
+    "elapsed": 59,
+    "pct": 26
+   },
+   {
+    "s": "#a",
+    "v": "A-002",
+    "delta": 0,
+    "elapsed": 53,
+    "pct": 26
+   },
+   {
+    "s": "#p",
+    "v": "P-003",
+    "delta": 0,
+    "elapsed": 38,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressLight]",
+    "delta": 0,
+    "elapsed": 89,
+    "pct": 26
+   },
+   {
+    "s": "#light",
+    "v": "side",
+    "delta": 0,
+    "elapsed": 38,
+    "pct": 26
+   },
+   {
+    "s": "#palette",
+    "v": "moss",
+    "delta": 0,
+    "elapsed": 49,
+    "pct": 26
+   },
+   {
+    "s": "#pressFreeze",
+    "delta": 93,
+    "elapsed": 103,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 0,
+    "elapsed": 75,
+    "pct": 26
+   },
+   {
+    "s": "#space",
+    "v": "1",
+    "delta": 0,
+    "elapsed": 90,
+    "pct": 26
+   },
+   {
+    "s": "#pressFreeze",
+    "delta": 15,
+    "elapsed": 113,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressOutput]",
+    "delta": 0,
+    "elapsed": 83,
+    "pct": 26
+   },
+   {
+    "s": "#mode",
+    "v": "stillEn",
+    "delta": 0,
+    "elapsed": 34,
+    "pct": 26
+   },
+   {
+    "s": "#pressCopy",
+    "delta": 0,
+    "elapsed": 67,
+    "pct": 26
+   },
+   {
+    "s": "#pressPNG",
+    "delta": 62,
+    "elapsed": 368,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=studioPlans]",
+    "delta": 0,
+    "elapsed": 105,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-name]",
+    "v": "旅",
+    "delta": 0,
+    "elapsed": 54,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-save]",
+    "delta": 0,
+    "elapsed": 87,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-open][aria-label]",
+    "delta": 1038,
+    "elapsed": 161,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 143,
+    "elapsed": 85,
+    "pct": 26
+   },
+   {
+    "s": "#p",
+    "v": "P-007",
+    "delta": 0,
+    "elapsed": 60,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "transfer",
+  "rows": [
+   {
+    "s": "#merge",
+    "delta": 0,
+    "elapsed": 299,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "speed",
+  "rows": [
+   {
+    "s": "[data-direction=\"4\"]",
+    "delta": 0,
+    "elapsed": 132,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 145,
+    "elapsed": 74,
+    "pct": 26
+   },
+   {
+    "s": "#c",
+    "v": "C-002",
+    "delta": 0,
+    "elapsed": 47,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "pose",
+  "rows": [
+   {
+    "s": "#scene",
+    "v": "city",
+    "delta": 0,
+    "elapsed": 35,
+    "pct": 26
+   },
+   {
+    "s": "#p",
+    "v": "P-003",
+    "delta": 0,
+    "elapsed": 36,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "camera",
+  "rows": [
+   {
+    "s": "#scene",
+    "v": "camera",
+    "delta": 0,
+    "elapsed": 74,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressLight]",
+    "delta": 0,
+    "elapsed": 86,
+    "pct": 26
+   },
+   {
+    "s": "#palette",
+    "v": "moss",
+    "delta": 0,
+    "elapsed": 50,
+    "pct": 26
+   },
+   {
+    "s": "#light",
+    "v": "side",
+    "delta": 0,
+    "elapsed": 36,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "cape",
+  "rows": [
+   {
+    "s": "#scene",
+    "v": "cape",
+    "delta": 0,
+    "elapsed": 41,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 54,
+    "elapsed": 80,
+    "pct": 26
+   },
+   {
+    "s": "#a",
+    "v": "A-002",
+    "delta": 0,
+    "elapsed": 40,
+    "pct": 26
+   },
+   {
+    "s": "#space",
+    "v": "1",
+    "delta": 0,
+    "elapsed": 50,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "compare",
+  "rows": [
+   {
+    "s": "#pressFreeze",
+    "delta": 93,
+    "elapsed": 118,
+    "pct": 26
+   },
+   {
+    "s": "#space",
+    "v": "1",
+    "delta": 0,
+    "elapsed": 46,
+    "pct": 26
+   },
+   {
+    "s": "#pressFreeze",
+    "delta": 15,
+    "elapsed": 89,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "english",
+  "rows": [
+   {
+    "s": "[data-jump=pressOutput]",
+    "delta": 0,
+    "elapsed": 101,
+    "pct": 26
+   },
+   {
+    "s": "#mode",
+    "v": "stillEn",
+    "delta": 0,
+    "elapsed": 56,
+    "pct": 26
+   },
+   {
+    "s": "#pressCopy",
+    "delta": 253,
+    "elapsed": 104,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "png",
+  "rows": [
+   {
+    "s": "#pressPNG",
+    "delta": 62,
+    "elapsed": 379,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "save",
+  "rows": [
+   {
+    "s": "[data-jump=studioPlans]",
+    "delta": 0,
+    "elapsed": 119,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-name]",
+    "v": "旅",
+    "delta": 0,
+    "elapsed": 72,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-save]",
+    "delta": 14,
+    "elapsed": 65,
+    "pct": 26
+   },
+   {
+    "s": "[data-plan-open][aria-label]",
+    "delta": 487,
+    "elapsed": 156,
+    "pct": 26
+   },
+   {
+    "s": "[data-jump=pressFrame]",
+    "delta": 143,
+    "elapsed": 102,
+    "pct": 26
+   },
+   {
+    "s": "#space",
+    "v": "1",
+    "delta": 0,
+    "elapsed": 66,
+    "pct": 26
+   }
+  ]
+ },
+ {
+  "name": "video",
+  "rows": [
+   {
+    "s": "[data-jump=pressMotion]",
+    "delta": 0,
+    "elapsed": 98,
+    "pct": 26
+   },
+   {
+    "s": "#view",
+    "v": "video",
+    "delta": 0,
+    "elapsed": 57,
+    "pct": 26
+   },
+   {
+    "s": "#movement",
+    "v": "push",
+    "delta": 0,
+    "elapsed": 47,
+    "pct": 26
+   },
+   {
+    "s": "#view",
+    "v": "image",
+    "delta": 0,
+    "elapsed": 42,
+    "pct": 26
+   }
+  ]
+ }
+]

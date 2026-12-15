@@ -48,9 +48,15 @@ def test(engine):
         p.go_back()
         p.wait_for_selector('#list a')
         visit('/make/')
+        # Phase 09 groups the same controls into panels and disclosures.
+        if p.locator('[data-jump="pressFrame"]').count():
+            p.click('[data-jump="pressOutput"]')
+            p.locator('details:not([open]):has(#subject) > summary').click()
         p.fill('#subject','PrivateTest')
         p.press('#subject','Tab')
         expect(p.locator('#prompt')).to_have_value(__import__('re').compile('PrivateTest'))
+        if not p.is_visible('[data-plan-subject]'):
+            p.click('[data-jump="studioPlans"]')
         p.check('[data-plan-subject]')
         p.fill('[data-plan-name]','PrivateTest')
         p.click('[data-plan-save]')

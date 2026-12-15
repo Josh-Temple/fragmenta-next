@@ -127,7 +127,7 @@ function buildShelf(root) {
   root.innerHTML = `
     <div class="fp-heading"><h2>${studio ? "制作案を残す" : "制作案"}</h2><span data-plan-count></span></div>
     <p class="fp-note">${studio
-      ? "選んだ条件はこのブラウザに自動記録。主題と入力文を残すには、下で選んで名前を付けて保存してください。"
+      ? "通常の編集はこのブラウザに自動記録。試用中は記録を停止します。主題と入力文を残すには、下で選んで名前を付けて保存してください。"
       : "名前を付けた案は、制作室で開いて続きを作れます。お気に入りは下の別の一覧です。"}画像や試作中の入力欄は対象外です。</p>
     <p role="status" data-plan-blocked></p>
     <div data-plan-context></div>
@@ -209,12 +209,13 @@ function buildShelf(root) {
     box.replaceChildren();
     if (!studio) return;
     if (a.detached) {
-      box.append(node("p", "共有された案を試しています。手元の作業は変更していません。", "fp-alert"));
+      box.append(node("p", (a.transfer || "共有された案") + "｜試用中。手元の作業はそのままです。下のボタンで作業中の条件を置き換え、自動記録を再開します。", "fp-alert"));
       box.append(action("この条件で作業を続ける", "adopt", safe(() => {
         a.work.studio = data.filtered({studio:studio.snapshot()}).studio;
         a.detached=false;
         try { storeCurrent(); }
         catch (e) { a.detached=true; throw e; }
+        a.transfer = null;
         cleanLocation();
         tellStudio("今の選択条件をこの端末に記録しました。入力文は含めていません。");
         showWork();
@@ -269,6 +270,7 @@ function buildShelf(root) {
     finally { a.restoring=false; }
     a.previous = JSON.stringify(a.work.studio);
     a.detached = !plan.id;
+    a.transfer = null;
     $("subject").checked = $("text").checked = false;
     a.expire();
     $("name").value = plan.name || "";
@@ -429,11 +431,13 @@ function buildShelf(root) {
     render();
     say("「" + name + "」を保存しました。" +
         (settings.studio.personal ? "選んだ入力文を含みます。" : "入力文は含みません。"));
+    $("status").scrollIntoView({block:"nearest",behavior:"instant"});
   }
   if (studio) {
     if (notice) {
       notice.textContent = "";
       if (a.initialWarning || a.error) notice.textContent = a.initialWarning || a.error;
+      else if (a.transfer) notice.textContent = a.transfer + "｜試用中。残すには「保存」へ。";
       else if (a.detached) notice.textContent = "共有案を試しています。手元の作業は変わりません。";
       else if (a.selected) notice.textContent = "「" + a.selected.name + "」を開きました。";
     }

@@ -13,7 +13,7 @@ const {composeStudio, coverage, studioWarnings, studioScopes} = await moduleAt("
 const {STUDIO_OPTIONS:options, clean} = await moduleAt("schema.mjs");
 const catalog = load("docs/requirements/CONTENT_CATALOG.json");
 const discovery = load("docs/requirements/DISCOVERY.json");
-const {specs} = load("dist/recipes.json");
+const specs = {...Object.fromEntries(catalog.filter(x=>["composition","angles","poses"].includes(x.section)).map(x=>[x.id,x.promptSpec])),...load("dist/recipes.json").specs};
 const recipes = buildRecipes(specs, catalog, discovery);
 const ids = new Set(Object.keys(recipes.names));
 assert.equal(ids.size, 108);
@@ -40,9 +40,9 @@ const get = input => {
 };
 const four = input => {
   for (const mode of modes) {
-    const {text} = get({...input,mode,subject:"a paper crane",setting:"a port"});
+    const {text,omitted} = get({...input,mode,subject:"a paper crane",setting:"a port"});
     if (mode === "ja" || mode === "tokens") {
-      for (const axis of axes) if (input[axis]) assert.ok(text.includes(input[axis]), JSON.stringify({input,mode,text}));
+      for (const axis of axes) if (input[axis]) assert.ok(!/[CAP]-[0-9]{3}/.test(text) && omitted.some(line=>line.includes(input[axis])), JSON.stringify({input,mode,text}));
     }
   }
 };
@@ -70,7 +70,7 @@ for (const scene of ["harbor","city","camera","cape"]) {
         assert.ok(result.omitted.some(line => line.includes(id)));
         if (mode!=="json") assert.ok(!result.text.includes(id));
       } else if (mode==="ja" || mode==="tokens") {
-        assert.ok(result.text.includes(id),JSON.stringify({entry,mode,result}));
+        assert.ok(!/[CAP]-[0-9]{3}/.test(result.text) && result.omitted.some(line=>line.includes(id)),JSON.stringify({entry,mode,result}));
       }
       if (mode==="json") assert.deepEqual(JSON.parse(result.text).source, scope==="X"?[]:[id]);
       matrix++;
@@ -93,6 +93,6 @@ for (const [input, key, value] of examples) {
   assert.ok(warnings.some(x=>x.key===key && x.value===value),JSON.stringify({input,warnings}));
   assert.equal(before,JSON.stringify(input));
 }
-assert.match(composeStudio(recipes,{a:"A-005",p:"P-001"}).advice,/A-002/);
+assert.match(composeStudio(recipes,{a:"A-005",p:"P-001"}).advice,/足元/);
 assert.equal(composeStudio(recipes,{}).text,"");
 console.log(JSON.stringify({cases, matrix, byScene, fallback, warnings: examples.length},null,2));

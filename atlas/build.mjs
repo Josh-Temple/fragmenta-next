@@ -315,7 +315,7 @@ subjects.forEach((id, i) => save("exhibition/" + id + "/index.html",
 const styleAssets = assets(save, process.argv.includes("--offline"));
 const uiFiles = uiAssets(save, ids, process.argv.includes("--offline"));
 const studioJS = (() => {
-  const files = ["schema", "render", "prompt", "client"];
+  const files = ["schema", "render", "prompt", "panels", "client"];
   return "(()=>{\n" + files.map((name) => publicStudioSource(load("studio/"+name+".mjs"), catalog)
     .replace("/*PUBLIC_IDS*/null", JSON.stringify([...allowed]))
     .replace(/^import [^;]+;[ \t]*$/gm, "")

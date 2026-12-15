@@ -220,6 +220,37 @@ function restoreUI(id, url) {
   if (ui.id !== id) throw Error("別の作品の設定です。");
   return ui;
 }
+// Old galleries used scene=... without an explicit transfer flag.
+function isExhibition(url) {
+  return url.searchParams.has("transfer") || url.searchParams.has("scene");
+}
+function exhibition(url, a, defaults) {
+  const params = url.searchParams;
+  const type = params.get("transfer") ?? "new";
+  const fields = {scene:"題材", light:"光", c:"構図", a:"視点", p:"姿勢",
+    finish:"様式", space:"余白", lens:"焦点距離", palette:"配色", aspect:"画面比", art:"画風"};
+  const fail = () => { throw Error("展示の条件を確認してください。"); };
+  if (!["new","merge"].includes(type) || params.getAll("transfer").length > 1) fail();
+  const patch = {};
+  for (const [key, value] of params) {
+    if (key === "transfer") continue;
+    if (!Object.hasOwn(fields,key) || Object.hasOwn(patch,key)) fail();
+    if (key === "space" || key === "lens") {
+      if (!/^\d{1,3}$/.test(value)) fail();
+      patch[key] = Number(value);
+    } else patch[key] = value;
+  }
+  if (!Object.keys(patch).length || (type === "new" && !patch.scene)) fail();
+  const previous = a.work.studio ?? {public:defaults};
+  const base = type === "new" ? defaults : previous.public;
+  // Never pre-save a gallery link. Validate the entire candidate first.
+  const view = data.settings({...a.work,studio:{public:{...base,...patch}}});
+  a.detached = true;
+  a.transfer = type === "new" ? "展示からの新作" :
+    Object.keys(patch).map(key => fields[key]).join("・") + "だけを取り込み";
+  a.beforeTransfer = previous;
+  return view;
+}
 function fromAtlas(url, work) {
   // 07E deep links provide one or several axes. Never clear unmentioned
   // axes. The legacy studio never wrote a private input to these links.
@@ -261,7 +292,9 @@ function openPage(url) {
     const href = e.target.closest("a")?.getAttribute("href");
     if (!href?.startsWith("/make/?")) return;
     try {
-      const patch = fromAtlas(new URL(href, "https://example.org"), a.work);
+      const target = new URL(href, "https://example.org");
+      if (isExhibition(target)) return;
+      const patch = fromAtlas(target, a.work);
       if (patch) { a.work = patch; storeCurrent(); }
     } catch (error) {
       // A validated one-axis URL can still be opened without localStorage.
@@ -274,7 +307,7 @@ function openPage(url) {
   const shelf = document.getElementById("planLibrary");
   if (shelf) buildShelf(shelf);
 }
-function start(url) {
+function start(url, defaults) {
   const a = active;
   let view;
   try {
@@ -292,7 +325,7 @@ function start(url) {
       if (!a.selected) throw Error("この端末に指定された制作案がありません。");
       view = a.selected.settings;
     } else {
-      view = fromAtlas(url, a.work);
+      view = isExhibition(url) ? exhibition(url, a, defaults) : fromAtlas(url, a.work);
     }
     if (view) a.work = data.filtered(view);
   } catch (e) {
@@ -313,4 +346,4 @@ function mount(studio) {
 }
 
 window.FragmentaPlans = { checkUI:data.checkUI, pins, pin, openPage, start, mount,
-  change, restoreUI, sendUI };
+  change, restoreUI, sendUI, beforeTransfer:() => active.beforeTransfer };

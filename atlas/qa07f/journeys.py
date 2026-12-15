@@ -41,7 +41,7 @@ def direction(room):
     expect_axes(p, RUN)
     expect(p.locator("#pressReason")).to_contain_text(reason)
     expect(p.locator("#pressReason")).to_contain_text("調整")
-    expect(p.locator("#prompt")).to_have_value(re.compile("C-005"))
+    expect(p.locator("#pressOmit")).to_contain_text("C-005")
     initial = artwork(p)
     room.capture(p, "suggestion")
     field(p, "c", "C-002")
@@ -73,7 +73,7 @@ def outputs(room):
         text = p.input_value("#prompt")
         assert len(text) > 30 and not any(x in text for x in ["undefined", "[object Object]", "{subject}"])
         if purpose in ("tokens", "ja"):
-            assert all(v in text for v in AXES.values()), (purpose, text)
+            assert all(v not in text and v in p.text_content("#pressOmit") for v in AXES.values()), (purpose, text)
         else:
             assert "rule of thirds" in text.lower()
         if purpose == "videoEn":
@@ -110,11 +110,11 @@ def warning(room):
     room.make(p)
     field(p, "a", "A-005")
     field(p, "p", "P-001")
-    expect(p.locator("#advice")).to_contain_text("A-002")
+    expect(p.locator("#advice")).to_contain_text("足元")
     expect_axes(p, {"a": "A-005", "p": "P-001"})
     advice = p.inner_text("#advice")
     field(p, "mode", "ja")
-    assert "A-005" in p.input_value("#prompt")
+    assert "顔と肩" in p.input_value("#prompt")
     resolution = p.locator("#pressResolve button").first
     show(resolution).scroll_into_view_if_needed()
     room.capture(p, "warning")

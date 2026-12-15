@@ -25,22 +25,44 @@ label{display:block;font-weight:600;font-size:14px}input{display:block;width:100
 .actions{gap:5px}.actions button{flex:auto;padding:8px}
 p{margin:10px 0 16px}.bar,footer{font-size:14px}
 @media(max-width:920px){main{display:block;margin-top:12px}section{position:sticky;top:0;z-index:2;background:#f6f3ec}header{padding:10px 0}nav{width:100%;gap:4px}nav>*{flex:auto;text-align:center;padding:9px 3px}#fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.bar{padding:8px 0}footer{justify-content:start;gap:18px}}
+
+    :focus-visible{outline:3px solid #1276bc;outline-offset:2px}
+    button, nav a{white-space:nowrap}
+    button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+    .carry,#lesson{text-wrap:pretty}
+    .carry{font-size:14px;line-height:1.65;border-top:1px solid #aaa99f;padding:12px 0}
+    .carry a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;font-weight:600}
+    #mode{font-size:14px;color:#85361f;min-height:1.6em}
+    @media(max-height:500px){main section{position:static}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+    input{height:40px}
+    #fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(min-width:921px){#fields{display:block}}
+    @media(max-width:920px) and (min-height:501px){html{scroll-padding-top:calc(53vw + 52px)}}
+    @media(max-width:359px){.actions button{padding-inline:4px}}
 </style>
 <header><strong>Fragmenta</strong><small>07G.1　光と重さ</small>
 <nav><button data-work="city">01　都市</button><button data-work="landscape">02　峡谷</button><a href="body.html">03　人体 ↗</a></nav></header>
 <main>
 <section>
 <figure><img id="poster" alt=""><canvas hidden></canvas></figure>
-<div class="bar"><span id="status" role="status"></span><a id="save" download="print.png" hidden>この構図を保存 ↓</a></div>
+<div class="bar"><span id="status"></span><a id="save" download="print.png" hidden>PNG（線なし）↓</a></div>
 </section>
 <aside><small id="number"></small><h1></h1><p id="lesson"></p>
+<div id="mode" role="status"></div>
 <div id="fields"></div>
 <div class="actions">
 <button id="grid" aria-pressed="false">三分割線</button>
 <button id="compare" aria-pressed="false">初期と比較</button>
-<button id="reset">戻す</button>
+<button id="reset">初期に戻す</button>
 </div>
-<p><a id="studio">制作室へ光の向きを送る ↗</a><br><span id="transfer"></span></p>
+<div class="carry">
+<div id="transfer"></div>
+<a id="studio">この作品から制作する ↗</a><br>
+<a id="merge">今の案に光だけ取り込む ↗</a><br>
+<a id="learn"></a>
+</div>
 </aside>
 </main>
 <footer>
