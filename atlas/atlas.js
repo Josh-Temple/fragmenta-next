@@ -292,28 +292,34 @@ async function index(url) {
     list.children[start]?.focus();
   };
   render();
-  list.addEventListener("click", (e) => {
-    const row = e.target.closest("a");
-    if (row)
-      history.replaceState(
-        {
-          row: row.getAttribute("href"),
-          offset: row.getBoundingClientRect().top,
-        },
-        "",
-      );
-  });
-  const prev = history.state;
-  if (prev?.row)
-    requestAnimationFrame(() => {
-      const row = [...list.children].find(
-        (a) => a.getAttribute("href") === prev.row,
-      );
-      if (row) {
-        row.focus({ preventScroll: true });
-        window.scrollBy(0, row.getBoundingClientRect().top - prev.offset);
-      }
+  // The guide and the results can both link to the same entry.
+  const groups = [list, $("suggest")];
+  for (const group of groups) {
+    group.addEventListener("click", (e) => {
+      const row = e.target.closest("a");
+      if (!row || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      history.replaceState({
+        group: group.id,
+        row: row.getAttribute("href"),
+        offset: row.getBoundingClientRect().top,
+      }, "");
     });
+  }
+  function restoreRow() {
+    const prev = history.state;
+    if (!prev?.row || !Number.isFinite(prev.offset)) return;
+    const group = groups.find(el => el.id === prev.group) || list;
+    const row = [...group.querySelectorAll("a")].find(
+      a => a.getAttribute("href") === prev.row,
+    );
+    if (!row) return;
+    row.focus({ preventScroll: true });
+    window.scrollBy(0, row.getBoundingClientRect().top - prev.offset);
+  }
+  requestAnimationFrame(restoreRow);
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) requestAnimationFrame(restoreRow);
+  });
 }
 async function make(url) {
   const container = $("maker");
