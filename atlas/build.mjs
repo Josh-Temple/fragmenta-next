@@ -259,7 +259,7 @@ for (const x of catalog) {
       ? ui.detail(x,rel,detail)
       : section === "styles"
       ? styles.detail(x, rel)
-      : `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>
+      : `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>${rel && section !== "collections" ? '<a class="reader-next" href="#related">関連する項目 ↓</a>' : ""}
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
  ${section === "composition" ? compare(x) : section === "poses" ? poses.detail(x) : studio(id, ids)}
@@ -267,7 +267,7 @@ for (const x of catalog) {
  ${id === "tool-japanese-typography" ? typeTool : ""}${id === "tool-color-contrast" ? specimen : ""}
  ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
  ${bullets("使いどころ", x.use)}${bullets("見え方の理由", x.why)}${["composition", "poses"].includes(section) ? "" : `${bullets("作例", x.example)}${bullets("比べてみる", x.contrast)}${bullets("変えた条件", x.changed)}`}${bullets("注意点", x.avoid)}${bullets("確認すること", x.checks)}${bullets("企画段階の要件", x.acceptance)}
- ${rel ? "<section><h2>" + (section === "collections" ? "収録項目" : "関連する項目") + '</h2><ul class="related">' + rel + "</ul></section>" : ""}
+ ${rel ? '<section id="related" tabindex="-1"><h2>' + (section === "collections" ? "収録項目" : "関連する項目") + '</h2><ul class="related">' + rel + "</ul></section>" : ""}
  <section class="refs"><h2>出典と利用条件</h2>${detail || "<p>個別の参照資料は未登録です。</p>"}<p>${typeof rights === "string" ? esc(rights) : "旧版の許諾は対象の出力例に限られます。このページや図版への一括許諾はありません。"}</p></section></article>`,
   );
   cards.push({

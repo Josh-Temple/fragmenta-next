@@ -1039,3 +1039,4 @@ footer > a { display: flex; align-items: center; min-height: 44px; }
   font-weight: 600;
   font-size: 16px;
 }
+.reader > .reader-next { float: right; font-size: .9rem; padding-block: 0 8px; }
