@@ -119,7 +119,8 @@ with sync_playwright() as pw:
         assert 'この端末' in p.inner_text('#notice')
         click('nav a')
         q.fill('疾走感')
-        assert p.locator('#suggest a').count()==5
+        assert p.locator('#suggest a').count()==6
+        assert p.locator('#suggest .tryWork').get_attribute('href')=='/exhibition/pose/'
         click('#suggest a:last-child')
         p.wait_for_function("document.querySelector('#prompt')?.value.includes('C-005')",timeout=3000)
         assert p.input_value('#p')=='P-014' and p.input_value('#a')=='A-015'

@@ -30,6 +30,12 @@ save('about/index.html',read(out+'index.html').replace('視覚表現の図鑑 �
 <p>ページや素材はCloudflare Pagesから配信し、IPアドレスや検索語を含むリクエストURLが配信元に届く場合があります。URLを共有するときは検索条件や作品の設定にご注意ください。独自のアクセス解析や広告用トラッキングは導入していません。</p>
 <h2>素材とクレジット</h2><p>展示はFragmentaのオリジナル作品です。<a href="/prints/WASM-NOTICES.txt">描画に使用したライブラリの表示</a></p>
 <p>欧文書体はFontsource経由で取得したSIL Open Font Licenseのフォントを自サイトから配信しています。各書体の権利表示と許諾文をご覧ください。</p><p>${fonts}</p></article></main>`));
+import {metadata} from './seo.mjs';
+const cards=JSON.parse(read(out+'catalog.json')).cards;
+copyFileSync('share.js',out+'share.js');
+const linkBar = `<div data-public-link style="padding:12px 0;font-size:14px;line-height:1.65">
+<button type="button" hidden style="color:inherit;background:transparent;min-height:44px;font:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer"></button>
+<span role="status"></span><textarea aria-label="共有URL" hidden readonly style="width:100%"></textarea></div><script type="module" src="/share.js"></script>`;
 const urls=[];
 const works={city:'終電のあと',sea:'風待ちの岬',camera:'二つの瞳',pose:'風を切る'};
 for(const path of readdirSync(out,{recursive:true}).filter(p=>p.endsWith('.html'))){
@@ -39,13 +45,20 @@ for(const path of readdirSync(out,{recursive:true}).filter(p=>p.endsWith('.html'
   if(['index.html','about/index.html','404.html'].includes(path))
     html=html.replace('<script type="module" src="/atlas.js"></script>','').replace('<link rel="stylesheet" href="/styles/gallery.css">','');
   if(work)html=html.replace('光の距離 ｜',work+' ｜');
+  if(path.startsWith('entry/') || path==='find/index.html')
+    html=html.replace('</main>',linkBar+'</main>');
+  if(path.startsWith('exhibition/') || path==='prints/index.html')
+    html=html.replace('</html>',linkBar+'</html>');
   const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
   if(!title)throw Error(path);
-  const desc=title.split(' ｜')[0]+'。作品を動かして、構図や光が印象を変える仕組みを探る。Fragmentaの図鑑と制作室。';
-  const meta=error?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}"><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:description" content="${desc}"><meta property="og:image" content="${origin}/prints/share.jpg">`;
+  const {desc,markup}=error ? {markup:'<meta name="robots" content="noindex">'} : metadata(url,title,cards);
+  html=html.replace('<h1></h1>',()=>'<h1>'+title.split(' ｜')[0]+'</h1>')
+    .replace('<p id="lesson"></p>',()=>'<p id="lesson">'+desc+'</p>');
+  const meta=markup;
   save(path,html.replace('</title>',()=>'</title><link rel="icon" href="/favicon.svg">'+meta));
   if(!error)urls.push(url);
 }
 save('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.sort().map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');
 save('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Cache-Control: public, max-age=0, must-revalidate\n');
+execFileSync('python3',['social.py'],{stdio:'inherit'});

@@ -1028,3 +1028,14 @@ footer > a { display: flex; align-items: center; min-height: 44px; }
   #list .savedRow img { float: none; width: 100%; max-width: 140px; margin: 0 0 8px; display: block; }
   #list .compare p { font-size: 14px; }
 }
+
+#suggest a.tryWork,
+#suggest a.tryStudio {
+  display: block;
+  padding-block: 10px;
+  text-underline-offset: 4px;
+}
+#suggest a.tryStudio {
+  font-weight: 600;
+  font-size: 16px;
+}

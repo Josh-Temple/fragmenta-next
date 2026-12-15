@@ -1,3 +1,4 @@
+import { recommendations } from "./discovery.mjs";
 import { home } from "./home.mjs";
 import { lessons } from "./camera.mjs";
 import { publicStudioSource, studioPage, buildRecipes } from "./studio/pages.mjs";
@@ -151,9 +152,9 @@ const label = (x) => esc(x.titleJa);
 const simple = (id, text) =>
   `<a href="/entry/${id}/">${text || label(ids.get(id))} <i>↗</i></a>`;
 const points = discovery.directions
-  .map(([t]) => `<a href="${find(t)}">${t}</a>`)
+  .map(([t]) => `<a href="${find(t)}">${t === "逆光" ? "光の条件・逆光" : t}</a>`)
   .join("");
-const form = `<form action="/find/" role="search"><input type="search" name="q" aria-label="図鑑を検索" placeholder="印象、技法、IDで探す"><button aria-label="検索する">検索 ↗</button></form>`;
+const form = `<form action="/find/" role="search"><input type="search" name="q" aria-label="図鑑を検索" placeholder="例：孤独、上から、配色"><button aria-label="検索する">検索 ↗</button></form>`;
 const links = `<div class="keys">${points}</div>`;
 const works = catalog.filter((x) => x.section === "composition");
 
@@ -234,7 +235,6 @@ for (const x of catalog) {
     sectionJa,
     publication,
     description,
-    related,
     sources,
     rights,
   } = x;
@@ -246,7 +246,7 @@ for (const x of catalog) {
         `<p>${/^https?:\/\//.test(r.url) ? `<a href="${esc(r.url)}" rel="noreferrer">${esc(r.title || r.label || r.url)} ↗</a>` : esc(r.label || r.title)}<br>${esc(r.scope || r.note)} <small>${esc(r.rights)}</small></p>`,
     )
     .join("");
-  const rel = related
+  const rel = recommendations(x, ids)
     .map(
       (e) =>
         `<li>${simple(e.to)}${e.reason ? "<div>" + esc(e.reason) + "</div>" : ""}</li>`,
@@ -294,7 +294,7 @@ put(
   "見つかりません",
   '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
 );
-const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav><a href="/find/">索引</a><a href="/styles/">様式</a><a href="/ui/">UI</a><a href="/make/">制作</a><a href="/entry/tool-color-contrast/">配色</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/tools/">制作の道具 ↗</a><a href="/find/">全項目 ↗</a></footer>`;
+const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav aria-label="サイト内"><a href="/find/">検索</a><a href="/styles/">様式</a><a href="/ui/">UI</a><a href="/make/">制作室</a><a href="/tools/">道具</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/tools/">制作の道具 ↗</a><a href="/find/">全項目 ↗</a></footer>`;
 const galleryCSS = '<link rel="stylesheet" href="/styles/gallery.css">';
 const uiCSS = '<link rel="stylesheet" href="/ui/gallery.css">';
 const html = (title, body, gallery = false, studies = false) =>
@@ -329,7 +329,9 @@ save("atlas-07f.js", extraJS);
 for (const [path, { title, body }] of Object.entries(entries))
   save(
     path === "/404/" ? "404.html" : path + "index.html",
-    html(title, body, path === "/" || body.includes("data-ferry=") || path === "/entry/tool-color-contrast/" || path === "/entry/tool-japanese-typography/", body.includes("data-ui=")),
+    html(title, body, path === "/" || body.includes("data-ferry=") || path === "/entry/tool-color-contrast/" || path === "/entry/tool-japanese-typography/", body.includes("data-ui=")).replace(
+      /<header>.*?<\/header>/, header => header.replace('href="' + path + '"', 'href="' + path + '" aria-current="page"')
+    ),
   );
 const previews = Object.fromEntries(
   works.map((x) => [
@@ -349,6 +351,7 @@ save("camera.mjs", "export const lessons = " + JSON.stringify(lessons.filter(([i
 const pack = { cards, ...discovery };
 save("catalog.json", JSON.stringify(pack));
 copy("atlas.js", out + "atlas.js");
+copy("resume.js", out + "resume.js");
 save("atlas.css", load("atlas.css") + "\n" + extraCSS + "\n" + load("home.css"));
 mkdirSync(out + "study", { recursive: true });
 copy(src+"grain.png", out+"study/grain.png");

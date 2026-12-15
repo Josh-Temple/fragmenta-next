@@ -1,5 +1,5 @@
 // Keep controls mounted. Switching tools must not reset a field or a saved draft.
-export function setupPanels(root, recipes) {
+export function setupPanels(root, recipes, currentScene) {
  const tools=[...root.querySelectorAll("[data-jump]")];
  const stage=root.querySelector(".press-stage");
  const panel=button=>root.querySelector("#"+button.dataset.jump);
@@ -8,6 +8,7 @@ export function setupPanels(root, recipes) {
    button.setAttribute("aria-pressed",String(button===active));
    panel(button).hidden=button!==active;
   }
+  if(active.dataset.jump==="pressCompose")refreshSamples();
   if(!reveal)return;
   const section=panel(active);
   section.focus({preventScroll:true});
@@ -20,12 +21,18 @@ export function setupPanels(root, recipes) {
   button.setAttribute("aria-controls",button.dataset.jump);
   button.onclick=()=>open(button);
  }
- open(tools[0],false);
-
- // Fixed examples, independent of personal text and current settings.
- if(recipes)for(const button of root.querySelectorAll("[data-direction]")){
-  const [c,a,p,finish]=recipes.directions[Number(button.dataset.direction)][2].split(" ");
-  const sample=button.querySelector("canvas");
-  paintStudio(sample,{...STUDIO_DEFAULT,c,a,p,finish},{fast:true});
+ // Reuse the six canvases. Changes made on other panels cost nothing
+ // until the impression panel becomes visible again.
+ let rendered;
+ function refreshSamples(){
+  const scene=currentScene() || STUDIO_DEFAULT.scene;
+  if(!recipes || rendered===scene || panel(tools[0]).hidden)return;
+  for(const button of root.querySelectorAll("[data-direction]")){
+   const [c,a,p,finish]=recipes.directions[Number(button.dataset.direction)][2].split(" ");
+   paintStudio(button.querySelector("canvas"),{...STUDIO_DEFAULT,scene,c,a,p,finish},{fast:true});
+  }
+  rendered=scene;
  }
+ open(tools[0],false);
+ return refreshSamples;
 }

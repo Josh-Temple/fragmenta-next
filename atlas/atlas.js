@@ -143,6 +143,28 @@ async function index(url) {
     el.value = url.searchParams.get(k) || "";
   let limit = Number(url.searchParams.get("n")) || 20;
   limit = Math.max(20, Math.min(limit, cards.length));
+  // Only boost explicit intents. Keep literal matches and section filters.
+  const intents = [
+    ["奥行き 奥行 遠近感 遠近 パース perspective depth", "C-037 A-019 C-010 A-021"],
+    ["映画 映画風 シネマ cinematic cinema", "C-017 C-040 A-001"],
+    ["主役を目立たせる 主役を目立たせたい 主役を強調 背景ぼかし", "C-025 A-022 C-002"],
+    ["横から 横向き 真横 横顔 side", "A-015 P-013 P-014"],
+    ["上から 見下ろす 俯瞰 ふかん", "A-010 C-040"],
+    ["下から 見上げる", "A-008 A-019"],
+    ["動き 動作 movement", "P-014 motion-essentials P-013 kinetic-typography"],
+    ["かっこいい カッコいい カッコイイ 格好いい cool", "P-003 A-008 cyberpunk"],
+    ["シンプル 簡素 simple", "minimalism flat swiss"],
+    ["タイポグラフィ 書体 フォント typography", "tool-japanese-typography kinetic-typography readable-article"],
+    ["ボタン button", "elastic-button morph-fab"],
+  ];
+  const examples = new Map([
+    ["静けさ", ["静かな風景を描きたい 静かな風景", "「風待ちの岬」で空を広げる", "/exhibition/sea/"]],
+    ["孤独", ["孤独な感じにしたい 孤独な絵 さびしい 寂しい 淋しい ひとりぼっち 寂しげ 寂しい感じ 寂しい絵", "「終電のあと」で街と人の大きさを見比べる", "/exhibition/city/"]],
+    ["迫力", ["迫力のある画像を作りたい 迫力のある絵", "「空の渡し場」で画角倍率を上げる", "/prints/"]],
+    ["不安", ["不安な感じ", "「終電のあと」で消失点を端に寄せる", "/exhibition/city/"]],
+    ["疾走感", ["走る ダッシュ", "「風を切る」で走る姿を捉える", "/exhibition/pose/"]],
+    ["逆光", ["逆光の絵", "「空の渡し場」で光の向きを変える", "/prints/"]],
+  ]);
   const grouped = synonyms.map((g) => g.map(normalize));
   const sorted = grouped
     .flat()
@@ -171,11 +193,12 @@ async function index(url) {
       if (t) terms.push(grouped.find((g) => g.includes(t)) || [t]);
     }
     const theme = directions.find(([t, n]) =>
-      [t, ...n.split(" ")].map(normalize).includes(q),
+      [t, ...n.split(" "), ...(examples.get(t)?.[0] || "").split(" ").filter(Boolean)].map(normalize).includes(q),
     );
     const matches = theme
       ? theme[2].split(" ").filter((id) => byId.has(id))
       : [];
+    const priority = intents.find(([names]) => names.split(" ").includes(q))?.[1].split(" ") || [];
     const hint = $("suggest");
     hint.replaceChildren();
     if (matches.length) {
@@ -183,9 +206,16 @@ async function index(url) {
         create("strong", theme[0] + "を表すヒント"),
         create("p", theme[3]),
       );
-      if (matches[0]?.startsWith("C-")) hint.append(preview(matches[0]));
+      const example = examples.get(theme[0]);
+      if (example) {
+        const work = create("a", "作品で試す　" + example[1] + " ↗");
+        work.href = example[2];
+        work.className = "tryWork";
+        hint.append(work);
+      }
       for (const id of matches) {
-        const a = create("a", byId.get(id).t);
+        const item = byId.get(id);
+        const a = create("a", item.label.replace("図鑑", "") + "・" + item.t);
         a.href = "/entry/" + id + "/";
         hint.append(a);
       }
@@ -194,6 +224,7 @@ async function index(url) {
       const jump = create("a", "この組み合わせを制作室で開く →");
       const [c, a, p, finish] = matches;
       jump.href = "/make/?" + new URLSearchParams({ c, a, p, finish });
+      jump.className = "tryStudio";
       hint.append(jump);
     }
     if (q === "文字の余白" && byId.has("tool-japanese-typography")) {
@@ -209,8 +240,12 @@ async function index(url) {
         continue;
       if (retired[q.toUpperCase()] === x.id || q === parts[0])
         hits.push([x, -10]);
+      else if (priority.includes(x.id))
+        hits.push([x, -5 + priority.indexOf(x.id)]);
       else if (matches.includes(x.id))
         hits.push([x, -5 + matches.indexOf(x.id)]);
+      else if (q && [x.t, x.en].map(normalize).includes(q))
+        hits.push([x, -1]);
       else {
         const scores = terms.map((g) =>
           parts.findIndex((s) => g.some((t) => s.includes(t))),
@@ -223,7 +258,7 @@ async function index(url) {
     list.replaceChildren(...hits.slice(0, limit).map(([x]) => link(x)));
     total.textContent = hits.length
       ? hits.length + " 件中 " + list.children.length + " 件"
-      : "0 件。条件を解除するか別の語をお試しください。";
+      : "0 件。条件を解除するか、「上から」「余白」などの短い言葉で試してください。";
     $("more").hidden = limit >= hits.length;
   }
   function update() {

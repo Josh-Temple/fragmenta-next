@@ -239,7 +239,8 @@ export function mount(root,{url,recipes}) {
   for(const id of ["pressCopy","selectText","pressText"])$(id).disabled=!out.text;
   $("pressCopyStatus").textContent="";
  }
- function refresh(fast=false){conditions(state.public);draw(fast);writePrompt()}
+ let refreshSamples;
+ function refresh(fast=false){refreshSamples?.();conditions(state.public);draw(fast);writePrompt()}
  function update(e){
   const el=e.currentTarget,k=el.id,privateKey=Object.hasOwn(STUDIO_PRIVATE,k),numeric=Object.hasOwn(STUDIO_RANGE,k);
   if(e.isComposing)return;
@@ -413,7 +414,7 @@ export function mount(root,{url,recipes}) {
  $("scene").options[0].disabled=true;
  resetClock();setControls();refresh();resize();
  plans?.mount(root.studio,url);
- setupPanels(root,recipes);
+ refreshSamples=setupPanels(root,recipes,()=>state.public.scene);
  root.setAttribute("data-ready","true");
  return root.studio;
 }

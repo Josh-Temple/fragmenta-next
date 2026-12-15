@@ -38,6 +38,10 @@ function sync(){
   $('#transfer').textContent='制作室では「'+title+'」の模式図で'+direction+'を試します。三分割・横長で開始。画角や霞は引き継ぎません。';
   $('#learn').href=city?'/entry/C-025/':'/entry/C-017/';
   $('#learn').textContent=city?'図と地の分離を学ぶ ↗':'スケール差を学ぶ ↗';
+  const link=$('#compare-work');
+  link.href=city?'/exhibition/camera/':'/exhibition/sea/';
+  link.textContent=city?'二つの瞳で、光が描く質感を見る →':'風待ちの岬で、水平線と霧を比べる →';
+  link.dataset.workState='/prints/#'+[name,...settings[name]].join(',');
   const mode=compare?'初期を表示中。操作するとその項目を編集案に反映します。':'編集案を表示中';
   if($('#mode').textContent!==mode)$('#mode').textContent=mode;
   history.replaceState(null,'','#'+[name,...settings[name]].join(','));
