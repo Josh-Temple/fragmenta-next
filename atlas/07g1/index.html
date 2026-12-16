@@ -30,6 +30,8 @@ p{margin:10px 0 16px}.bar,footer{font-size:14px}
     button, nav a{white-space:nowrap}
     button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
     .carry,#lesson{text-wrap:pretty}
+    #lesson{font-size:16px;line-height:1.6;min-height:4.8em}
+    #lesson[data-observed]{border-inline-start:2px solid #ae4124;padding-inline-start:.65em}
     .carry{font-size:14px;line-height:1.65;border-top:1px solid #aaa99f;padding:12px 0}
     .carry a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;font-weight:600}
     #mode{font-size:14px;color:#85361f;min-height:1.6em}
@@ -49,7 +51,7 @@ p{margin:10px 0 16px}.bar,footer{font-size:14px}
 <figure><img id="poster" alt=""><canvas hidden></canvas></figure>
 <div class="bar"><span id="status"></span><a id="save" download="print.png" hidden>PNG（線なし）↓</a></div>
 </section>
-<aside><small id="number"></small><h1></h1><p id="lesson"></p>
+<aside><small id="number"></small><h1></h1><p id="lesson" aria-live="polite" aria-atomic="true"></p>
 <div id="mode" role="status"></div>
 <div id="fields"></div>
 <div class="actions">

@@ -1,4 +1,5 @@
 const sceneLessons={
+ portrait:["視線の先に空を残し、静かな間を作ります。","海に対して肖像を小さくし、隔たりを見せます。","低い水平線に顎の輪郭が浮かびます。","水平線の傾きと襟の角度を見比べてください。","斜線が視線を画面の外へ運びます。","鼻筋の輪郭と空の明度差に注目してください。"],
  camera:["片側に余白を残し、背面の静かな面を見せます。","卓上を広く取ると、小さな機体が孤立して見えます。","低い視点で底辺を強調。重量感を伝える商品写真に。","水平を崩すと不安定に。形の記録には水平が向きます。","鏡筒の突出と背景の斜線が視線を横に運びます。","明暗差で外形が際立つ一方、革の細部は読みづらくなります。"],
  cape:["空を広く残し、岬の静けさを強めます。背面は指示文のみ。","海と空に対して塔を小さくすると、距離が孤独を伝えます。","見上げる空を広げて塔の高さを強調します。","水平線を傾けると足場が揺らぐ印象に。穏やかな海には逆効果です。","斜線に波頭を重ね、海から岬へ視線を走らせます。側面は指示文のみ。","空との明度差で塔の輪郭を読ませます。"]
 };
@@ -142,7 +143,7 @@ export function mount(root,{url,recipes}) {
   $("pressPlay").disabled=failed||!hasImage(s);
   art.style.setProperty("--press-wipe",$("pressWipe").value+"%");
  }
- function hasImage(s){return ["scene","c","a","p","finish","palette","art","light","lens","guide","aspect"].some(k=>s[k])||s.space!==undefined}
+ function hasImage(s){return ["scene","c","a","p","finish","palette","art","light","chroma","haze","occupancy","lens","guide","aspect"].some(k=>s[k])||s.space!==undefined}
  function describe(s){
   if(!hasImage(s))return "条件は未選択です。";
   const parts=[STUDIO_OPTIONS.scene[s.scene||"harbor"]];
@@ -378,12 +379,20 @@ export function mount(root,{url,recipes}) {
   const json=state.public.mode==="json";
   pressSave(new Blob([$("prompt").value],{type:json?"application/json":"text/plain;charset=utf-8"}),"fragmenta-direction."+(json?"json":"txt"));
  };
+ // Android Chrome can shrink just the visual viewport when typing.
+ function keyboardSpace(){
+  const viewport=window.visualViewport;
+  const available=viewport&&viewport.scale===1?viewport.height:innerHeight;
+  root.toggleAttribute("data-unpin",press.offsetHeight>available*.68&&innerWidth<761);
+ }
+ window.visualViewport?.addEventListener("resize",keyboardSpace,{signal});
  function resize(){
   if(!alive)return;
   if(!root.isConnected){dispose();return}
   const height=Math.ceil(press.getBoundingClientRect().height);
   root.style.setProperty("--press-stage",height+"px");
-  root.toggleAttribute("data-unpin",height>innerHeight*.68&&innerWidth<761);
+  root.toggleAttribute("data-overheight",height>innerHeight);
+  keyboardSpace();
   cancelAnimationFrame(resizeJob);resizeJob=requestAnimationFrame(()=>draw());
  }
  // Reverse tabbing can place keyboard focus directly underneath the proof.
@@ -410,6 +419,7 @@ export function mount(root,{url,recipes}) {
   cancelAnimationFrame(resizeJob);cancelAnimationFrame(play);
   for(const node of [ctx,a,$("pressLarge")])node.width=node.height=1;
  }
+ setupStudies(root,()=>state.public,change,stop,signal);
  root.studio={snapshot,restore,dispose};
  $("scene").options[0].disabled=true;
  resetClock();setControls();refresh();resize();

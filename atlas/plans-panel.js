@@ -36,7 +36,7 @@ function frame(container, plan) {
 function flatten(settings) {
   const words = {
     c:"構図", a:"視点", p:"姿勢", finish:"様式", mode:"出力形式", scene:"題材",
-    impression:"印象", moment:"瞬間の姿・しぐさ", purpose:"目的", aspect:"画面比率", palette:"配色", art:"画風", light:"光", space:"余白",
+    impression:"印象", moment:"瞬間の姿・しぐさ", purpose:"目的", aspect:"画面比率", palette:"配色", art:"画風", light:"光", space:"余白", haze:"遠景の霞",chroma:"彩度",occupancy:"主役の大きさ",
     lens:"焦点距離", guide:"補助線", movement:"カメラ移動", duration:"秒数", end:"終了構図",
     tempo:"速度", view:"用途", customInk:"主色", customPaper:"地色", customAccent:"差し色",
     subject:"主題", setting:"環境", gaze:"表情・視線", action:"動作", material:"材質",

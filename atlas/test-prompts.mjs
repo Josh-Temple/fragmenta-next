@@ -15,5 +15,8 @@ function test(axes){
 }
 for (const id of keys) test({[id[0].toLowerCase()]:id})
 for (const c of group('C')) for(const a of group('A')) for(const p of group('P')) test({c,a,p})
-assert.equal(tests,83280)
+// The release ships only the composition, angle and pose IDs in public.json.
+const published=JSON.parse(readFileSync(new URL('./public.json',import.meta.url))).filter(id=>/^[CAP]-[0-9]+$/.test(id))
+assert.deepEqual(keys.sort(),published.sort())
+assert.equal(tests,10244)
 console.log(tests,'single and three-axis format checks passed')

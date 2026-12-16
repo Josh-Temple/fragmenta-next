@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s);
 const canvas=$('canvas'), poster=$('#poster'), statusLine=$('#status');
 const defaults=[0,1,0,1];
+const lastAxis={};
 const settings={city:[...defaults],landscape:[...defaults]};
 const labels=['カメラ移動','画角倍率','太陽の位置','霞の濃さ'];
 const inputs=labels.map((text,i)=>{
@@ -11,6 +12,7 @@ const inputs=labels.map((text,i)=>{
   range.min=i%2?.7:-1;
   range.max=i%2?1.3:1;
   range.oninput=()=>{
+    lastAxis[name]=i;
     settings[name][i]=+range.value;
     compare=false;
     sync();
@@ -46,7 +48,29 @@ function sync(){
   if($('#mode').textContent!==mode)$('#mode').textContent=mode;
   history.replaceState(null,'','#'+[name,...settings[name]].join(','));
 }
+// Explain only a frame that actually reached the canvas.
+function observe(values){
+  const city=name==='city';
+  const question=city?'カメラを右へ動かすと、旅人と遠い塔のどちらが大きく動きますか。':'帆の赤を残したまま霞を濃くしてみましょう。どの稜線から空に溶けますか。';
+  let i=lastAxis[name];
+  if(values[i]===defaults[i])i=values.findIndex((n,k)=>n!==defaults[k]);
+  const high=values[i]>defaults[i];
+  const side=high?'右':'左';
+  const notes=[
+    city
+      ? '旅人は遠い塔より大きく'+(high?'左':'右')+'へずれます。近いほど大きく動いて見えるのが運動視差です。'
+      : '舟と山の重なりに注目。視点が'+side+'へ移ると、距離に応じたずれが奥行きの手掛かりになります。',
+    high?'画角が広がり、同じ枠に広い範囲が入ります。主役の画面占有率は下がります。':'画角が狭まり、主役の占める割合が増えます。周りの余白はどこに残りましたか。',
+    '太陽が'+side+'へ。暗い輪郭は明るい空に重なるほど、背景との明度差で読み取りやすくなります。',
+    (city?'遠い塔':'奥の稜線')+(high?'に霞の色が強く混ざります。遠景の明暗差を弱めて距離を示すのが空気遠近法です。':'の色がはっきりします。霞が弱まり、遠景本来の色が見えやすくなるためです。'),
+  ];
+  const lesson=$('#lesson');
+  const text=notes[i]||question;
+  if(lesson.textContent!==text)lesson.textContent=text;
+  lesson.toggleAttribute('data-observed',!!notes[i]);
+}
 function fail(error){
+  observe(defaults);
   console.warn(error);
   worker?.terminate();
   worker=null;
@@ -72,6 +96,7 @@ function dispatch(){
         canvas.height=data.height;
         canvas.getContext('2d').putImageData(data,0,0);
         canvas.hidden=false;
+        observe(job.values);
         statusLine.textContent=(compare?'初期構図　':'')+data.width+' × '+data.height;
         $('#save').hidden=job.fast;
         canvas.dataset.frame=job.id;
@@ -97,7 +122,7 @@ function select(key){
   document.querySelectorAll('[data-work]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.work===name));
   $('#number').textContent=city?'01　／　PARALLAX':'02　／　ATMOSPHERE';
   $('h1').textContent=city?'空の渡し場':'朝凪の峡谷';
-  $('#lesson').textContent=city?'カメラを右へ動かすと、旅人と遠い塔のどちらが先に画面を横切りますか。':'帆の赤を残したまま霞を濃くしてみましょう。どの稜線から空に溶けますか。';
+  observe(defaults);
   canvas.hidden=true;
   poster.src=window.files?.[name+'.webp'] || name+'.webp';
   poster.alt=city?'架線の下、階段の手前に立つ赤い服の旅人':'朝日に照らされた峡谷を小さな赤い帆が進む';

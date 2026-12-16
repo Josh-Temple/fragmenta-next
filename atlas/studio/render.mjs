@@ -28,6 +28,16 @@ export function mixInk(a,b,f){
  return "#"+[16,8,0].map(s=>Math.round(((n>>s)&255)*(1-f)+((m>>s)&255)*f).toString(16).padStart(2,"0")).join("");
 }
 export function studioInks(s) {
+ const base=baseInks(s);
+ if(!s.chroma)return base;
+ const factor=s.chroma==="rich"?1.48:.18;
+ return base.map(hex=>{
+  const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const gray=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  return "#"+rgb.map(c=>Math.max(0,Math.min(255,Math.round(gray+(c-gray)*factor))).toString(16).padStart(2,"0")).join("");
+ });
+}
+function baseInks(s) {
  const arr=s.palette==="custom" ? [s.customInk,s.customPaper,s.customAccent] : !s.palette&&finishPaper[s.finish];
  if(!arr || !arr.every(Boolean))return inks[s.palette] || inks.ferry;
  const [a,b,c]=arr;
@@ -68,6 +78,7 @@ function frameParams(s,w) {
  const widthLimit=studioIsPerson(s)?(s.p==="P-014"||s.p==="P-015"?w*.84:w*1.12):w*.66;
  let size=Math.min(widthLimit,461*z*dim)*zoom;
  if(a==="A-001")size=Math.max(size,Math.min(w*.23,studioIsPerson(s)?94:145));
+ size*=s.occupancy==="small"?.48:s.occupancy==="large"?1.24:1;
  let x=w*(tx+(w<800&&c!=="C-001"?(.5-tx)*.28:0));
  const direction=c==="C-023"?1:x>w*.555?-1:1;
  const bottom=studioIsPerson(s) ? (c==="C-001"?Math.min(744,800/3+size*.88):670) : 621;
@@ -317,7 +328,7 @@ function sunAndWater(ctx,p,v,r){
   const flare=ctx.createRadialGradient(x,sunY,sunR*.44,x,sunY,sunR*1.88);
   flare.addColorStop(0,H);flare.addColorStop(1,H+"00");p.oval(flare,x,sunY,2*sunR);
  }
- if((s.scene!=="city"&&s.scene!=="cape"||s.c==="C-068"||s.finish==="retro-futurism"||s.finish==="vaporwave")&&!["swiss","bauhaus","memphis","maximalism","flat","neumorphism","skeuomorphism","organic","wabi-sabi","y2k","postmodern","claymorphism","neo-brutalism","art-deco","scandinavian"].includes(s.finish)||s.light==="back"||s.c==="C-025")p.oval(sunColor,sunX,sunY,sunR);
+ if(s.light!=="front"&&(s.scene!=="city"&&s.scene!=="cape"||s.c==="C-068"||s.finish==="retro-futurism"||s.finish==="vaporwave")&&!["swiss","bauhaus","memphis","maximalism","flat","neumorphism","skeuomorphism","organic","wabi-sabi","y2k","postmodern","claymorphism","neo-brutalism","art-deco","scandinavian"].includes(s.finish)||s.light==="back"||s.c==="C-025")p.oval(sunColor,sunX,sunY,sunR);
  if(s.finish==="retro-futurism"||s.finish==="vaporwave"){
   for(let j=0;j<9;j++){
    const d=sunR*j*.108,b=Math.sqrt(sunR**2-d*d);
@@ -420,7 +431,7 @@ function traveler(ctx,p,v,t) {
  const {id,hip,shoulder,head,sa,sb,ha,hb,ka,kb,ea,eb,wa,wb,footA,footB,step,angle,neck,turn,face,frontArm,lean,side}=rig;
  const [sx,sy]=shoulder,[hx,hy]=hip,sw=(sb[0]-sa[0])/2;
  const reverse=s.light==="reverse",rim=s.light==="back"||s.c==="C-068",shadow=s.c==="C-025"||s.c==="C-061",facing=v.direction;
- const mid=shadow?K:rim?mixInk(N,K,.38):N, shine=shadow?K:rim?H:s.light==="flat"?N:M;
+ const mid=shadow?K:s.light==="front"?M:rim?mixInk(N,K,.38):N, shine=shadow?K:rim?H:s.light==="flat"?N:M;
  const shade=shadow?K:mixInk(K,R,.32),skin=shadow?K:rim?M:mixInk(P,R,.32);
  const scale=size/(id===14?310:340);
  ctx.save();ctx.translate(x,bottom);ctx.scale(scale*facing,scale);
@@ -432,7 +443,7 @@ function traveler(ctx,p,v,t) {
   p.line(L,2,-38,-97,-35,-114,-6,-132);ctx.restore();ctx.restore();return;
  }
  if(s.light!=="flat"){
-  const d=reverse?-1:1;
+  const d=s.light==="front"?0:reverse?-1:1;
   p.fill(K,-35,-5,44,-3,170*d,18,367*d,53,264*d,56,119*d,28,-45,8);
   for(const [fx,fy] of [footA,footB]) if(fy>313)p.fill(K,fx-11,-2,fx+12,-2,139*d,27,109*d,25);
   p.oval(K,3,0,Math.max(61,Math.abs(footA[0])),5);
@@ -622,6 +633,69 @@ function cape(ctx,p,v,r){
  p.fill(K,-w*1.7,shore-28,-w*.68,shore-24,-w*.5,shore-10,-w*.39,shore+35,w*1.6,shore+42,w*1.6,shore+470,-w*1.5,shore+470);
  p.fill(N,-w*1.7,shore-34,-w*.62,shore-38,-w*.43,shore+7,-w*.65,shore-14);
  birds(ctx,p,-144*q,-size*.84,.83,N);
+ ctx.restore();
+}
+// Seaside portrait. Keep the visible eye in frame as the shot closes in.
+// Pitch is suggested by the horizon and the ear's height relative to the eye.
+function portrait(ctx,p,v){
+ const {s,x,size,col,bottom}=v,[K,N,M,L,P,H,R]=col;
+ const rim=s.light==="back"||s.c==="C-025",right=s.light==="reverse";
+ const flat=s.light==="flat"||s.light==="front",skin=rim?N:s.light==="low"?M:right?L:P;
+ const shade=flat?skin:rim?K:right?M:mixInk(L,R,.18);
+ const q=size/384, close=["A-003","A-004","A-005","A-006"].includes(s.a);
+ const pitch=({"A-008":-9,"A-009":-17,"A-010":13,"A-012":-12})[s.a]||0;
+ ctx.save();
+ ctx.translate(x,close?384:bottom-size*.57);
+ ctx.scale(q,q);
+ ctx.translate(close?-74:-139,-154);
+ // Chignon and nape
+ p.oval(K,256,114,56,57);
+ p.svg(N,"M253 60Q303 72 309 122Q289 79 253 60M280 148Q302 127 291 101Q295 132 280 148");
+ p.svg(R,"M230 92L260 162L250 168L215 98Z");
+ p.svg(K,"M55 133C26 42 123 2 192 31C298 61 253 196 192 233L148 248Z");
+ p.svg(shade,"M109 220L202 177Q170 288 235 319L126 378Q150 283 109 220");
+ p.svg(rim?K:N,"M109 247L181 210L130 298Z");
+ // Brow, bridge, lips and chin are cut in one continuous outline.
+ const contour="M69 79Q43 116 51 135Q56 145 49 156L27 187Q25 193 45 194L46 204L42 211L47 215L44 220L51 225Q54 230 53 241Q53 257 73 255Q132 249 165 208L189 136L124 63Z";
+ p.svg(skin,contour);
+ ctx.save();ctx.clip(new Path2D(contour));
+ p.svg(shade,"M41 127L126 84L154 150L94 196L118 231L57 258L182 244L209 63L123 40Z");
+ p.svg(shade,"M49 137L101 144L56 164L67 148Z M22 187L62 188L41 200Z M46 221L71 216L48 230Z");
+ if(!rim){
+  p.svg(K,"M56 138L65 130Q87 127 109 143L85 135Z M54 150L94 155L71 153Z M47 190Q56 186 61 190Z");
+  p.fill(H,65,152,88,155,68,159);
+  p.oval(K,68,155,3.5,4.8);
+  p.svg(K,"M59 149Q71 147 93 156L70 153Z");
+  p.svg(R,"M40 212L50 207L73 213L46 215L68 215L50 222L42 219Z");
+  p.line(K,1.4,41,214,71,213);
+  p.svg(right?P:H,"M66 171L107 159L85 176Z");
+ }else{
+  ctx.strokeStyle=H;ctx.lineWidth=5;ctx.stroke(new Path2D(contour));
+ }
+ ctx.restore();
+ // Swept hair, stray strands and brass pin
+ p.svg(K,"M51 115Q91 89 113 84Q121 139 160 168L207 161L206 53L118 38L57 77Z");
+ p.svg(N,"M58 86Q132 -10 235 78Q143 29 58 86 M130 81Q161 135 224 141Q164 147 130 81");
+ p.svg(K,"M91 81Q85 119 116 151Q81 121 84 82 M65 87Q52 126 12 137Q49 123 58 87");
+ p.line(P,2,193,124,302,63);p.oval(R,302,63,7);
+ ctx.save();ctx.translate(156,166+pitch);
+ p.svg(skin,"M-8 8C4 -36 41 -17 21 15Q-11 56 -8 8");
+ p.svg(shade,"M0 5Q12 -18 21 -5Q22 4 10 15L12 5Z");
+ p.oval(R,2,28,5);p.line(P,2,2,33,2,67);p.fill(R,2,57,7,69,2,82,-3,69);
+ ctx.restore();
+ // Continue the coat past the lower edge, including wide shots and camera roll.
+ const hem=Math.max(540,(1600-bottom)/q+500);
+ p.fill(K,-67,412,363,412,395,545,427,hem,-131,hem,-102,544);
+ p.fill(N,-67,412,178,453,68,hem,-123,hem,-88,555);
+ p.fill(M,-67,412,-44,429,-73,571,-100,hem,-131,hem,-102,544);
+ p.line(N,5,280,402,324,524,352,hem);
+ // High collar and layered coat.
+ p.svg(K,"M77 325L195 257L240 250L231 304Q351 351 363 412Q173 519 -67 412L71 353Z");
+ p.svg(N,"M-67 412L71 353L91 372L184 468Q33 461 -67 412 M141 393L229 308L290 350L248 341Z");
+ p.svg(R,"M77 325L195 257L240 250L194 269L76 340Z M81 348L193 277L93 352Z");
+ p.line(L,2,109,419,216,318);
+ p.oval(P,196,364,9);p.oval(K,196,364,6);
+ if(right||rim)p.svg(H,"M239 250L232 304Q346 346 363 412Q342 350 227 307Z");
  ctx.restore();
 }
 function cameraBackdrop(ctx,p,v){
@@ -984,7 +1058,7 @@ function screenInk(canvas,s,v,fast) {
  }
  ctx.putImageData(img,0,0);
 }
-export function paintStudio(canvas,s,{t=0,fast=false,coarse=false}={}) {
+export function paintStudio(canvas,s,{t=0,fast=false,study=false,coarse=false}={}) {
  s={...s};
  for(const k of ["p","c","end","a"])if(studioException(s[k],s))s[k]="";
  const ctx=canvas.getContext("2d");
@@ -997,10 +1071,16 @@ export function paintStudio(canvas,s,{t=0,fast=false,coarse=false}={}) {
   return;
  }
  const w=800*studioAspect(s), col=studioInks(s);
- const frame=staged(s,w,t),{x,y,size,roll}=frame;
+ const frame=staged(s,w,t);
+ // Keep the pier, gaze direction and sun registered across the two composition proofs.
+ if(study){
+  frame.direction=-1;frame.bottom=670;
+  frame.size=frameParams({...s,c:"C-001",a:"A-008"},w).size;
+ }
+ const {x,y,size,roll}=frame;
  const f=focal(s),distance=f/8,scale=(distance/(distance+14))/(5.25/(5.25+14));
  const offset=s.a==="A-013"?0:s.a==="A-014"?-.135:s.a==="A-015"?.158:s.a==="A-016"?-.185:0;
- const vanish=w*(.47+offset), sunX=s.light==="back"||s.c==="C-068"||s.c==="C-025"?x:s.light==="reverse"?w*.80:x>w*.5?w*.305:w*.72;
+ const vanish=w*(.47+offset), sunX=s.light==="back"||s.c==="C-068"||s.c==="C-025"?x:s.light==="reverse"?w*.80:(study||x>w*.5)?w*.305:w*.72;
  const sunR=Math.min(172,w*.172)*(s.light==="back"?1.34:s.c==="C-014"?.57:.87);
  const sunY=s.light==="back"||s.c==="C-068"||s.c==="C-025"?frame.bottom-size*.77:Math.max(136,y*.5);
  const v={...frame,w,s,col,scale,vanish,sunX,sunY,sunR};
@@ -1008,12 +1088,13 @@ export function paintStudio(canvas,s,{t=0,fast=false,coarse=false}={}) {
  ctx.save();ctx.setTransform(canvas.width/w,0,0,canvas.height/800,0,0);
  p.box(col[3],0,0,w,800);
  ctx.translate(w/2,400);ctx.rotate(roll);ctx.translate(-w/2,-400);
+ const scenery=study?{...v,x:w*2/3}:v;
  function background(target){
   const pen=target===ctx?p:pressPen(target);
   if(s.scene==="camera")cameraBackdrop(target,pen,v);
   else {
-   sunAndWater(target,pen,v,r);
-   if(studioIsPerson(s))skyline(target,pen,v,r);
+   sunAndWater(target,pen,scenery,r);
+   if(studioIsPerson(s))skyline(target,pen,scenery,r);
   }
  }
  if(!fast && (s.a==="A-022"||s.c==="C-072")){
@@ -1028,10 +1109,15 @@ export function paintStudio(canvas,s,{t=0,fast=false,coarse=false}={}) {
   ctx.drawImage(tmp,-200,-200,w+400,1200);ctx.restore();
   tmp.width=tmp.height=0;
  }else background(ctx);
+ if(s.haze){
+  ctx.save();ctx.globalAlpha=s.haze==="dense"?.57:.06;
+  p.box(col[5],-w,-800,w*3,2400);ctx.restore();
+ }
  accentPlates(ctx,p,v);
- if(studioIsPerson(s))pier(ctx,p,v);
+ if(studioIsPerson(s))pier(ctx,p,scenery);
  compositionInk(ctx,p,v,false);
  if(s.scene==="cape")cape(ctx,p,v,r);
+ else if(s.scene==="portrait")portrait(ctx,p,v);
  else if(s.scene==="camera")cameraProp(ctx,p,v);
  else if(s.a!=="A-018")traveler(ctx,p,v,t);
  if(s.a==="A-018"&&studioIsPerson(s)){
