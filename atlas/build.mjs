@@ -315,7 +315,7 @@ subjects.forEach((id, i) => save("exhibition/" + id + "/index.html",
 const styleAssets = assets(save, process.argv.includes("--offline"));
 const uiFiles = uiAssets(save, ids, process.argv.includes("--offline"));
 const studioJS = (() => {
-  const files = ["schema", "render", "prompt", "panels", "client"];
+  const files = ["schema", "render", "prompt", "panels", "studies", "client"];
   return "(()=>{\n" + files.map((name) => publicStudioSource(load("studio/"+name+".mjs"), catalog)
     .replace("/*PUBLIC_IDS*/null", JSON.stringify([...allowed]))
     .replace(/^import [^;]+;[ \t]*$/gm, "")
@@ -323,7 +323,7 @@ const studioJS = (() => {
     .join("\n;\n") + "\nwindow.FragmentaStudio={clean,thumb,mount,options:STUDIO_OPTIONS};\n})();";
 })();
 const extraJS = [studioJS, load("image/compare.js"), load("tools/tools.js"), planScript(catalog)].join("\n;\n");
-const extraCSS = ["studio/studio.css", "image/compare.css", "tools/tools.css", "plans.css"].map(load).join("\n");
+const extraCSS = ["studio/studio.css","studio/studies.css", "image/compare.css", "tools/tools.css", "plans.css"].map(load).join("\n");
 save("atlas-07f.js", extraJS);
 
 for (const [path, { title, body }] of Object.entries(entries))

@@ -29,7 +29,7 @@ export function studioPage(catalog,discovery){
  const step=(name,txt)=>`<button type="button" data-jump="${name}">${txt}</button>`;
  return `<section id="maker" class="press" aria-label="制作室">
  <div id="studioNotice" role="status"></div>
- <div class="press-title"><h1>制作室</h1><p>模式図と制作指示</p><button id="resetAll">${icon("M4 10a8 8 0 1 1 1 7M4 3v7h7")}初期に戻す</button></div>
+ <div class="press-title"><h1>制作室</h1><button id="openStudy" aria-haspopup="dialog">旅人で比べる</button><button id="resetAll">${icon("M4 10a8 8 0 1 1 1 7M4 3v7h7")}初期に戻す</button></div>
  <div class="press-grid">
   <div class="press-left">
    <div class="press-stage">
@@ -64,7 +64,7 @@ export function studioPage(catalog,discovery){
    </section>
    ${start("02","pressFrame","構図・視点・姿勢")}
     <div class="press-axes">${["c","a","p"].map(axis).join("")}</div>
-    <div class="press-ruler"><label for="space">余白を変える</label><output id="spaceVal" for="space">42</output>
+    ${field("occupancy","主役の大きさ")}<div class="press-ruler"><label for="space">余白を変える</label><output id="spaceVal" for="space">42</output>
      <input id="space" type="range" min="0" max="100" value="42" data-press-field>
     </div><div class="press-ends"><span>近くに、大きく</span><span>遠くに、小さく</span></div>
 
@@ -72,7 +72,7 @@ export function studioPage(catalog,discovery){
     <p class="press-hint" id="guideNote"></p><p class="press-hint" id="pressLens"></p>
    </section>
    ${start("03","pressLight","光・配色・仕上げ")}
-    <div class="press-2">${field("light","光と影")}${field("art","画風")}</div>
+    <div class="press-2">${field("light","光と影")}${field("art","画風")}${field("haze","遠景の霞")}${field("chroma","彩度")}</div>
     <div class="press-palette">${field("palette","配色",STUDIO_OPTIONS.palette,"様式に合わせる")}<div id="pressChips" role="img" aria-label="主な色"></div></div>
     ${axis("finish")}
     <div class="press-tools"><button id="pressImport">配色ツールから取り込む</button><a href="/entry/tool-color-contrast/">配色を作る ↗</a></div>
@@ -105,7 +105,7 @@ export function studioPage(catalog,discovery){
     <div class="press-tools"><button id="pressCopy">コピー</button><button id="selectText">全文を選択</button><button id="pressText">ファイルに保存</button></div>
     <p id="pressCopyStatus" role="status"></p>
     <details class="press-more"><summary>図鑑の参照・省いた条件・避けたい表現</summary><p id="pressOmit"></p><p id="pressAvoid"></p></details>
-    <p class="press-hint">未入力の主題と場所には作例を使います。自由入力は翻訳せず、そのまま出力します。送信はありません。制作指示は一例です。生成結果や利用許諾を保証しません。</p>
+    <p class="press-hint">主題が空欄なら作例を使います。主題を入力すると、場所は入力した場合のみ指定します。自由入力は翻訳せず、そのまま出力します。送信はありません。制作指示は一例です。生成結果や利用許諾を保証しません。</p>
    </section>
  <section id="studioPlans" tabindex="-1"></section>
    <aside class="press-caption" aria-label="図鑑と反映範囲">

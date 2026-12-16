@@ -77,7 +77,22 @@ const productViews={
  12:["卓上すれすれに光軸を水平に置く","Align the optical axis parallel to the tabletop just above its surface."],
  24:["卓上の縁が斜めになるよう画面を傾ける","Roll the frame so the table edge runs diagonally."]
 };
+// Free subjects have no inferred anatomy, props or setting. Keep only framing.
+const neutralViews={
+ 2:["主役の全体を画面に収める","Keep the entire subject in frame."],
+ 5:["主役の特徴が分かる部分に寄る","Move close to a defining feature."],
+ 6:["細部を一点だけ切り取る","Isolate a single detail."],
+ 8:["低い位置から見上げる","Look up from a low viewpoint."],
+ 11:["真上から輪郭を捉える","Show the outline from directly above."],
+ 13:["正面から捉える","Use a frontal view."],
+ 14:["斜めから奥行きを見せる","Use a three-quarter view to reveal depth."],
+ 15:["真横から輪郭を見せる","Show the outline in profile."],
+ 16:["背後から捉える","View the subject from behind."],
+ 24:["画面を斜めに傾ける","Tilt the frame."]
+};
 function subjectView(s,n){
+ if(s.scene==="custom")return neutralViews[n]||objectViews[n];
+ if(s.scene==="portrait")return ({2:["髪の先から襟まで収める","Frame the head and collar."],5:["横顔に寄る","Move in on the profile."],6:["目元を切り取る","Isolate the eye."]})[n]||neutralViews[n]||objectViews[n];
  if(s.scene==="camera"&&productViews[n])return productViews[n];
  return studioIsPerson(s)?null:orbitViews[s.scene]?.[n-13]||objectViews[n];
 }
@@ -199,6 +214,7 @@ export function coverage(id,s={}) {
  return [id==="pixel-art"?"L":"A",styleActions[id][0]+"。図鑑の作例そのものは再現しない"];
 }
 const studioSubjects={
+ portrait:["髪を束ね、濃い立ち襟の服を着た人物の左向きの横顔","the left-facing profile of a person with tied-back hair and a dark high collar","海辺","the seashore"],
  harbor:["埠頭にいる旅人","a traveller","対岸の見える港","a harbour with the far shore in view"],
  city:["高架を渡る旅人","a lone traveller","高層街の歩道","an elevated walkway between city towers"],
  camera:["二眼レフカメラ","a twin-lens reflex camera","卓上","a tabletop"],
@@ -206,7 +222,7 @@ const studioSubjects={
 };
 const natural={
  purpose:{poster:"Compose a poster.",book:"Design a book cover.",frame:"Frame a cinematic still.",product:"Prepare a product study.",study:"Compose a visual study."},
- light:{side:"Light from the left.",reverse:"Light from the right.",back:"Keep the light behind the subject.",flat:"Use soft overcast light without cast shadows.",low:"Use sparse night lighting."},
+ light:{front:"Light the subject from the front.",side:"Light from the left.",reverse:"Light from the right.",back:"Keep the light behind the subject.",flat:"Use soft overcast light without cast shadows.",low:"Use sparse night lighting."},
  art:{print:"Leave a fine woodblock grain.",flat:"Separate the planes like cut paper.",dots:"Break the tones into halftone dots.",etch:"Use diagonal engraved hatching.",dither:"Dither the tonal transitions.",outline:"Emphasise the edges with a contour pass."},
  movement:{still:"Hold the camera still.",push:"Move the camera towards the subject.",pull:"Pull the camera back.",left:"Track the camera left.",right:"Track the camera right.",rise:"Raise the camera."},
  tempo:{even:"Maintain a constant speed.",ease:"Ease into and out of the move.",in:"Accelerate.",out:"Decelerate."},
@@ -234,12 +250,12 @@ export function studioWarnings(s) {
  return messages;
 }
 
-const studioLabels={impression:"印象",c:"構図",a:"視点",p:"姿勢",finish:"様式",mode:"形式",scene:"題材",purpose:"用途",aspect:"比率",art:"画風",palette:"配色",light:"光",movement:"カメラ移動",end:"終了構図",tempo:"速度",space:"余白",lens:"焦点距離",duration:"秒数",view:"媒体",...STUDIO_PRIVATE};
+const studioLabels={chroma:"彩度",occupancy:"画面占有率",haze:"霞",impression:"印象",c:"構図",a:"視点",p:"姿勢",finish:"様式",mode:"形式",scene:"題材",purpose:"用途",aspect:"比率",art:"画風",palette:"配色",light:"光",movement:"カメラ移動",end:"終了構図",tempo:"速度",space:"余白",lens:"焦点距離",duration:"秒数",view:"媒体",...STUDIO_PRIVATE};
 function studioLabel(recipes,key,value){
  if(Object.hasOwn(STUDIO_PRIVATE,key))return String(value||"指定なし");
  if(key==="lens" && value) return value+" mm";
  if(key==="duration"&&value)return value+" 秒";
- if(key==="space" && value!==undefined)return value+" / 100";
+ if(key==="space" && value!==undefined)return (value<30?"画面の縁まで主役を広げる":value>63?"周囲に広い空きを残す":"主役の周囲に適度な空きを残す")+"（"+value+" / 100）";
  const choices=STUDIO_OPTIONS[key];
  if(Array.isArray(choices))return recipes.names[value]?.[0] || "指定なし";
  return choices?.[value] || String(value??"") || "指定なし";
@@ -266,18 +282,39 @@ export function composeStudio(recipes,choice,ref) {
   for(const key of motionKeys)delete s[key];
   if(s.view==="video")s.view="image";
  }
- if(!studioIsPerson(s))delete s.gaze;
+ const custom=!!s.subject?.trim();
+ const exclusions=[];
+ if(custom){
+  s.scene="custom";
+  for(const key of ["p","c","end"]){
+   if(s[key]&&(key==="p"||s[key]==="C-088")){
+    exclusions.push(s[key]+"　自由入力では人物を前提とする条件を省きます。");
+    delete s[key];
+   }
+  }
+ }else if(!studioIsPerson(s))delete s.gaze;
+ if(!s.movement||s.movement==="still")delete s.tempo;
+ if(s.c==="C-068"&&s.light&&s.light!=="back"){
+  exclusions.push("背後の光源を優先し、別方向の照明は省きます。");
+  s.light="back";
+ }
+ if(s.c==="C-061")delete s.palette;
+ if(s.occupancy||["A-003","A-004","A-005","A-006"].includes(s.a)){
+  if(s.space!==undefined)exclusions.push("主役の大きさや切り取りを優先し、余白の指定を省きます。");
+  delete s.space;
+ }
  const pair=s.a&&!studioIsPerson(s)&&(subjectView(s,Number(s.a.slice(2)))||viewNotes[Number(s.a.slice(2))-1].slice(1));
  const adapted=id=>id===s.a&&pair?pair:!studioIsPerson(s)&&id.startsWith("C-")&&id!=="C-088"?[id==="C-040"&&s.scene==="camera"?coverage(id,s)[1]:directionJa(id),imageDirective(s,id)]:null;
  const label=(k)=>studioLabel(recipes,k,s[k]);
  const ids=[s.c,s.a,s.p,s.finish].filter(Boolean);
  const active=ids.filter(id=>coverage(id,s)[0]!=="X");
- const warnings=studioWarnings(s);
+ const warnings=studioWarnings(s.scene==="portrait"?{...s,p:""}:s);
  const omitted=ids.filter(id=>!active.includes(id)).map(id=>id+"　"+coverage(id,s)[1]);
+ omitted.push(...exclusions);
  if(s.end&&coverage(s.end,s)[0]==="X")omitted.push("終了構図 "+s.end+"："+coverage(s.end,s)[1]);
  const meaningful=active.length||s.space!==undefined||["impression","moment","scene","subject","setting","action","material","gaze","mood","time","avoid","purpose","light","art","palette","movement","end","duration","lens","aspect","lock","change","continuity"].some(k=>s[k]);
  if(!meaningful)return {text:"",advice:"構図か視点を選ぶと、指示文がここに現れます。",warnings,avoid:"",omitted};
- const scene=studioSubjects[s.scene||"harbor"];
+ const scene=custom?[s.subject.trim(),"","",""]:studioSubjects[s.scene||"harbor"];
  const subject=s.subject?.trim()||scene[0], place=s.setting?.trim()||scene[2];
  const q=text=>"“"+text+"”";
  const subjectEn=s.subject?.trim()?q(subject):scene[1], placeEn=s.setting?.trim()?q(place):scene[3];
@@ -297,14 +334,18 @@ export function composeStudio(recipes,choice,ref) {
   if(s.lens&&["A-019","A-020","A-021"].includes(id))return "焦点距離を変えても主役の大きさを保つ。";
   return (adapted(id)?.[0]||directionJa(id))+"。";
  });
- const lightEn=natural.light[s.light],styleEn=natural.art[s.art];
+ const lightEn=s.c!=="C-068"&&natural.light[s.light],styleEn=natural.art[s.art];
+ const detailKeys=["haze","chroma","occupancy"];
  const cues=[
-  natural.purpose[s.purpose],
-  "Show "+subjectEn+(s.setting?". Setting: ":s.scene==="harbor"||!s.scene?" in ":" on ")+placeEn+".",
+  s.haze&&(s.haze==="thin"?"Keep the haze light.":"Veil the distance in dense haze."),
+  s.chroma&&(s.chroma==="rich"?"Use saturated colours.":"Mute the colours."),
+  s.occupancy&&(s.occupancy==="small"?"Keep the subject small in the frame.":"Give the subject a large share of the frame."),
+  video&&s.purpose==="frame"?"Compose a cinematic shot.":natural.purpose[s.purpose],
+  "Show "+subjectEn+"."+(placeEn?" Setting: "+placeEn+".":""),
   s.time&&"Set the scene at "+q(s.time)+".",
   ...active.map(id=>imageDirective(s,id)),
   s.lens&&"Use a "+s.lens+" mm focal length as a reference.",
-  s.space!==undefined&&(s.space>63?"Keep a broad margin around the subject.":s.space<30?"Let the subject fill more of the frame.":""),
+  s.space!==undefined&&(s.space>63?"Keep a broad margin around the subject.":s.space<30?"Keep the margins narrow.":"Leave a moderate margin around the subject."),
   s.gaze&&"Direct the expression and gaze as follows: "+q(s.gaze)+".",
   s.moment&&"Capture this gesture: "+q(s.moment)+".",
   s.action&&"Subject action: "+q(s.action)+".",
@@ -318,25 +359,25 @@ export function composeStudio(recipes,choice,ref) {
  const endLabel=end?recipes.names[end][0]:"開始時の配置";
  const dur=s.duration||5;
  const shot=[
-  "0 秒　"+(start?startLabel+"から開始。":"")+subject+"を"+place+"に置く。",
+  "0 秒　"+(start?startLabel+"から開始。":"")+(place?place+"で、":"")+subject+"を映す。",
   "途中　被写体："+(s.action|| (active.includes("P-014")?"前方へ走る":"主役の形を保つ"))+"。カメラ："+(label("movement")==="指定なし"?"位置を保つ":label("movement"))+"。"+(s.tempo?"速度："+label("tempo")+"。":""),
   dur+" 秒　"+endLabel+"で終える。"+(s.continuity||"次のカットと光の方向を合わせる。"),
-  "固定："+(s.lock||"主役の形と色")+"　／　変更可："+(s.change||"カメラ位置と背景の見える範囲"),
+  "固定："+(s.lock||"主役の形と色")+"　／　変更可："+(s.change||(s.movement&&s.movement!=="still"?"カメラ位置と背景の見える範囲":"指定なし")),
  ];
  const videoEn=[
   "Plan one continuous "+dur+"-second shot.",
-  s.action?"The subject’s movement follows "+q(s.action)+".":active.includes("P-014")?"Let the runner cross the frame.":"Keep the subject steady within the shot.",
+  s.action?"The subject’s movement follows "+q(s.action)+".":active.includes("P-014")?"Let the runner cross the frame.":"",
   natural.movement[s.movement]||"Hold the camera position.",
   natural.tempo[s.tempo],
   end&&end!==start?"Finish with this composition: "+imageDirective(s,end):"Retain the opening composition through the last frame.",
   s.continuity?"For continuity, follow "+q(s.continuity)+".":"Maintain a consistent light direction across the cut.",
  ];
  const intent=studioJoin([
-  s.purpose&&label("purpose")+"のための"+(video?"動画":"静止画")+"。",place+"で、"+subject+"を主役にする。",
+  s.purpose&&label("purpose")+"のための"+(video?"動画":"静止画")+"。",(place?place+"で、":"")+subject+"を主役にする。",
   ...jpDirectives,
-  s.light&&({side:"左から光を当てる。",reverse:"右から光を当てる。",back:"逆光で輪郭を際立たせる。",flat:"曇天の柔らかい光で影を抑える。",low:"夜の照明で明るい部分を絞る。"})[s.light],
+  s.c!=="C-068"&&s.light&&({front:"正面から光を当てる。",side:"左から光を当てる。",reverse:"右から光を当てる。",back:"逆光で輪郭を際立たせる。",flat:"曇天の柔らかい光で影を抑える。",low:"夜の照明で明るい部分を絞る。"})[s.light],
   s.art&&label("art")+"を生かす。",
-  studioJoin([...values(["lens","space","gaze","moment","material","mood","time"]),s.aspect&&"画面比："+s.aspect,colors&&"配色："+colors],"、"),
+  studioJoin([...values([...detailKeys,"lens","space","gaze","moment","material","mood","time"]),s.aspect&&"画面比："+s.aspect,colors&&"配色："+colors],"、"),
   video?shot.join("\n"):values(["lock","change"]).join("。")
  ],"\n");
  const preset=recipes.directions?.find(row=>row[0]===label("impression"));
@@ -347,17 +388,17 @@ export function composeStudio(recipes,choice,ref) {
   case "ja":text=intent;break;
   case "stillEn":text=studioJoin(cues);break;
   case "videoEn":text=studioJoin([...cues.filter(v=>!s.action||!String(v).startsWith("Subject action:")),...videoEn]);break;
-  case "tokens":text=studioJoin([subject,place,...fields.map(([,v])=>studioJoin(v,", ")),...values(["gaze","moment","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
-  case "short":text=studioJoin([subject,place,...fields.map(([,v])=>v[0]),s.art&&label("art"),s.light&&label("light"),s.aspect],", ");break;
+  case "tokens":text=studioJoin([subject,place,...fields.map(([,v])=>studioJoin(v,", ")),...values([...detailKeys,"space","gaze","moment","action","light","art","material","time","mood","aspect","lens"]),colors],"\n");break;
+  case "short":text=studioJoin([subject,place,...fields.map(([,v])=>v[0]),...values(detailKeys),s.art&&label("art"),s.light&&label("light"),s.aspect],", ");break;
   case "story":text=shot.join("\n");break;
   case "brief":text=studioJoin(["方向｜"+(direction||"未指定"),intent,"再確認｜意図した主役が、縮小しても見分けられるか。",s.avoid&&"避ける｜"+s.avoid],"\n\n");break;
   case "changes":
-   text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&(video||!motionKeys.includes(k))&&(studioIsPerson(s)||!["p","gaze"].includes(k))&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
+   text=reference?Object.keys(studioLabels).filter(k=>k!=="mode"&&(video||!motionKeys.includes(k))&&(studioIsPerson(s)||!["p","gaze"].includes(k))&&(!custom||k!=="scene")&&s[k]!==reference[k]).map(k=>studioLabels[k]+"："+studioLabel(recipes,k,reference[k])+" → "+label(k)).join("\n"):"";
    if(reference&&["customInk","customPaper","customAccent"].some(k=>s[k]!==reference[k]))text+="\n配色："+(colors||"標準");
    if(!text)text=reference?"比較を固定してからの変更はありません。":"「今を固定」で比較の基準を作ります。";
    break;
   case "negative":text=avoid||"避けたい表現は未指定です。";break;
-  case "json":text=JSON.stringify({schema:"fragmenta.direction/1",subject,setting:place,source:active,terms:Object.fromEntries(fields),conditions:Object.fromEntries(Object.entries(s).filter(([k,v])=>v!==""&&k!=="mode"&&!(k==="end"&&v&&coverage(v,s)[0]==="X")&&(!["c","a","p","finish"].includes(k)||active.includes(v)))),omitted,warnings:warnings.map(v=>v.text),...(video?{shot}:{})},null,2);break;
+  case "json":text=JSON.stringify({schema:"fragmenta.direction/1",subject,setting:place,source:active,terms:Object.fromEntries(fields),conditions:Object.fromEntries(Object.entries(s).filter(([k,v])=>v!==""&&k!=="mode"&&(!custom||k!=="scene")&&!(k==="end"&&v&&coverage(v,s)[0]==="X")&&(!["c","a","p","finish"].includes(k)||active.includes(v)))),omitted,warnings:warnings.map(v=>v.text),...(video?{shot}:{})},null,2);break;
   default:text=intent;
  }
  if(mode==="short")omitted.push("短い形式は主題・環境・主要語彙・画風・光・比率に絞ります。");
@@ -365,5 +406,5 @@ export function composeStudio(recipes,choice,ref) {
  if(s.avoid&&!["negative","brief","json"].includes(mode))omitted.push("避けたい表現は下の別欄から取得できます。");
  if(!video&&motionKeys.some(k=>choice[k]))omitted.push("ショット設定は動画・ショット設計にのみ反映します。");
  if(source.length)omitted.unshift("図鑑の参照　"+source.join(" ／ "));
- return {text,advice:warnings.map(v=>v.text).join("　"),avoid,warnings,omitted};
+ return {text,advice:[custom&&"模式図は元の題材のままです。指示文には入力した主題を使い、元の場所や人物の姿勢は引き継ぎません。",...exclusions,...warnings.map(v=>v.text)].filter(Boolean).join("　"),avoid,warnings,omitted};
 }

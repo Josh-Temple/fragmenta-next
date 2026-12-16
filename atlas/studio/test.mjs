@@ -28,7 +28,7 @@ for(const subject of Object.keys(scene))for(const id of [...c,...a,...p,...finis
   assert(Object.hasOwn(studioScopes,status)&&why.length>2,id);
   coverageCases++;
 }
-assert.equal(coverageCases,432);
+assert.equal(coverageCases,540);
 for(const f of finish)for(const m of Object.keys(mode)){
   const out=make({...STUDIO_DEFAULT,mode:m,finish:f,subject:"静かな 海",avoid:"看板",movement:"push",duration:7});
   assert(out.text.length>3&&!/undefined|\[object Object\]/.test(out.text),m+"/"+f);
@@ -110,3 +110,9 @@ for(const [, ,axes] of published.directions){
   else assert(JSON.parse(text).source.includes(c));
  }
 }
+
+const portraitShot={scene:"portrait",p:"P-014",a:"A-016",mode:"json"};
+const bust=JSON.parse(make(portraitShot).text);
+for(const key of ["p","a"])assert(!Object.hasOwn(bust.conditions,key));
+assert.match(make({...portraitShot,mode:"stillEn"}).text,/left-facing profile/);
+assert.equal(clean({public:portraitShot}).public.scene,"portrait");

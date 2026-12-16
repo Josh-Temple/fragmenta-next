@@ -1,0 +1,24 @@
+.press #openStudy {color:#99371e;border:0;border-bottom:1px solid;padding:6px 2px;font:600 14px var(--serif);min-height:40px}
+dialog.field-study {width:min(94vw,920px,108dvh);max-width:96vw;max-height:95dvh;box-sizing:border-box;margin:auto;background:#faf6eb;color:#16352f;border:none;padding:clamp(12px,2vw,24px);font:16px/1.7 var(--serif)}
+.field-study::backdrop {background:#10211ee0}
+.field-study .study-title,.field-study div {display:flex;gap:8px;align-items:center;justify-content:space-between}
+.field-study :is(button,select) {font:500 15px var(--serif);color:inherit;cursor:pointer;background:transparent;border:1px solid #89978a;padding:6px 10px;min-height:44px}
+.field-study .study-title button {border:none}
+.field-study canvas {display:block;width:100%;max-height:53dvh;object-fit:contain;margin:12px auto}
+.field-study div:not(.study-title) button {flex:1}
+.field-study [aria-pressed=true] {background:#16352f;color:#faf6eb}
+.field-study p {margin:14px 0;min-height:3.4em;font-size:15px}
+.field-study>button {width:100%;color:#923617;border-color:currentColor}
+.field-study>button:disabled {opacity:.65;cursor:default}
+.field-study .study-title {margin:0;padding:0}
+@media (min-width:680px) and (max-height:620px){
+ dialog.field-study[open] {width:96vw;padding:12px;display:grid;grid-template-columns:1fr minmax(300px,38%);align-items:center;gap:8px 16px}
+ .field-study canvas {grid-area:1/1/5/2;max-height:81dvh;margin:0}
+ .field-study p {margin:4px 0}
+}
+.field-study .study-title :is(strong,button) {white-space:nowrap}
+.field-study .study-title select {flex:1;min-width:0;padding-inline:4px}
+@media(max-width:400px),(max-height:620px){
+ .field-study .study-title {font-size:14px;gap:5px}
+ .field-study .study-title button {padding-inline:4px}
+}

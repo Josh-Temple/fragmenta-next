@@ -169,6 +169,8 @@
     button, nav a{white-space:nowrap}
     button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
     .carry,#lesson{text-wrap:pretty}
+    #lesson{font-size:16px;line-height:1.6;min-height:4.8em}
+    #lesson[data-observed]{border-inline-start:2px solid #ae4124;padding-inline-start:.65em}
     .carry{font-size:14px;line-height:1.65;border-top:1px solid #aaa99f;padding:12px 0}
     .carry a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;font-weight:600}
     #mode{font-size:14px;color:#85361f;min-height:1.6em}
@@ -199,7 +201,7 @@
     </figure>
     <aside>
       <h1></h1>
-      <p id="lesson"></p>
+      <p id="lesson" aria-live="polite" aria-atomic="true"></p>
       <div id="mode" role="status"></div><div id="controls"></div>
       <div class="tools">
         <button id="compare" aria-pressed="false">初期と比較</button
@@ -311,11 +313,46 @@
           });
         timer = setTimeout(() => draw(), 145);
       }
+      const lastAxis = [];
+      function observe(displayed) {
+        const base = initial(index);
+        let k = lastAxis[index];
+        if (displayed[k] === base[k]) k = displayed.findIndex((v,i) => v !== base[i]);
+        const high = displayed[k] > base[k];
+        const side = high ? "右" : "左";
+        const note = [
+          [
+            "道の線が集まる消失点が"+side+"へ。人物の位置は同じでも、道の線が視線を導く先は変わります。",
+            high ? "足元は同じでも赤い姿が大きくなり、画面占有率が上がります。街との大きさの対比に注目。" : "人物が小さくなると、周囲の街の大きさが際立ちます。赤と背景の色の差も目印です。",
+            high ? "手前の舗装に対して奥の模様が大きくなります。距離による大きさの差が縮まるためです。" : "奥の舗装が小さく見えます。手前との大きさの差が広がり、奥行きを読み取れます。",
+          ],
+          [
+            high ? "水平線が下がり、空の割合が増えました。灯台の上の余白が高さを感じる手掛かりになります。" : "水平線が上がり、海の割合が増えました。手前の波を追える範囲が広がります。",
+            high ? "映り込みが横に散ります。風で水面の傾きがばらつく様子を、光の細片の広がりで表しています。" : "光の細片が細い帯に集まります。水面の傾きがそろう穏やかな海の表現です。",
+            high ? "遠景の濃さが下がり、灯台の輪郭が際立ちます。空気遠近法で前後を描き分けています。" : "霧が薄れ、遠景が濃くなります。灯台と奥の景色の明暗差を比べてみましょう。",
+          ],
+          [
+            "光源が"+side+"へ移りました。面の向きで光の当たり方が違うため、レンズの縁に明暗が生まれます。",
+            high ? "側面が広がります。正面では重なっていた前後の縁がずれて、本体の厚みが見えます。" : "正面に近づくほど側面の幅が縮みます。奥行き方向の線を端から見るためです。",
+            high ? "遠くから望遠で捉えると、手前と奥の倍率差が縮み、レンズの突出が控えめに見えます。" : "近くから広角で捉えると、近い部分ほど大きく映ります。手前の縁と奥の縁を比べましょう。",
+          ],
+          [
+            (high ? "側面" : "正面")+"に近づきました。視線に沿って重なる手足は、シルエットだけでは区別しにくくなります。",
+            high ? "上から見ると頭が足より視点に近づきます。頭と足の大きさの比に注目。" : "下から見上げると足が頭より視点に近づきます。足元の大きさに注目。",
+            names[displayed[2]]+"の姿です。補助線の破線は骨盤の真下。足との位置関係は重心を推測する手掛かりです。",
+          ],
+        ][index][k];
+        const lesson = $("#lesson");
+        const text = note || plates[index][2];
+        if (lesson.textContent !== text) lesson.textContent = text;
+        lesson.toggleAttribute("data-observed", !!note);
+      }
       function sync() {
         $("#compare").setAttribute("aria-pressed", compare);
         $("#compare").textContent = compare ? "編集案へ" : "初期と比較";
         $("#study-links").dataset.workState = "/exhibition/"+plates[index][0]+"/#"+states[index].join(",");
         const displayed = compare ? initial(index) : states[index];
+        observe(displayed);
         const mode = compare ? "初期を表示中。操作するとその項目を編集案に反映します。" : "編集案を表示中";
         if ($("#mode").textContent !== mode) $("#mode").textContent = mode;
         const [x, y, value] = displayed;
@@ -355,6 +392,7 @@
         if (h.length > 50) h.shift();
       }
       function edit(k, value) {
+        lastAxis[index] = k;
         states[index][k] = value;
         compare = false;
         sync();

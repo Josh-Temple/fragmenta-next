@@ -180,6 +180,71 @@ async function index(url) {
       x.desc,
     ].map(normalize),
   ]);
+  // Compose only understood clauses. Unknown words retain literal AND search.
+  const clauses = [
+    [/^(孤独感?|寂しい|さびしい|淋しい|ひとり)/, "孤独"],
+    [/^(逆光|黒い影|シルエット)/, "逆光"],
+    [/^(静かな?|静けさ)/, "静けさ"],
+    [/^(スピード感|疾走感)/, "疾走感"],
+    [/^(迫力)/, "迫力"],
+    [/^(不気味|不穏)/, "不安"],
+    [/^(未来都市|夜景|夜|街|都市)/, "", "C-037 cyberpunk"],
+    [/^(主人公|主役|人物)を?小さく/, "", "C-017 A-001"],
+    [/^(巨大に|大きく)見せ/, "", "A-008 C-017 A-019"],
+    [/^余白を?(広く|広げ|多く)/, "", "C-014 A-001"],
+    [/^背景を?(ぼかし|ぼかす|暈かし|ボカし)/, "", "A-022 C-025"],
+    [/^奥行き?を?出し/, "", "C-037 A-019 C-010"],
+    [/^上から見下ろす/, "", "A-010"],
+    [/^下から見上げる/, "", "A-008"],
+    [/^映画(っぽい|のような)/, "", "C-040 A-001 C-017"],
+    [/^赤(色)?を?(アクセント|差し色)に?/, "", "swiss constructivism tool-color-contrast"],
+  ];
+  function interpret(q) {
+    let rest = q.replace(/[\s、・＋+]+/gu, "");
+    const labels = new Set(), ids = new Set(), words = [];
+    let technique = false;
+    while (rest && words.length < 6) {
+      const rule = clauses.find(([pattern]) => pattern.test(rest));
+      if (!rule) return;
+      const word = rest.match(rule[0])[0];
+      words.push(word);
+      if (rule[1]) labels.add(rule[1]);
+      if (rule[2]) {
+        rule[2].split(" ").forEach(id => ids.add(id));
+        if (!/^(未来都市|夜景|街|都市|夜)$/.test(word)) technique = true;
+      }
+      rest = rest.slice(word.length)
+        .replace(/^(を強調する|を強調|にする|する|たい|にしたい|したい)/, "")
+        .replace(/^(のある|な|の|だけど)/, "")
+        .replace(/^(雰囲気|構図|ポスター|美しい|感じ)$/, "");
+    }
+    if (rest || !words.length) return;
+    const themes = directions.filter(([name]) => labels.has(name));
+    const base = themes.find(([name]) => name !== "逆光") || themes[0];
+    const back = labels.has("逆光");
+    const night = words.some(t => t.startsWith("夜"));
+    const city = words.some(t => /街|都市|夜景/.test(t));
+    const conflict = (words.includes("下から見上げる") && words.includes("上から見下ろす")
+        && "見上げと見下ろしでは視点の高さが逆です。")
+      || (words.some(t=>t.endsWith("見せ")) && words.some(t=>t.endsWith("小さく"))
+        && "主役の大小を別々に試しましょう。")
+      || (themes.length - Number(back) > 1 && "印象ごとに異なる構図を使います。")
+      || (back && night && "制作室では夜の照明と逆光を同時に選べません。");
+    const extra = {};
+    if (city || (back && base?.[0] === "孤独")) Object.assign(extra, { transfer:"new", scene:"city" });
+    if (night) extra.light = "low";
+    if (back) extra.light = "back";
+    if (base && !conflict && !technique) {
+      const primary = base[2].split(" ");
+      if (words.includes("未来都市")) primary[3]="cyberpunk";
+      const note = [base[3], extra.scene ? "題材は高架の街。" : "", night ? "夜の照明で明暗を分ける。" : "",
+        back ? "光は逆光。明るい背景に輪郭を抜く。" : ""].join("");
+      return {theme:[base[0], "", primary.join(" "), note], extra,
+        ids:back && base[0]!=="逆光" ? ["C-025"] : []};
+    }
+    for (const row of themes) row[2].split(" ").forEach(id=>ids.add(id));
+    return {ids:[...ids], conflict, words, city:city || night};
+  }
   function render() {
     const q = normalize(fields.q.value);
     const tokens = q.split(/\s+/),
@@ -192,18 +257,35 @@ async function index(url) {
       tokens.splice(0, t.split(" ").length);
       if (t) terms.push(grouped.find((g) => g.includes(t)) || [t]);
     }
-    const theme = directions.find(([t, n]) =>
+    const direct = directions.find(([t, n]) =>
       [t, ...n.split(" "), ...(examples.get(t)?.[0] || "").split(" ").filter(Boolean)].map(normalize).includes(q),
     );
+    const intent = direct ? null : interpret(q);
+    const theme = direct || intent?.theme;
     const matches = theme
       ? theme[2].split(" ").filter((id) => byId.has(id))
       : [];
-    const priority = intents.find(([names]) => names.split(" ").includes(q))?.[1].split(" ") || [];
+    const priority = intent?.ids || intents.find(([names]) => names.split(" ").includes(q))?.[1].split(" ") || [];
     const hint = $("suggest");
     hint.replaceChildren();
+    if (intent?.conflict) {
+      hint.append(create("p", intent.conflict + " 条件を選んで検索できます。"));
+      for (const word of intent.words) {
+        const a = create("a",word);
+        a.href = "/find/?" + new URLSearchParams({q:word});
+        hint.append(a);
+      }
+    } else if (intent?.ids.includes("swiss")) {
+      hint.append(create("p","白と黒を基調に、視線を集めたい一か所だけに赤を置いてみましょう。"));
+    } else if (intent?.city) {
+      hint.append(create("p","街路の奥に消失点を置き、暗い建物の間に看板の光を散らしてみましょう。"));
+      const work = create("a","「終電のあと」で街の奥行きを見る ↗");
+      work.href = "/exhibition/city/";
+      hint.append(work);
+    }
     if (matches.length) {
       hint.append(
-        create("strong", theme[0] + "を表すヒント"),
+        create("strong", (intent ? q : theme[0]) + "を表すヒント"),
         create("p", theme[3]),
       );
       const example = examples.get(theme[0]);
@@ -223,7 +305,7 @@ async function index(url) {
     if (matches.length === 4) {
       const jump = create("a", "この組み合わせを制作室で開く →");
       const [c, a, p, finish] = matches;
-      jump.href = "/make/?" + new URLSearchParams({ c, a, p, finish });
+      jump.href = "/make/?" + new URLSearchParams({ c, a, p, finish, ...intent?.extra, ...(theme[0]==="逆光" ? {light:"back"} : {}) });
       jump.className = "tryStudio";
       hint.append(jump);
     }
@@ -240,6 +322,8 @@ async function index(url) {
         continue;
       if (retired[q.toUpperCase()] === x.id || q === parts[0])
         hits.push([x, -10]);
+      else if (matches.includes(x.id) && intent)
+        hits.push([x, -9 + matches.indexOf(x.id)]);
       else if (priority.includes(x.id))
         hits.push([x, -5 + priority.indexOf(x.id)]);
       else if (matches.includes(x.id))
