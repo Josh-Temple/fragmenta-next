@@ -1,3 +1,4 @@
+import { studies, ticketLinks } from "./tickets.mjs";
 import { comparison } from "./compare.mjs";
 import { readFileSync } from "node:fs";
 import { poster, order } from "./art.mjs";
@@ -67,6 +68,7 @@ export function stylePages(ids, finishes) {
      <button aria-pressed="false" id="unlabel">${grid}絵だけで見る</button>
      <a href="/styles/compare/">${split}2作を比べる</a>
    </div>
+   ${ticketLinks(items)}
    <div class="exhibition">${items.map(thumb).join("")}</div>
    <p class="book-end">各作品は Fragmenta による様式の解釈です。<a href="/find/?section=styles">用語から探す ↗</a></p>
   </article>`;
@@ -80,6 +82,7 @@ export function stylePages(ids, finishes) {
     // Pair this particular illustration with the one discussed in the text.
     // These are presentation choices, separate from the catalog's related IDs.
     const pair = n.compare;
+    const study = studies.find(s => s.ids.includes(id))?.ids.find(other => other !== id);
     assert(pair !== id && order.includes(pair));
     const max = n.steps ? n.steps.length - 1 : 100;
     const value = n.steps ? n.steps[n.start] : n.start + (n.unit || "%");
@@ -122,6 +125,7 @@ export function stylePages(ids, finishes) {
         <h2>${esc(description)}</h2>
         <div class="inks" role="group" aria-label="この作例の主な色">${n.palette.map((c) => `<span><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join("")}</div>
         <a href="/styles/compare/?a=${id}&amp;b=${pair}">${split}<span>${name(pair)}と比べる</span></a>
+        ${study ? `<a href="/styles/compare/?a=${id}&amp;b=${study}&amp;view=pass">${name(study)}と乗船券で比べる ↗</a>` : ""}
         <a href="/make/?finish=${id}">制作室でこの様式を試す ↗</a>
         <button class="print-sheet" hidden>${icon("M6 9V2H18V9M5 17H2V9H22V17H19M6 14H18V22H6ZM18 12H19")}この状態を印刷・PDF保存</button>
         <details class="output" hidden><summary>制作メモを取り出す</summary>

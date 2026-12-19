@@ -1,3 +1,4 @@
+import { lastDeparture, ticketLinks } from "./tickets.mjs";
 import { notes } from "./notes.mjs";
 import { esc, rect, sheet, circle, path, line, group, at, ink, star, many } from "./drawing.mjs";
 
@@ -6,7 +7,7 @@ import { esc, rect, sheet, circle, path, line, group, at, ink, star, many } from
 const rows = [
   ["17:10", "ISLAND", "A"],
   ["18:25", "EAST QUAY", "C"],
-  ["19:40", "NORTH QUAY", "B"],
+  lastDeparture,
 ];
 const white = "#fff8e8",
   black = "#131319",
@@ -150,7 +151,7 @@ export function comparison(items, back) {
     .join("");
   const side = (label, id, name) => `<section class="pair-side">
     <label><span>${label}</span><select aria-label="${label}のスタイル">${options.replace('value="' + id + '"', 'selected value="' + id + '"')}</select></label>
-    <a href="/entry/${id}/"><span class="pair-image"><img width="1000" height="800" alt="" src="/styles/images/${id}.webp"></span><b>${name}を開く ↗</b></a>
+    <a href="/entry/${id}/"><span class="pair-image"><noscript><img width="1000" height="800" alt="" src="/styles/images/${id}.webp"></noscript></span><b>${name}を開く ↗</b></a>
     <p></p>
   </section>`;
   return `<article class="ferry-pair" data-ferry="compare">
@@ -166,12 +167,21 @@ export function comparison(items, back) {
        <label>比べるもの<select id="example"><option value="0">図鑑の作品</option><option value="1">告知ポスター</option><option value="2">時刻表</option></select></label>
       </div>
     </div>
+    <div class="ticket-switch" hidden>
+      <p></p>
+      <div role="group" aria-label="比べる媒体">
+        <button type="button" data-medium="poster" aria-pressed="true">最終便ポスター</button>
+        <button type="button" data-medium="pass" aria-pressed="false">スマホ乗船券</button>
+        <label><input type="checkbox" name="gray">白黒</label>
+      </div>
+    </div>
     <p class="ferry-alert" role="status"></p>
     <div class="pair-sheets">
       ${side("主", "swiss", "スイス・スタイル")}
       ${side("副", "neo-brutalism", "ネオ・ブルータリズム")}
     </div>
     <div id="study-note" aria-live="polite"></div>
+    ${ticketLinks(items)}
     <section class="blend" hidden>
      <div>
       <h2>次の一枚に取り入れるなら</h2>

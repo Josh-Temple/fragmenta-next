@@ -677,6 +677,7 @@ figure[data-plate] {
   gap: 14px;
 }
 .wipe input {
+  touch-action: pan-y pinch-zoom;
   flex: 1;
   min-width: 0;
   accent-color: var(--red);

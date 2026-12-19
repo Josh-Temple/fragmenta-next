@@ -8,6 +8,7 @@ import { stylePages } from "./styles/pages.mjs";
 import { assets } from "./styles/assets.mjs";
 import { posePages } from "./poses.mjs";
 import { studio, cameraIndex } from "./camera-build.mjs";
+import { compositionPages } from "./composition.mjs";
 import { plate } from "./plates.mjs";
 import {
   readFileSync as read,
@@ -166,33 +167,9 @@ put("/styles/", "デザインスタイル図鑑", styles.index);
 put("/styles/compare/", "様式を比べる", styles.compare);
 put("/poses/", "ポーズと所作", poses.index);
 put("/angles/", "港の撮影実験", cameraIndex(ids));
-const introWorks = [
-  ["C-014", "余白", "小舟を目立たせるには？"],
-  ["C-025", "輪郭", "くちばしの先はどこ？"],
-  ["C-001", "配置", "木を真ん中に置くと？"],
-];
-const opening = introWorks.map(([id]) => ids.get(id));
-const sequence = [...opening, ...works.filter((x) => !opening.includes(x))];
-const thumb = (x, title, question) =>
-  `<a href="/entry/${x.id}/"><div class="print">${plate(x.id)}</div><div><small>${esc(title)}</small>${esc(question)}</div></a>`;
-put(
-  "/composition/",
-  "構図を見比べる",
-  `<section><div class="kicker">構図　／　${works.length}作</div><h1>構図を見比べる</h1><p>絵を選んで、A と B を切り替えてみてください。</p><div class="gallery">${sequence.map((x) => thumb(x, x.id, x.titleJa)).join("")}</div></section>`,
-);
-function compare(x) {
-  const a = plate(x.id),
-    b = plate(x.id, true);
-  assert.notEqual(a, b);
-  const follow = sequence[(sequence.indexOf(x) + 1) % sequence.length];
-  return `<figure data-plate="${x.id}">
- <div class="print pair">${b}${a}<div class="cut" hidden></div></div>
- <div class="switch"><button aria-pressed="true">A　元の例</button><button aria-pressed="false">B　変更後</button><button aria-pressed="false">並べる</button></div>
- <label class="wipe">境界を動かす<input type="range" min="0" max="100" value="100" aria-label="左に作例A、右に比較B"></label>
- <figcaption><div><b>A</b> ${esc(x.example)}</div><div><b>B</b> ${esc(x.contrast)}</div><small>変えた条件　${esc(x.changed)}</small></figcaption>
- ${{ "C-014": "小舟の位置と大きさは同じです。一人旅の静けさを伝えたいときと、港のにぎわいを伝えたいときで、どちらを選びますか？", "C-025": "鳥の形は同じです。鳥の種類を見せたいなら先端までくっきりと。正体を隠したいなら、背景の黒に輪郭を溶かす手もあります。", "C-001": "木と地平線の大きさは同じです。中央に置けば左右の空きが揃い、右に寄せれば左側に見出しを置けます。" }[x.id] || ""}
- <div class="next"><a href="/composition/">構図${works.length}作の一覧</a><a href="/entry/${follow.id}/">次は${esc(follow.titleJa)} →</a></div></figure>`;
-}
+const opening = ["C-014", "C-025", "C-001"].map((id) => ids.get(id));
+const composition = compositionPages([...opening, ...works.filter((x) => !opening.includes(x))], esc);
+put("/composition/", "構図を見比べる", composition.index);
 put("/", "視覚表現の図鑑", home);
 put(
   "/find/",
@@ -262,7 +239,7 @@ for (const x of catalog) {
       : `<article class="reader"><a href="/find/?section=${encodeURIComponent(section)}">← ${esc(sectionJa)}</a>${rel && section !== "collections" ? '<a class="reader-next" href="#related">関連する項目 ↓</a>' : ""}
  <div class="kicker">${esc(topic)}　／　${id}</div><h1>${label(x)}</h1><small>${esc(x.titleEn)}</small>
  <div class="row"><strong>${s}</strong><button id="pin" data-id="${id}">保存する ＋</button></div><p role="status" id="notice"></p>
- ${section === "composition" ? compare(x) : section === "poses" ? poses.detail(x) : studio(id, ids)}
+ ${section === "composition" ? composition.detail(x) : section === "poses" ? poses.detail(x) : studio(id, ids)}
  <p class="lead">${esc(description)}</p>
  ${id === "tool-japanese-typography" ? typeTool : ""}${id === "tool-color-contrast" ? specimen : ""}
  ${specs[id] ? `<p><a href="/make/?${axes.find((a) => a[2] === section)[0]}=${id}">この条件で制作指示を作る ↗</a></p>` : ""}
@@ -295,23 +272,36 @@ put(
   '<section><h1>項目が見つかりません</h1><a href="/find/">索引で探す →</a></section>',
 );
 const shell = `<a class="skip" href="#main">本文へ</a><header><a href="/" class="logo"><svg width="29" height="29" viewBox="0 0 32 32"><path fill="currentColor" d="M0 1H31L19 12H0ZM0 15H17L0 31Z"/><circle cx="25" cy="23" r="6" fill="var(--red)"/></svg>Fragmenta</a><nav aria-label="サイト内"><a href="/find/">検索</a><a href="/styles/">様式</a><a href="/ui/">UI</a><a href="/make/">制作室</a><a href="/tools/">道具</a><a href="/saved/">保存</a></nav></header><main id="main" tabindex="-1">BODY</main><footer><a href="/">Fragmenta　／　視覚表現の図鑑</a><a href="/tools/">制作の道具 ↗</a><a href="/find/">全項目 ↗</a></footer>`;
-const galleryCSS = '<link rel="stylesheet" href="/styles/gallery.css">';
-const uiCSS = '<link rel="stylesheet" href="/ui/gallery.css">';
-const html = (title, body, gallery = false, studies = false) =>
-  `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/atlas.css">${gallery ? galleryCSS : ""}${studies ? uiCSS : ""}<body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
+const compositions = new Set(["/composition/", ...works.map(x => `/entry/${x.id}/`)]);
+function html(title, body, path) {
+  const css = ["/atlas.css"];
+  if (compositions.has(path)) css.push("/composition.css");
+  if (body.includes("data-ferry=") || ["/", "/entry/tool-color-contrast/", "/entry/tool-japanese-typography/"].includes(path))
+    css.push("/styles/gallery.css");
+  if (body.includes("data-ui=")) css.push("/ui/gallery.css");
+  if (body.includes('id="practice"')) css.push("/ui/practice.css");
+  const links = css.map(file => `<link rel="stylesheet" href="${file}">`).join("");
+  return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} ｜ Fragmenta</title><link rel="icon" href="data:,">${links}<body>${shell.replace("BODY", () => body)}<script type="module" src="/atlas.js"></script></body></html>`;
+}
 if (!process.env.RELEASE_OUT) rmSync(out, {recursive:true, force:true});
 const save = (path, body) => {
   mkdirSync(dirname(out + path), { recursive: true });
   write(out + path, body);
 };
+// Keep the standalone exhibition and the atlas on the same native slider behavior.
+const rangeScript = load("range.js");
 const subjects = ["city", "sea", "camera", "pose"];
-const exhibition = load("plates/index.html").replace("/* ART */", () =>
-  subjects.map(id => load("plates/" + id + ".js")).join("\n;\n")
-);
-const gallery = exhibition.replace("START_INDEX", "0");
-save("exhibition/index.html", gallery);
-subjects.forEach((id, i) => save("exhibition/" + id + "/index.html",
-  exhibition.replace("START_INDEX", String(i))));
+const exhibition = load("plates/index.html");
+subjects.forEach((id, i) => {
+  const artwork = load(`plates/${id}.js`);
+  // The first drawing works immediately. Load another renderer only on selection.
+  const page = exhibition
+    .replace("/* ART */", () => rangeScript + "\n;\n" + artwork)
+    .replace("START_INDEX", String(i));
+  save(`exhibition/${id}.js`, artwork);
+  save(`exhibition/${id}/index.html`, page);
+  if (!i) save("exhibition/index.html", page);
+});
 const styleAssets = assets(save, process.argv.includes("--offline"));
 const uiFiles = uiAssets(save, ids, process.argv.includes("--offline"));
 const studioJS = (() => {
@@ -329,7 +319,7 @@ save("atlas-07f.js", extraJS);
 for (const [path, { title, body }] of Object.entries(entries))
   save(
     path === "/404/" ? "404.html" : path + "index.html",
-    html(title, body, path === "/" || body.includes("data-ferry=") || path === "/entry/tool-color-contrast/" || path === "/entry/tool-japanese-typography/", body.includes("data-ui=")).replace(
+    html(title, body, path).replace(
       /<header>.*?<\/header>/, header => header.replace('href="' + path + '"', 'href="' + path + '" aria-current="page"')
     ),
   );
@@ -350,7 +340,8 @@ save("camera.mjs", "export const lessons = " + JSON.stringify(lessons.filter(([i
   ";\n" + load("camera.mjs").slice(load("camera.mjs").indexOf("const rad = Math.PI / 180;")));
 const pack = { cards, ...discovery };
 save("catalog.json", JSON.stringify(pack));
-copy("atlas.js", out + "atlas.js");
+save("atlas.js", load("atlas.js") + "\n" + rangeScript);
+copy("composition.css", out + "composition.css");
 copy("resume.js", out + "resume.js");
 save("atlas.css", load("atlas.css") + "\n" + extraCSS + "\n" + load("home.css"));
 mkdirSync(out + "study", { recursive: true });

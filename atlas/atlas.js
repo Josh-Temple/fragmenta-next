@@ -345,10 +345,17 @@ async function make(url) {
 function bindPair(root) {
   const frame = root.querySelector(".pair"),
     range = root.querySelector(".wipe input"),
-    buttons = root.querySelectorAll("button");
+    buttons = root.querySelectorAll(".switch button");
   function render(v) {
     const side = v === null;
     frame.classList.toggle("side", side);
+    const { a, b } = frame.dataset;
+    if (a && b) {
+      const left = "A　" + a, right = "B　" + b;
+      frame.setAttribute("aria-label",
+        v === 100 ? left : v === 0 ? right : "左 " + left + "　右 " + right,
+      );
+    }
     frame.style.setProperty("--split", (side ? 100 : v) + "%");
     frame.querySelector(".cut").hidden = side || v === 0 || v === 100;
     buttons.forEach((btn, i) =>
@@ -361,7 +368,7 @@ function bindPair(root) {
     );
   }
   buttons.forEach((btn, i) => (btn.onclick = () => render([100, 0, null][i])));
-  range.oninput = () => render(+range.value);
+  bindRange(range, () => render(+range.value));
   for (const box of root.querySelectorAll(".layers input"))
     box.checked = !!history.state?.[box.name];
   render(history.state?.side ? null : (history.state?.split ?? 100));
@@ -417,6 +424,20 @@ function init(url) {
   const demo = document.querySelector("[data-camera]");
   if (demo) {
     import("./camera.mjs").then((m) => m.mount(demo));
+  }
+  const trial = document.querySelector("[data-boat]");
+  if (trial) {
+    function boat(filled) {
+      const image = $("sampleBoat");
+      image.classList.toggle("filled", filled);
+      image.setAttribute(
+        "aria-label",
+        filled ? "同じ舟の周りに雲、鳥、島と別の舟" : "空と海に一艘の赤い舟",
+      );
+      trial.textContent = filled ? "余白を戻す" : "余白を埋める";
+    }
+    boat(!!history.state?.filled);
+    trial.onclick = () => boat(!$("sampleBoat").classList.contains("filled"));
   }
   const pair = document.querySelector("[data-plate]");
   if (pair) bindPair(pair);
@@ -474,6 +495,8 @@ document.addEventListener(
         bookLink: book && link.getAttribute("href"),
         bookIndex: book && Array.from(document.links).indexOf(link),
         camera: demo?.snapshot?.(),
+        filled: $("sampleBoat")?.classList.contains("filled"),
+        mono: document.querySelector(".layers [name=mono]")?.checked,
         guide: document.querySelector(".layers [name=guide]")?.checked,
         silhouette: document.querySelector(".layers [name=silhouette]")
           ?.checked,

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { guide, routes } from "./guide.mjs";
+import { practice, practiceList, practiceIds } from "./practice/pages.mjs";
 import { comparisons } from "./comparison.mjs";
 
 const file = (path) => new URL(path, import.meta.url);
@@ -58,6 +59,7 @@ function exportsPanel(x, work) {
   <summary>${code} コード・設定・AI指示文</summary>
   <div class="ui-package">
     <div><h2>この条件で持ち帰る</h2>
+    ${practiceIds.includes(x.id) ? `<p><b>基本見本が出力されます。</b>課題は下の「応用例の再現条件」からコピーできます。</p>` : ""}
     <p data-diff></p>
     <p>単体HTMLは保存してブラウザで開けます。分けて使う場合は同じフォルダーにHTML、CSS、JavaScriptの順に保存してください。外部ライブラリは不要です。最新のブラウザで実行してください。</p>
     <p>${esc(work.access || x.checks)}</p>
@@ -105,7 +107,7 @@ function buildIndex(items, discovery) {
   return `<article class="ui ui-index" data-ui="elastic-button" data-synonyms="${esc(JSON.stringify(discovery.synonyms))}">
   <div class="ui-front">
     <div class="ui-front-title">
-      <div class="ui-front-links"><div class="ui-eyebrow" lang="en">Interactive studies</div>
+      <div class="ui-front-links"><a href="#practice-list" class="ui-eyebrow">実務の${practiceIds.length}課題 ↓</a>
         <button data-shelf>30作から探す ${icon("M12 3v18m-7-7 7 7 7-7", 17)}</button>
       </div>
       <h1>UIパターン図鑑</h1>
@@ -116,6 +118,7 @@ function buildIndex(items, discovery) {
     <a class="ui-go" href="${path(hero.id)}">ばねの強さを変えてみる ${arrow}</a></div>
   </div>
   <p class="ui-error" role="alert"></p>
+  ${practiceList()}
   <div class="ui-shortcuts"><b>次に試すなら</b>${feature.map((id, i) => `<a href="${path(id)}">${["入力ミスを直す", "ガラスを傾ける", "キーで作品を探す"][i]} ${right}</a>`).join("")}</div>
   <div class="ui-shelf">
     <div class="ui-shelf-head"><h2 tabindex="-1">目的から探す</h2><span data-count role="status">30作</span>
@@ -140,6 +143,7 @@ export function uiPages(ids, discovery) {
     items.map((x) => x.id),
     Object.keys(guide),
   );
+  for (const id of practiceIds) assert(definitions.has(id));
   assert.deepEqual(Object.keys(comparisons), Object.keys(guide));
   assert.equal(items.flatMap((x) => x.states).length, 120);
   assert.equal(items.flatMap((x) => x.parameters).length, 63);
@@ -168,7 +172,8 @@ export function uiPages(ids, discovery) {
       <button id="pin" data-id="${id}">項目保存 ＋</button>
     </div><p role="status" id="notice"></p>
     <div class="ui-exhibit">
-      <div class="ui-title"><div class="ui-eyebrow" lang="en">${g.name}</div><h1>${title(id)}</h1></div>
+      <div class="ui-title"><div class="ui-title-line"><div class="ui-eyebrow" lang="en">${g.name}</div>
+      ${practiceIds.includes(id) ? `<button type="button" data-practice-jump>課題を試す ↓</button>` : ""}</div><h1>${title(id)}</h1></div>
       <div class="ui-ask"><h2>${esc(g.question)}</h2><p>${esc(g.action)}</p></div>
       <div class="ui-preview">
         <div class="ui-bar"><div role="group" aria-label="同じ条件で比較">
@@ -217,6 +222,7 @@ export function uiPages(ids, discovery) {
       <section><h3>直近の変化</h3><ol data-log></ol><p class="ui-minor">入力の内容は記録しません。</p></section></div>
     </details>
     ${exportsPanel(x, work)}
+    ${practice(id)}
     <section class="ui-notes">
       <div><div class="ui-eyebrow">${esc(g.subject)}</div><h2>${esc(c.changedElement)}</h2><p>${esc(x.description)}</p></div>
       <div><h3>改善例で試すこと</h3><p>${esc(c.goodReason)}</p><h3>実際の製品で起こりうる問題</h3><p>${esc(c.badReason)}</p><p class="ui-minor">比較画面で再現するのはこのうち一部です。図鑑の操作経路、フォーカスの印、端末の動き低減は保ちます。</p></div>
@@ -246,6 +252,8 @@ export function uiAssets(save, ids, offline) {
   const fontCSS = read("../styles/fonts.css").split(".ferry-print")[0];
   save("ui/gallery.css", fontCSS + css);
   save("ui/NOTICE-MIT.txt", license);
+  save("ui/practice.mjs", read("practice/client.mjs"));
+  save("ui/practice.css", read("practice/practice.css"));
   const runtime = read("runtime.mjs");
   const client = read("client.mjs");
   const reuse = read("reuse.mjs");

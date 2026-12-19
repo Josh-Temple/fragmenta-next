@@ -1128,3 +1128,51 @@ body:has(.ui) > header a[href="/ui/"] {
     outline-offset: -4px;
   }
 }
+
+/* Direct access to applications. The wall and its filters count works only. */
+.ui-front-links a.ui-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+#practice-list {
+  margin: 24px 0 0;
+  padding-top: 15px;
+  border-top: 2px solid;
+  scroll-margin-top: 14px;
+}
+#practice-list h2 {
+  font-size: clamp(21px, 2.5vw, 30px);
+  margin-bottom: 12px;
+}
+#practice-list > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 3%;
+}
+#practice-list a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  gap: 12px;
+  font-weight: 600;
+}
+#practice-list a span {
+  color: var(--red);
+  font-size: 13px;
+}
+@media (max-width: 810px) {
+  #practice-list > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #practice-list a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #practice-list a span {
+    font-size: 12px;
+  }
+}

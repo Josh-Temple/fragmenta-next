@@ -1,0 +1,292 @@
+.folioTop,
+.boatTrial,
+.composition .layers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.folioTop {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.folioTop a,
+.boatTrial a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compositions h1 {
+  font-size: clamp(28px, 4vw, 50px);
+  margin: 0 0 20px;
+}
+.boatTrial {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) 1fr;
+  gap: 5%;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.boatTrial .filled svg:first-child,
+.boatTrial .print:not(.filled) svg:last-child {
+  display: none;
+}
+.boatTrial h2 {
+  font: 600 clamp(17px, 2.1vw, 30px)/1.55 var(--serif);
+  margin: 0 0 12px;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+.boatTrial .action {
+  min-height: 44px;
+  padding: 6px 14px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 600;
+  border: 0;
+  margin-right: 18px;
+}
+.boatTrial .action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.boatTrial .action:hover {
+  background: var(--red);
+}
+.boatTrial a {
+  position: relative;
+  display: inline-block;
+  padding-block: 8px;
+}
+.composition .pair:not(.side) ~ .wipe span:nth-child(2),
+.composition .pair.side ~ .wipe span:first-child {
+  display: none;
+}
+.compositions img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.compositions .gallery b,
+.compositions .gallery small {
+  display: block;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.compositions .gallery small {
+  color: var(--muted);
+  margin-top: 2px;
+}
+.compositions .gallery b {
+  text-wrap: pretty;
+}
+.reader:has(.composition) {
+  margin-top: 0;
+}
+.reader:has(.composition) .kicker {
+  margin-top: 10px;
+}
+.reader:has(.composition) .row {
+  margin: 8px 0;
+  padding: 3px 0;
+}
+.reader:has(.composition) h1 {
+  font-size: clamp(23px, 4vw, 42px);
+  margin: 4px 0 0;
+}
+.reader:has(.composition) #notice:empty {
+  display: none;
+}
+.reader .composition h2 {
+  font-size: clamp(18px, 2.6vw, 26px);
+  margin: 4px 0 12px;
+  line-height: 1.5;
+}
+.composition .layers {
+  gap: 26px;
+  border-top: 1px solid var(--line);
+}
+.composition .layers label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.composition .layers input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--red);
+}
+.composition .pair.side {
+  aspect-ratio: auto;
+}
+.composition .pair.side svg {
+  height: auto;
+  aspect-ratio: 3/2;
+}
+.composition .marks,
+.composition .readLines {
+  display: none;
+}
+.composition:has([name="guide"]:checked) :is(.marks, .readLines) {
+  display: block;
+}
+.composition:has([name="mono"]:checked) .pair {
+  filter: grayscale(1);
+}
+.composition .readLines {
+  font-size: 15px;
+  margin: 4px 0 12px;
+  color: var(--red);
+}
+.composition dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: 14px;
+  gap: 5px 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.composition dt {
+  color: var(--muted);
+}
+.composition dd {
+  margin: 0;
+}
+.composition .next a {
+  padding: 8px 0;
+}
+@media (max-width: 660px) {
+  .boatTrial {
+    grid-template-columns: 49% 1fr;
+    gap: 4%;
+    font-size: 14px;
+    padding-bottom: 8px;
+  }
+  .boatTrial .action {
+    margin-right: 0;
+  }
+  .boatTrial h2 {
+    margin-bottom: 7px;
+    font-size: clamp(15px, 4.45vw, 21px);
+  }
+  .boatTrial a {
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .boatTrial .print {
+    align-self: start;
+    margin-top: 4px;
+  }
+  .compositions .gallery b {
+    font-size: 15px;
+  }
+  .compositions .gallery small {
+    font-size: 13px;
+  }
+}
+@media (min-width: 980px) {
+  .reader:has(.composition) {
+    max-width: 1100px;
+  }
+  .reader:has(.composition) > :is(section, p) {
+    max-width: 740px;
+    margin-inline: auto;
+  }
+  figure.composition {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    column-gap: 4%;
+  }
+  .composition h2,
+  .composition .next {
+    grid-column: 1/-1;
+  }
+  .composition .pair {
+    grid-column: 1;
+    grid-row: 2/6;
+    align-self: start;
+    width: 100%;
+  }
+  .composition .switch {
+    margin-top: 0;
+  }
+}
+.folioTop {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.folioTop span {
+  margin-right: auto;
+}
+.folioTop a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.choose {
+  margin-top: 40px;
+  border-top: 2px solid;
+  padding-top: 12px;
+}
+.choose h2 {
+  margin-bottom: 8px;
+}
+.choiceSpread,
+.choicePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.choiceSpread {
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 22px 3%;
+}
+.choiceSpread article {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  scroll-margin: 16px;
+}
+.choiceSpread h3 {
+  font: 600 20px/1.5 var(--serif);
+  margin: 0;
+}
+.choiceSpread p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.choicePair b,
+.choicePair small {
+  display: block;
+  margin-top: 4px;
+}
+.seePair {
+  grid-column: 1/-1;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .folioTop,
+  .folioTop .kicker {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .folioTop {
+    gap: 0 10px;
+  }
+}
+.compositions .gallery :is(b, small) {
+  text-wrap: balance;
+}
+@media (min-width: 611px) and (max-width: 948px) {
+  .compositions .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}

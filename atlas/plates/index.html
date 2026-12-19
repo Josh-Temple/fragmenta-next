@@ -110,9 +110,10 @@
     }
     input {
       grid-column: 1/-1;
+      touch-action: pan-y pinch-zoom;
       width: 100%;
       margin: 0;
-      min-height: 40px;
+      min-height: 44px;
       accent-color: #b93e20;
     }
     output {
@@ -193,7 +194,7 @@
     <figure>
       <canvas width="1200" height="800" role="img"></canvas>
       <figcaption>
-        <span id="hint"></span
+        <span id="hint" aria-live="polite"></span
         ><button id="guide" aria-pressed="false">補助線</button>
       </figcaption>
     </figure>
@@ -215,7 +216,7 @@
     <a id="make">この作品から制作する ↗</a>
     <a id="merge"></a>
   </div>
-  <div id="study-links" class="carry" data-work-state></div>
+  <div id="study-links" class="carry" role="region" aria-label="関連する作品" data-work-state></div>
   <script>
     /* ART */
   </script>
@@ -262,7 +263,7 @@
           "harbor",
         ],
       ];
-      const initial = (i) => [50, 50, i === 3 ? 3 : 50],
+      const initial = (i) => i === 3 ? [70, 15, 3] : [50, 50, 50],
         states = plates.map((_, i) => initial(i)),
         history = plates.map(() => []);
       const names = [
@@ -287,7 +288,7 @@
         c.restore();
       }
       function draw(fast = false) {
-        if (document.hidden) return;
+        if (document.hidden || !window[plates[index][0]]) return;
         const w = Math.min(
           fast ? 750 : 1800,
           Math.round(
@@ -296,6 +297,8 @@
               3,
           ) * 3,
         );
+        // Keep the last frame while the canvas has no layout box during resize.
+        if (!w) return;
         if (w !== canvas.width) {
           canvas.width = w;
           canvas.height = (w * 2) / 3;
@@ -360,7 +363,7 @@
         sync();
         schedule();
       }
-      function open(i) {
+      async function open(i) {
         index = i;
         compare = guide = false;
         drag = null;
@@ -376,7 +379,7 @@
         $("h1").textContent = title;
         $("#lesson").textContent = lesson;
         canvas.setAttribute("aria-label", title + "。" + lesson);
-        $("#hint").textContent =
+        const hint =
           "↔ 横にドラッグで" +
           ["消失点を移動", "水平線を上下", "照明を移動", "視点を回転"][i];
         for (const a of document.querySelectorAll("a")) {
@@ -402,26 +405,52 @@
           .join("");
         document.querySelectorAll("input,select").forEach((el, k) => {
           let editing = false;
-          el.oninput = () => {
+          const change = () => {
             if (!editing) remember();
             editing = true;
             edit(k, +el.value);
           };
+          if (el.type === "range") bindRange(el, change);
+          else el.oninput = change;
           el.onchange = el.onblur = () => {
             editing = false;
           };
         });
         sync();
+        // The controls and share link follow the selection immediately. Ignore
+        // a late download if the visitor has since moved on to another work.
+        if (!window[id]) {
+          $("#png").disabled = true;
+          canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+          $("#hint").textContent = title + "を読み込み中…";
+          try {
+            await import("/exhibition/" + id + ".js");
+          } catch {
+            if (index !== i) return;
+            const retry = document.createElement("a");
+            retry.href = "/exhibition/" + id + "/";
+            retry.textContent = "読み込みに失敗しました。作品を開き直す ↗";
+            $("#hint").replaceChildren(retry);
+            return;
+          }
+          if (index !== i) return;
+        }
+        $("#png").disabled = false;
+        $("#hint").textContent = hint;
         draw();
       }
       buttons.forEach((b, i) => (b.onclick = () => open(i)));
       canvas.onpointerdown = (e) => {
         if (!e.isPrimary) return;
         canvas.setPointerCapture(e.pointerId);
-        drag = { start: e.clientX, value: compare ? initial(index)[0] : states[index][0] };
+        drag = { start: e.clientX, top: e.clientY, value: compare ? initial(index)[0] : states[index][0] };
       };
       canvas.onpointermove = (e) => {
         if (!drag || !e.isPrimary) return;
+        if (!drag.changed && e.pointerType === "touch") {
+          const dx = Math.abs(e.clientX - drag.start);
+          if (dx < 7 || dx < Math.abs(e.clientY - drag.top)) return;
+        }
         if (!drag.changed) {
           remember();
           drag.changed = true;

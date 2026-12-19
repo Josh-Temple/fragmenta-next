@@ -11,7 +11,7 @@
 .sceneList,.directory{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 2%}
 .sceneList a{grid-column:span 2}
 .sceneList a:nth-child(-n+2){grid-column:span 3}
-.sceneList img{display:block;object-fit:cover;aspect-ratio:16/9;width:100%}
+.sceneList img{display:block;object-fit:cover;aspect-ratio:16/9;width:100%;height:auto}
 .sceneList b{display:block;font:600 23px var(--serif);margin-top:12px}
 .directory{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .directory a{border-top:1px solid;padding:16px 0;font-weight:bold}

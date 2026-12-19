@@ -119,6 +119,22 @@ export function mount(page, url, { meta, setup }) {
     return dispose;
   }
 
+  const task = $("#practice");
+  if (task) {
+    on("[data-practice-jump]", "click", () => {
+      task.focus({ preventScroll: true });
+      task.scrollIntoView({ block: "start" });
+    });
+    import("./practice.mjs")
+      .then(({ bind }) => {
+        if (!scope.signal.aborted && task.isConnected) bind(task, meta.id, on, scope.signal);
+      })
+      .catch(() => {
+        if (!scope.signal.aborted)
+          task.querySelector("[role=alert]").textContent =
+            "課題を読み込めませんでした。ページを再読み込みしてお試しください。";
+      });
+  }
   const source =
     host.shadowRoot?.innerHTML ?? host.querySelector("template").innerHTML;
   const states = new Map(meta.states.map((s) => [s.id, s.label]));
