@@ -5,7 +5,7 @@ const ferry = svg(
 );
 // Build from the fixed timetable once. The first paint already contains
 // the entire table and can be read while the interactive module loads.
-const schedule = [
+export const departures = [
   ["01", "07:15", "灯島", "B", 1280, 35, 24, "あかり"],
   ["02", "08:30", "遠浅島・海洋自然観察センター前", "C", 2460, 85, 6, "うしお"],
   ["03", "10:05", "青岬", "A", 870, 20, 0, "ひより"],
@@ -13,7 +13,8 @@ const schedule = [
   ["05", "14:25", "白帆島", "A", 980, 30, 12, "ひより"],
   ["06", "17:10", "青岬", "A", 870, 20, 0, "ひより"],
   ["07", "19:40", "灯島", "B", 1280, 35, 8, "あかり"],
-].map(([id, time, dest, gate, fare, minutes, seats, ship]) => {
+];
+const schedule = departures.map(([id, time, dest, gate, fare, minutes, seats, ship]) => {
   const [h, m] = time.split(":").map(Number);
   const end = h * 60 + m + minutes;
   const arrival = [Math.floor(end / 60), end % 60]

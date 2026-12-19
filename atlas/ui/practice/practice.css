@@ -1,0 +1,433 @@
+.ui-title-line,
+.task-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ui [data-practice-jump],
+.task-line [data-restart] {
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ui-title-line {
+  margin: -9px 0;
+}
+.ui-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "lead demo" "check demo";
+  grid-template-rows: auto 1fr;
+  column-gap: 6%;
+  padding: 12px 4% 28px;
+  border-top: 2px solid;
+  margin-top: 24px;
+  scroll-margin-top: 12px;
+}
+.ui-practice h2 {
+  font-size: clamp(21px, 2.4vw, 34px);
+  margin-bottom: 9px;
+  text-wrap: balance;
+}
+.task-lead {
+  grid-area: lead;
+}
+.task-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0;
+}
+.ui .task-switch button {
+  padding: 5px;
+  font-size: 15px;
+}
+.task-switch button + button {
+  border-left: 0;
+}
+.voyage {
+  grid-area: demo;
+  --deep: #0a3746;
+  --rust: #ad391b;
+  background: #fffdf5;
+  color: var(--deep);
+  border-bottom: 2px solid var(--deep);
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  align-self: start;
+}
+.voyage-sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  background: var(--deep);
+  color: #fffdf5;
+}
+.voyage-sign svg {
+  width: 29%;
+  max-width: 115px;
+}
+.voyage-sign small {
+  color: #b2dce4;
+  font-size: 13px;
+  font-weight: 600;
+}
+.voyage-sign strong {
+  display: block;
+  font-size: 17px;
+}
+.trial {
+  padding: 14px 16px 16px;
+}
+.trial form {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.trial label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+}
+.trial form label:not(:first-child) {
+  margin-top: 9px;
+}
+.trial :is(input:not([type="checkbox"], [type="radio"]), select) {
+  display: block;
+  width: 100%;
+  background: white;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-weight: 450;
+  font-size: 16px;
+}
+.trial [aria-invalid="true"] {
+  border: 2px solid var(--rust);
+}
+.trial .correction {
+  color: var(--rust);
+  font-size: 14px;
+  font-weight: 550;
+}
+.trial .voyage-action {
+  background: var(--deep);
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+.ui .trial .voyage-action:hover {
+  color: white;
+  background: #114c5e;
+}
+.trial .outcome:not(:empty) {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.task-check {
+  grid-area: check;
+  padding-top: 6px;
+}
+.task-check label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.task-check .measure {
+  padding: 8px 12px;
+  background: var(--faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.task-check .takeaway {
+  margin: 10px 0 16px;
+}
+.task-check a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.task-check details {
+  font-size: 15px;
+}
+.task-check textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 8px;
+  margin: 12px 0;
+}
+.ui-practice :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .ui-practice {
+    grid-template-areas: "lead" "demo" "check";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 0 0 20px;
+  }
+  .ui-practice .task-lead > p {
+    font-size: 15px;
+  }
+}
+.trial form input {
+  margin-top: 4px;
+}
+.trial .correction:not(:empty) {
+  padding-top: 6px;
+}
+.trial .correction:empty {
+  display: none;
+}
+.trial .criteria,
+.trial-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  gap: 10px;
+}
+.trial .criteria button {
+  flex: 1 0 auto;
+  padding: 6px;
+  font-size: 14px;
+}
+.criteria [aria-pressed="true"]::after {
+  content: "×";
+}
+.criteria [aria-pressed="false"]::after {
+  content: "＋";
+}
+.trial .all-criteria {
+  margin-top: 12px;
+}
+.trial .all-criteria p {
+  margin-bottom: 8px;
+}
+[data-watching] :is(.criteria, .all-criteria) button:not(:focus-visible) {
+  outline: 2px dashed var(--rust);
+  outline-offset: 2px;
+}
+.trial .trial-sailings {
+  padding: 0;
+  margin-top: 12px;
+  list-style: none;
+}
+.trial-sailings li {
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.trial-sailings span:last-child {
+  flex-shrink: 0;
+}
+.trial-sailings span:first-child {
+  text-wrap: pretty;
+}
+.wide {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+/* The departure and destination columns span the full scroll distance.
+   At the end, all four labels fit beside the frozen service number. */
+.wide table {
+  table-layout: fixed;
+  width: calc(100% + 320px);
+  font-variant-numeric: tabular-nums;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 14px;
+  color: var(--deep);
+  white-space: nowrap;
+}
+.wide th,
+.wide td {
+  padding: 7px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.wide thead th {
+  background: #e3edeb;
+}
+@media (max-width: 350px) {
+  .wide table {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .wide th,
+  .wide td {
+    padding-inline: 2px;
+  }
+}
+.wide th:first-child {
+  width: 60px;
+  background: #e0eeeb;
+}
+.wide th:nth-child(2) {
+  width: 72px;
+}
+.wide th:nth-child(3) {
+  width: 248px;
+}
+.wide th:nth-child(3),
+.wide td:nth-child(3) {
+  text-align: left;
+}
+.wide th:nth-child(4) {
+  width: calc((100% - 380px) * 0.25);
+}
+.wide th:nth-child(5) {
+  width: calc((100% - 380px) * 0.31);
+}
+.pinned th:first-child {
+  position: sticky;
+  left: 0;
+}
+[data-watching] .wide th:first-child {
+  box-shadow: inset -3px 0 var(--rust);
+}
+.seat-read,
+.booking,
+.restore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trial :is(.seat-read, .booking) strong {
+  font-size: 23px;
+}
+.trial dialog {
+  background: var(--paper);
+  color: var(--deep);
+  margin: auto;
+  width: min(90%, 420px);
+  max-height: 90dvh;
+  padding: 20px;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.trial dialog::backdrop {
+  background: #032030ad;
+}
+.trial dialog.drawer {
+  margin: 0 0 0 auto;
+  width: min(85%, 390px);
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.trial dialog fieldset {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+  min-width: 0;
+}
+.trial dialog label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+.trial dialog input {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--deep);
+}
+.trial dialog button {
+  margin: 6px 0;
+  width: 100%;
+}
+.trial dialog [data-accept] {
+  color: white;
+  background: var(--deep);
+}
+.trial button:is([data-open], [data-accept]):focus,
+.trial .seat-read:focus {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.restore {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 15px;
+}
+.alert-strip {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+  background: var(--deep);
+  color: white;
+  padding: 6px;
+  font-size: 14px;
+}
+.alert-strip p {
+  margin: 0 auto 0 6px;
+}
+.trial .alert-strip button {
+  padding: 6px 9px;
+  border: none;
+  color: #ffdb95;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.trial .alert-strip button:focus-visible {
+  outline-color: #ffdb95;
+  outline-offset: 0;
+}
+.trial-buttons button {
+  padding-inline: 8px;
+  flex: 1;
+  font-size: 15px;
+}
+.trial .footmark {
+  border-top: 1px solid;
+  margin-top: 8px;
+  padding-top: 10px;
+  font-size: 13px;
+}
+.skeleton span {
+  background: #e0e9e9;
+  color: transparent;
+  user-select: none;
+}
+.skeleton span + span {
+  background: #d6e1df;
+}
+@media (forced-colors: active) {
+  .skeleton span {
+    opacity: 0;
+  }
+  [data-watching] .wide th:first-child {
+    border-inline-end: 3px solid Highlight;
+  }
+  .ui-practice [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { printTickets } from "./tickets.mjs";
 import { dusk, paper } from "./editions/pixels.mjs";
 
 const read = (name) => readFileSync(new URL(name, import.meta.url));
@@ -25,6 +26,7 @@ export function assets(save, offline = false) {
   for (const name of files("thumbs")) save("styles/" + name, read(name));
   for (const [name, buf] of [...dusk(), ["paper.png", paper()]]) asset("images/" + name, buf);
   for (const name of ["effects.mjs", "controls.mjs"]) save("styles/" + name, read(name));
+  printTickets(save);
   const css = ["fonts.css", "gallery.css"].map((name) => read(name).toString()).join("\n");
   save("styles/gallery.css", css);
   return {

@@ -17,7 +17,7 @@ async function verify(page, path) {
   await input.press("End");
   await page.tap(prints ? "#grid" : "#guide");
   await page.tap("#compare");
-  assert.equal(await input.inputValue(), prints ? "0" : "50");
+  assert.equal(await input.inputValue(), prints ? "0" : path.includes("pose") ? "70" : "50");
   await input.press("ArrowRight");
   assert.equal(await page.getAttribute("#compare","aria-pressed"), "false");
   if (path.endsWith("camera/") || path.endsWith("city/")) {

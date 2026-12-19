@@ -36,7 +36,7 @@ with sync_playwright() as p:
         t.tap("#compare")
         t.tap("#compare")
         t.tap("#undo")
-        assert field.input_value() == "50"
+        assert field.input_value() == ("70" if i == 3 else "50")
         print(i, "touch, idle, undo OK")
     t.evaluate(
         """Object.defineProperty(document,'hidden',{configurable:true,value:true})"""
@@ -49,4 +49,37 @@ with sync_playwright() as p:
         """delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))"""
     )
     assert before < t.evaluate("paints")
+
+    # A touch starts on the slider track, well away from its current thumb.
+    # Browser scroll must not edit the drawing or add an undo step.
+    for route, selector in [
+        ("/exhibition/pose/", "#axis-1"),
+        ("/entry/C-014/", ".wipe input"),
+    ]:
+        t.goto(sys.argv[1] + route)
+        slider = t.locator(selector)
+        slider.evaluate('el=>el.scrollIntoView({block:"center"})')
+        rect = slider.bounding_box()
+        x = rect["x"] + 0.7 * rect["width"]
+        y = rect["y"] + rect["height"] / 2
+        initial = slider.input_value()
+        top = t.evaluate("scrollY")
+        for i in range(12):
+            client.send(
+                "Input.dispatchTouchEvent",
+                {
+                    "type": "touchMove" if i else "touchStart",
+                    "touchPoints": [{"x": x - i / 2, "y": y - i * 11}],
+                },
+            )
+            t.wait_for_timeout(17)
+        client.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        t.wait_for_function("top=>scrollY>top+50", arg=top, timeout=4000)
+        assert slider.input_value() == initial
+        if selector == "#axis-1":
+            assert t.locator("#undo").is_disabled()
+        # A deliberate tap must still edit the native input.
+        slider.tap()
+        assert slider.input_value() != initial
+        print(route, "vertical pan and tap OK")
     b.close()

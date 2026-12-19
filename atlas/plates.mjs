@@ -109,44 +109,108 @@ const house = (x, y, w, h, c, windows = paper) =>
       path(`M0 ${-h}l${w * 0.4} -14h${w * 0.6}v14Z`, c) +
       many(3, (i) => rect(w * (0.1 + i * 0.28), -h + 10, w * 0.14, 7, windows)),
   );
-const hall = (broken = false) =>
-  field(ash) +
-  path("M0 0H600L360 150H240Z", mist) +
-  path("M0 400L240 250H360L600 400Z", paper) +
-  rect(240, 150, 120, 100, ink) +
-  many(6, (i) => {
-    const r = (i + 1) / 6;
-    return (
-      rect(240 - 240 * r, 150 - 150 * r, 12 * r, 100 + 300 * r) +
-      rect(360 + 228 * r, 150 - 150 * r, 12 * r, 100 + 300 * r)
+// The same edges draw the corridor and its construction lines. Extend
+// only the four visible corners to their model-space vanishing points.
+function hall(broken = false, mark) {
+  const corners = [
+    [0, 0],
+    [600, 0],
+    [600, 400],
+    [0, 400],
+  ];
+  const ends = (broken ? [225, 375, 320, 280] : [300, 300, 300, 300]).map(
+    (x) => [x, 200],
+  );
+  const at = (i, t) => corners[i].map((v, k) => v + t * (ends[i][k] - v));
+  const back = corners.map((_, i) => at(i, 0.8));
+  if (mark)
+    mark(
+      corners.map((p, i) => `M${p}L${back[i]}`).join("") +
+        (broken ? ends : [ends[0]]).map(([x, y]) => ring(x, y, 9)).join(""),
+      ends.map((v, i) => `M${back[i]}L${v}`).join(""),
     );
-  }) +
-  many(10, (i) =>
+  const panel = (i, j, c) =>
+    path(`M${corners[i]}L${back[i]}L${back[j]}L${corners[j]}Z`, c);
+  return (
+    field(ash) +
+    panel(0, 1, mist) +
+    panel(2, 3, paper) +
+    path("M" + back.join("L") + "Z") +
+    many(6, (i) => {
+      const t = (i * 0.8) / 6;
+      return [0, 1]
+        .map((j) => line(`M${at(j, t)}L${at(3 - j, t)}`, ink, 22 * (1 - t)))
+        .join("");
+    }) +
+    many(4, (i) => {
+      const x = 90 + i * 140;
+      const end = ends[x < 300 ? 0 : 1][0];
+      return line(`M${x} 0L${x * 0.2 + end * 0.8} 160`, ink, 3);
+    }) +
+    figure(300, 240, 65)
+  );
+}
+const ring = (x, y, r) =>
+  `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`;
+const span = (x1, x2, y) => `M${x1} ${y - 9}v18m0 -9H${x2}m0 -9v18`;
+const corners = (x, y, w, h, l = 12) =>
+  `M${x} ${y + l}v-${l}h${l} M${x + w - l} ${y}h${l}v${l} M${x + w} ${y + h - l}v${l}h-${l} M${x + l} ${y + h}h-${l}v-${l}`;
+const cycle = group(
+  -46,
+  0,
+  1,
+  line("M-28 -30a28 28 0 1 0 56 0a28 28 0 1 0 -56 0", ink, 5) +
+    line("M64 -30a28 28 0 1 0 56 0a28 28 0 1 0 -56 0", ink, 5) +
     line(
-      `M${i * 80 - 60} ${i % 2 ? 0 : 400}L${broken ? 100 + i * 44 : 300} 200`,
+      "M0 -30L36 -33L67 -65L28 -64L0 -30M28 -64L36 -33M66 -76L92 -30M69 -75H82",
       ink,
-      3,
-    ),
-  ) +
-  figure(300, 240, 65);
-function scene(id, b) {
+      5,
+    ) +
+    path("M15 -86L50 -114L67 -103L31 -70Z", red) +
+    line("M24 -77L50 -61L37 -33M58 -104L79 -76", ink, 9) +
+    dot(71, -114, 11),
+);
+const profile = (x) =>
+  group(
+    x,
+    190,
+    1,
+    path(
+      "M-158 216L-64 82L-91 -70L12 -133L72 -91L75 -45L113 6L75 10L66 74L21 72L114 210Z",
+    ) +
+      path("M-12 -49L48 -88L68 -39L106 4L67 7L61 65L10 61Z", paper) +
+      path("M27 -29L66 -34L39 -18Z") +
+      path("M-91 97L37 88L55 124L-118 133Z", red),
+  );
+function scene(id, b, mark) {
   const town = (c, w = mist) =>
     many(10, (i) => house(60 * i, 288, 58, 86 + ((i * 71) % 150), c, w));
   switch (id) {
-    case 1:
+    case 1: {
+      const x = b ? 300 : 400,
+        y = b ? 335 : 268,
+        size = 1.42;
+      const horizon = (400 * 2) / 3;
+      mark(
+        ring(x, y - 95 * size, 17),
+        `M200 0V400M400 0V400M0 ${400 / 3}H600M0 ${horizon}H600`,
+      );
       return (
         field(mist) +
         cloud(44, 75) +
-        rect(0, 267, 600, 133, ash) +
+        rect(0, horizon, 600, 400 - horizon, ash) +
         path("M0 344L600 291V400H0Z", sea) +
-        pine(b ? 300 : 400, b ? 335 : 268, 1.42) +
-        path(b ? "M296 334l-84 14 96 -10Z" : "M396 267l-84 14 96 -10Z")
+        pine(x, y, size) +
+        path(`M${x - 4} ${y - 1}l-84 14 96 -10Z`)
       );
-    case 2:
+    }
+    case 2: {
+      const x = b ? 200 : 300;
+      mark(`M${x} 44V378`, "M300 0V400");
       return (
         field(mist) +
         group(
-          b ? 200 : 300,
+          x,
           200,
           1,
           path("M-138 200L-112 99L-42 72L-37 28H37L42 72L112 99L138 200Z") +
@@ -162,22 +226,24 @@ function scene(id, b) {
             path("M-42 72L0 121L42 72L12 157H-10Z", red),
         )
       );
-    case 3:
+    }
+    case 3: {
+      const gate = b ? 94 : 0,
+        traveler = b ? 39 : 0;
+      mark(
+        `M${300 + gate} 34V361` + span(89 + gate, 511 + gate, 316),
+        `M${300 + traveler} 80V362`,
+      );
       return (
         field(mist) +
         rect(0, 281, 600, 119, ash) +
+        group(traveler, 0, 1, dot(300, 174, 90, paper) + figure(300, 280, 78)) +
         group(
-          b ? 39 : 0,
-          0,
-          1,
-          dot(300, 174, 90, paper) + figure(300, 280, 78),
-        ) +
-        group(
-          b ? 94 : 0,
+          gate,
           0,
           1,
           pine(89, 292, 1.2) +
-            pine(511, 292, 1.2) +
+            `<g transform="translate(600 0) scale(-1 1)">${pine(89, 292, 1.2)}</g>` +
             rect(178, 91, 27, 211) +
             rect(395, 91, 27, 211) +
             rect(134, 105, 332, 14) +
@@ -185,46 +251,40 @@ function scene(id, b) {
             rect(179, 84, 242, 10, red),
         )
       );
-    case 4:
+    }
+    case 4: {
+      const x = b ? 286 : 480,
+        edge = 234;
+      mark(span(edge, x - 40, 326), `M${edge} 260V326M${x - 40} 294V326`);
       return (
         field(mist) +
         ocean +
-        path("M0 49L90 80L163 194L173 222L234 260H0Z") +
-        boat(b ? 224 : 480)
+        path(`M0 49L90 80L163 194L173 222L${edge} 260H0Z`) +
+        boat(x)
       );
-    case 5:
+    }
+    case 5: {
+      const tilt = b ? 0 : -22;
+      const rise = 300 * Math.tan((tilt * Math.PI) / 180);
+      mark(`M0 ${249 - rise}L600 ${249 + rise}`, "M0 249H600");
       return (
         field(mist) +
-        group(
-          300,
-          249,
-          1,
-          rect(-530, 0, 1060, 300, sea) +
-            group(
-              0,
-              0,
-              1,
-              line("M-28 -30a28 28 0 1 0 56 0a28 28 0 1 0 -56 0", ink, 5) +
-                line("M64 -30a28 28 0 1 0 56 0a28 28 0 1 0 -56 0", ink, 5) +
-                line(
-                  "M0 -30L36 -33L67 -65L28 -64L0 -30M28 -64L36 -33M66 -76L92 -30M69 -75H82",
-                  ink,
-                  5,
-                ) +
-                path("M15 -86L50 -114L67 -103L31 -70Z", red) +
-                line("M24 -77L50 -61L37 -33M58 -104L79 -76", ink, 9) +
-                dot(71, -114, 11),
-            ),
-          b ? 0 : -22,
-        )
+        group(300, 249, 1, rect(-530, 0, 1060, 300, sea) + cycle, tilt)
       );
-    case 6:
+    }
+    case 6: {
+      const base = b ? 301 : 226;
+      const fruit = [190, 410];
+      mark(
+        `M${fruit[0]} 301L300 ${base}L${fruit[1]} 301` + ring(300, base, 8),
+        span(fruit[0], fruit[1], 301),
+      );
       return (
         field(mist) +
         rect(0, 196, 600, 204, ash) +
         group(
           300,
-          b ? 300 : 239,
+          base,
           1,
           path("M-36 0V-105L-14 -134V-191H14V-134L36 -105V0Z") +
             rect(-14, -192, 28, 9, red) +
@@ -232,7 +292,7 @@ function scene(id, b) {
         ) +
         many(2, (i) =>
           group(
-            b ? 180 + i * 240 : 201 + i * 198,
+            fruit[i],
             265,
             1,
             dot(0, 0, 36, i ? red : paper) +
@@ -241,6 +301,7 @@ function scene(id, b) {
           ),
         )
       );
+    }
     case 7:
       return (
         field() +
@@ -274,29 +335,35 @@ function scene(id, b) {
       );
     case 10: {
       const x = b ? 165 : 400;
+      const rails = `M78 405L${x} 220L514 405`;
+      mark(rails + ring(x, 220, 14), b ? "M400 143V249" : "");
       return (
         field(mist) +
         mountain +
         rect(0, 207, 600, 193, "#9aa98b") +
         many(13, (i) => {
-          let t = ((i + 1) / 14) ** 2;
+          const t = ((i + 1) / 14) ** 2;
           return line(
-            `M${x + (10 - x) * t} ${220 + t * 180}h${550 * t}`,
+            `M${x + (40 - x) * t} ${220 + t * 185}h${512 * t}`,
             ink,
             1 + t * 9,
           );
         }) +
-        line(`M78 405L${x} 220L514 405`, ink, 7) +
+        line(rails, ink, 7) +
         figure(400, 220, 76)
       );
     }
-    case 11:
+    case 11: {
+      const inside = "V206A190 175 0 0 0 110 206V400",
+        arch = "M490 400" + inside;
+      mark(b ? "" : arch, b ? arch : "");
       return (
         field(mist) +
         coast +
         figure(338, 340, 107) +
-        (b ? "" : path("M0 400V0H600V400H490V206A190 175 0 0 0 110 206V400Z"))
+        (b ? "" : path("M0 400V0H600V400H490" + inside + "Z"))
       );
+    }
     case 12:
       return (
         field(mist) +
@@ -319,14 +386,20 @@ function scene(id, b) {
         tower(401, 303, b ? 2 : 0.86, b ? red : ash) +
         figure(180, 343, 248)
       );
-    case 14:
+    case 14: {
+      const hull = 452,
+        clouds = [33, 372];
+      const left = b ? clouds[0] + 155 : 0,
+        right = b ? clouds[1] : 600;
+      mark(
+        corners(hull - 48, 239, 96, 80),
+        `M${left + 10} 12H${right - 10}V${b ? 88 : 210}H${left + 10}Z`,
+      );
       return (
         field(mist) +
-        ocean +
-        boat(452) +
         (b
-          ? cloud(33, 56) +
-            cloud(372, 116) +
+          ? cloud(clouds[0], 56) +
+            cloud(clouds[1], 78) +
             mountain +
             many(8, (i) =>
               group(
@@ -335,14 +408,21 @@ function scene(id, b) {
                 1,
                 line("M0 0l12 6 12 -8", ink, 3),
               ),
-            ) +
-            ocean +
-            group(98, 256, 0.66, group(0, -302, 1, boat(0))) +
-            boat(452)
-          : "")
+            )
+          : "") +
+        ocean +
+        (b ? group(98, 256, 0.66, group(0, -302, 1, boat(0))) : "") +
+        boat(hull)
       );
-    case 17:
-      return field(mist) + coast + figure(408, 349, b ? 282 : 44);
+    }
+    case 17: {
+      const height = b ? 282 : 44;
+      mark(
+        `M481 349h18m-9 0V${349 - height}m-9 0h18`,
+        `M408 349H490M408 ${349 - height}H490`,
+      );
+      return field(mist) + coast + figure(408, 349, height);
+    }
     case 20:
       return (
         field(mist) +
@@ -380,32 +460,46 @@ function scene(id, b) {
           ),
         )
       );
-    case 23:
-      return (
-        field(mist) +
-        group(
-          b ? 225 : 28,
-          190,
-          1,
-          path(
-            "M-158 216L-64 82L-91 -70L12 -133L72 -91L75 -45L113 6L75 10L66 74L21 72L114 210Z",
-          ) +
-            path("M-12 -49L48 -88L68 -39L106 4L67 7L61 65L10 61Z", paper) +
-            path("M27 -29L66 -34L39 -18Z") +
-            path("M-91 97L37 88L55 124L-118 133Z", red),
-        )
+    case 23: {
+      const x = b ? 225 : 28;
+      mark(span(x + 113, 594, 196), `M${x + 113} 196V245`);
+      return field(mist) + profile(x);
+    }
+    case 25: {
+      const cx = 390,
+        cy = 167,
+        radius = 119;
+      // Intersections of the two sloping contours with the background disc.
+      function contact([x, y], [u, v]) {
+        const dx = u - x,
+          dy = v - y;
+        const a = dx * dx + dy * dy,
+          h = (x - cx) * dx + (y - cy) * dy;
+        const c = (x - cx) ** 2 + (y - cy) ** 2 - radius ** 2;
+        const t = (-h + Math.sqrt(h * h - a * c)) / a;
+        return [x + dx * t, y + dy * t];
+      }
+      const tip = [477, 164],
+        upper = [306, 143],
+        lower = [294, 176];
+      const beak = [upper, tip, [368, 178], lower].join("L");
+      mark(
+        ring(...tip, 16),
+        `M${contact(upper, [252, 109])}L${beak}L${contact(lower, [240, 225])}`,
       );
-    case 25:
       return (
         field() +
-        dot(390, 167, 119, b ? ink : red) +
+        dot(cx, cy, radius, b ? ink : red) +
         path(
-          "M-20 430L64 300L134 246L154 168Q173 83 252 109L306 143L477 164L368 178L294 176L240 225L232 300L333 430Z",
+          "M-20 430L64 300L134 246L154 168Q173 83 252 109L" +
+            beak +
+            "L240 225L232 300L333 430Z",
         ) +
         dot(244, 145, 8, paper) +
         dot(245, 145, 5) +
         path("M88 356L189 249L147 329L194 293L175 363Z", "#263733")
       );
+    }
     case 27:
       return (
         field() +
@@ -442,17 +536,23 @@ function scene(id, b) {
         )
       );
     case 37:
-      return hall(b);
+      return hall(b, mark);
     case 40: {
-      let h = b ? 100 : 300;
+      const h = b ? 100 : 300;
+      mark(`M0 ${h}H600`);
       return (
         field(mist) +
         cloud(63, 51) +
         cloud(321, 72) +
-        cloud(116, 190) +
-        rect(0, h, 600, 400, sea) +
-        many(12, (i) => rect((i * 157) % 550, h + 9 + i * 18, 68, 1, paper)) +
-        figure(452, 361, 63)
+        rect(0, h, 600, 400 - h, sea) +
+        many(15, (i) => {
+          const x = (i * 157) % 550;
+          const y = 113 + i * 19;
+          return y > h + 6 ? path(`M${x} ${y}l2 -6 2 6 7 -5 -4 5Z`, ash) : "";
+        }) +
+        path("M0 372L600 336V400H0Z", ash) +
+        path("M454 362l-44 5 53 -4Z") +
+        figure(452, 361, 78)
       );
     }
     case 41:
@@ -492,8 +592,20 @@ function scene(id, b) {
         rect(0, b ? 106 : 331, 600, 345, ash) +
         (b ? figure(300, 355, 274) : lowFigure)
       );
-    case 56:
-      return group(300, 200, 1.4, group(-300, -200, 1, hall()), b ? 0 : -16);
+    case 56: {
+      const tilt = b ? 0 : -16;
+      const angle = (tilt * Math.PI) / 180;
+      const rotate = (x, y) => [
+        300 + x * Math.cos(angle) - y * Math.sin(angle),
+        200 + x * Math.sin(angle) + y * Math.cos(angle),
+      ];
+      const [left, top] = rotate(-84, -56);
+      mark(
+        `M${rotate(84, -56)}L${left} ${top}L${rotate(-84, 56)}`,
+        `M0 ${top}H600M${left} 0V400`,
+      );
+      return group(300, 200, 1.4, group(-300, -200, 1, hall()), tilt);
+    }
     case 61: {
       let c = b ? "#777e78" : "#101010";
       return (
@@ -590,6 +702,66 @@ function scene(id, b) {
       throw Error("Missing plate " + id);
   }
 }
-export function plate(id, b = false) {
-  return `<svg viewBox="0 0 600 400" aria-hidden="true" focusable="false">${scene(+id.slice(2), b)}</svg>`;
+export function plate(id, b = false, annotated = false) {
+  let overlay = "";
+  function mark(solid, dashed = "") {
+    if (!annotated) return;
+    const paths = [solid, dashed]
+      .map((d, i) =>
+        d
+          ? `<path d="${d}" vector-effect="non-scaling-stroke" ${i ? 'stroke-dasharray="6 5"' : ""}/>`
+          : "",
+      )
+      .join("");
+    overlay = `<g class="marks" fill="none" stroke-linejoin="round">
+      <g stroke="#102622" stroke-width="3.5" opacity=".8">${paths}</g>
+      <g stroke="#fff6ba" stroke-width="1.6">${paths}</g>
+    </g>`;
+  }
+  const image = scene(+id.slice(2), b, mark);
+  if (annotated && !overlay) throw Error("Missing guide " + id);
+  return `<svg viewBox="0 0 600 400" aria-hidden="true" focusable="false">${image}${overlay}</svg>`;
+}
+
+// Companion prints for the choices at the foot of the index. These have no
+// catalogue ID. Each pair keeps one subject and tests a different decision.
+export function choicePrint(key, second) {
+  let art;
+  switch (key) {
+    case "center": {
+      const trees =
+        pine(72, 290, 0.84) +
+        `<g transform="translate(${second ? 600 : 282} 0) scale(-1 1)">${pine(72, 290, 0.84)}</g>`;
+      art =
+        field(mist) +
+        rect(0, 271, 600, 129, ash) +
+        dot(300, 163, 100, paper) +
+        trees +
+        figure(300, 344, 160);
+      break;
+    }
+    case "space":
+      art = field(mist) + profile(second ? 204 : 440);
+      break;
+    case "lines":
+      art =
+        field(mist) +
+        cloud(40, 65) +
+        (second
+          ? path("M0 400L355 238H447L591 400Z", ash) +
+            line("M0 400L355 238M591 400L447 238", ink, 7)
+          : path("M0 375L600 170V400H0Z", ash) +
+            line("M0 375L600 170", ink, 7)) +
+        group(
+          401,
+          238,
+          0.86,
+          cycle,
+          second ? 0 : (Math.atan2(-205, 600) * 180) / Math.PI,
+        );
+      break;
+    default:
+      throw Error("Unknown comparison " + key);
+  }
+  return `<svg viewBox="0 0 600 400" aria-hidden="true" focusable="false">${art}</svg>`;
 }

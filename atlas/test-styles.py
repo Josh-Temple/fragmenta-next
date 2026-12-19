@@ -368,7 +368,7 @@ def collection(p, visit):
         settle(p)
         p.tap(pin)
         p.wait_for_selector(pin + '[aria-pressed="true"]')
-    assert p.evaluate("JSON.parse(localStorage.getItem('fragmenta.atlas.v1'))") == ["swiss", "neo-brutalism"]
+    assert p.evaluate("JSON.parse(localStorage.getItem('fragmenta.atlas.public.v1')).pins") == ["swiss", "neo-brutalism"]
     visit("/saved/")
     p.wait_for_selector(".savedRow")
     assert p.locator(".savedRow img").count() == 2

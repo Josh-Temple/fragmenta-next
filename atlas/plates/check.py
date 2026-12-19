@@ -41,7 +41,7 @@ with sync_playwright() as pw:
                     i,
                 )
                 t.tap("#undo")
-                assert t.locator("input").first.input_value() == "50"
+                assert t.locator("input").first.input_value() == ("70" if i == 3 else "50")
             print(engine.name, w, flush=True)
         t.set_viewport_size({"width": 844, "height": 390})
         t.evaluate("document.body.style.zoom=2")

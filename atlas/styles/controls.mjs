@@ -347,7 +347,13 @@ function alternate(root, panels) {
       const title = one(panel, "select").selectedOptions[0].text;
       pairCaption(one(choices[i], "b"), title);
     }
-    prints.replaceChildren(...panels.map((panel) => one(panel, ".pair-image").cloneNode(true)));
+    const copies = panels.map((panel) => {
+      const copy = one(panel, ".pair-image").cloneNode(true);
+      // A second copy in the dialog needs its own clip and gradient IDs.
+      if (one(copy, ".ticket")) copy.innerHTML = copy.innerHTML.replaceAll("ticket-art-", "proof-art-");
+      return copy;
+    });
+    prints.replaceChildren(...copies);
     choose(0);
     document.documentElement.classList.add("ferry-open");
     modal.showModal();
@@ -385,6 +391,11 @@ function compare(root, url) {
   const direction = one(root, "#direction");
   const selection = one(root, "#choose-direction");
   const study = one(root, "#study-note");
+  const media = one(root, ".ticket-switch");
+  const editions = all(root, ".ticket-links a");
+  const monochrome = one(media, "input");
+  const alert = one(root, ".ferry-alert");
+  const open = one(root, "#alternate");
   const base = "swiss",
     other = "neo-brutalism";
   const ids = new Set(Array.from(a.options, (opt) => opt.value));
@@ -395,6 +406,9 @@ function compare(root, url) {
   b.value = ids.has(right) && right !== a.value ? right : a.value === other ? base : other;
   const requested = params.get("view");
   mode.value = ["1", "2"].includes(requested) ? requested : "0";
+  let pass = requested === "pass";
+  let revision = 0;
+  monochrome.checked = params.get("gray") === "1";
   const amount = params.get("mix") || "50";
   (buttons.find((button) => button.value === amount) || buttons[1]).checked = true;
 
@@ -406,16 +420,36 @@ function compare(root, url) {
       ratio === "50"
         ? `主の${main.text}で${main.dataset.base}。副の${sub.text}を取り入れ、${sub.dataset.accent}。`
         : `${single.text}だけを使う。${single.dataset.base}。`;
-    const subject =
-      mode.value === "2" ? "最終便が19:40、B乗り場の時刻表を組む。" : "19:40、B乗り場発の最終便を知らせる。";
+    const subject = pass
+      ? "NORTH QUAY行き最終便のスマホ乗船券を組む。出発は19:40、B乗り場。"
+      : mode.value === "2"
+        ? "最終便が19:40、B乗り場の時刻表を組む。"
+        : "19:40、B乗り場発の最終便を知らせる。";
     direction.textContent = subject + text + "縮小して時刻と乗り場が読めるか確かめる。";
     if (save) {
-      const params = new URLSearchParams({ a: a.value, b: b.value, view: mode.value, mix: ratio });
+      const params = new URLSearchParams({
+        a: a.value,
+        b: b.value,
+        view: pass ? "pass" : mode.value,
+        mix: ratio,
+      });
+      if (monochrome.checked) params.set("gray", "1");
       const href = "/styles/compare/?" + params;
       history.replaceState(history.state, "", window.bundle ? "#" + href : href);
     }
   }
   function display(save = true) {
+    const request = ++revision;
+    const edition = editions.find(({ dataset }) =>
+      [a.value, b.value].every((value) => value === dataset.first || value === dataset.second),
+    );
+    alert.textContent = "";
+    media.hidden = !edition;
+    if (!edition) pass = monochrome.checked = false;
+    one(media, "p").textContent = edition?.dataset.question || "";
+    for (const btn of all(media, "button")) pressed(btn, pass === (btn.dataset.medium === "pass"));
+    root.classList.toggle("has-tickets", pass);
+    open.disabled = pass;
     const examples = [a.value, b.value].every((id) => id === base || id === other);
     toggle.hidden = !examples;
     if (!examples) mode.value = "0";
@@ -425,7 +459,9 @@ function compare(root, url) {
       const option = input.selectedOptions[0];
       const panel = panels[i],
         frame = one(panel, ".pair-image");
-      if (mode.value === "0") {
+      if (pass) {
+        frame.textContent = "乗船券を読み込み中…";
+      } else if (mode.value === "0") {
         const path = "/styles/images/" + target + ".webp";
         const img = document.createElement("img");
         img.width = 1000;
@@ -444,7 +480,26 @@ function compare(root, url) {
       one(panel, "p").textContent = option.dataset.base + "。";
     }
     study.replaceChildren();
-    if (examples) {
+    if (pass) {
+      study.textContent =
+        "19時40分、B乗り場発。図鑑のポスターをもとにした応用例です。様式の背景は各作品で読めます。";
+      import("./tickets/" + edition.dataset.first + ".mjs")
+        .then(({ default: tickets }) => {
+          if (request !== revision || !root.isConnected) return;
+          for (const panel of panels) {
+            const { svg, note } = tickets[one(panel, "select").value];
+            one(panel, ".pair-image").innerHTML = svg;
+            one(panel, "p").textContent = note;
+          }
+          open.disabled = false;
+        })
+        .catch(() => {
+          if (request !== revision || !root.isConnected) return;
+          pass = false;
+          display();
+          alert.textContent = "乗船券を読み込めませんでした。ポスターを表示しています。";
+        });
+    } else if (examples) {
       study.textContent = [
         "同じ情報で試すには「比べるもの」から告知ポスターか時刻表を選びます。",
         "最終便の告知です。赤い円と太枠の札、どちらから乗り場のBへ目が移るでしょう。",
@@ -469,6 +524,12 @@ function compare(root, url) {
     }
     write(save);
   }
+  for (const btn of all(media, "button"))
+    btn.onclick = () => {
+      pass = btn.dataset.medium === "pass";
+      display();
+    };
+  monochrome.onchange = () => write(true);
   for (const input of [a, b, mode]) input.onchange = () => display();
   for (const button of buttons) button.onchange = () => write(true);
   swap.onclick = () => {
@@ -492,6 +553,12 @@ export function mount(root, url) {
   if (root.dataset.ferry === "index") gallery(root);
   else if (root.dataset.ferry === "compare") compare(root, url);
   else experiment(root, url);
+  const links = one(root, ".ticket-links");
+  if (links) {
+    links.open = !!history.state?.book?.tickets;
+    const snapshot = root.snapshot;
+    root.snapshot = () => ({ ...snapshot?.(), tickets: links.open });
+  }
   const to = history.state?.bookLink;
   if (to)
     requestAnimationFrame(() => {
